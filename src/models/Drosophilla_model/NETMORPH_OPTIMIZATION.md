@@ -227,6 +227,38 @@ Spread across samples:
   to model *Drosophila* more closely (which would need cell types Netmorph does
   not have), is an open decision.
 
+## Netmorph synapse-contact fix and rerun (2026-12)
+
+A bug in Netmorph's synapse formation was fixed after the full batch. See
+`netmorph-fix-briefing.md` in this directory. In short, the old formula found
+too few axon–dendrite crossings. NetmorphCMake `v2026.11.0` (in NES `master`
+from `f19b472`) uses the corrected one by default, which gives about 3.5 times
+as many candidate synapses on the xor_scnm config. The gain for this model is
+not known yet.
+
+What this means for this work:
+
+- **The 700-sample results above were made with the old formula.** Keep them
+  separate from the rerun. Old and new samples are not comparable one-to-one,
+  because the same seed now grows more synapses.
+- **Scores will shift upward, so the thresholds may need another look.** More
+  synapses per pair raises g_sum_peak, so `usable_*`, `drivable_*` and `maxg_*`
+  will rise. In samples that already scored high (small `KC.shape.radius`),
+  `drivable_PNKC / n_KC` could saturate near 1, leaving less for the predictive
+  model to learn from. Check the spread on a small smoke batch before
+  committing to the full rerun.
+- **Config check:** `nesvbp-mushroombody` does not set
+  `synapse_contact_fraction`, so it gets `corrected`. It does use an
+  interneuron (APL), the cell type affected by the new `maxfibredistance`
+  defaults. It sets `D_synmax.pyramidal.interneuron` and
+  `D_synmax.interneuron.pyramidal` explicitly, which the briefing says avoids
+  that effect. Confirm in the first new `_report` files that they say
+  "corrected (tx/PQ)".
+- **Version tracking:** `gen_autonm_labels.py` does not record the Netmorph
+  version. Until it does, note the NES commit, NetmorphCMake `v2026.11.0`, the
+  formula and the seed in this log for the rerun. Run all samples with one
+  build.
+
 ## Open issues
 
 - **Runs are not reproducible with the same seed.** In smoke tests 1 and 2,
@@ -234,7 +266,11 @@ Spread across samples:
   the Netmorph output directories on the VM (recorded in `ExpsDB.json`) will
   show whether Netmorph or the NES conversion is responsible. This is being
   handled in a separate session. Until it is fixed, the labels contain some
-  noise.
+  noise. Update (2026-12): `netmorph-fix-briefing.md` says a seed reproduces
+  exactly with the same binary. Builds can differ slightly, because of
+  memory-address-ordered sums in `cell_attraction`, which this model uses for
+  axon guidance. Check whether this holds in the rerun by repeating a few
+  samples.
 - **Which score is primary.** `usable_PNKC` or `drivable_PNKC` (or a fraction of
   `pairs_PNKC` / `n_KC`) for the predictive model. To be decided with Marianna.
 - **The batch results are conditional on what was held fixed.** Keep this in
@@ -267,6 +303,9 @@ Spread across samples:
    "Full batch" above.
 2. Give the labeled spreadsheet to Marianna, mentioning the reproducibility
    noise and the dominance of `KC.shape.radius`.
+3. Rerun the sample collection with the fixed Netmorph (see "Netmorph
+   synapse-contact fix and rerun"). Start with a smoke batch to check the
+   score spread and the thresholds.
 
 ## Handoff to the VM session (2026-11-10)
 
