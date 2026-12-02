@@ -1,0 +1,16 @@
+{
+ "name": "V2T097",
+ "p": 0.09916338582677166,
+ "spp": 1.7450371334288592,
+ "Kstar": 40,
+ "d_min_by_K": {
+  "30": 2,
+  "40": 2,
+  "50": 1,
+  "60": 1,
+  "80": 1,
+  "100": 0
+ },
+ "rule": "K* = largest K with d_min>=8 else highest d_min (larger K on ties)",
+ "below6": true
+}

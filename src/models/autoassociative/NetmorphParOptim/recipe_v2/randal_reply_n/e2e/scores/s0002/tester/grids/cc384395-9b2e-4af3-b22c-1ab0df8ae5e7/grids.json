@@ -1,0 +1,36 @@
+{
+ "origin_um": [
+  -700.0,
+  -720.0,
+  -800.0
+ ],
+ "voxel_um": 20.0,
+ "shape": [
+  66,
+  70,
+  37
+ ],
+ "index_order": "x fastest: ix + nx*(iy + ny*iz)",
+ "units": {
+  "axon_length.interneuron": "km/mm^3 (um/um^3)",
+  "axon_length.pyramidal": "km/mm^3 (um/um^3)",
+  "axon_length.all": "km/mm^3 (um/um^3)",
+  "dendrite_length.interneuron": "km/mm^3 (um/um^3)",
+  "dendrite_length.pyramidal": "km/mm^3 (um/um^3)",
+  "dendrite_length.all": "km/mm^3 (um/um^3)",
+  "soma.interneuron": "cells/mm^3",
+  "soma.pyramidal": "cells/mm^3",
+  "soma.all": "cells/mm^3",
+  "synapse.all": "contacts/mm^3"
+ },
+ "length_check_um": {
+  "segments": {
+   "axon": 1882045.3349168235,
+   "dendrite": 2034821.7979435327
+  },
+  "deposited": {
+   "axon": 1882045.25,
+   "dendrite": 2034821.75
+  }
+ }
+}

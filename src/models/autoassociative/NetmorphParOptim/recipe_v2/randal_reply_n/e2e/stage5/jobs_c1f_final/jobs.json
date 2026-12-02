@@ -1,0 +1,170 @@
+{
+ "_comment": "e2e make_jobs.py",
+ "defaults": {
+  "slots": 3,
+  "stdin": "n\n",
+  "cwd": "{job_dir}",
+  "timeout_s": 86400,
+  "env": {
+   "PYTHONPATH": "/home/johnjose/BrainGenix/BrainEmulationChallenge/PythonClient:/home/johnjose/BrainGenix/wt/bec-netmorph/src/models/autoassociative:/home/johnjose/BrainGenix/wt/bec-netmorph/src/components:/home/johnjose/cos/netmorph_work/extra"
+  }
+ },
+ "jobs": [
+  {
+   "name": "c1f_r1",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r1/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r1/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "c1f_r2",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r2/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r2/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "c1f_r3",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r3/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/c1f_r3/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "final_s12345",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s12345/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s12345/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "final_s23456",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s23456/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s23456/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "final_s34567",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s34567/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage5/jobs_c1f_final/final_s34567/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  }
+ ]
+}

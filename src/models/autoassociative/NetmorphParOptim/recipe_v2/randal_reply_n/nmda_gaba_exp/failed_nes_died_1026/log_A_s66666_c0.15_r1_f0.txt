@@ -1,0 +1,22 @@
+{"StatusCode":0,"AuthKey":"eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTU1MDE1NTksImlhdCI6MTc5NTQ1ODM1OSwiaXNzIjoiQnJhaW5HZW5peCIsInJvbGUiOiJhZG1pbiIsInN1YiI6IkFkbW9uaXNoaW5nIn0.opXm1nJ3uQCkCJvKOqutNpbqOfQYskKCOblAJsO0EuI"}
+sim 72 A_s66666_c0.15_r1_f0
+DELETE FAILED 72 Failed: Returned: ManagedTaskStart not returned, Exception: MakePostQuery request returned error: 204
+Traceback (most recent call last):
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 163, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 143, in main
+    rep, eff = program(sim, plist, r, f, groups); out['program'] = rep
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 89, in program
+    ra = L.apply_pairs(sim, plist); assert ra['n_readback_mismatch'] == 0, ra
+         ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe/recipelib.py", line 173, in apply_pairs
+    conn = sim.GetConnectome(Pause_s=0.1)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Simulation/Simulation.py", line 589, in GetConnectome
+    return self.ManagedTaskStartAndAwait(ReqQuery, Pause_s, TimeOut_s)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Simulation/Simulation.py", line 189, in ManagedTaskStartAndAwait
+    raise ConnectionError('Failed: '+str(Response))
+ConnectionError: Failed: ManagedTaskAwait checks failed

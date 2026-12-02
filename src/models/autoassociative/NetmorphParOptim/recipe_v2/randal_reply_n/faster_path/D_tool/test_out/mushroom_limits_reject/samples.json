@@ -1,0 +1,306 @@
+{
+ "architecture": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/examples/mushroom-body.json",
+ "his_tool": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch",
+ "varied_directive_schema_status": {},
+ "spec": {
+  "n": 8,
+  "seed": 11,
+  "design": "lhs",
+  "rows_per_sheet": 3,
+  "params": {
+   "days": {
+    "type": "uniform",
+    "range": [
+     20,
+     25
+    ],
+    "integer": true
+   },
+   "dm.weight": {
+    "type": "uniform",
+    "range": [
+     0.1,
+     1.0
+    ]
+   },
+   "region.KC.radius": {
+    "type": "uniform",
+    "range": [
+     500,
+     800
+    ]
+   },
+   "chemotaxis.soma_attraction_weight": {
+    "type": "choice",
+    "values": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   },
+   "D_synmax.pyramidal.pyramidal": {
+    "type": "loguniform",
+    "range": [
+     0.01,
+     1.5
+    ]
+   },
+   "growth:all_pyramidal_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     5,
+     20
+    ]
+   },
+   "growth:all_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     5,
+     20
+    ]
+   }
+  }
+ },
+ "base": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/base/nesvbp-base",
+ "limits_file": "/home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json",
+ "limits_mode": "reject",
+ "log": [
+  "architecture /tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/examples/mushroom-body.json; base /tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/base/nesvbp-base; n=8 seed=11 design=lhs",
+  "hard limits: /home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json; mode --limits reject",
+  "0/8 samples ok, 8 rejected, 0 with clipped values"
+ ],
+ "samples": [
+  {
+   "id": "s0000",
+   "values": {
+    "days": 23,
+    "dm.weight": 0.5206280365157933,
+    "region.KC.radius": 516.5199168746246,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.039629116974577966,
+    "growth:all_pyramidal_axons:branching:B_inf": 15.747301654464406,
+    "growth:all_axons:branching:B_inf": 15.456799689219325,
+    "randomseed": 157622201
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.5206280365157933
+   }
+  },
+  {
+   "id": "s0001",
+   "values": {
+    "days": 23,
+    "dm.weight": 0.3759619223778419,
+    "region.KC.radius": 636.5109390469692,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.2784258832698766,
+    "growth:all_pyramidal_axons:branching:B_inf": 9.798678390519491,
+    "growth:all_axons:branching:B_inf": 12.492191975764609,
+    "randomseed": 159517226
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.3759619223778419
+   }
+  },
+  {
+   "id": "s0002",
+   "values": {
+    "days": 24,
+    "dm.weight": 0.732601950795856,
+    "region.KC.radius": 668.7414932077547,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.09991189934200696,
+    "growth:all_pyramidal_axons:branching:B_inf": 12.857533278669436,
+    "growth:all_axons:branching:B_inf": 6.911807580069316,
+    "randomseed": 193525164
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.732601950795856
+   }
+  },
+  {
+   "id": "s0003",
+   "values": {
+    "days": 21,
+    "dm.weight": 0.8946060535065793,
+    "region.KC.radius": 772.9311087373958,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.15124614849936377,
+    "growth:all_pyramidal_axons:branching:B_inf": 6.494415334707451,
+    "growth:all_axons:branching:B_inf": 16.328952163308415,
+    "randomseed": 448251369
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.8946060535065793
+   }
+  },
+  {
+   "id": "s0004",
+   "values": {
+    "days": 25,
+    "dm.weight": 0.6231329845653332,
+    "region.KC.radius": 742.1498705599834,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.013007326741881646,
+    "growth:all_pyramidal_axons:branching:B_inf": 19.33196585695844,
+    "growth:all_axons:branching:B_inf": 13.628784678529515,
+    "randomseed": 1251413446
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.6231329845653332
+   }
+  },
+  {
+   "id": "s0005",
+   "values": {
+    "days": 22,
+    "dm.weight": 0.8685664328518725,
+    "region.KC.radius": 594.4671543036529,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.4327023801721804,
+    "growth:all_pyramidal_axons:branching:B_inf": 16.49556328196866,
+    "growth:all_axons:branching:B_inf": 6.8710694725373545,
+    "randomseed": 1367061054
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.8685664328518725
+   }
+  },
+  {
+   "id": "s0006",
+   "values": {
+    "days": 20,
+    "dm.weight": 0.2570679973515514,
+    "region.KC.radius": 712.3418574458888,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 1.0366171254731322,
+    "growth:all_pyramidal_axons:branching:B_inf": 11.463921645314414,
+    "growth:all_axons:branching:B_inf": 9.101201301360614,
+    "randomseed": 521866285
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.2570679973515514
+   }
+  },
+  {
+   "id": "s0007",
+   "values": {
+    "days": 22,
+    "dm.weight": 0.16698660690707534,
+    "region.KC.radius": 569.091017319445,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.026670774139139892,
+    "growth:all_pyramidal_axons:branching:B_inf": 7.208146490371936,
+    "growth:all_axons:branching:B_inf": 18.399422381258244,
+    "randomseed": 33305479
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "pyramidal=2084 outside hard limits [16, 128]",
+    "interneuron=1 outside hard limits [16, 128]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.16698660690707534
+   }
+  }
+ ]
+}

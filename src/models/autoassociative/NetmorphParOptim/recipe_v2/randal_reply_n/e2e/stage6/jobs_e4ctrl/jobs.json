@@ -1,0 +1,40 @@
+{
+ "_comment": "e2e make_jobs.py",
+ "defaults": {
+  "slots": 3,
+  "stdin": "n\n",
+  "cwd": "{job_dir}",
+  "timeout_s": 86400,
+  "env": {
+   "PYTHONPATH": "/home/johnjose/BrainGenix/BrainEmulationChallenge/PythonClient:/home/johnjose/BrainGenix/wt/bec-netmorph/src/models/autoassociative:/home/johnjose/BrainGenix/wt/bec-netmorph/src/components:/home/johnjose/cos/netmorph_work/extra"
+  }
+ },
+ "jobs": [
+  {
+   "name": "e4ctrl_s45679",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage6/jobs_e4ctrl/e4ctrl_s45679/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/stage6/jobs_e4ctrl/e4ctrl_s45679/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-savemodels",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  }
+ ]
+}

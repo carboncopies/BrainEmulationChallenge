@@ -1,0 +1,53 @@
+E4 effective (model_E4 + gen_autonm sheet row {'days': 25, 'pyramidal': 96, 'interneuron': 20, 'minneuronseparation': 10, 'shape.radius': 120, 'shape.thickness': 30, 'dm.weight': 0.9}, seed 20240628): 195 directives
+CA3 emitted (test_out/ca3/ca3-E4.netmorph): 218 directives
+identical name and value: 190
+
+== same name, different value (3)
+  regions: E4='In'  CA3='In In_int'
+  In.attractedto: E4='NGF_A'  CA3='NGF_In NGF_In_int'
+  In.attractors: E4='NGF_A'  CA3='NGF_In'
+
+== only in E4 (2)
+  In.interneuron=20   [schema: other]
+  pia.spherical_center=0,0,-50000   [schema: other]
+
+== only in CA3 (25)
+  neurons=0   [schema: other]
+  In.centerX=0   [schema: other]
+  In.centerY=0   [schema: other]
+  In_int.shape=disc   [schema: other]
+  In_int.neurons=0   [schema: other]
+  In_int.interneuron=20   [schema: other]
+  In_int.minneuronseparation=10   [schema: other]
+  In_int.centerX=0   [schema: other]
+  In_int.centerY=0   [schema: other]
+  In_int.centerZ=-300   [schema: other]
+  In_int.shape.radius=120   [schema: other]
+  In_int.shape.thickness=30   [schema: other]
+  pia.spherical_centerX=0   [schema: other]
+  pia.spherical_centerY=0   [schema: other]
+  pia.spherical_centerZ=-50000   [schema: other]
+  all_axons.axondm.neuron_specific_attraction_switch=false   [schema: used]
+  all_axons.axondm.single_attractor_per_growthcone=false   [schema: used]
+  In_int.attractors=NGF_In_int   [schema: other]
+  In_int.attractedto=NGF_In_int NGF_In   [schema: other]
+  In_int.all_axons.branching_model=van_Pelt   [schema: unread]
+  In_int.all_axons.B_inf=10   [schema: unread]
+  In_int.all_axons.tau=319680   [schema: unread]
+  In_int.all_axons.E_competes_with=same_arbor   [schema: unread]
+  In_int.all_axons.E=0.5   [schema: unread]
+  In_int.all_axons.TSBM=van_Pelt   [schema: unread]
+
+== netmorph_schema status of region-scoped axon branching lines
+  In.all_axons.B_inf: E4=unread  CA3=unread
+  In.all_axons.E: E4=unread  CA3=unread
+  In.all_axons.E_competes_with: E4=unread  CA3=unread
+  In.all_axons.TSBM: E4=unread  CA3=unread
+  In.all_axons.branching_model: E4=unread  CA3=unread
+  In.all_axons.tau: E4=unread  CA3=unread
+  In_int.all_axons.B_inf: E4=-  CA3=unread
+  In_int.all_axons.E: E4=-  CA3=unread
+  In_int.all_axons.E_competes_with: E4=-  CA3=unread
+  In_int.all_axons.TSBM: E4=-  CA3=unread
+  In_int.all_axons.branching_model: E4=-  CA3=unread
+  In_int.all_axons.tau: E4=-  CA3=unread

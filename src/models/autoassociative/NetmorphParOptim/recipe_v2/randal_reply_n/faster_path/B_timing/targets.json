@@ -1,0 +1,14 @@
+{"_comment": "Frozen before any tuning run (PREREGISTRATION_B.md). Evidence levels from lit_timing.md: V-FT full text, V-AB abstract, UNV unverified/assumption. Objectives are computed on the reduced-model tuning event set (full + 3 p75 + 3 p25 + 2 p1 cues of run_pl, cue held as forced spikes).",
+ "objectives": {
+  "complete": {"range": [1.0, null], "scale": 0.34, "weight": 10, "evidence": "design requirement: every 75% cue completes (recall must survive timing changes)"},
+  "silent":   {"range": [null, 0.0], "scale": 1.0, "weight": 10, "evidence": "design requirement: 25% and single-cell cues recruit no non-cue member"},
+  "lat_pyr":  {"range": [2.0, 10.0], "evidence": "UNV assumption (recurrent EPSP-spike coupling; stored NES 4-5.5 ms)"},
+  "dur":      {"range": [null, 150.0], "scale": 50.0, "evidence": "V-FT Ellender 2010 CA3 slice events 123.7 ms (46-518), Buzsaki 2015 40-100 ms: upper bound only; a 17-cell assembly is not a whole SPW so the lower bound is not applied"},
+  "spk":      {"range": [1.0, 3.0], "scale": 2.0, "evidence": "V-FT Ellender (single APs in slice) 1-2; widened to 3 for Randal's 'tiny bursts'"},
+  "burst":    {"range": [1.0, 3.0], "scale": 2.0, "evidence": "first-burst length; CA3 bursts 2-5 spikes UNV; single spike or tiny burst"},
+  "isi":      {"range": [3.0, 8.0], "scale": 3.0, "nan_ok": true, "evidence": "within-burst ISI 3-8 ms (UNV value, V-FT only as Mizuseki's definition); only scored when members burst"},
+  "lat_int":  {"range": [1.0, 3.0], "scale": 1.0, "evidence": "V-AB PC->PV spike latency 1-3 ms (Hajos 2004 1.97 ms; Csicsvari 1998 <3 ms; Miles 1990)"},
+  "recovery": {"range": [100.0, 400.0], "scale": 100.0, "evidence": "upper: ready before the shortest inter-event interval 0.35-0.4 s (V-FT Ellender); lower: refractoriness >=100 ms (UNV)"}
+ },
+ "report_only": ["dur_max", "supp", "n_int", "pow_ripple", "p50 completion"]
+}

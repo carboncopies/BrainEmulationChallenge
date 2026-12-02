@@ -1,0 +1,10 @@
+{"n": 8, "seed": 11, "design": "lhs", "rows_per_sheet": 3,
+ "params": {
+  "days": {"type": "uniform", "range": [20, 25], "integer": true},
+  "dm.weight": {"type": "uniform", "range": [0.1, 1.0]},
+  "region.KC.radius": {"type": "uniform", "range": [500, 800]},
+  "chemotaxis.soma_attraction_weight": {"type": "choice", "values": [0.0, 0.5, 1.0]},
+  "D_synmax.pyramidal.pyramidal": {"type": "loguniform", "range": [0.01, 1.5]},
+  "growth:all_pyramidal_axons:branching:B_inf": {"type": "uniform", "range": [5, 20]},
+  "growth:all_axons:branching:B_inf": {"type": "uniform", "range": [5, 20]}
+ }}

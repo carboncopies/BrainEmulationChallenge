@@ -1,0 +1,4 @@
+$ python3 arch2netmorph.py examples/mushroom-body.json --validate-only
+warning: distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that
+/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/examples/mushroom-body.json: 4 region(s), 4 pathway(s), 2085 neuron(s); 1 warning(s)
+rc=0

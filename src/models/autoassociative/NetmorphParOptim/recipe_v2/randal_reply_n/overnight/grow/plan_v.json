@@ -1,0 +1,74 @@
+{
+ "savemodels": true,
+ "items": [
+  {
+   "name": "V1",
+   "setting": {
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 1.0,
+    "all_interneuron_axons.B_inf": 33.0,
+    "all_interneuron_axons.tau": 600000.0,
+    "all_interneuron_axons.E": 0.5
+   },
+   "seed": 63111,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.017,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  },
+  {
+   "name": "V2",
+   "setting": {
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 1.0,
+    "all_interneuron_axons.B_inf": 37.165,
+    "all_interneuron_axons.tau": 795517,
+    "all_interneuron_axons.E": 0.5674
+   },
+   "seed": 63112,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.017,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  },
+  {
+   "name": "V3",
+   "setting": {
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 0.1,
+    "all_interneuron_axons.B_inf": 37.165,
+    "all_interneuron_axons.tau": 795517,
+    "all_interneuron_axons.E": 0.5674
+   },
+   "seed": 63113,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.017,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+# score_goal: G300W_D013 (G300W_f1)
+
+Assumptions named: Q1,Q2,Q4,Q5
+
+**Verdict: MISS (item1 True, item2 full, item3 False, item4 True, item5 True)**
+
+- item1: {"length": 53303.24841273874, "reach": 382.4327649371622, "ball": 9.2315483940269, "source": "tester", "ok": true, "ball_le_2": false}
+- item2: {"p": 0.09629877369007804, "n_pyr": 300, "verdict": "full"}
+- item3: {"p75_complete_end": "6/6", "p50_complete_end": "6/6", "full_complete_end": "1/1", "recruit": {"p25": "2/6", "p1": "0/4", "unrel": "0/4"}, "strict_zero_spike": {"p25": "2/6", "p1": "0/4", "unrel": "0/4"}, "blank_pyr_spikes": "0/2", "strict_all_member_completion": "5/13", "completing_events": 13, "median_last_spike_ms": 12.3671875, "max_last_spike_ms": 14.51953125, "pre_onset_pyr_spikes_total": 0, "confirm_sized": true, "ok": false, "ok_strict_zero": false}
+- item4: {"gaba_on_chain": "13/13", "gaba_on_completing_still_active_100plus": "0/13", "first_interneuron_spike_median_ms": 7.14111328125, "gaba_off_completing_events": 13, "gaba_off_still_active_100_450": "13/13", "gaba_off_p75_p50_complete": "6/6, 6/6", "ok": true, "gaba_off_ok": true, "gaba_on_chain_ok": true}
+- item5: {"setstd_count": 0, "pair_max_effective": {"AMPA": 6.31, "GABA": 6.86, "NMDA": 2.0191}, "programmed_pair_max": {"AMPA": 6.31, "GABA": 6.86, "NMDA": 2.0191}, "n_programmed": {"AMPA": 10272, "GABA": 16341, "NMDA": 6853}, "n_cells": 363, "cells_over_49_5_programmed": [], "cells_over_49_5_asbuilt_only": [[12, "interneuron", 202.27], [28, "interneuron", 211.09], [30, "interneuron", 129.75], [32, "interneuron", 139.16], [34, "interneuron", 75.66], [45, "interneuron", 51.35], [47, "interneuron", 71.74], [52, "interneuron", 193.65], [57, "interneuron", 110.15], [61, "interneuron", 150.53], [62, "interneuron", 318.5], [82, "pyramidal", 69.77], [92, "pyramidal", 91.21], [151, "pyramidal", 99.86], [168, "pyramidal", 72.39], [183, "pyramidal", 113.08], [198, "pyramidal", 66.12], [226, "pyramidal", 57.23], [265, "pyramidal", 136.56], [277, "pyramidal", 100.19], [281, "pyramidal", 62.12], [296, "pyramidal", 64.03], [309, "pyramidal", 67.35], [327, "pyramidal", 67.51], [354, "pyramidal", 70.36], [361, "pyramidal", 54.1]], "max_excess_over_49_5_nS": 0.0067, "n_cells_strictly_over_49_5": 84, "tolerance_nS": 0.05, "n_over_by_type": {"pyramidal": 0, "interneuron": 0}, "max_exc_total": {"pyramidal": 49.51, "interneuron": 49.51}, "gaba_total_per_pyramid_median_max": [110.8, 430.5], "mismatch_vs_w2_record": [["member 71", 43.3, 46.44]], "growth_limits": {"radius": 200, "thickness": 50, "pyramidal": 300, "D_PP": 0.013, "D_PI": 0.03, "D_IP": 0.15, "D_II": 0.03, "ok": true}, "ok": true, "parts": {"cells_ok": true, "pairs_ok": true, "setstd_zero": true, "readback_zero_mismatch_w2": true}}
+- W2 NES read-back (W2, not independent): {"n_ampa": 10272, "n_nmda": 6853, "n_gaba": 16341, "ampa_mismatch": 0, "nmda_mismatch": 0, "gaba_mismatch": 0, "bg_changed": 0, "gaba_mismatch_examples": [], "max_total_interneuron": 49.5, "max_total_pyramid": 49.5, "max_pair_ampa_plus_nmda": 6.86, "n_pairs_combined_over_6p86": 0, "n_cells_over_49p5": 0}
+
+completion = >= 75 % of members; 2 of 100 members fire within 30 ms in < 25 % of events where they are not cued (ids 71,339)
+
+- memory graph (independent, from the connectome dump): {"d_min": 6, "n_members_d_lt6": 0, "d_mean": 24.97, "p20_d": 12}

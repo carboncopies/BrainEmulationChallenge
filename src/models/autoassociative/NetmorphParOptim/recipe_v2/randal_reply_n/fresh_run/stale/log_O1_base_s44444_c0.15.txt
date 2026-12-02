@@ -1,0 +1,82 @@
+Traceback (most recent call last):
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/util/connection.py", line 85, in create_connection
+    raise err
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/util/connection.py", line 73, in create_connection
+    sock.connect(sa)
+ConnectionRefusedError: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+               ^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 499, in _make_request
+    conn.request(
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connection.py", line 567, in request
+    self.endheaders()
+  File "/usr/lib/python3.11/http/client.py", line 1277, in endheaders
+    self._send_output(message_body, encode_chunked=encode_chunked)
+  File "/usr/lib/python3.11/http/client.py", line 1037, in _send_output
+    self.send(msg)
+  File "/usr/lib/python3.11/http/client.py", line 975, in send
+    self.connect()
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connection.py", line 398, in connect
+    self.sock = self._new_conn()
+                ^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connection.py", line 254, in _new_conn
+    raise NewConnectionError(
+urllib3.exceptions.NewConnectionError: HTTPConnection(host='localhost', port=8010): Failed to establish a new connection: [Errno 111] Connection refused
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+           ^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+              ^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPConnectionPool(host='localhost', port=8010): Max retries exceeded with url: /Auth/GetToken (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8010): Failed to establish a new connection: [Errno 111] Connection refused"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/fresh_run/fr_dyn.py", line 63, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/fresh_run/fr_dyn.py", line 39, in main
+    client = RE.connect(); cf = NES.Simulation.Configuration(); cf.Name = 'fr-' + tag; cf.Seed = 0
+             ^^^^^^^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 23, in connect
+    client = NES.Client.Client(cfg); assert client.IsReady(), 'NES not ready'; return client
+             ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/Client.py", line 106, in __init__
+    self.Setup()
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/Client.py", line 173, in Setup
+    self.Configuration.Token = GetTokenFromCredentials(self.Configuration.Username, self.Configuration.Password, self.URIBase)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/Client.py", line 88, in GetTokenFromCredentials
+    ServerRequest = requests.post(RequestURI, headers=headers, data=json.dumps(payload))
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/lib/python3.11/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPConnectionPool(host='localhost', port=8010): Max retries exceeded with url: /Auth/GetToken (Caused by NewConnectionError("HTTPConnection(host='localhost', port=8010): Failed to establish a new connection: [Errno 111] Connection refused"))

@@ -1,0 +1,151 @@
+{
+ "model": "v2-hdi-V1n20_s33333_p0d0175_i0d030000",
+ "n_fail": 0,
+ "tests": [
+  {
+   "test": "no Int->Pyr AMPA/NMDA on the GABA pair",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "1 GABA alone: status 0",
+   "ok": true,
+   "info": "{'ReqID': 939, 'StatusCode': 0}"
+  },
+  {
+   "test": "1 GABA alone: only that group changed",
+   "ok": true,
+   "info": "[(96, 0, 'GABA')]"
+  },
+  {
+   "test": "1 GABA alone: conductance = 1.2 nS",
+   "ok": true,
+   "info": "1.2000000953674217"
+  },
+  {
+   "test": "2 NMDA alone: status 0",
+   "ok": true,
+   "info": "{'ReqID': 943, 'StatusCode': 0}"
+  },
+  {
+   "test": "2 NMDA alone: only that group changed (vs 1)",
+   "ok": true,
+   "info": "[(0, 4, 'NMDA')]"
+  },
+  {
+   "test": "2 NMDA alone: conductance = 0.35 nS",
+   "ok": true,
+   "info": "0.3500000053734489"
+  },
+  {
+   "test": "3 AMPA alone: status 0",
+   "ok": true,
+   "info": "{'ReqID': 947, 'StatusCode': 0}"
+  },
+  {
+   "test": "3 AMPA alone: only AMPA group changed (vs 2): NMDA kept",
+   "ok": true,
+   "info": "[(0, 4, 'AMPA')]"
+  },
+  {
+   "test": "3 AMPA alone: conductance = 4.5 nS",
+   "ok": true,
+   "info": "4.500000030215887"
+  },
+  {
+   "test": "3 AMPA alone: NMDA still 0.35",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "4 legacy (no arg): status 0",
+   "ok": true,
+   "info": "{'ReqID': 951, 'StatusCode': 0}"
+  },
+  {
+   "test": "4 legacy: AMPA = 3.0 nS",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "4 legacy: NMDA zeroed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "4 legacy: only that pair changed (vs 3)",
+   "ok": true,
+   "info": "[(0, 4, 'AMPA'), (0, 4, 'NMDA')]"
+  },
+  {
+   "test": "5 batch (string): status 0",
+   "ok": true,
+   "info": "{'ReqID': 955, 'StatusCode': 0}"
+  },
+  {
+   "test": "5 batch (string): exactly those groups changed",
+   "ok": true,
+   "info": "[(96, 1, 'GABA'), (96, 3, 'GABA'), (96, 4, 'GABA')]"
+  },
+  {
+   "test": "5 batch (string): 0.9 nS each",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "6 batch (list): status 0",
+   "ok": true,
+   "info": "{'ReqID': 959, 'StatusCode': 0}"
+  },
+  {
+   "test": "6 batch (list): AMPA 2.5, NMDA 0.4, nothing else",
+   "ok": true,
+   "info": "[(0, 4, 'AMPA'), (0, 4, 'NMDA')]"
+  },
+  {
+   "test": "7 batch legacy: AMPA 1.0, NMDA zeroed",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "8a invalid NT string rejected, nothing changed",
+   "ok": true,
+   "info": "(2, [])"
+  },
+  {
+   "test": "8b pair without AMPA: error, GABA NOT zeroed (legacy would zero it)",
+   "ok": true,
+   "info": "(2, 1.2000000953674217)"
+  },
+  {
+   "test": "8c negative conductance rejected",
+   "ok": true,
+   "info": "2"
+  },
+  {
+   "test": "9 legacy on GABA-only pair: error status and GABA zeroed (old behaviour kept)",
+   "ok": true,
+   "info": "(2, 0.0)"
+  },
+  {
+   "test": "10 SetAllStrength(GABA): status 0",
+   "ok": true,
+   "info": "{'ReqID': 983, 'StatusCode': 0}"
+  },
+  {
+   "test": "10 all GABA groups = 0.5 nS (those with g_peak > 0)",
+   "ok": true,
+   "info": "1174"
+  },
+  {
+   "test": "10 AMPA and NMDA groups unchanged",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "11 SetAllStrength legacy: all NMDA and GABA weights zero",
+   "ok": true,
+   "info": ""
+  }
+ ]
+}

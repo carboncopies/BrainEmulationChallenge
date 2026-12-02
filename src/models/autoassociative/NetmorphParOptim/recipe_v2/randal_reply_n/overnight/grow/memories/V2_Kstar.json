@@ -1,0 +1,16 @@
+{
+ "name": "V2",
+ "p": 0.10433070866141732,
+ "spp": 1.7765329285386002,
+ "Kstar": 30,
+ "d_min_by_K": {
+  "30": 2,
+  "40": 1,
+  "50": 1,
+  "60": 1,
+  "80": 0,
+  "100": 0
+ },
+ "rule": "K* = largest K with d_min>=8 else highest d_min (larger K on ties)",
+ "below6": true
+}

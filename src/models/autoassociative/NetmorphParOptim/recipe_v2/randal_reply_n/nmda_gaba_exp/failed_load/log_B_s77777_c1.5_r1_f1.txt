@@ -1,0 +1,11 @@
+{"StatusCode":0,"AuthKey":"eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTU1MjE0NzAsImlhdCI6MTc5NTQ3ODI3MCwiaXNzIjoiQnJhaW5HZW5peCIsInJvbGUiOiJhZG1pbiIsInN1YiI6IkFkbW9uaXNoaW5nIn0.8nR1jsrfqNkrwRBP1ttPRD2oa3VddGGMiUEdA9TJ84Y"}
+sim 37 B_s77777_c1.5_r1_f1
+DELETE FAILED 37 Failed: {'ReqID': 748, 'StatusCode': 2}
+Traceback (most recent call last):
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 166, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 141, in main
+    n = len(sim.GetSomaPositions().get('SomaCenters', [])); assert n == N, n
+                                                                   ^^^^^^
+AssertionError: 0

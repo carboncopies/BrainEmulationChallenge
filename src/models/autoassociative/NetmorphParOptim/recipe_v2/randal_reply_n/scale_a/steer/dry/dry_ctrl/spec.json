@@ -1,0 +1,55 @@
+{
+ "n": 1,
+ "seed": 1,
+ "design": "random",
+ "rows_per_sheet": 1,
+ "params": {
+  "pyramidal": {
+   "type": "fixed",
+   "value": 16
+  },
+  "interneuron": {
+   "type": "fixed",
+   "value": 16
+  },
+  "all_interneuron_axons.dm_label": {
+   "type": "fixed",
+   "value": "axondm"
+  },
+  "all_interneuron_axons.axondm.direction_model": {
+   "type": "fixed",
+   "value": "cell_attraction"
+  },
+  "all_interneuron_axons.direction_model": {
+   "type": "fixed",
+   "value": "segment_history_tension"
+  },
+  "shape.radius": {
+   "type": "fixed",
+   "value": 100
+  },
+  "shape.thickness": {
+   "type": "fixed",
+   "value": 20
+  },
+  "dm.weight": {
+   "type": "fixed",
+   "value": 1.0
+  },
+  "days": {
+   "type": "fixed",
+   "value": 20
+  },
+  "minneuronseparation": {
+   "type": "fixed",
+   "value": 10
+  },
+  "randomseed": {
+   "type": "fixed",
+   "value": 71001
+  }
+ },
+ "nesfarm": {
+  "generator": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py"
+ }
+}

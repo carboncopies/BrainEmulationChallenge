@@ -1,0 +1,65 @@
+{
+ "savemodels": true,
+ "items": [
+  {
+   "name": "K128_1",
+   "setting": {
+    "shape.radius": 183,
+    "shape.thickness": 38,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 1.0
+   },
+   "seed": 62001,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.009,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  },
+  {
+   "name": "K128_2",
+   "setting": {
+    "shape.radius": 183,
+    "shape.thickness": 38,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 1.0
+   },
+   "seed": 62002,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.009,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  },
+  {
+   "name": "K128_3",
+   "setting": {
+    "shape.radius": 183,
+    "shape.thickness": 38,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 128,
+    "interneuron": 27,
+    "dm.weight": 1.0
+   },
+   "seed": 62003,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.009,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  }
+ ]
+}

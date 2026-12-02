@@ -1,0 +1,141 @@
+{
+ "n_train": 40,
+ "full_target_fraction": 0.0,
+ "per_target_fraction": {
+  "p_PP": 3.3333333333333335e-05,
+  "spp_IP": 8.333333333333333e-05,
+  "reach_I": 0.0,
+  "logball": 0.0,
+  "len_ax_P": 1.0,
+  "len_ax_I": 1.0
+ },
+ "region_rule": {
+  "reach_min": 330,
+  "ball_max": 20,
+  "lengths": "plausible",
+  "fraction": 0.0183,
+  "note": "E3: p_PP and spp_IP left to the D_synmax scan"
+ },
+ "picks": [
+  {
+   "rank": 1,
+   "p_in_region": 0.9996956655926812,
+   "setting": {
+    "shape.radius": 183,
+    "shape.thickness": 38,
+    "dm.weight": 0.1303,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15
+   },
+   "predicted": {
+    "p_PP": 0.1340985677418286,
+    "spp_IP": 1.5358380030301806,
+    "reach_I": 351.7693934833045,
+    "logball": 0.9847606063947811,
+    "len_ax_P": 15135.175089137021,
+    "len_ax_I": 32197.38866973587
+   }
+  },
+  {
+   "rank": 2,
+   "p_in_region": 0.999632900749675,
+   "setting": {
+    "shape.radius": 185,
+    "shape.thickness": 35,
+    "dm.weight": 0.1369,
+    "all_interneuron_axons.axondm.dm_weight": 0.1083,
+    "days": 21,
+    "minneuronseparation": 14
+   },
+   "predicted": {
+    "p_PP": 0.1258670168610221,
+    "spp_IP": 1.501790653505098,
+    "reach_I": 349.49953034517006,
+    "logball": 0.9996071297780851,
+    "len_ax_P": 14166.884533529941,
+    "len_ax_I": 30350.92975967964
+   }
+  },
+  {
+   "rank": 3,
+   "p_in_region": 0.9995516136474305,
+   "setting": {
+    "shape.radius": 175,
+    "shape.thickness": 42,
+    "dm.weight": 0.1364,
+    "all_interneuron_axons.axondm.dm_weight": 0.1003,
+    "days": 21,
+    "minneuronseparation": 14
+   },
+   "predicted": {
+    "p_PP": 0.11878009240019016,
+    "spp_IP": 1.5162986688804825,
+    "reach_I": 354.31003932617404,
+    "logball": 0.9883645652928215,
+    "len_ax_P": 12822.648647441178,
+    "len_ax_I": 28143.371217268243
+   }
+  },
+  {
+   "rank": 4,
+   "p_in_region": 0.9995355904744097,
+   "setting": {
+    "shape.radius": 182,
+    "shape.thickness": 40,
+    "dm.weight": 0.1395,
+    "all_interneuron_axons.axondm.dm_weight": 0.1102,
+    "days": 23,
+    "minneuronseparation": 12
+   },
+   "predicted": {
+    "p_PP": 0.1523125605691496,
+    "spp_IP": 1.5854459088134174,
+    "reach_I": 350.16494437847166,
+    "logball": 1.02737729546373,
+    "len_ax_P": 16750.00476639196,
+    "len_ax_I": 35938.9121872747
+   }
+  },
+  {
+   "rank": 5,
+   "p_in_region": 0.9994299410901282,
+   "setting": {
+    "shape.radius": 191,
+    "shape.thickness": 37,
+    "dm.weight": 0.1315,
+    "all_interneuron_axons.axondm.dm_weight": 0.1129,
+    "days": 22,
+    "minneuronseparation": 14
+   },
+   "predicted": {
+    "p_PP": 0.1361810532660715,
+    "spp_IP": 1.5426406267195936,
+    "reach_I": 348.88869576326874,
+    "logball": 1.006222933204096,
+    "len_ax_P": 15651.10892550965,
+    "len_ax_I": 33300.84151347501
+   }
+  },
+  {
+   "rank": 6,
+   "p_in_region": 0.9992108332407709,
+   "setting": {
+    "shape.radius": 178,
+    "shape.thickness": 34,
+    "dm.weight": 0.1277,
+    "all_interneuron_axons.axondm.dm_weight": 0.112,
+    "days": 23,
+    "minneuronseparation": 13
+   },
+   "predicted": {
+    "p_PP": 0.148943762219528,
+    "spp_IP": 1.5653686382720648,
+    "reach_I": 345.7000447455363,
+    "logball": 0.9713999317529316,
+    "len_ax_P": 16413.148535861113,
+    "len_ax_I": 35117.0680408608
+   }
+  }
+ ]
+}

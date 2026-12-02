@@ -1,0 +1,76 @@
+{
+ "k": 2,
+ "b": 1,
+ "port": 8220,
+ "rows": [
+  {
+   "days": 25,
+   "pyramidal": 96,
+   "interneuron": 20,
+   "minneuronseparation": 10,
+   "shape.radius": 120,
+   "shape.thickness": 30,
+   "dm.weight": 0.9,
+   "arm": "x1_dm09",
+   "size": "x1",
+   "randomseed": 66666
+  },
+  {
+   "days": 25,
+   "pyramidal": 96,
+   "interneuron": 20,
+   "minneuronseparation": 10,
+   "shape.radius": 120,
+   "shape.thickness": 30,
+   "dm.weight": 0.1,
+   "arm": "x1_dm01",
+   "size": "x1",
+   "randomseed": 66666
+  },
+  {
+   "days": 25,
+   "pyramidal": 96,
+   "interneuron": 20,
+   "minneuronseparation": 10,
+   "shape.radius": 120,
+   "shape.thickness": 30,
+   "dm.weight": 0.2,
+   "arm": "x1_dm02",
+   "size": "x1",
+   "randomseed": 66666
+  },
+  {
+   "days": 25,
+   "pyramidal": 96,
+   "interneuron": 20,
+   "minneuronseparation": 10,
+   "shape.radius": 170,
+   "shape.thickness": 30,
+   "dm.weight": 0.1,
+   "arm": "ctrl_dm01",
+   "size": "ctrl",
+   "randomseed": 66666
+  }
+ ],
+ "cmd": [
+  "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py",
+  "-excel",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/batch_i2_b1/samples.xlsx",
+  "-out",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/batch_i2_b1/out.xlsx",
+  "-modelfile",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/model_E4",
+  "-modelname",
+  "mt2-i2-b1-",
+  "-deleteresident",
+  "-batchlimit",
+  "3",
+  "-vizdir",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/batch_i2_b1/viz",
+  "-Port",
+  "8220"
+ ],
+ "start": "2026-11-25 02:12:59",
+ "nes_rss_kb_before": 2627508
+}

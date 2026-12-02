@@ -1,0 +1,20 @@
+{"StatusCode":0,"AuthKey":"eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTU1MDE1OTksImlhdCI6MTc5NTQ1ODM5OSwiaXNzIjoiQnJhaW5HZW5peCIsInJvbGUiOiJhZG1pbiIsInN1YiI6IkFkbW9uaXNoaW5nIn0.d5qbKOGiF2oEVlnhw7bw56QY_TUfYQMYJXr-GdMGMV4"}
+Traceback (most recent call last):
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 163, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/nmda_gaba_exp/run_exp.py", line 133, in main
+    sim = client.CreateSimulation(cf); sid = sim.ID; assert sid >= 0; print('sim', sid, tag, flush=True)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/Client.py", line 232, in CreateSimulation
+    return Simulation.Simulation(_SimulationConfig, self.RequestHandler, _Create=_Create)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Simulation/Simulation.py", line 49, in __init__
+    Response = self.RequestHandler.BuildPostQuery(QueryList, "/NES")[0]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/RequestHandler.py", line 95, in BuildPostQuery
+    ResponseJSONStr = self.MakePostQuery(RequestData, _URIStub, _Verbose)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/johnjose/BrainGenix/wt/pythonclient-receptor-strength/BrainGenix/NES/Client/RequestHandler.py", line 121, in MakePostQuery
+    raise ConnectionError('MakePostQuery request returned error: %s' % str(Response.status_code))
+ConnectionError: MakePostQuery request returned error: 204

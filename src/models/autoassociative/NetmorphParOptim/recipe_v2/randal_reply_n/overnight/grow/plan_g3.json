@@ -1,0 +1,51 @@
+{
+ "savemodels": true,
+ "items": [
+  {
+   "name": "G500_D012",
+   "setting": {
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 500,
+    "interneuron": 104,
+    "dm.weight": 1.0,
+    "all_interneuron_axons.B_inf": 37.165,
+    "all_interneuron_axons.tau": 795517,
+    "all_interneuron_axons.E": 0.5674
+   },
+   "seed": 63201,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.012,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  },
+  {
+   "name": "G500_D018",
+   "setting": {
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1078,
+    "days": 22,
+    "minneuronseparation": 15,
+    "pyramidal": 500,
+    "interneuron": 104,
+    "dm.weight": 1.0,
+    "all_interneuron_axons.B_inf": 37.165,
+    "all_interneuron_axons.tau": 795517,
+    "all_interneuron_axons.E": 0.5674
+   },
+   "seed": 63201,
+   "dsyn": {
+    "D_synmax.pyramidal.pyramidal": 0.018,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   }
+  }
+ ]
+}

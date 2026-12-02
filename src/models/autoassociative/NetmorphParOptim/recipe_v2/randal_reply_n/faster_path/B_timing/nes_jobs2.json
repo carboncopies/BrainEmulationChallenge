@@ -1,0 +1,27 @@
+{
+ "defaults": {
+  "cwd": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/",
+  "timeout_s": 7200,
+  "env": {
+   "OMP_NUM_THREADS": "1"
+  }
+ },
+ "jobs": [
+  {
+   "name": "S1_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/S1.json s77777 S1_s77777 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "S2_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/S2.json s77777 S2_s77777 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "S4_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/S4.json s77777 S4_s77777 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "S2_s66666",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/S2.json s66666 S2_s66666 {port} {out_dir}/Admonishing/Models"
+  }
+ ]
+}

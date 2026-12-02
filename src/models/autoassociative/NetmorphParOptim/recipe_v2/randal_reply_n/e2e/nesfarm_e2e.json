@@ -1,0 +1,15 @@
+{
+ "_comment": "e2e farm: own state dir, 28-core cap",
+ "farm_root": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/farm",
+ "api_binary": "/home/johnjose/BrainGenix/wt/linefix-instance/api/BrainGenix-API",
+ "users_json": "/home/johnjose/BrainGenix/wt/linefix-instance/Source/Core/Config/users.json",
+ "nes_venv": "/home/johnjose/BrainGenix/BrainGenix-NES/venv",
+ "max_cores": 28,
+ "max_ram_gb": 250,
+ "rss_restart_gb": 10,
+ "max_jobs_per_instance": 3,
+ "protected_pids": [
+  3156209,
+  1972355
+ ]
+}

@@ -1,0 +1,15 @@
+{"n": 8, "seed": 7, "design": "lhs", "rows_per_sheet": 3,
+ "params": {
+  "days": {"type": "uniform", "range": [20, 25], "integer": true},
+  "pyramidal": {"type": "fixed", "value": 96},
+  "interneuron": {"type": "fixed", "value": 20},
+  "minneuronseparation": {"type": "uniform", "range": [10, 15], "integer": true},
+  "shape.radius": {"type": "uniform", "range": [100, 200], "integer": true},
+  "shape.thickness": {"type": "uniform", "range": [20, 50], "integer": true},
+  "dm.weight": {"type": "uniform", "range": [0.1, 1.0]},
+  "chemotaxis.soma_attraction_weight": {"type": "choice", "values": [0.0, 1.0]},
+  "D_synmax.pyramidal.pyramidal": {"type": "loguniform", "range": [0.005, 0.05]},
+  "D_synmax.pyramidal.interneuron": {"type": "uniform", "range": [0.01, 0.2]},
+  "growth:all_interneuron_axons:branching:B_inf": {"type": "uniform", "range": [10, 30]},
+  "growth:In.all_axons:branching:B_inf": {"type": "uniform", "range": [5, 15]}
+ }}

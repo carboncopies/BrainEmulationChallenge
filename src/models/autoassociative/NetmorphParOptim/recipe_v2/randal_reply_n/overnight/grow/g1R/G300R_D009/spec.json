@@ -1,0 +1,87 @@
+{
+ "n": 1,
+ "seed": 1,
+ "design": "random",
+ "rows_per_sheet": 1,
+ "params": {
+  "pyramidal": {
+   "type": "fixed",
+   "value": 300
+  },
+  "interneuron": {
+   "type": "fixed",
+   "value": 63
+  },
+  "all_interneuron_axons.dm_label": {
+   "type": "fixed",
+   "value": "axondm"
+  },
+  "all_interneuron_axons.axondm.direction_model": {
+   "type": "fixed",
+   "value": "cell_attraction"
+  },
+  "all_interneuron_axons.direction_model": {
+   "type": "fixed",
+   "value": "segment_history_tension"
+  },
+  "shape.radius": {
+   "type": "fixed",
+   "value": 200
+  },
+  "shape.thickness": {
+   "type": "fixed",
+   "value": 50
+  },
+  "all_interneuron_axons.axondm.dm_weight": {
+   "type": "fixed",
+   "value": 0.1
+  },
+  "days": {
+   "type": "fixed",
+   "value": 22
+  },
+  "minneuronseparation": {
+   "type": "fixed",
+   "value": 15
+  },
+  "dm.weight": {
+   "type": "fixed",
+   "value": 1.0
+  },
+  "all_interneuron_axons.B_inf": {
+   "type": "fixed",
+   "value": 33.0
+  },
+  "all_interneuron_axons.tau": {
+   "type": "fixed",
+   "value": 600000.0
+  },
+  "all_interneuron_axons.E": {
+   "type": "fixed",
+   "value": 0.5
+  },
+  "randomseed": {
+   "type": "fixed",
+   "value": 63003
+  },
+  "D_synmax.pyramidal.pyramidal": {
+   "type": "fixed",
+   "value": 0.009
+  },
+  "D_synmax.pyramidal.interneuron": {
+   "type": "fixed",
+   "value": 0.03
+  },
+  "D_synmax.interneuron.pyramidal": {
+   "type": "fixed",
+   "value": 0.15
+  },
+  "D_synmax.interneuron.interneuron": {
+   "type": "fixed",
+   "value": 0.03
+  }
+ },
+ "nesfarm": {
+  "generator": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/gen_mt2_p1000.py"
+ }
+}

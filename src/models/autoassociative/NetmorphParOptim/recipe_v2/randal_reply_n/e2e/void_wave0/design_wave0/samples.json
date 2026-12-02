@@ -1,0 +1,3030 @@
+{
+ "architecture": "../../faster_path/D_tool/ca3_arch.json",
+ "his_tool": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch",
+ "varied_directive_schema_status": {
+  "In_int.shape.radius": "other",
+  "In.shape.radius": "other",
+  "all_interneuron_axons.axondm.direction_model": "unread",
+  "all_interneuron_axons.axondm.dm_weight": "unread",
+  "In.shape.thickness": "other",
+  "all_axons.axondm.dm_weight": "used",
+  "days": "other",
+  "In_int.shape.thickness": "other",
+  "all_interneuron_axons.dm_label": "unread",
+  "In_int.minneuronseparation": "other",
+  "In.minneuronseparation": "other"
+ },
+ "spec": {
+  "n": 50,
+  "seed": 20261125,
+  "design": "lhs",
+  "rows_per_sheet": 3,
+  "params": {
+   "pyramidal": {
+    "type": "fixed",
+    "value": 96
+   },
+   "interneuron": {
+    "type": "fixed",
+    "value": 20
+   },
+   "shape.radius": {
+    "type": "uniform",
+    "range": [
+     100,
+     200
+    ],
+    "integer": true
+   },
+   "shape.thickness": {
+    "type": "uniform",
+    "range": [
+     20,
+     50
+    ],
+    "integer": true
+   },
+   "dm.weight": {
+    "type": "loguniform",
+    "range": [
+     0.1,
+     1.0
+    ]
+   },
+   "all_interneuron_axons.dm_label": {
+    "type": "fixed",
+    "value": "axondm"
+   },
+   "all_interneuron_axons.axondm.direction_model": {
+    "type": "fixed",
+    "value": "cell_attraction"
+   },
+   "all_interneuron_axons.axondm.dm_weight": {
+    "type": "loguniform",
+    "range": [
+     0.1,
+     1.0
+    ]
+   },
+   "days": {
+    "type": "uniform",
+    "range": [
+     20,
+     25
+    ],
+    "integer": true
+   },
+   "minneuronseparation": {
+    "type": "uniform",
+    "range": [
+     10,
+     15
+    ],
+    "integer": true
+   }
+  },
+  "nesfarm": {
+   "generator": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/morph_tests2/gen_autonm_labels_mt2.py"
+  }
+ },
+ "base": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4",
+ "limits_file": "/home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json",
+ "limits_mode": "reject",
+ "log": [
+  "architecture ../../faster_path/D_tool/ca3_arch.json; base /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4; n=50 seed=20261125 design=lhs",
+  "hard limits: /home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json; mode --limits reject",
+  "schema: varied directive In.minneuronseparation: other",
+  "schema: varied directive In.shape.radius: other",
+  "schema: varied directive In.shape.thickness: other",
+  "schema: varied directive In_int.minneuronseparation: other",
+  "schema: varied directive In_int.shape.radius: other",
+  "schema: varied directive In_int.shape.thickness: other",
+  "schema: varied directive all_axons.axondm.dm_weight: used",
+  "schema: varied directive all_interneuron_axons.axondm.direction_model: DEAD (no neuron reads it)",
+  "schema: varied directive all_interneuron_axons.axondm.dm_weight: DEAD (no neuron reads it)",
+  "schema: varied directive all_interneuron_axons.dm_label: DEAD (no neuron reads it)",
+  "schema: varied directive days: other",
+  "50/50 samples ok, 0 rejected, 0 with clipped values",
+  "sheets: 17 sheet(s), 8 nm.* column(s): ['In_int.shape.radius', 'In_int.shape.thickness', 'all_axons.axondm.dm_weight', 'all_interneuron_axons.dm_label', 'all_interneuron_axons.axondm.direction_model', 'all_interneuron_axons.axondm.dm_weight', 'In.interneuron', 'In_int.minneuronseparation']; self-check (effective gen_autonm config == sampled config): OK for all rows"
+ ],
+ "samples": [
+  {
+   "id": "s0000",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 169,
+    "shape.thickness": 42,
+    "dm.weight": 0.3030536551252286,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.529791676233352,
+    "days": 22,
+    "minneuronseparation": 10,
+    "randomseed": 1014917934
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 169,
+    "shape.thickness": 42,
+    "dm.weight": 0.3030536551252286
+   },
+   "config": "design/configs/s0000.netmorph",
+   "varied_directives": [
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.shape.radius": "169",
+    "In_int.shape.thickness": "42",
+    "all_axons.axondm.dm_weight": "0.3030536551252286",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.529791676233352",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0001",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 160,
+    "shape.thickness": 46,
+    "dm.weight": 0.1628263146623542,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.10134345694771654,
+    "days": 23,
+    "minneuronseparation": 14,
+    "randomseed": 1939313157
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 160,
+    "shape.thickness": 46,
+    "dm.weight": 0.1628263146623542
+   },
+   "config": "design/configs/s0001.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "160",
+    "In_int.shape.thickness": "46",
+    "all_axons.axondm.dm_weight": "0.1628263146623542",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.10134345694771654",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0002",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 110,
+    "shape.thickness": 38,
+    "dm.weight": 0.3689562866089119,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.9827936977855507,
+    "days": 21,
+    "minneuronseparation": 11,
+    "randomseed": 1570366245
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 110,
+    "shape.thickness": 38,
+    "dm.weight": 0.3689562866089119
+   },
+   "config": "design/configs/s0002.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "110",
+    "In_int.shape.thickness": "38",
+    "all_axons.axondm.dm_weight": "0.3689562866089119",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.9827936977855507",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0003",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 124,
+    "shape.thickness": 31,
+    "dm.weight": 0.11514091498267089,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.2312760238172418,
+    "days": 21,
+    "minneuronseparation": 14,
+    "randomseed": 1918326666
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 124,
+    "shape.thickness": 31,
+    "dm.weight": 0.11514091498267089
+   },
+   "config": "design/configs/s0003.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "124",
+    "In_int.shape.thickness": "31",
+    "all_axons.axondm.dm_weight": "0.11514091498267089",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.2312760238172418",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0004",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 131,
+    "shape.thickness": 24,
+    "dm.weight": 0.2039444998332695,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.33710787356823363,
+    "days": 21,
+    "minneuronseparation": 11,
+    "randomseed": 86297509
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 131,
+    "shape.thickness": 24,
+    "dm.weight": 0.2039444998332695
+   },
+   "config": "design/configs/s0004.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "131",
+    "In_int.shape.thickness": "24",
+    "all_axons.axondm.dm_weight": "0.2039444998332695",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.33710787356823363",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0005",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 181,
+    "shape.thickness": 29,
+    "dm.weight": 0.1462568794826875,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.9150870740238913,
+    "days": 20,
+    "minneuronseparation": 13,
+    "randomseed": 314040904
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 181,
+    "shape.thickness": 29,
+    "dm.weight": 0.1462568794826875
+   },
+   "config": "design/configs/s0005.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "181",
+    "In_int.shape.thickness": "29",
+    "all_axons.axondm.dm_weight": "0.1462568794826875",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.9150870740238913",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0006",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 120,
+    "shape.thickness": 39,
+    "dm.weight": 0.5840216790862203,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.6842725968452986,
+    "days": 23,
+    "minneuronseparation": 13,
+    "randomseed": 1457577935
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 120,
+    "shape.thickness": 39,
+    "dm.weight": 0.5840216790862203
+   },
+   "config": "design/configs/s0006.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.thickness": "39",
+    "all_axons.axondm.dm_weight": "0.5840216790862203",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.6842725968452986",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_002.xlsx"
+  },
+  {
+   "id": "s0007",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 172,
+    "shape.thickness": 41,
+    "dm.weight": 0.6446777480607051,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.5591500199297691,
+    "days": 20,
+    "minneuronseparation": 12,
+    "randomseed": 663129901
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 172,
+    "shape.thickness": 41,
+    "dm.weight": 0.6446777480607051
+   },
+   "config": "design/configs/s0007.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "172",
+    "In_int.shape.thickness": "41",
+    "all_axons.axondm.dm_weight": "0.6446777480607051",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.5591500199297691",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_002.xlsx"
+  },
+  {
+   "id": "s0008",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 115,
+    "shape.thickness": 22,
+    "dm.weight": 0.7295303539759915,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.7848914089946939,
+    "days": 24,
+    "minneuronseparation": 11,
+    "randomseed": 464566925
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 115,
+    "shape.thickness": 22,
+    "dm.weight": 0.7295303539759915
+   },
+   "config": "design/configs/s0008.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "115",
+    "In_int.shape.thickness": "22",
+    "all_axons.axondm.dm_weight": "0.7295303539759915",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.7848914089946939",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_002.xlsx"
+  },
+  {
+   "id": "s0009",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 187,
+    "shape.thickness": 24,
+    "dm.weight": 0.15511207063435736,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.27875987307599015,
+    "days": 23,
+    "minneuronseparation": 12,
+    "randomseed": 2045670849
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 187,
+    "shape.thickness": 24,
+    "dm.weight": 0.15511207063435736
+   },
+   "config": "design/configs/s0009.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "187",
+    "In_int.shape.thickness": "24",
+    "all_axons.axondm.dm_weight": "0.15511207063435736",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.27875987307599015",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_003.xlsx"
+  },
+  {
+   "id": "s0010",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 191,
+    "shape.thickness": 20,
+    "dm.weight": 0.4104409584335082,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.7983131161556759,
+    "days": 22,
+    "minneuronseparation": 11,
+    "randomseed": 702413363
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 191,
+    "shape.thickness": 20,
+    "dm.weight": 0.4104409584335082
+   },
+   "config": "design/configs/s0010.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "191",
+    "In_int.shape.thickness": "20",
+    "all_axons.axondm.dm_weight": "0.4104409584335082",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.7983131161556759",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_003.xlsx"
+  },
+  {
+   "id": "s0011",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 150,
+    "shape.thickness": 39,
+    "dm.weight": 0.12608870628047636,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.6081434305371985,
+    "days": 25,
+    "minneuronseparation": 14,
+    "randomseed": 341341975
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 150,
+    "shape.thickness": 39,
+    "dm.weight": 0.12608870628047636
+   },
+   "config": "design/configs/s0011.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "150",
+    "In_int.shape.thickness": "39",
+    "all_axons.axondm.dm_weight": "0.12608870628047636",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.6081434305371985",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_003.xlsx"
+  },
+  {
+   "id": "s0012",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 199,
+    "shape.thickness": 43,
+    "dm.weight": 0.19227969136364656,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.49268511402948323,
+    "days": 23,
+    "minneuronseparation": 12,
+    "randomseed": 296867996
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 199,
+    "shape.thickness": 43,
+    "dm.weight": 0.19227969136364656
+   },
+   "config": "design/configs/s0012.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "199",
+    "In_int.shape.thickness": "43",
+    "all_axons.axondm.dm_weight": "0.19227969136364656",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.49268511402948323",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_004.xlsx"
+  },
+  {
+   "id": "s0013",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 117,
+    "shape.thickness": 44,
+    "dm.weight": 0.16791028101869448,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.2062455352861092,
+    "days": 23,
+    "minneuronseparation": 10,
+    "randomseed": 1624744041
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 117,
+    "shape.thickness": 44,
+    "dm.weight": 0.16791028101869448
+   },
+   "config": "design/configs/s0013.netmorph",
+   "varied_directives": [
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.shape.radius": "117",
+    "In_int.shape.thickness": "44",
+    "all_axons.axondm.dm_weight": "0.16791028101869448",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.2062455352861092",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_004.xlsx"
+  },
+  {
+   "id": "s0014",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 135,
+    "shape.thickness": 43,
+    "dm.weight": 0.8007381956155245,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.24795852459337264,
+    "days": 24,
+    "minneuronseparation": 13,
+    "randomseed": 228685266
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 135,
+    "shape.thickness": 43,
+    "dm.weight": 0.8007381956155245
+   },
+   "config": "design/configs/s0014.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "135",
+    "In_int.shape.thickness": "43",
+    "all_axons.axondm.dm_weight": "0.8007381956155245",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.24795852459337264",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_004.xlsx"
+  },
+  {
+   "id": "s0015",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 154,
+    "shape.thickness": 40,
+    "dm.weight": 0.1349914319459452,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.26238667717510183,
+    "days": 23,
+    "minneuronseparation": 11,
+    "randomseed": 1994666381
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 154,
+    "shape.thickness": 40,
+    "dm.weight": 0.1349914319459452
+   },
+   "config": "design/configs/s0015.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "154",
+    "In_int.shape.thickness": "40",
+    "all_axons.axondm.dm_weight": "0.1349914319459452",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.26238667717510183",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_005.xlsx"
+  },
+  {
+   "id": "s0016",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 190,
+    "shape.thickness": 45,
+    "dm.weight": 0.6787252685552356,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.646072640603131,
+    "days": 24,
+    "minneuronseparation": 12,
+    "randomseed": 1293179436
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 190,
+    "shape.thickness": 45,
+    "dm.weight": 0.6787252685552356
+   },
+   "config": "design/configs/s0016.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "190",
+    "In_int.shape.thickness": "45",
+    "all_axons.axondm.dm_weight": "0.6787252685552356",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.646072640603131",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_005.xlsx"
+  },
+  {
+   "id": "s0017",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 154,
+    "shape.thickness": 32,
+    "dm.weight": 0.2740400319269182,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.4434142883418533,
+    "days": 21,
+    "minneuronseparation": 11,
+    "randomseed": 1844967680
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 154,
+    "shape.thickness": 32,
+    "dm.weight": 0.2740400319269182
+   },
+   "config": "design/configs/s0017.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "154",
+    "In_int.shape.thickness": "32",
+    "all_axons.axondm.dm_weight": "0.2740400319269182",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.4434142883418533",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_005.xlsx"
+  },
+  {
+   "id": "s0018",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 176,
+    "shape.thickness": 50,
+    "dm.weight": 0.9008214051080001,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.15738160152786,
+    "days": 20,
+    "minneuronseparation": 13,
+    "randomseed": 383403069
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 176,
+    "shape.thickness": 50,
+    "dm.weight": 0.9008214051080001
+   },
+   "config": "design/configs/s0018.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "176",
+    "In_int.shape.thickness": "50",
+    "all_axons.axondm.dm_weight": "0.9008214051080001",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.15738160152786",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_006.xlsx"
+  },
+  {
+   "id": "s0019",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 105,
+    "shape.thickness": 27,
+    "dm.weight": 0.24569861331684284,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.718032786527138,
+    "days": 22,
+    "minneuronseparation": 12,
+    "randomseed": 236478421
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 105,
+    "shape.thickness": 27,
+    "dm.weight": 0.24569861331684284
+   },
+   "config": "design/configs/s0019.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "105",
+    "In_int.shape.thickness": "27",
+    "all_axons.axondm.dm_weight": "0.24569861331684284",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.718032786527138",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_006.xlsx"
+  },
+  {
+   "id": "s0020",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 145,
+    "shape.thickness": 47,
+    "dm.weight": 0.9578535397926087,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.12982555638172696,
+    "days": 23,
+    "minneuronseparation": 12,
+    "randomseed": 937877313
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 145,
+    "shape.thickness": 47,
+    "dm.weight": 0.9578535397926087
+   },
+   "config": "design/configs/s0020.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "145",
+    "In_int.shape.thickness": "47",
+    "all_axons.axondm.dm_weight": "0.9578535397926087",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.12982555638172696",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_006.xlsx"
+  },
+  {
+   "id": "s0021",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 121,
+    "shape.thickness": 22,
+    "dm.weight": 0.23454729315263306,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.8844449780304089,
+    "days": 24,
+    "minneuronseparation": 13,
+    "randomseed": 1596236359
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 121,
+    "shape.thickness": 22,
+    "dm.weight": 0.23454729315263306
+   },
+   "config": "design/configs/s0021.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "121",
+    "In_int.shape.thickness": "22",
+    "all_axons.axondm.dm_weight": "0.23454729315263306",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.8844449780304089",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_007.xlsx"
+  },
+  {
+   "id": "s0022",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 141,
+    "shape.thickness": 26,
+    "dm.weight": 0.5546917072509493,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.1336842990991479,
+    "days": 22,
+    "minneuronseparation": 14,
+    "randomseed": 202574285
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 141,
+    "shape.thickness": 26,
+    "dm.weight": 0.5546917072509493
+   },
+   "config": "design/configs/s0022.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "141",
+    "In_int.shape.thickness": "26",
+    "all_axons.axondm.dm_weight": "0.5546917072509493",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.1336842990991479",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_007.xlsx"
+  },
+  {
+   "id": "s0023",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 160,
+    "shape.thickness": 30,
+    "dm.weight": 0.4877629730474523,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.7253982144093841,
+    "days": 25,
+    "minneuronseparation": 14,
+    "randomseed": 340635023
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 160,
+    "shape.thickness": 30,
+    "dm.weight": 0.4877629730474523
+   },
+   "config": "design/configs/s0023.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "160",
+    "all_axons.axondm.dm_weight": "0.4877629730474523",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.7253982144093841",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_007.xlsx"
+  },
+  {
+   "id": "s0024",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 177,
+    "shape.thickness": 28,
+    "dm.weight": 0.7884250367989721,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.1780828904825194,
+    "days": 22,
+    "minneuronseparation": 15,
+    "randomseed": 790498588
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 15,
+    "shape.radius": 177,
+    "shape.thickness": 28,
+    "dm.weight": 0.7884250367989721
+   },
+   "config": "design/configs/s0024.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "177",
+    "In_int.shape.thickness": "28",
+    "all_axons.axondm.dm_weight": "0.7884250367989721",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.1780828904825194",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_008.xlsx"
+  },
+  {
+   "id": "s0025",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 123,
+    "shape.thickness": 24,
+    "dm.weight": 0.2619879167253783,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.3753934268255261,
+    "days": 21,
+    "minneuronseparation": 12,
+    "randomseed": 1896478613
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 123,
+    "shape.thickness": 24,
+    "dm.weight": 0.2619879167253783
+   },
+   "config": "design/configs/s0025.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "123",
+    "In_int.shape.thickness": "24",
+    "all_axons.axondm.dm_weight": "0.2619879167253783",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.3753934268255261",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_008.xlsx"
+  },
+  {
+   "id": "s0026",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 102,
+    "shape.thickness": 38,
+    "dm.weight": 0.5026056511642655,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.3162375683027744,
+    "days": 24,
+    "minneuronseparation": 14,
+    "randomseed": 1825659867
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 102,
+    "shape.thickness": 38,
+    "dm.weight": 0.5026056511642655
+   },
+   "config": "design/configs/s0026.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "102",
+    "In_int.shape.thickness": "38",
+    "all_axons.axondm.dm_weight": "0.5026056511642655",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.3162375683027744",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_008.xlsx"
+  },
+  {
+   "id": "s0027",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 150,
+    "shape.thickness": 44,
+    "dm.weight": 0.8574358898249679,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.11232747528290207,
+    "days": 23,
+    "minneuronseparation": 15,
+    "randomseed": 1379343367
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 15,
+    "shape.radius": 150,
+    "shape.thickness": 44,
+    "dm.weight": 0.8574358898249679
+   },
+   "config": "design/configs/s0027.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "150",
+    "In_int.shape.thickness": "44",
+    "all_axons.axondm.dm_weight": "0.8574358898249679",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.11232747528290207",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_009.xlsx"
+  },
+  {
+   "id": "s0028",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 195,
+    "shape.thickness": 30,
+    "dm.weight": 0.43907910476955125,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.5963637693957313,
+    "days": 24,
+    "minneuronseparation": 14,
+    "randomseed": 22525120
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 195,
+    "shape.thickness": 30,
+    "dm.weight": 0.43907910476955125
+   },
+   "config": "design/configs/s0028.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "195",
+    "all_axons.axondm.dm_weight": "0.43907910476955125",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.5963637693957313",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_009.xlsx"
+  },
+  {
+   "id": "s0029",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 138,
+    "shape.thickness": 32,
+    "dm.weight": 0.32153586015402447,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.21785875992254097,
+    "days": 24,
+    "minneuronseparation": 14,
+    "randomseed": 1568839431
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 138,
+    "shape.thickness": 32,
+    "dm.weight": 0.32153586015402447
+   },
+   "config": "design/configs/s0029.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "138",
+    "In_int.shape.thickness": "32",
+    "all_axons.axondm.dm_weight": "0.32153586015402447",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.21785875992254097",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_009.xlsx"
+  },
+  {
+   "id": "s0030",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 196,
+    "shape.thickness": 36,
+    "dm.weight": 0.12440040407594682,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.12361861830463429,
+    "days": 20,
+    "minneuronseparation": 13,
+    "randomseed": 1447429111
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 196,
+    "shape.thickness": 36,
+    "dm.weight": 0.12440040407594682
+   },
+   "config": "design/configs/s0030.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "196",
+    "In_int.shape.thickness": "36",
+    "all_axons.axondm.dm_weight": "0.12440040407594682",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.12361861830463429",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_010.xlsx"
+  },
+  {
+   "id": "s0031",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 178,
+    "shape.thickness": 34,
+    "dm.weight": 0.6147246903979068,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.14377515376535677,
+    "days": 22,
+    "minneuronseparation": 11,
+    "randomseed": 285332762
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 178,
+    "shape.thickness": 34,
+    "dm.weight": 0.6147246903979068
+   },
+   "config": "design/configs/s0031.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "178",
+    "In_int.shape.thickness": "34",
+    "all_axons.axondm.dm_weight": "0.6147246903979068",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.14377515376535677",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_010.xlsx"
+  },
+  {
+   "id": "s0032",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 163,
+    "shape.thickness": 37,
+    "dm.weight": 0.10342389400771101,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.3097252628072381,
+    "days": 22,
+    "minneuronseparation": 11,
+    "randomseed": 711475558
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 163,
+    "shape.thickness": 37,
+    "dm.weight": 0.10342389400771101
+   },
+   "config": "design/configs/s0032.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "163",
+    "In_int.shape.thickness": "37",
+    "all_axons.axondm.dm_weight": "0.10342389400771101",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.3097252628072381",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_010.xlsx"
+  },
+  {
+   "id": "s0033",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 157,
+    "shape.thickness": 41,
+    "dm.weight": 0.18969600198009257,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.11935712958185049,
+    "days": 25,
+    "minneuronseparation": 14,
+    "randomseed": 596717264
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 157,
+    "shape.thickness": 41,
+    "dm.weight": 0.18969600198009257
+   },
+   "config": "design/configs/s0033.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "157",
+    "In_int.shape.thickness": "41",
+    "all_axons.axondm.dm_weight": "0.18969600198009257",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.11935712958185049",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_011.xlsx"
+  },
+  {
+   "id": "s0034",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 185,
+    "shape.thickness": 36,
+    "dm.weight": 0.18120470304096836,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.29864618599518133,
+    "days": 24,
+    "minneuronseparation": 15,
+    "randomseed": 1397359191
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 15,
+    "shape.radius": 185,
+    "shape.thickness": 36,
+    "dm.weight": 0.18120470304096836
+   },
+   "config": "design/configs/s0034.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "185",
+    "In_int.shape.thickness": "36",
+    "all_axons.axondm.dm_weight": "0.18120470304096836",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.29864618599518133",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_011.xlsx"
+  },
+  {
+   "id": "s0035",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 138,
+    "shape.thickness": 30,
+    "dm.weight": 0.29891539525435346,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.22719538803817096,
+    "days": 25,
+    "minneuronseparation": 14,
+    "randomseed": 1080743898
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 138,
+    "shape.thickness": 30,
+    "dm.weight": 0.29891539525435346
+   },
+   "config": "design/configs/s0035.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "138",
+    "all_axons.axondm.dm_weight": "0.29891539525435346",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.22719538803817096",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_011.xlsx"
+  },
+  {
+   "id": "s0036",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 184,
+    "shape.thickness": 36,
+    "dm.weight": 0.701710086652512,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.40659281385161217,
+    "days": 22,
+    "minneuronseparation": 13,
+    "randomseed": 1634949502
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 184,
+    "shape.thickness": 36,
+    "dm.weight": 0.701710086652512
+   },
+   "config": "design/configs/s0036.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "184",
+    "In_int.shape.thickness": "36",
+    "all_axons.axondm.dm_weight": "0.701710086652512",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.40659281385161217",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_012.xlsx"
+  },
+  {
+   "id": "s0037",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 132,
+    "shape.thickness": 23,
+    "dm.weight": 0.28033671196072196,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.35529270453088646,
+    "days": 22,
+    "minneuronseparation": 13,
+    "randomseed": 847777673
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 132,
+    "shape.thickness": 23,
+    "dm.weight": 0.28033671196072196
+   },
+   "config": "design/configs/s0037.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "132",
+    "In_int.shape.thickness": "23",
+    "all_axons.axondm.dm_weight": "0.28033671196072196",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.35529270453088646",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_012.xlsx"
+  },
+  {
+   "id": "s0038",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 193,
+    "shape.thickness": 28,
+    "dm.weight": 0.39424855332112163,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.10763560595600907,
+    "days": 21,
+    "minneuronseparation": 12,
+    "randomseed": 1688031809
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 193,
+    "shape.thickness": 28,
+    "dm.weight": 0.39424855332112163
+   },
+   "config": "design/configs/s0038.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "193",
+    "In_int.shape.thickness": "28",
+    "all_axons.axondm.dm_weight": "0.39424855332112163",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.10763560595600907",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_012.xlsx"
+  },
+  {
+   "id": "s0039",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 147,
+    "shape.thickness": 48,
+    "dm.weight": 0.21640200583355862,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.5202433315026678,
+    "days": 21,
+    "minneuronseparation": 12,
+    "randomseed": 1444169411
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 147,
+    "shape.thickness": 48,
+    "dm.weight": 0.21640200583355862
+   },
+   "config": "design/configs/s0039.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "147",
+    "In_int.shape.thickness": "48",
+    "all_axons.axondm.dm_weight": "0.21640200583355862",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.5202433315026678",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_013.xlsx"
+  },
+  {
+   "id": "s0040",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 129,
+    "shape.thickness": 49,
+    "dm.weight": 0.11439316754612967,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.42228254686774275,
+    "days": 20,
+    "minneuronseparation": 10,
+    "randomseed": 1276860532
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 129,
+    "shape.thickness": 49,
+    "dm.weight": 0.11439316754612967
+   },
+   "config": "design/configs/s0040.netmorph",
+   "varied_directives": [
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.shape.radius": "129",
+    "In_int.shape.thickness": "49",
+    "all_axons.axondm.dm_weight": "0.11439316754612967",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.42228254686774275",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_013.xlsx"
+  },
+  {
+   "id": "s0041",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 101,
+    "shape.thickness": 46,
+    "dm.weight": 0.34819955350620063,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.8424957567770569,
+    "days": 24,
+    "minneuronseparation": 13,
+    "randomseed": 238482426
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 101,
+    "shape.thickness": 46,
+    "dm.weight": 0.34819955350620063
+   },
+   "config": "design/configs/s0041.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "101",
+    "In_int.shape.thickness": "46",
+    "all_axons.axondm.dm_weight": "0.34819955350620063",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.8424957567770569",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_013.xlsx"
+  },
+  {
+   "id": "s0042",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 127,
+    "shape.thickness": 26,
+    "dm.weight": 0.22235569170861402,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.17251403907840554,
+    "days": 21,
+    "minneuronseparation": 11,
+    "randomseed": 532143017
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 127,
+    "shape.thickness": 26,
+    "dm.weight": 0.22235569170861402
+   },
+   "config": "design/configs/s0042.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "127",
+    "In_int.shape.thickness": "26",
+    "all_axons.axondm.dm_weight": "0.22235569170861402",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.17251403907840554",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_014.xlsx"
+  },
+  {
+   "id": "s0043",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 167,
+    "shape.thickness": 35,
+    "dm.weight": 0.45985019497762364,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.16349993680126362,
+    "days": 21,
+    "minneuronseparation": 10,
+    "randomseed": 997317131
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 167,
+    "shape.thickness": 35,
+    "dm.weight": 0.45985019497762364
+   },
+   "config": "design/configs/s0043.netmorph",
+   "varied_directives": [
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.shape.radius": "167",
+    "In_int.shape.thickness": "35",
+    "all_axons.axondm.dm_weight": "0.45985019497762364",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.16349993680126362",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_014.xlsx"
+  },
+  {
+   "id": "s0044",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 166,
+    "shape.thickness": 34,
+    "dm.weight": 0.526304199916107,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.19320837596987925,
+    "days": 23,
+    "minneuronseparation": 15,
+    "randomseed": 285870973
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 15,
+    "shape.radius": 166,
+    "shape.thickness": 34,
+    "dm.weight": 0.526304199916107
+   },
+   "config": "design/configs/s0044.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "166",
+    "In_int.shape.thickness": "34",
+    "all_axons.axondm.dm_weight": "0.526304199916107",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.19320837596987925",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_014.xlsx"
+  },
+  {
+   "id": "s0045",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 143,
+    "shape.thickness": 21,
+    "dm.weight": 0.1384586264951744,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.2653085598668316,
+    "days": 25,
+    "minneuronseparation": 12,
+    "randomseed": 605133328
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 143,
+    "shape.thickness": 21,
+    "dm.weight": 0.1384586264951744
+   },
+   "config": "design/configs/s0045.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "143",
+    "In_int.shape.thickness": "21",
+    "all_axons.axondm.dm_weight": "0.1384586264951744",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.2653085598668316",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_015.xlsx"
+  },
+  {
+   "id": "s0046",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 107,
+    "shape.thickness": 45,
+    "dm.weight": 0.9132308675455711,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.14780617662491222,
+    "days": 24,
+    "minneuronseparation": 13,
+    "randomseed": 156516262
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 107,
+    "shape.thickness": 45,
+    "dm.weight": 0.9132308675455711
+   },
+   "config": "design/configs/s0046.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "107",
+    "In_int.shape.thickness": "45",
+    "all_axons.axondm.dm_weight": "0.9132308675455711",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.14780617662491222",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_015.xlsx"
+  },
+  {
+   "id": "s0047",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 111,
+    "shape.thickness": 49,
+    "dm.weight": 0.10679548988341873,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.3934428346820693,
+    "days": 22,
+    "minneuronseparation": 11,
+    "randomseed": 1556531380
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 111,
+    "shape.thickness": 49,
+    "dm.weight": 0.10679548988341873
+   },
+   "config": "design/configs/s0047.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "111",
+    "In_int.shape.thickness": "49",
+    "all_axons.axondm.dm_weight": "0.10679548988341873",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.3934428346820693",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_015.xlsx"
+  },
+  {
+   "id": "s0048",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 173,
+    "shape.thickness": 33,
+    "dm.weight": 0.3421891675345811,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.4678778714565631,
+    "days": 21,
+    "minneuronseparation": 10,
+    "randomseed": 1622075666
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 173,
+    "shape.thickness": 33,
+    "dm.weight": 0.3421891675345811
+   },
+   "config": "design/configs/s0048.netmorph",
+   "varied_directives": [
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.shape.radius": "173",
+    "In_int.shape.thickness": "33",
+    "all_axons.axondm.dm_weight": "0.3421891675345811",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.4678778714565631",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_016.xlsx"
+  },
+  {
+   "id": "s0049",
+   "values": {
+    "pyramidal": 96,
+    "interneuron": 20,
+    "shape.radius": 112,
+    "shape.thickness": 25,
+    "dm.weight": 0.4213300738562317,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": 0.18679190016318298,
+    "days": 23,
+    "minneuronseparation": 15,
+    "randomseed": 1714948036
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 15,
+    "shape.radius": 112,
+    "shape.thickness": 25,
+    "dm.weight": 0.4213300738562317
+   },
+   "config": "design/configs/s0049.netmorph",
+   "varied_directives": [
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.dm_label",
+    "days"
+   ],
+   "nm": {
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "112",
+    "In_int.shape.thickness": "25",
+    "all_axons.axondm.dm_weight": "0.4213300738562317",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.axondm.dm_weight": "0.18679190016318298",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "design/sheets/sheet_016.xlsx"
+  }
+ ]
+}

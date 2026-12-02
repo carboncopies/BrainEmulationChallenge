@@ -1,0 +1,10374 @@
+{
+ "s66666_U_PA_D": {
+  "tag": "s66666_U_PA_D",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 48,
+   "fwd_ge095": 48,
+   "bwd_mean_w": 1.0,
+   "bwd_n": 48,
+   "n_moved": 212,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 16,
+   "pyrpyr_moved": 196,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 9.8,
+   "members_over_icap_before": 3,
+   "members_over_icap_after": 7,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 7,
+   "max_member_input_after": 109.1
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 212,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 670,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 5,
+   "recruit": 6,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    4,
+    1
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 4,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   5.7,
+   6.8,
+   9.3,
+   9.7,
+   9.8,
+   10.2,
+   12.9
+  ],
+  "median_last_ms_completing": 9.7,
+  "median_last_ms_full": 7.947265625,
+  "median_spikes450_per_member_full": 1.5,
+  "median_spikes450_per_member_completing": 1.625,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     70,
+     71,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     39,
+     66,
+     87
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 9.26220703125,
+    "spikes450_per_member": 1.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     91
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 3.96630859375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     64,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 6.75390625,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 9.763671875,
+    "spikes450_per_member": 1.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     39,
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 3.822265625,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     28,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     57,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 10.1953125,
+    "spikes450_per_member": 1.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     49,
+     52,
+     89
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     76,
+     82,
+     84,
+     86
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     30,
+     66
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.0078125,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     34,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 5.69921875,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     34
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 9.66796875,
+    "spikes450_per_member": 1.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     39,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     8,
+     26,
+     67,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     77
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.1796875,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     43,
+     46
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.828125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     29,
+     30,
+     39
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     64,
+     65,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     39,
+     66,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 12.8515625,
+    "spikes450_per_member": 2.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     57,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     46,
+     64,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     43,
+     57,
+     64,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s66666_U_PA_S": {
+  "tag": "s66666_U_PA_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 48,
+   "fwd_ge095": 48,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 48,
+   "n_moved": 148,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 148,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 9.8,
+   "members_over_icap_before": 3,
+   "members_over_icap_after": 6,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 6,
+   "max_member_input_after": 87.1
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 148,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 626,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 3,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [],
+  "median_last_ms_completing": null,
+  "median_last_ms_full": NaN,
+  "median_spikes450_per_member_full": 1.0,
+  "median_spikes450_per_member_completing": 1.0,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     70,
+     71,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     39,
+     66,
+     87
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 7.093994140625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     64,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.517578125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     39,
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     28,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     57,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     49,
+     52,
+     89
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     76,
+     82,
+     84,
+     86
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     30,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     34,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     34
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.30859375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     39,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     8,
+     26,
+     67,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     43,
+     46
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     29,
+     30,
+     39
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     64,
+     65,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     39,
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     57,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     46,
+     64,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     43,
+     57,
+     64,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s66666_U_PR_S": {
+  "tag": "s66666_U_PR_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 13,
+   "fwd_ge095": 13,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 18,
+   "n_moved": 43,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 43,
+   "pairs_over_cap_after": 0,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 0,
+   "max_learned_pair_nS": 2.94,
+   "members_over_icap_before": 0,
+   "members_over_icap_after": 0,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 3,
+   "max_member_input_after": 33.9
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 43,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 673,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [],
+  "median_last_ms_completing": null,
+  "median_last_ms_full": NaN,
+  "median_spikes450_per_member_full": 1.0,
+  "median_spikes450_per_member_completing": 1.0,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     69,
+     70,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     68,
+     72,
+     89,
+     92
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     68,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     16,
+     20,
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     56,
+     72,
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     56,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     20,
+     35,
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     16,
+     35
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     68,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     92
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     19,
+     48,
+     51,
+     87
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     77,
+     81,
+     83,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     68,
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     0,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16,
+     20,
+     35,
+     63,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     0
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     72,
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     9,
+     30,
+     65,
+     84
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     68
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     62,
+     68
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     16,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     11,
+     12
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16,
+     35,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     56,
+     62,
+     68,
+     72
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     20,
+     35,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     72,
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     16,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     16
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     12,
+     20,
+     35,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     11,
+     16,
+     20,
+     35
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s66666_V_PA_D": {
+  "tag": "s66666_V_PA_D",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 48,
+   "fwd_ge095": 48,
+   "bwd_mean_w": 1.0,
+   "bwd_n": 48,
+   "n_moved": 212,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 16,
+   "pyrpyr_moved": 196,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 9.8,
+   "members_over_icap_before": 3,
+   "members_over_icap_after": 7,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 7,
+   "max_member_input_after": 109.2
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 212,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 704,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 1,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 2,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 5,
+   "recruit": 6,
+   "spurious_events": 4,
+   "per_pattern_complete": [
+    4,
+    1
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 2,
+   "recruit": 6,
+   "spurious_events": 2,
+   "per_pattern_complete": [
+    2,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   4.3,
+   6.7,
+   21.1,
+   21.1,
+   21.6,
+   22.3,
+   23.0,
+   25.5,
+   26.4
+  ],
+  "median_last_ms_completing": 21.6,
+  "median_last_ms_full": 12.7421875,
+  "median_spikes450_per_member_full": 3.0625,
+  "median_spikes450_per_member_completing": 4.625,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     70,
+     71,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     39,
+     66,
+     87
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 21.579833984375,
+    "spikes450_per_member": 4.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     91
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 7.08349609375,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     64,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 6.6767578125,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 21.072265625,
+    "spikes450_per_member": 4.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     39,
+     66,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 4,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 25.4775390625,
+    "spikes450_per_member": 4.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     28,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.517578125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     57,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 1,
+    "last_ms": 21.14453125,
+    "spikes450_per_member": 4.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     49,
+     52,
+     89
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     76,
+     82,
+     84,
+     86
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     30,
+     66
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 4,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 26.4296875,
+    "spikes450_per_member": 4.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     34,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 4.33984375,
+    "spikes450_per_member": 1.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     34
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 22.28125,
+    "spikes450_per_member": 4.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     39,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     8,
+     26,
+     67,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 8.7421875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     77
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.0078125,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     43,
+     46
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.234375,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     29,
+     30,
+     39
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.640625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     64,
+     65,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.0859375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     39,
+     66,
+     91
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 23.0,
+    "spikes450_per_member": 4.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.8046875,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     57,
+     64
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.359375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     46,
+     64,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.59375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     43,
+     57,
+     64,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s66666_V_PA_S": {
+  "tag": "s66666_V_PA_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 48,
+   "fwd_ge095": 48,
+   "bwd_mean_w": 0.2146,
+   "bwd_n": 48,
+   "n_moved": 150,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 150,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 9.8,
+   "members_over_icap_before": 3,
+   "members_over_icap_after": 6,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 6,
+   "max_member_input_after": 87.1
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 150,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 681,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 1,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 2,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 2,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   3.7
+  ],
+  "median_last_ms_completing": 3.7,
+  "median_last_ms_full": 3.671875,
+  "median_spikes450_per_member_full": 1.0625,
+  "median_spikes450_per_member_completing": 1.0625,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     70,
+     71,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     39,
+     66,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     30,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     64,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.33203125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     29,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     39,
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     28,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.83984375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     57,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     49,
+     52,
+     89
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     76,
+     82,
+     84,
+     86
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     30,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     34,
+     64
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     64,
+     65,
+     77,
+     79
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 3.671875,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     34
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     39,
+     66,
+     87,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     39,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     8,
+     26,
+     67,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     29,
+     30
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     46,
+     57,
+     77
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.390625,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     43,
+     46
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.40625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     28,
+     29,
+     30,
+     39
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     64,
+     65,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.421875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     77,
+     79
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     14,
+     28,
+     29,
+     39,
+     66,
+     91
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.5546875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     46,
+     57
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.8046875,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     34,
+     43,
+     57,
+     64
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.359375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     57
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     46,
+     64,
+     65,
+     77
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     43,
+     57,
+     64,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s66666_V_PR_S": {
+  "tag": "s66666_V_PR_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 13,
+   "fwd_ge095": 13,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 18,
+   "n_moved": 43,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 43,
+   "pairs_over_cap_after": 0,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 0,
+   "max_learned_pair_nS": 2.94,
+   "members_over_icap_before": 0,
+   "members_over_icap_after": 0,
+   "cells_over_icap_before": 3,
+   "cells_over_icap_after": 3,
+   "max_member_input_after": 33.9
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 43,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 687,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [],
+  "median_last_ms_completing": null,
+  "median_last_ms_full": NaN,
+  "median_spikes450_per_member_full": 1.0,
+  "median_spikes450_per_member_completing": 1.0,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     41,
+     69,
+     70,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     68,
+     72,
+     89,
+     92
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     68,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     16,
+     20,
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     62,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     56,
+     72,
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     56,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     20,
+     35,
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     16,
+     35
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     68,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     92
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     19,
+     48,
+     51,
+     87
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     77,
+     81,
+     83,
+     85
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     68,
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     0,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16,
+     20,
+     35,
+     63,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     0
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     72,
+     89,
+     92,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     72,
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     9,
+     30,
+     65,
+     84
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     68
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     62,
+     68
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     12,
+     16,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     11,
+     12
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16,
+     35,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     56,
+     62,
+     68,
+     72
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     20,
+     35,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     63,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     42,
+     56,
+     62,
+     72,
+     89,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     89
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     12,
+     16
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     11,
+     16,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     16
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     12,
+     20,
+     35,
+     63
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     11,
+     16,
+     20,
+     35
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_U_PA_D": {
+  "tag": "s77777_U_PA_D",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 49,
+   "fwd_ge095": 49,
+   "bwd_mean_w": 1.0,
+   "bwd_n": 53,
+   "n_moved": 241,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 32,
+   "pyrpyr_moved": 209,
+   "pairs_over_cap_after": 5,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 5,
+   "max_learned_pair_nS": 12.74,
+   "members_over_icap_before": 4,
+   "members_over_icap_after": 7,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 7,
+   "max_member_input_after": 162.4
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 241,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 575,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 1,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 4,
+   "recruit": 8,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    4,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 6,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 3,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   5.1,
+   5.3,
+   7.6,
+   7.6,
+   7.9,
+   9.0
+  ],
+  "median_last_ms_completing": 7.6,
+  "median_last_ms_full": 5.19140625,
+  "median_spikes450_per_member_full": 1.3125,
+  "median_spikes450_per_member_completing": 1.375,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     3
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.8017578125,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": 5.2451171875,
+    "spikes450_per_member": 0.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     1,
+     23,
+     49,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     59,
+     61,
+     70,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.8310546875,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     4,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 6.505859375,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     65
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 7.884765625,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     13,
+     23,
+     49,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     74,
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 7.4765625,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.23828125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": 4.68359375,
+    "spikes450_per_member": 0.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.1953125,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     65
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": 4.6875,
+    "spikes450_per_member": 0.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     59,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 7.0390625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.765625,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80,
+     87,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 5.0546875,
+    "spikes450_per_member": 1.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 7.640625,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 9.0078125,
+    "spikes450_per_member": 1.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     61,
+     70,
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     11,
+     19,
+     46,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 7.59375,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 5.328125,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     80,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 3.8203125,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     74,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     3,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.203125,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     3,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     12,
+     33,
+     71,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_U_PA_S": {
+  "tag": "s77777_U_PA_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 49,
+   "fwd_ge095": 49,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 53,
+   "n_moved": 156,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 156,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 7.84,
+   "members_over_icap_before": 4,
+   "members_over_icap_after": 6,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 6,
+   "max_member_input_after": 114.5
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 10,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 156,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 568,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 1,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 3,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [],
+  "median_last_ms_completing": null,
+  "median_last_ms_full": NaN,
+  "median_spikes450_per_member_full": 1.0,
+  "median_spikes450_per_member_completing": 1.0,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     3
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.8017578125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     1,
+     23,
+     49,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     59,
+     61,
+     70,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     4,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.27734375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     13,
+     23,
+     49,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     74,
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     59,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 4.68359375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80,
+     87,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.671875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     61,
+     70,
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     11,
+     19,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     80,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     74,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     3,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     3,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     12,
+     33,
+     71,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_U_PR_S": {
+  "tag": "s77777_U_PR_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 14,
+   "fwd_ge095": 14,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 25,
+   "n_moved": 53,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 53,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 7.84,
+   "members_over_icap_before": 2,
+   "members_over_icap_after": 2,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 4,
+   "max_member_input_after": 120.1
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 53,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 550,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 3,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [],
+  "median_last_ms_completing": null,
+  "median_last_ms_full": NaN,
+  "median_spikes450_per_member_full": 1.0,
+  "median_spikes450_per_member_completing": 1.0,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     3,
+     9
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     11
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10,
+     15,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     65,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     29,
+     55,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     3,
+     9,
+     10,
+     15,
+     20,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     10,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     4,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     17,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     86
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.5390625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     29,
+     55,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     10,
+     15,
+     20,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     26,
+     51,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     51,
+     86
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     15,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     26,
+     28,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     65,
+     86
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     3,
+     15,
+     20,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10,
+     15,
+     20,
+     31,
+     66
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     26,
+     28,
+     51,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     95
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.3203125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     9,
+     10,
+     15,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     26,
+     28,
+     51,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.6640625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     65,
+     86,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     20,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     3,
+     15
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     20,
+     31,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     15,
+     31,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     9
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     11,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     14,
+     40,
+     73,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_V_PA_D": {
+  "tag": "s77777_V_PA_D",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 49,
+   "fwd_ge095": 49,
+   "bwd_mean_w": 1.0,
+   "bwd_n": 53,
+   "n_moved": 241,
+   "n_decreased": 1,
+   "max_decrease": 0.00564,
+   "pyrint_moved": 32,
+   "pyrpyr_moved": 209,
+   "pairs_over_cap_after": 5,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 5,
+   "max_learned_pair_nS": 12.74,
+   "members_over_icap_before": 4,
+   "members_over_icap_after": 7,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 7,
+   "max_member_input_after": 162.4
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 241,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 573,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 1,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 1,
+   "spurious_events": 1,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 4,
+   "recruit": 7,
+   "spurious_events": 4,
+   "per_pattern_complete": [
+    4,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 1,
+   "recruit": 6,
+   "spurious_events": 4,
+   "per_pattern_complete": [
+    1,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 2,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   4.6,
+   11.0,
+   11.3,
+   12.2,
+   12.2,
+   13.4,
+   13.7
+  ],
+  "median_last_ms_completing": 12.2,
+  "median_last_ms_full": 9.046875,
+  "median_spikes450_per_member_full": 2.3125,
+  "median_spikes450_per_member_completing": 2.5,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     3
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.90673828125,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     1,
+     23,
+     49,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     59,
+     61,
+     70,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.748046875,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     4,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 6.212890625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     65
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 12.248046875,
+    "spikes450_per_member": 2.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     13,
+     23,
+     49,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     74,
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.4296875,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 3,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 5.80078125,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": 6.15234375,
+    "spikes450_per_member": 0.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 3,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 8.796875,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     65
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": 6.15625,
+    "spikes450_per_member": 0.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     59,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 3.8125,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 6.76171875,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80,
+     87,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 4.6484375,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 13.734375,
+    "spikes450_per_member": 2.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 11.2578125,
+    "spikes450_per_member": 2.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     61,
+     70,
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     11,
+     19,
+     46,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 2,
+    "n_nonc": 2,
+    "spurious": 1,
+    "last_ms": 12.1640625,
+    "spikes450_per_member": 2.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 1,
+    "last_ms": 13.4453125,
+    "spikes450_per_member": 3.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     80,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 3.7265625,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     74,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.7890625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     3,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": true,
+    "n_got": 4,
+    "n_nonc": 4,
+    "spurious": 1,
+    "last_ms": 10.9765625,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     3,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     12,
+     33,
+     71,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_V_PA_S": {
+  "tag": "s77777_V_PA_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 49,
+   "fwd_ge095": 49,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 53,
+   "n_moved": 156,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 156,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 7.84,
+   "members_over_icap_before": 4,
+   "members_over_icap_after": 6,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 6,
+   "max_member_input_after": 114.5
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 156,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 556,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 1,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 2,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   5.2,
+   6.1
+  ],
+  "median_last_ms_completing": 5.65,
+  "median_last_ms_full": 5.61328125,
+  "median_spikes450_per_member_full": 1.25,
+  "median_spikes450_per_member_completing": 1.25,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     3
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.9072265625,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     1,
+     23,
+     49,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     59,
+     61,
+     70,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     4,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     13,
+     23,
+     49,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     70,
+     74,
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     46,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     58,
+     65
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     59,
+     74,
+     80,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": 5.109375,
+    "spikes450_per_member": 0.625,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70,
+     74,
+     80,
+     87,
+     94
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 5.15625,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     70
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     67
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 3.7734375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     61,
+     70,
+     74,
+     87
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     3,
+     11,
+     19,
+     46,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     3,
+     4,
+     11,
+     19,
+     46,
+     58,
+     65,
+     67
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 6.0703125,
+    "spikes450_per_member": 1.375,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     80,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     59,
+     74
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     40,
+     80,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     40,
+     59,
+     61,
+     74,
+     87,
+     94
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     3,
+     58,
+     65,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     61
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     3,
+     67
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     12,
+     33,
+     71,
+     72
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ },
+ "s77777_V_PR_S": {
+  "tag": "s77777_V_PR_S",
+  "weights": {
+   "fwd_mean_w": 1.0,
+   "fwd_n": 14,
+   "fwd_ge095": 14,
+   "bwd_mean_w": 0.2,
+   "bwd_n": 25,
+   "n_moved": 53,
+   "n_decreased": 0,
+   "max_decrease": 0.0,
+   "pyrint_moved": 0,
+   "pyrpyr_moved": 53,
+   "pairs_over_cap_after": 1,
+   "pairs_over_cap_before": 0,
+   "learned_pairs_over_cap": 1,
+   "max_learned_pair_nS": 7.84,
+   "members_over_icap_before": 2,
+   "members_over_icap_after": 2,
+   "cells_over_icap_before": 4,
+   "cells_over_icap_after": 4,
+   "max_member_input_after": 120.1
+  },
+  "train": {
+   "first10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   },
+   "last10": {
+    "n": 80,
+    "recruit": 0,
+    "complete": 0,
+    "spurious_events": 0
+   }
+  },
+  "program": {
+   "n_set": 53,
+   "ampa_mismatch": 0,
+   "nmda_gaba_changed": 0
+  },
+  "wall_s": 557,
+  "full": {
+   "n": 2,
+   "complete": 2,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    1,
+    1
+   ]
+  },
+  "lif50": {
+   "n": 2,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p75": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 3,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p50": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p25": {
+   "n": 8,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "p1": {
+   "n": 4,
+   "complete": 0,
+   "recruit": 0,
+   "spurious_events": 0,
+   "per_pattern_complete": [
+    0,
+    0
+   ]
+  },
+  "completing_last_ms": [
+   4.3
+  ],
+  "median_last_ms_completing": 4.3,
+  "median_last_ms_full": 4.265625,
+  "median_spikes450_per_member_full": 1.0625,
+  "median_spikes450_per_member_completing": 1.0625,
+  "blank_pyr_spikes": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_members_recruited": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "unrel_any_pyr": 0,
+  "PASS": false,
+  "rows": [
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     3,
+     9
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     11
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10,
+     15,
+     20
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     65,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     2,
+     29,
+     55,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     3,
+     9,
+     10,
+     15,
+     20,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     10,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     4,
+     5,
+     84,
+     88
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     17,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     86
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.08203125,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     16,
+     29,
+     55,
+     90
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     10,
+     15,
+     20,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     26,
+     51,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     51,
+     86
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 0,
+    "cue": [
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     15,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     26,
+     28,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     65,
+     86
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     3,
+     15,
+     20,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10,
+     15,
+     20,
+     31,
+     66
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": 4.265625,
+    "spikes450_per_member": 1.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "lif50",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     10
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     26,
+     28,
+     51,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     95
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 4.6484375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     9,
+     10,
+     15,
+     31
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 0,
+    "cue": [
+     11,
+     26,
+     28,
+     51,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": true,
+    "n_got": 1,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": 5.375,
+    "spikes450_per_member": 0.875,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "full",
+    "p": 0,
+    "cue": [
+     11,
+     17,
+     26,
+     28,
+     51,
+     65,
+     86,
+     95
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 1.0,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     20,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 1,
+    "cue": [
+     3,
+     15
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 1,
+    "cue": [
+     0,
+     20,
+     31,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p75",
+    "p": 1,
+    "cue": [
+     0,
+     3,
+     9,
+     15,
+     31,
+     66
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 2,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.75,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p50",
+    "p": 0,
+    "cue": [
+     11,
+     65,
+     86,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 4,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.5,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "blank",
+    "p": -1,
+    "cue": [],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0,
+    "blank_pyr": 0,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p1",
+    "p": 1,
+    "cue": [
+     9
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 7,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.125,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "p25",
+    "p": 0,
+    "cue": [
+     11,
+     95
+    ],
+    "complete": false,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 6,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 0.25,
+    "blank_pyr": null,
+    "unrel_members": 0
+   },
+   {
+    "kind": "unrel",
+    "p": -1,
+    "cue": [
+     14,
+     40,
+     73,
+     74
+    ],
+    "complete": true,
+    "recruit": false,
+    "n_got": 0,
+    "n_nonc": 0,
+    "spurious": 0,
+    "last_ms": null,
+    "spikes450_per_member": 4,
+    "blank_pyr": null,
+    "unrel_members": 0
+   }
+  ]
+ }
+}

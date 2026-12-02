@@ -1,0 +1,33 @@
+{
+ "tag": "steer",
+ "build": "/home/johnjose/BrainGenix/wt/nes-linefix/Binaries",
+ "base_port": 8810,
+ "created": "2026-11-26 12:46:54",
+ "config_file": "../scale_a/nesfarm_steer.json",
+ "instances": [
+  {
+   "k": 0,
+   "dir": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/scale_a/farm/steer/i0",
+   "api_port": 8810,
+   "nes_port": 8812,
+   "nes_pid": null,
+   "api_pid": null,
+   "restarts": 0,
+   "nes_starttime": 560582165,
+   "api_starttime": 560582265,
+   "started": "2026-11-26 12:46:56"
+  },
+  {
+   "k": 1,
+   "dir": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/scale_a/farm/steer/i1",
+   "api_port": 8820,
+   "nes_port": 8822,
+   "nes_pid": null,
+   "api_pid": null,
+   "restarts": 0,
+   "nes_starttime": 560582567,
+   "api_starttime": 560582667,
+   "started": "2026-11-26 12:47:00"
+  }
+ ]
+}

@@ -1,0 +1,90 @@
+{
+  "name": "ca3-E4",
+  "base": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4",
+  "sim": {
+    "days": 25,
+    "dt": 100,
+    "randomseed": 20240628,
+    "enable_completion_requirements": false
+  },
+  "defaults": {
+    "shape": "disc",
+    "radius": 120,
+    "thickness": 30,
+    "minneuronseparation": 10
+  },
+  "regions": [
+    {
+      "region": "In",
+      "pyramidal": 96,
+      "pos": [
+        0,
+        0,
+        -300
+      ]
+    },
+    {
+      "region": "In_int",
+      "interneuron": 20,
+      "pos": [
+        0,
+        0,
+        -300
+      ]
+    }
+  ],
+  "paths": [
+    "In->In",
+    "In->In_int",
+    "In_int->In_int",
+    "In_int->In"
+  ],
+  "inputs": [],
+  "chemotaxis": {
+    "dm_weight": 0.9,
+    "neuron_specific_attraction_switch": false,
+    "single_attractor_per_growthcone": false,
+    "detailed_chemical_factors": true,
+    "soma_attraction_weight": 0.0
+  },
+  "environment": {
+    "use_soma_detailing": true,
+    "boundary": {
+      "center": [
+        0,
+        0,
+        -50000
+      ],
+      "radius": 50000,
+      "maxrange": 100,
+      "c_repulse": 0.2
+    }
+  },
+  "growth": {
+    "In.all_axons": {
+      "branching": {
+        "model": "van_Pelt",
+        "B_inf": 10.0,
+        "tau": 319680,
+        "E_competes_with": "same_arbor",
+        "E": 0.5
+      },
+      "tsbm": {
+        "model": "van_Pelt"
+      }
+    },
+    "In_int.all_axons": {
+      "branching": {
+        "model": "van_Pelt",
+        "B_inf": 10.0,
+        "tau": 319680,
+        "E_competes_with": "same_arbor",
+        "E": 0.5
+      },
+      "tsbm": {
+        "model": "van_Pelt"
+      }
+    }
+  },
+  "_comment": "CA3 E4 patch in Swastik/Randal netmorph_arch format (branch rkoene-20261104-schema-tree). Pyramidal cells are in region 'In' (gen_autonm_labels hard-codes that name), interneurons in 'In_int', co-located. growth: model_E4's 'In.all_axons' branching block restated for both regions; netmorph_schema reports it is read by no neuron (dead in E4 too)."
+}

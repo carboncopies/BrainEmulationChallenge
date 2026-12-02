@@ -1,0 +1,658 @@
+{
+ "id": "s0029",
+ "job": "grow_009",
+ "runID": 2,
+ "seed": 1756667699,
+ "dir": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/farm/e2e/i2/out/Admonishing/NetmorphOutput/53696310-ff9f-400e-8555-f713a07ff3d6",
+ "log": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/e2e/farm/e2e/jobs/grow_009/job.log",
+ "tester_rc": 0,
+ "tester_s": 11.2,
+ "metrics": {
+  "proportion.interneuron": {
+   "n": 1,
+   "mean": 0.1724137931034483,
+   "median": 0.1724137931034483,
+   "sd": null,
+   "min": 0.1724137931034483,
+   "max": 0.1724137931034483,
+   "p10": null,
+   "p90": null
+  },
+  "proportion.pyramidal": {
+   "n": 1,
+   "mean": 0.8275862068965517,
+   "median": 0.8275862068965517,
+   "sd": null,
+   "min": 0.8275862068965517,
+   "max": 0.8275862068965517,
+   "p10": null,
+   "p90": null
+  },
+  "cells_per_volume": {
+   "n": 1,
+   "mean": 85285.32637622178,
+   "median": 85285.32637622178,
+   "sd": null,
+   "min": 85285.32637622178,
+   "max": 85285.32637622178,
+   "p10": null,
+   "p90": null,
+   "note": "convex hull of soma centres (no region geometry in the input; underestimates the tissue volume)"
+  },
+  "cells_per_volume.interneuron": {
+   "n": 1,
+   "mean": 14704.366616589961,
+   "median": 14704.366616589961,
+   "sd": null,
+   "min": 14704.366616589961,
+   "max": 14704.366616589961,
+   "p10": null,
+   "p90": null,
+   "note": "convex hull of soma centres (no region geometry in the input; underestimates the tissue volume)"
+  },
+  "cells_per_volume.pyramidal": {
+   "n": 1,
+   "mean": 70580.95975963182,
+   "median": 70580.95975963182,
+   "sd": null,
+   "min": 70580.95975963182,
+   "max": 70580.95975963182,
+   "p10": null,
+   "p90": null,
+   "note": "convex hull of soma centres (no region geometry in the input; underestimates the tissue volume)"
+  },
+  "length.axon.interneuron": {
+   "n": 20,
+   "mean": 42557.550525639774,
+   "median": 39308.38088150651,
+   "sd": 11328.95220405342,
+   "min": 22194.335069186745,
+   "max": 63046.39813316764,
+   "p10": 33637.43648752806,
+   "p90": 57364.86046733302
+  },
+  "reach_max.axon.interneuron": {
+   "n": 20,
+   "mean": 242.82460452086156,
+   "median": 246.05008217390173,
+   "sd": 32.653602477694804,
+   "min": 185.08997466541055,
+   "max": 294.4511901149768,
+   "p10": 199.69264491332012,
+   "p90": 275.20142818491473
+  },
+  "reach_mean.axon.interneuron": {
+   "n": 20,
+   "mean": 101.21065598241857,
+   "median": 99.17657611099372,
+   "sd": 25.89583297772795,
+   "min": 66.2138383209884,
+   "max": 154.87825689429778,
+   "p10": 69.7893922914714,
+   "p90": 137.05745856550928
+  },
+  "length.axon.pyramidal": {
+   "n": 96,
+   "mean": 18044.987058946408,
+   "median": 17171.61900647863,
+   "sd": 7369.773737376817,
+   "min": 2087.555195078553,
+   "max": 40733.35782604067,
+   "p10": 8511.432113981851,
+   "p90": 27079.857505126798
+  },
+  "reach_max.axon.pyramidal": {
+   "n": 96,
+   "mean": 195.98174722893955,
+   "median": 202.33624234441152,
+   "sd": 34.306072432859324,
+   "min": 112.63846640899148,
+   "max": 268.78625258300815,
+   "p10": 144.39379391943214,
+   "p90": 236.50125191512808
+  },
+  "reach_mean.axon.pyramidal": {
+   "n": 96,
+   "mean": 101.74297637995228,
+   "median": 104.38852935518167,
+   "sd": 28.11962792368166,
+   "min": 41.317391550083904,
+   "max": 146.3712257612588,
+   "p10": 59.854148199066486,
+   "p90": 135.18029034591657
+  },
+  "length.dendrite.interneuron": {
+   "n": 20,
+   "mean": 7152.647689921316,
+   "median": 6762.839068878652,
+   "sd": 1751.973421702107,
+   "min": 4723.814809722674,
+   "max": 10897.478178371426,
+   "p10": 5442.633966748675,
+   "p90": 9768.916583130213
+  },
+  "reach_max.dendrite.interneuron": {
+   "n": 20,
+   "mean": 295.50993388479645,
+   "median": 280.83066595699165,
+   "sd": 32.2312445650386,
+   "min": 266.33046158675756,
+   "max": 368.93785687973025,
+   "p10": 268.1447116650225,
+   "p90": 346.9365221045043
+  },
+  "reach_mean.dendrite.interneuron": {
+   "n": 20,
+   "mean": 109.50541908230691,
+   "median": 109.82377040616099,
+   "sd": 4.005934314046301,
+   "min": 101.01959731966383,
+   "max": 115.79383571763277,
+   "p10": 104.30529309710515,
+   "p90": 114.28593161058126
+  },
+  "length.dendrite.pyramidal": {
+   "n": 96,
+   "mean": 33786.14932343926,
+   "median": 19997.861933496297,
+   "sd": 82745.19944833846,
+   "min": 9557.56578858074,
+   "max": 814612.9821163458,
+   "p10": 12559.367146696084,
+   "p90": 45405.6956661317
+  },
+  "reach_max.dendrite.pyramidal": {
+   "n": 96,
+   "mean": 636.8125098171616,
+   "median": 643.1004201339949,
+   "sd": 49.460970020437976,
+   "min": 393.09704463103344,
+   "max": 737.99009970975,
+   "p10": 578.598068047821,
+   "p90": 694.9683460415596
+  },
+  "reach_mean.dendrite.pyramidal": {
+   "n": 96,
+   "mean": 224.13901307473995,
+   "median": 221.22568263400484,
+   "sd": 25.306451921086964,
+   "min": 171.9718741437728,
+   "max": 280.46305255598753,
+   "p10": 192.11826546502556,
+   "p90": 258.6087581817151
+  },
+  "targets.interneuron": {
+   "n": 20,
+   "mean": 66.25,
+   "median": 67.0,
+   "sd": 9.541460773079272,
+   "min": 44.0,
+   "max": 80.0,
+   "p10": 54.9,
+   "p90": 78.1
+  },
+  "sources.interneuron": {
+   "n": 20,
+   "mean": 46.7,
+   "median": 46.0,
+   "sd": 27.42664858548304,
+   "min": 1.0,
+   "max": 91.0,
+   "p10": 17.8,
+   "p90": 84.2
+  },
+  "syn_axon.interneuron": {
+   "n": 20,
+   "mean": 152.8,
+   "median": 147.0,
+   "sd": 38.338657143657855,
+   "min": 75.0,
+   "max": 220.0,
+   "p10": 113.7,
+   "p90": 201.40000000000003
+  },
+  "syn_dendrite.interneuron": {
+   "n": 20,
+   "mean": 82.15,
+   "median": 68.0,
+   "sd": 67.02731179389332,
+   "min": 1.0,
+   "max": 235.0,
+   "p10": 21.500000000000004,
+   "p90": 173.2
+  },
+  "autapses.interneuron": {
+   "n": 20,
+   "mean": 0.0,
+   "median": 0.0,
+   "sd": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "p10": 0.0,
+   "p90": 0.0
+  },
+  "targets.interneuron.to.interneuron": {
+   "n": 20,
+   "mean": 10.65,
+   "median": 11.0,
+   "sd": 2.1830688201896455,
+   "min": 6.0,
+   "max": 15.0,
+   "p10": 8.0,
+   "p90": 13.200000000000003
+  },
+  "sources.interneuron.from.interneuron": {
+   "n": 20,
+   "mean": 10.65,
+   "median": 12.0,
+   "sd": 5.353552681704877,
+   "min": 0.0,
+   "max": 18.0,
+   "p10": 4.9,
+   "p90": 16.0
+  },
+  "syn_axon.interneuron.to.interneuron": {
+   "n": 20,
+   "mean": 22.95,
+   "median": 24.0,
+   "sd": 6.660764931573866,
+   "min": 8.0,
+   "max": 37.0,
+   "p10": 14.8,
+   "p90": 29.1
+  },
+  "syn_dendrite.interneuron.from.interneuron": {
+   "n": 20,
+   "mean": 22.95,
+   "median": 22.5,
+   "sd": 16.900560563733414,
+   "min": 0.0,
+   "max": 60.0,
+   "p10": 5.9,
+   "p90": 47.1
+  },
+  "conn_prob.interneuron.to.interneuron": {
+   "n": 1,
+   "mean": 0.5605263157894737,
+   "median": 0.5605263157894737,
+   "sd": null,
+   "min": 0.5605263157894737,
+   "max": 0.5605263157894737,
+   "p10": null,
+   "p90": null
+  },
+  "syn_per_pair.interneuron.to.interneuron": {
+   "n": 213,
+   "mean": 2.1549295774647885,
+   "median": 2.0,
+   "sd": 1.2846835818187419,
+   "min": 1.0,
+   "max": 6.0,
+   "p10": 1.0,
+   "p90": 4.0
+  },
+  "targets.interneuron.to.pyramidal": {
+   "n": 20,
+   "mean": 55.6,
+   "median": 55.5,
+   "sd": 8.362825007451917,
+   "min": 38.0,
+   "max": 69.0,
+   "p10": 44.8,
+   "p90": 63.60000000000001
+  },
+  "sources.interneuron.from.pyramidal": {
+   "n": 20,
+   "mean": 36.05,
+   "median": 35.0,
+   "sd": 22.67034928804815,
+   "min": 1.0,
+   "max": 73.0,
+   "p10": 12.000000000000002,
+   "p90": 68.30000000000001
+  },
+  "syn_axon.interneuron.to.pyramidal": {
+   "n": 20,
+   "mean": 129.85,
+   "median": 125.0,
+   "sd": 33.4715511567974,
+   "min": 67.0,
+   "max": 186.0,
+   "p10": 91.2,
+   "p90": 179.4
+  },
+  "syn_dendrite.interneuron.from.pyramidal": {
+   "n": 20,
+   "mean": 59.2,
+   "median": 45.5,
+   "sd": 50.60538768903855,
+   "min": 1.0,
+   "max": 175.0,
+   "p10": 13.8,
+   "p90": 126.70000000000002
+  },
+  "conn_prob.interneuron.to.pyramidal": {
+   "n": 1,
+   "mean": 0.5791666666666667,
+   "median": 0.5791666666666667,
+   "sd": null,
+   "min": 0.5791666666666667,
+   "max": 0.5791666666666667,
+   "p10": null,
+   "p90": null
+  },
+  "syn_per_pair.interneuron.to.pyramidal": {
+   "n": 1112,
+   "mean": 2.335431654676259,
+   "median": 2.0,
+   "sd": 3.026716322137681,
+   "min": 1.0,
+   "max": 39.0,
+   "p10": 1.0,
+   "p90": 4.0
+  },
+  "targets.pyramidal": {
+   "n": 96,
+   "mean": 30.479166666666668,
+   "median": 30.5,
+   "sd": 9.896282307451214,
+   "min": 5.0,
+   "max": 52.0,
+   "p10": 18.0,
+   "p90": 43.0
+  },
+  "sources.pyramidal": {
+   "n": 96,
+   "mean": 34.552083333333336,
+   "median": 31.5,
+   "sd": 21.60013147702026,
+   "min": 1.0,
+   "max": 111.0,
+   "p10": 9.0,
+   "p90": 62.0
+  },
+  "syn_axon.pyramidal": {
+   "n": 96,
+   "mean": 46.541666666666664,
+   "median": 44.0,
+   "sd": 19.75476846720767,
+   "min": 5.0,
+   "max": 97.0,
+   "p10": 22.0,
+   "p90": 71.5
+  },
+  "syn_dendrite.pyramidal": {
+   "n": 96,
+   "mean": 61.260416666666664,
+   "median": 44.5,
+   "sd": 99.61053049295401,
+   "min": 1.0,
+   "max": 943.0,
+   "p10": 11.0,
+   "p90": 111.0
+  },
+  "autapses.pyramidal": {
+   "n": 96,
+   "mean": 0.0,
+   "median": 0.0,
+   "sd": 0.0,
+   "min": 0.0,
+   "max": 0.0,
+   "p10": 0.0,
+   "p90": 0.0
+  },
+  "targets.pyramidal.to.interneuron": {
+   "n": 96,
+   "mean": 7.510416666666667,
+   "median": 8.0,
+   "sd": 2.794712269029974,
+   "min": 1.0,
+   "max": 14.0,
+   "p10": 4.0,
+   "p90": 11.0
+  },
+  "sources.pyramidal.from.interneuron": {
+   "n": 96,
+   "mean": 11.583333333333334,
+   "median": 12.0,
+   "sd": 5.198515307615124,
+   "min": 1.0,
+   "max": 20.0,
+   "p10": 4.5,
+   "p90": 18.0
+  },
+  "syn_axon.pyramidal.to.interneuron": {
+   "n": 96,
+   "mean": 12.333333333333334,
+   "median": 11.0,
+   "sd": 6.728832958430172,
+   "min": 1.0,
+   "max": 40.0,
+   "p10": 4.5,
+   "p90": 21.0
+  },
+  "syn_dendrite.pyramidal.from.interneuron": {
+   "n": 96,
+   "mean": 27.052083333333332,
+   "median": 20.0,
+   "sd": 43.74408105324631,
+   "min": 1.0,
+   "max": 421.0,
+   "p10": 5.0,
+   "p90": 45.0
+  },
+  "conn_prob.pyramidal.to.interneuron": {
+   "n": 1,
+   "mean": 0.37552083333333336,
+   "median": 0.37552083333333336,
+   "sd": null,
+   "min": 0.37552083333333336,
+   "max": 0.37552083333333336,
+   "p10": null,
+   "p90": null
+  },
+  "syn_per_pair.pyramidal.to.interneuron": {
+   "n": 721,
+   "mean": 1.6421636615811372,
+   "median": 1.0,
+   "sd": 1.0459433704980383,
+   "min": 1.0,
+   "max": 8.0,
+   "p10": 1.0,
+   "p90": 3.0
+  },
+  "targets.pyramidal.to.pyramidal": {
+   "n": 96,
+   "mean": 22.96875,
+   "median": 23.0,
+   "sd": 7.906630295617656,
+   "min": 4.0,
+   "max": 41.0,
+   "p10": 12.5,
+   "p90": 32.0
+  },
+  "sources.pyramidal.from.pyramidal": {
+   "n": 96,
+   "mean": 22.96875,
+   "median": 20.0,
+   "sd": 17.016062458129007,
+   "min": 0.0,
+   "max": 91.0,
+   "p10": 4.0,
+   "p90": 45.0
+  },
+  "syn_axon.pyramidal.to.pyramidal": {
+   "n": 96,
+   "mean": 34.208333333333336,
+   "median": 32.5,
+   "sd": 14.398769440598345,
+   "min": 4.0,
+   "max": 73.0,
+   "p10": 14.5,
+   "p90": 53.0
+  },
+  "syn_dendrite.pyramidal.from.pyramidal": {
+   "n": 96,
+   "mean": 34.208333333333336,
+   "median": 22.0,
+   "sd": 56.28048491667552,
+   "min": 0.0,
+   "max": 522.0,
+   "p10": 4.0,
+   "p90": 66.5
+  },
+  "conn_prob.pyramidal.to.pyramidal": {
+   "n": 1,
+   "mean": 0.24177631578947367,
+   "median": 0.24177631578947367,
+   "sd": null,
+   "min": 0.24177631578947367,
+   "max": 0.24177631578947367,
+   "p10": null,
+   "p90": null
+  },
+  "syn_per_pair.pyramidal.to.pyramidal": {
+   "n": 2205,
+   "mean": 1.489342403628118,
+   "median": 1.0,
+   "sd": 1.2487742713560905,
+   "min": 1.0,
+   "max": 14.0,
+   "p10": 1.0,
+   "p90": 2.0
+  },
+  "ball_index.axon.interneuron": {
+   "n": 1,
+   "mean": 40.07905588235218,
+   "median": 40.07905588235218,
+   "sd": null,
+   "min": 40.07905588235218,
+   "max": 40.07905588235218,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  },
+  "ball_index.axon.pyramidal": {
+   "n": 1,
+   "mean": 157.60252985834904,
+   "median": 157.60252985834904,
+   "sd": null,
+   "min": 157.60252985834904,
+   "max": 157.60252985834904,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  },
+  "ball_index.axon.all": {
+   "n": 1,
+   "mean": 94.1432815932843,
+   "median": 94.1432815932843,
+   "sd": null,
+   "min": 94.1432815932843,
+   "max": 94.1432815932843,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  },
+  "ball_index.dendrite.interneuron": {
+   "n": 1,
+   "mean": 1.6275070252707902,
+   "median": 1.6275070252707902,
+   "sd": null,
+   "min": 1.6275070252707902,
+   "max": 1.6275070252707902,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  },
+  "ball_index.dendrite.pyramidal": {
+   "n": 1,
+   "mean": 1.4908751425107576,
+   "median": 1.4908751425107576,
+   "sd": null,
+   "min": 1.4908751425107576,
+   "max": 1.4908751425107576,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  },
+  "ball_index.dendrite.all": {
+   "n": 1,
+   "mean": 1.5114456243257515,
+   "median": 1.5114456243257515,
+   "sd": null,
+   "min": 1.5114456243257515,
+   "max": 1.5114456243257515,
+   "p10": null,
+   "p90": null,
+   "note": "slab density r<R/3 over 2R/3<=r<R (R=138 um, soma centroid; radius = 95th percentile soma distance)"
+  }
+ },
+ "counter": {
+  "mine": {
+   "pyr>pyr": {
+    "contacts": 3307,
+    "pairs": 2217,
+    "p": 0.2430921052631579,
+    "per_pair": 1.4916553901668923
+   },
+   "pyr>int": {
+    "contacts": 1184,
+    "pairs": 721,
+    "p": 0.37552083333333336,
+    "per_pair": 1.6421636615811372
+   },
+   "int>pyr": {
+    "contacts": 2615,
+    "pairs": 1113,
+    "p": 0.5796875,
+    "per_pair": 2.349505840071878
+   },
+   "int>int": {
+    "contacts": 459,
+    "pairs": 213,
+    "p": 0.5605263157894737,
+    "per_pair": 2.1549295774647885
+   }
+  },
+  "real": {
+   "pyr>pyr": {
+    "contacts": 3284,
+    "pairs": 2205,
+    "p": 0.24177631578947367,
+    "per_pair": 1.489342403628118
+   },
+   "pyr>int": {
+    "contacts": 1184,
+    "pairs": 721,
+    "p": 0.37552083333333336,
+    "per_pair": 1.6421636615811372
+   },
+   "int>pyr": {
+    "contacts": 2597,
+    "pairs": 1112,
+    "p": 0.5791666666666667,
+    "per_pair": 2.335431654676259
+   },
+   "int>int": {
+    "contacts": 459,
+    "pairs": 213,
+    "p": 0.5605263157894737,
+    "per_pair": 2.1549295774647885
+   }
+  },
+  "n_seg": 1180080
+ },
+ "counter_s": 15.2,
+ "dir_weights": {
+  "universal network/all_axons": 0.32,
+  "universal network/all_pyramidal_axons": 0.32,
+  "universal network/all_interneuron_axons": 0.22,
+  "In/all_axons": 0.32,
+  "In/all_pyramidal_axons": 0.32,
+  "In/all_interneuron_axons": 0.22,
+  "In_int/all_axons": 0.32,
+  "In_int/all_pyramidal_axons": 0.32,
+  "In_int/all_interneuron_axons": 0.22
+ }
+}

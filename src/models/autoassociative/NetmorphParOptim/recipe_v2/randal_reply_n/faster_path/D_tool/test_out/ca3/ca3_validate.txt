@@ -1,0 +1,6 @@
+$ python3 arch2netmorph.py ca3_arch.json --validate-only
+warning: path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)
+warning: path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)
+warning: distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that
+ca3_arch.json: 2 region(s), 4 pathway(s), 116 neuron(s); 3 warning(s)
+rc=0

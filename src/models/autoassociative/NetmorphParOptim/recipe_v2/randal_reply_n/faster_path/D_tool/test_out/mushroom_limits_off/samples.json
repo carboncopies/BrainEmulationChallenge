@@ -1,0 +1,500 @@
+{
+ "architecture": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/examples/mushroom-body.json",
+ "his_tool": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch",
+ "varied_directive_schema_status": {
+  "all_axons.axondm.dm_weight": "used",
+  "soma_attraction_weight": "other",
+  "all_axons.B_inf": "used",
+  "D_synmax.pyramidal.pyramidal": "other",
+  "all_pyramidal_axons.B_inf": "unread",
+  "KC.shape.radius": "other",
+  "days": "other"
+ },
+ "spec": {
+  "n": 8,
+  "seed": 11,
+  "design": "lhs",
+  "rows_per_sheet": 3,
+  "params": {
+   "days": {
+    "type": "uniform",
+    "range": [
+     20,
+     25
+    ],
+    "integer": true
+   },
+   "dm.weight": {
+    "type": "uniform",
+    "range": [
+     0.1,
+     1.0
+    ]
+   },
+   "region.KC.radius": {
+    "type": "uniform",
+    "range": [
+     500,
+     800
+    ]
+   },
+   "chemotaxis.soma_attraction_weight": {
+    "type": "choice",
+    "values": [
+     0.0,
+     0.5,
+     1.0
+    ]
+   },
+   "D_synmax.pyramidal.pyramidal": {
+    "type": "loguniform",
+    "range": [
+     0.01,
+     1.5
+    ]
+   },
+   "growth:all_pyramidal_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     5,
+     20
+    ]
+   },
+   "growth:all_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     5,
+     20
+    ]
+   }
+  }
+ },
+ "base": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/base/nesvbp-base",
+ "limits_file": "/home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json",
+ "limits_mode": "off",
+ "log": [
+  "architecture /tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/examples/mushroom-body.json; base /tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch/base/nesvbp-base; n=8 seed=11 design=lhs",
+  "hard limits: /home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json; mode --limits off",
+  "schema: varied directive D_synmax.pyramidal.pyramidal: other",
+  "schema: varied directive KC.shape.radius: other",
+  "schema: varied directive all_axons.B_inf: used",
+  "schema: varied directive all_axons.axondm.dm_weight: used",
+  "schema: varied directive all_pyramidal_axons.B_inf: DEAD (no neuron reads it)",
+  "schema: varied directive days: other",
+  "schema: varied directive soma_attraction_weight: other",
+  "8/8 samples ok, 0 rejected, 0 with clipped values",
+  "WARNING: no region named 'In'. gen_autonm_labels writes In.* directives (ignored by NetMorph here, everything is carried by nm.* columns) and its labeller usable_connections_method1 reads Regions['In'] and will raise KeyError: sheets will NOT run through gen_autonm_labels unmodified.",
+  "sheets: 3 sheet(s), 6 nm.* column(s): ['all_axons.B_inf', 'D_synmax.pyramidal.pyramidal', 'KC.shape.radius', 'all_axons.axondm.dm_weight', 'soma_attraction_weight', 'all_pyramidal_axons.B_inf']; self-check (effective gen_autonm config == sampled config): OK for all rows"
+ ],
+ "samples": [
+  {
+   "id": "s0000",
+   "values": {
+    "days": 23,
+    "dm.weight": 0.5206280365157933,
+    "region.KC.radius": 516.5199168746246,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.039629116974577966,
+    "growth:all_pyramidal_axons:branching:B_inf": 15.747301654464406,
+    "growth:all_axons:branching:B_inf": 15.456799689219325,
+    "randomseed": 157622201
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.5206280365157933
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0000.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "all_axons.B_inf": "15.456799689219325",
+    "D_synmax.pyramidal.pyramidal": "0.039629116974577966",
+    "KC.shape.radius": "516.5199168746246",
+    "all_axons.axondm.dm_weight": "0.5206280365157933",
+    "soma_attraction_weight": "0.5",
+    "all_pyramidal_axons.B_inf": "15.747301654464406"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0001",
+   "values": {
+    "days": 23,
+    "dm.weight": 0.3759619223778419,
+    "region.KC.radius": 636.5109390469692,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.2784258832698766,
+    "growth:all_pyramidal_axons:branching:B_inf": 9.798678390519491,
+    "growth:all_axons:branching:B_inf": 12.492191975764609,
+    "randomseed": 159517226
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.3759619223778419
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0001.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "all_axons.B_inf": "12.492191975764609",
+    "D_synmax.pyramidal.pyramidal": "0.2784258832698766",
+    "KC.shape.radius": "636.5109390469692",
+    "all_axons.axondm.dm_weight": "0.3759619223778419",
+    "soma_attraction_weight": "1",
+    "all_pyramidal_axons.B_inf": "9.798678390519491"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0002",
+   "values": {
+    "days": 24,
+    "dm.weight": 0.732601950795856,
+    "region.KC.radius": 668.7414932077547,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.09991189934200696,
+    "growth:all_pyramidal_axons:branching:B_inf": 12.857533278669436,
+    "growth:all_axons:branching:B_inf": 6.911807580069316,
+    "randomseed": 193525164
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.732601950795856
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0002.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days"
+   ],
+   "nm": {
+    "all_axons.B_inf": "6.911807580069316",
+    "D_synmax.pyramidal.pyramidal": "0.09991189934200696",
+    "KC.shape.radius": "668.7414932077547",
+    "all_axons.axondm.dm_weight": "0.732601950795856",
+    "all_pyramidal_axons.B_inf": "12.857533278669436"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0003",
+   "values": {
+    "days": 21,
+    "dm.weight": 0.8946060535065793,
+    "region.KC.radius": 772.9311087373958,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.15124614849936377,
+    "growth:all_pyramidal_axons:branching:B_inf": 6.494415334707451,
+    "growth:all_axons:branching:B_inf": 16.328952163308415,
+    "randomseed": 448251369
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.8946060535065793
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0003.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "all_axons.B_inf": "16.328952163308415",
+    "D_synmax.pyramidal.pyramidal": "0.15124614849936377",
+    "KC.shape.radius": "772.9311087373958",
+    "all_axons.axondm.dm_weight": "0.8946060535065793",
+    "soma_attraction_weight": "0.5",
+    "all_pyramidal_axons.B_inf": "6.494415334707451"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0004",
+   "values": {
+    "days": 25,
+    "dm.weight": 0.6231329845653332,
+    "region.KC.radius": 742.1498705599834,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.013007326741881646,
+    "growth:all_pyramidal_axons:branching:B_inf": 19.33196585695844,
+    "growth:all_axons:branching:B_inf": 13.628784678529515,
+    "randomseed": 1251413446
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.6231329845653332
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0004.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "all_axons.B_inf": "13.628784678529515",
+    "D_synmax.pyramidal.pyramidal": "0.013007326741881646",
+    "KC.shape.radius": "742.1498705599834",
+    "all_axons.axondm.dm_weight": "0.6231329845653332",
+    "soma_attraction_weight": "1",
+    "all_pyramidal_axons.B_inf": "19.33196585695844"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0005",
+   "values": {
+    "days": 22,
+    "dm.weight": 0.8685664328518725,
+    "region.KC.radius": 594.4671543036529,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.4327023801721804,
+    "growth:all_pyramidal_axons:branching:B_inf": 16.49556328196866,
+    "growth:all_axons:branching:B_inf": 6.8710694725373545,
+    "randomseed": 1367061054
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.8685664328518725
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0005.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days"
+   ],
+   "nm": {
+    "all_axons.B_inf": "6.8710694725373545",
+    "D_synmax.pyramidal.pyramidal": "0.4327023801721804",
+    "KC.shape.radius": "594.4671543036529",
+    "all_axons.axondm.dm_weight": "0.8685664328518725",
+    "all_pyramidal_axons.B_inf": "16.49556328196866"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0006",
+   "values": {
+    "days": 20,
+    "dm.weight": 0.2570679973515514,
+    "region.KC.radius": 712.3418574458888,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 1.0366171254731322,
+    "growth:all_pyramidal_axons:branching:B_inf": 11.463921645314414,
+    "growth:all_axons:branching:B_inf": 9.101201301360614,
+    "randomseed": 521866285
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.2570679973515514
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0006.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf"
+   ],
+   "nm": {
+    "all_axons.B_inf": "9.101201301360614",
+    "D_synmax.pyramidal.pyramidal": "1.0366171254731322",
+    "KC.shape.radius": "712.3418574458888",
+    "all_axons.axondm.dm_weight": "0.2570679973515514",
+    "all_pyramidal_axons.B_inf": "11.463921645314414"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_002.xlsx"
+  },
+  {
+   "id": "s0007",
+   "values": {
+    "days": 22,
+    "dm.weight": 0.16698660690707534,
+    "region.KC.radius": 569.091017319445,
+    "chemotaxis.soma_attraction_weight": 0.5,
+    "D_synmax.pyramidal.pyramidal": 0.026670774139139892,
+    "growth:all_pyramidal_axons:branching:B_inf": 7.208146490371936,
+    "growth:all_axons:branching:B_inf": 18.399422381258244,
+    "randomseed": 33305479
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "hard-limit: pyramidal=2084 outside hard limits [16, 128]",
+    "hard-limit: interneuron=1 outside hard limits [16, 128]",
+    "distinct regions APL, KC occupy the same center (0, 0, 200), so their 2001 neurons compete for one volume; the per-region density estimates above do not account for that",
+    "hard-limit: final config D_synmax.pyramidal.interneuron=2.0 outside hard limits [0.0, 0.15]",
+    "hard-limit: final config D_synmax.interneuron.pyramidal=2.0 outside hard limits [0.0, 0.15]"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 2084,
+    "interneuron": 1,
+    "minneuronseparation": 10.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 20.0,
+    "dm.weight": 0.16698660690707534
+   },
+   "config": "test_out/mushroom_limits_off/configs/s0007.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.pyramidal",
+    "KC.shape.radius",
+    "all_axons.B_inf",
+    "all_axons.axondm.dm_weight",
+    "all_pyramidal_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "all_axons.B_inf": "18.399422381258244",
+    "D_synmax.pyramidal.pyramidal": "0.026670774139139892",
+    "KC.shape.radius": "569.091017319445",
+    "all_axons.axondm.dm_weight": "0.16698660690707534",
+    "soma_attraction_weight": "0.5",
+    "all_pyramidal_axons.B_inf": "7.208146490371936"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/mushroom_limits_off/sheets/sheet_002.xlsx"
+  }
+ ]
+}

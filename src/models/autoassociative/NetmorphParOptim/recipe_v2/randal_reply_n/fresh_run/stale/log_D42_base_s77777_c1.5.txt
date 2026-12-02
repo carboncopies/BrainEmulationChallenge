@@ -1,0 +1,11 @@
+{"StatusCode":0,"AuthKey":"eyJhbGciOiJIUzI1NiJ9.eyJleHAiOjE3OTU1NTM4NzcsImlhdCI6MTc5NTUxMDY3NywiaXNzIjoiQnJhaW5HZW5peCIsInJvbGUiOiJhZG1pbiIsInN1YiI6IkFkbW9uaXNoaW5nIn0.Re9Xy5e-uwcKFc_7RYpqLo_5M9sCZTpAVMJMdb1Kymw"}
+sim 53 D42_base_s77777_c1.5
+DELETE FAILED 53 Failed: {'ReqID': 943, 'StatusCode': 2}
+Traceback (most recent call last):
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/fresh_run/fr_dyn.py", line 63, in <module>
+    if __name__ == '__main__': main()
+                               ^^^^^^
+  File "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/fresh_run/fr_dyn.py", line 45, in main
+    n = len(sim.GetSomaPositions().get('SomaCenters', [])); assert n == N, n
+                                                                   ^^^^^^
+AssertionError: 0

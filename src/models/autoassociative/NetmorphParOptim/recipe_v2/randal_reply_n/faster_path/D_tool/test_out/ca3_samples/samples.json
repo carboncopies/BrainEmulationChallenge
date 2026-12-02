@@ -1,0 +1,554 @@
+{
+ "architecture": "ca3_arch.json",
+ "his_tool": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch",
+ "varied_directive_schema_status": {
+  "days": "other",
+  "In.minneuronseparation": "other",
+  "In_int.shape.thickness": "other",
+  "all_axons.axondm.dm_weight": "used",
+  "all_interneuron_axons.B_inf": "used",
+  "In.shape.radius": "other",
+  "In.shape.thickness": "other",
+  "In.all_axons.B_inf": "unread",
+  "In_int.shape.radius": "other",
+  "In_int.minneuronseparation": "other",
+  "D_synmax.pyramidal.interneuron": "other",
+  "D_synmax.pyramidal.pyramidal": "other",
+  "soma_attraction_weight": "other"
+ },
+ "spec": {
+  "n": 8,
+  "seed": 7,
+  "design": "lhs",
+  "rows_per_sheet": 3,
+  "params": {
+   "days": {
+    "type": "uniform",
+    "range": [
+     20,
+     25
+    ],
+    "integer": true
+   },
+   "pyramidal": {
+    "type": "fixed",
+    "value": 96
+   },
+   "interneuron": {
+    "type": "fixed",
+    "value": 20
+   },
+   "minneuronseparation": {
+    "type": "uniform",
+    "range": [
+     10,
+     15
+    ],
+    "integer": true
+   },
+   "shape.radius": {
+    "type": "uniform",
+    "range": [
+     100,
+     200
+    ],
+    "integer": true
+   },
+   "shape.thickness": {
+    "type": "uniform",
+    "range": [
+     20,
+     50
+    ],
+    "integer": true
+   },
+   "dm.weight": {
+    "type": "uniform",
+    "range": [
+     0.1,
+     1.0
+    ]
+   },
+   "chemotaxis.soma_attraction_weight": {
+    "type": "choice",
+    "values": [
+     0.0,
+     1.0
+    ]
+   },
+   "D_synmax.pyramidal.pyramidal": {
+    "type": "loguniform",
+    "range": [
+     0.005,
+     0.05
+    ]
+   },
+   "D_synmax.pyramidal.interneuron": {
+    "type": "uniform",
+    "range": [
+     0.01,
+     0.2
+    ]
+   },
+   "growth:all_interneuron_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     10,
+     30
+    ]
+   },
+   "growth:In.all_axons:branching:B_inf": {
+    "type": "uniform",
+    "range": [
+     5,
+     15
+    ]
+   }
+  }
+ },
+ "base": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4",
+ "limits_file": "/home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json",
+ "limits_mode": "reject",
+ "log": [
+  "architecture ca3_arch.json; base /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4; n=8 seed=7 design=lhs",
+  "hard limits: /home/johnjose/cos/netmorph_work/bec/src/models/autoassociative/NetmorphParOptim/bio_ranges.json; mode --limits reject",
+  "note: spec range D_synmax.pyramidal.interneuron [0.01, 0.2] exceeds hard limits [0.0, 0.15]",
+  "schema: varied directive D_synmax.pyramidal.interneuron: other",
+  "schema: varied directive D_synmax.pyramidal.pyramidal: other",
+  "schema: varied directive In.all_axons.B_inf: DEAD (no neuron reads it)",
+  "schema: varied directive In.minneuronseparation: other",
+  "schema: varied directive In.shape.radius: other",
+  "schema: varied directive In.shape.thickness: other",
+  "schema: varied directive In_int.minneuronseparation: other",
+  "schema: varied directive In_int.shape.radius: other",
+  "schema: varied directive In_int.shape.thickness: other",
+  "schema: varied directive all_axons.axondm.dm_weight: used",
+  "schema: varied directive all_interneuron_axons.B_inf: used",
+  "schema: varied directive days: other",
+  "schema: varied directive soma_attraction_weight: other",
+  "5/8 samples ok, 3 rejected, 0 with clipped values",
+  "sheets: 2 sheet(s), 10 nm.* column(s): ['D_synmax.pyramidal.pyramidal', 'D_synmax.pyramidal.interneuron', 'all_interneuron_axons.B_inf', 'In_int.minneuronseparation', 'In_int.shape.radius', 'In_int.shape.thickness', 'all_axons.axondm.dm_weight', 'In.all_axons.B_inf', 'In.interneuron', 'soma_attraction_weight']; self-check (effective gen_autonm config == sampled config): OK for all rows"
+ ],
+ "samples": [
+  {
+   "id": "s0000",
+   "values": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 101,
+    "shape.thickness": 35,
+    "dm.weight": 0.8197634888364512,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.012859122827560738,
+    "D_synmax.pyramidal.interneuron": 0.09076051247476329,
+    "growth:all_interneuron_axons:branching:B_inf": 24.086023946334752,
+    "growth:In.all_axons:branching:B_inf": 9.675439030535118,
+    "randomseed": 2101315414
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 21,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 101,
+    "shape.thickness": 35,
+    "dm.weight": 0.8197634888364512
+   },
+   "config": "test_out/ca3_samples/configs/s0000.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.interneuron",
+    "D_synmax.pyramidal.pyramidal",
+    "In.all_axons.B_inf",
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "days"
+   ],
+   "nm": {
+    "D_synmax.pyramidal.pyramidal": "0.012859122827560738",
+    "D_synmax.pyramidal.interneuron": "0.09076051247476329",
+    "all_interneuron_axons.B_inf": "24.086023946334752",
+    "In_int.minneuronseparation": "14",
+    "In_int.shape.radius": "101",
+    "In_int.shape.thickness": "35",
+    "all_axons.axondm.dm_weight": "0.8197634888364512",
+    "In.all_axons.B_inf": "9.675439030535118",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/ca3_samples/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0001",
+   "values": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 118,
+    "shape.thickness": 24,
+    "dm.weight": 0.7455658802044144,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.04109570776991757,
+    "D_synmax.pyramidal.interneuron": 0.15213585551796946,
+    "growth:all_interneuron_axons:branching:B_inf": 15.175788940383725,
+    "growth:In.all_axons:branching:B_inf": 13.145418148702902,
+    "randomseed": 1380653906
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "D_synmax.pyramidal.interneuron=0.15213585551796946 outside hard limits [0.0, 0.15]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 10,
+    "shape.radius": 118,
+    "shape.thickness": 24,
+    "dm.weight": 0.7455658802044144
+   }
+  },
+  {
+   "id": "s0002",
+   "values": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 156,
+    "shape.thickness": 20,
+    "dm.weight": 0.38054046188766044,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.008469479078098342,
+    "D_synmax.pyramidal.interneuron": 0.06893616693142338,
+    "growth:all_interneuron_axons:branching:B_inf": 14.034343157438578,
+    "growth:In.all_axons:branching:B_inf": 8.437092400553038,
+    "randomseed": 1853976394
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 11,
+    "shape.radius": 156,
+    "shape.thickness": 20,
+    "dm.weight": 0.38054046188766044
+   },
+   "config": "test_out/ca3_samples/configs/s0002.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.interneuron",
+    "D_synmax.pyramidal.pyramidal",
+    "In.all_axons.B_inf",
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "D_synmax.pyramidal.pyramidal": "0.008469479078098342",
+    "D_synmax.pyramidal.interneuron": "0.06893616693142338",
+    "all_interneuron_axons.B_inf": "14.034343157438578",
+    "In_int.minneuronseparation": "11",
+    "In_int.shape.radius": "156",
+    "In_int.shape.thickness": "20",
+    "all_axons.axondm.dm_weight": "0.38054046188766044",
+    "soma_attraction_weight": "1",
+    "In.all_axons.B_inf": "8.437092400553038",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/ca3_samples/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0003",
+   "values": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 139,
+    "shape.thickness": 44,
+    "dm.weight": 0.5823360917311219,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.005017390310958532,
+    "D_synmax.pyramidal.interneuron": 0.0431103503794149,
+    "growth:all_interneuron_axons:branching:B_inf": 20.9405734045161,
+    "growth:In.all_axons:branching:B_inf": 5.389815392772524,
+    "randomseed": 195443666
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 24,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 139,
+    "shape.thickness": 44,
+    "dm.weight": 0.5823360917311219
+   },
+   "config": "test_out/ca3_samples/configs/s0003.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.interneuron",
+    "D_synmax.pyramidal.pyramidal",
+    "In.all_axons.B_inf",
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "D_synmax.pyramidal.pyramidal": "0.005017390310958532",
+    "D_synmax.pyramidal.interneuron": "0.0431103503794149",
+    "all_interneuron_axons.B_inf": "20.9405734045161",
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "139",
+    "In_int.shape.thickness": "44",
+    "all_axons.axondm.dm_weight": "0.5823360917311219",
+    "soma_attraction_weight": "1",
+    "In.all_axons.B_inf": "5.389815392772524",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/ca3_samples/sheets/sheet_000.xlsx"
+  },
+  {
+   "id": "s0004",
+   "values": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 183,
+    "shape.thickness": 34,
+    "dm.weight": 0.46204837466721393,
+    "chemotaxis.soma_attraction_weight": 1.0,
+    "D_synmax.pyramidal.pyramidal": 0.03351170765609401,
+    "D_synmax.pyramidal.interneuron": 0.10952697651721169,
+    "growth:all_interneuron_axons:branching:B_inf": 18.019881706946883,
+    "growth:In.all_axons:branching:B_inf": 10.59827742938749,
+    "randomseed": 1495071204
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 23,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 183,
+    "shape.thickness": 34,
+    "dm.weight": 0.46204837466721393
+   },
+   "config": "test_out/ca3_samples/configs/s0004.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.interneuron",
+    "D_synmax.pyramidal.pyramidal",
+    "In.all_axons.B_inf",
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "days",
+    "soma_attraction_weight"
+   ],
+   "nm": {
+    "D_synmax.pyramidal.pyramidal": "0.03351170765609401",
+    "D_synmax.pyramidal.interneuron": "0.10952697651721169",
+    "all_interneuron_axons.B_inf": "18.019881706946883",
+    "In_int.minneuronseparation": "12",
+    "In_int.shape.radius": "183",
+    "In_int.shape.thickness": "34",
+    "all_axons.axondm.dm_weight": "0.46204837466721393",
+    "soma_attraction_weight": "1",
+    "In.all_axons.B_inf": "10.59827742938749",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/ca3_samples/sheets/sheet_001.xlsx"
+  },
+  {
+   "id": "s0005",
+   "values": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 197,
+    "shape.thickness": 41,
+    "dm.weight": 0.28122844864184615,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.016488439436650588,
+    "D_synmax.pyramidal.interneuron": 0.16296488812271284,
+    "growth:all_interneuron_axons:branching:B_inf": 27.38867005980368,
+    "growth:In.all_axons:branching:B_inf": 14.006518758376926,
+    "randomseed": 1815584892
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "D_synmax.pyramidal.interneuron=0.16296488812271284 outside hard limits [0.0, 0.15]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 12,
+    "shape.radius": 197,
+    "shape.thickness": 41,
+    "dm.weight": 0.28122844864184615
+   }
+  },
+  {
+   "id": "s0006",
+   "values": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 134,
+    "shape.thickness": 29,
+    "dm.weight": 0.13998971232328894,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.02459200138549695,
+    "D_synmax.pyramidal.interneuron": 0.17886079724376108,
+    "growth:all_interneuron_axons:branching:B_inf": 12.372371896423584,
+    "growth:In.all_axons:branching:B_inf": 6.4301468627731095,
+    "randomseed": 560740613
+   },
+   "status": "rejected",
+   "clipped": [],
+   "reasons": [
+    "D_synmax.pyramidal.interneuron=0.17886079724376108 outside hard limits [0.0, 0.15]"
+   ],
+   "warnings": [],
+   "sheet": {
+    "days": 25,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 14,
+    "shape.radius": 134,
+    "shape.thickness": 29,
+    "dm.weight": 0.13998971232328894
+   }
+  },
+  {
+   "id": "s0007",
+   "values": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 163,
+    "shape.thickness": 48,
+    "dm.weight": 0.9906418254452569,
+    "chemotaxis.soma_attraction_weight": 0.0,
+    "D_synmax.pyramidal.pyramidal": 0.009370502127041559,
+    "D_synmax.pyramidal.interneuron": 0.019454153725696706,
+    "growth:all_interneuron_axons:branching:B_inf": 29.00569797240502,
+    "growth:In.all_axons:branching:B_inf": 12.115070961056636,
+    "randomseed": 1113248781
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 116 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 20,
+    "pyramidal": 96,
+    "interneuron": 20,
+    "minneuronseparation": 13,
+    "shape.radius": 163,
+    "shape.thickness": 48,
+    "dm.weight": 0.9906418254452569
+   },
+   "config": "test_out/ca3_samples/configs/s0007.netmorph",
+   "varied_directives": [
+    "D_synmax.pyramidal.interneuron",
+    "D_synmax.pyramidal.pyramidal",
+    "In.all_axons.B_inf",
+    "In.minneuronseparation",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "days"
+   ],
+   "nm": {
+    "D_synmax.pyramidal.pyramidal": "0.009370502127041559",
+    "D_synmax.pyramidal.interneuron": "0.019454153725696706",
+    "all_interneuron_axons.B_inf": "29.00569797240502",
+    "In_int.minneuronseparation": "13",
+    "In_int.shape.radius": "163",
+    "In_int.shape.thickness": "48",
+    "all_axons.axondm.dm_weight": "0.9906418254452569",
+    "In.all_axons.B_inf": "12.115070961056636",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "test_out/ca3_samples/sheets/sheet_001.xlsx"
+  }
+ ]
+}

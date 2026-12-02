@@ -1,0 +1,35 @@
+{
+ "defaults": {
+  "cwd": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/",
+  "timeout_s": 7200,
+  "env": {
+   "OMP_NUM_THREADS": "1"
+  }
+ },
+ "jobs": [
+  {
+   "name": "C1_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C1.json s77777 C1_s77777 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "C1_s66666",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C1.json s66666 C1_s66666 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "C2_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C2.json s77777 C2_s77777 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "C3_s66666",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C3.json s66666 C3_s66666 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "C4_s66666",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C4.json s66666 C4_s66666 {port} {out_dir}/Admonishing/Models"
+  },
+  {
+   "name": "C5_s77777",
+   "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/run_tune_nes.py /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/B_timing/cands/C5.json s77777 C5_s77777 {port} {out_dir}/Admonishing/Models"
+  }
+ ]
+}
