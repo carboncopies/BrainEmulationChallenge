@@ -24,7 +24,7 @@
 # E.g. Run this as: ./gen_autonm_labels.py -fitcpus -deleteresident
 # Smoke test:       ./gen_autonm_labels.py -from_sample 0 -to_sample 4
 
-scriptversion='0.2.0'
+scriptversion='0.3.0'
 
 import numpy as np
 import argparse
@@ -32,6 +32,8 @@ import os
 from pathlib import Path
 import pandas as pds
 import random
+import subprocess
+import glob
 
 import vbpcommon as vbp
 from BrainGenix.Tools.BatchRun import BatchRun, LoadNetmorphConfiguration
@@ -81,7 +83,42 @@ def get_Args():
     Parser.add_argument("-RCIncludeHeap", action="store_true", help="Include slow search of heap in resource check (def: False)")
     Parser.add_argument("-rerunfailed", action="store_true", help="Auto-rerun rather than mark failed samples (def: False)")
     Parser.add_argument("-randomseed", default=20240628, type=int, help="Specify a random seed (def: 20240628, 0: auto-pick)")
+    Parser.add_argument("-NESsrc", default=os.path.expanduser("~/src/BrainGenix-NES"), type=str, help="NES source checkout the running NES server was built from, used to record versions (def: ~/src/BrainGenix-NES)")
+    Parser.add_argument("-netmorphversion", default="", type=str, help="NetmorphCMake version to record (def: detect from NESsrc)")
     return Parser.parse_args()
+
+# Version of the NES checkout and its NetmorphCMake submodule. This is the
+# source tree, so it is only right if the running NES was built from it.
+def get_build_versions(Args)->dict:
+    def git(repo:str, *gitargs)->str:
+        try:
+            return subprocess.run(['git', '-C', repo]+list(gitargs), capture_output=True, text=True, check=True).stdout.strip()
+        except Exception:
+            return 'unknown'
+    versions = {
+        'nes_commit': git(Args.NESsrc, 'rev-parse', '--short', 'HEAD'),
+        'netmorph_version': Args.netmorphversion,
+    }
+    if not versions['netmorph_version']:
+        versions['netmorph_version'] = git(os.path.join(Args.NESsrc, 'ThirdParty', 'NetmorphCMake'), 'describe', '--tags', '--always')
+    return versions
+
+# Read the synapse contact formula and random seed from a Netmorph _report file.
+def read_netmorph_report(outputdir:str)->dict:
+    info = {'synapse_contact_fraction': 'unknown', 'report_randomseed': 'unknown'}
+    reports = glob.glob(os.path.join(outputdir, '*_report'))
+    if len(reports) != 1:
+        return info
+    try:
+        with open(reports[0], errors='replace') as f:
+            for line in f:
+                if '(synapse_contact_fraction):' in line:
+                    info['synapse_contact_fraction'] = line.split('):', 1)[1].strip()
+                elif line.startswith('random seed set to'):
+                    info['report_randomseed'] = line.split('random seed set to', 1)[1].strip()
+    except Exception:
+        pass
+    return info
 
 # Load samples parameter values from Excel file, return data frame and column identifiers
 def get_sample_data(Args)->tuple:
@@ -315,6 +352,9 @@ def extra_prep(batchinfo:dict, idx:int, extraprepdata:dict)->bool:
             'modelfile': extraprepdata['modelfile'],
             'sample': str(idx),
             'directives': pars,
+            'randomseed': extraprepdata['randomseed'],
+            'nes_commit': extraprepdata['versions']['nes_commit'],
+            'netmorph_version': extraprepdata['versions']['netmorph_version'],
         },
         _initOUT = {
             'modelname': modelname,
@@ -377,6 +417,10 @@ def update_experiments_database(batchinfo:dict):
             for k in LABELKEYS:
                 if k in netmorphrun:
                     vbp.AddOutputToDB(netmorphrun['DBdata'], k, netmorphrun[k])
+            outputdir = netmorphrun['DBdata']['entry']['OUT'].get('NetmorphOutputDirectory')
+            if outputdir:
+                for k, v in read_netmorph_report(outputdir).items():
+                    vbp.AddOutputToDB(netmorphrun['DBdata'], k, v)
             vbp.UpdateExpsDB(netmorphrun['DBdata'])
 
 # Save resulting label data for all completed runs to excel file.
@@ -413,6 +457,8 @@ if __name__ == '__main__':
     if Args.randomseed == 0:
         Args.randomseed = random.randint(1, 99999999)
     print('Random seed is: '+str(Args.randomseed))
+    versions = get_build_versions(Args)
+    print('NES commit %s, NetmorphCMake %s (from %s; make sure the running NES was built from it)' % (versions['nes_commit'], versions['netmorph_version'], Args.NESsrc))
 
     df, cols = get_sample_data(Args)
 
@@ -430,6 +476,8 @@ if __name__ == '__main__':
         "dataframe": df,
         "coldirectives": coldirectives,
         "ExpsDB": Args.ExpsDB,
+        "randomseed": Args.randomseed,
+        "versions": versions,
     }
 
     # A pair is usable when it carries its share of the conductance needed
