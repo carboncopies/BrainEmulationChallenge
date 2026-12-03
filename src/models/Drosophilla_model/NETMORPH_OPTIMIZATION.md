@@ -254,10 +254,83 @@ What this means for this work:
   `D_synmax.interneuron.pyramidal` explicitly, which the briefing says avoids
   that effect. Confirm in the first new `_report` files that they say
   "corrected (tx/PQ)".
-- **Version tracking:** `gen_autonm_labels.py` does not record the Netmorph
-  version. Until it does, note the NES commit, NetmorphCMake `v2026.11.0`, the
-  formula and the seed in this log for the rerun. Run all samples with one
-  build.
+- **Version tracking:** from script version 0.3.0, `gen_autonm_labels.py`
+  stores `randomseed`, `nes_commit` and `netmorph_version` in each ExpsDB
+  entry's `IN`, and the `synapse_contact_fraction` and `report_randomseed` read
+  back from the run's Netmorph `_report` in `OUT`. The versions come from the
+  NES source checkout (`-NESsrc`, default `~/src/BrainGenix-NES`), so they are
+  only right if the running NES was built from it.
+
+### Smoke batch (samples 0–3, 2026-12-02)
+
+Same samples and seed as smoke test 3. All four `_report` files said
+"corrected (tx/PQ)". Compared with the same rows of the full batch:
+
+| sample | KCs | `dm.weight` | `usable_PNKC` | `drivable_PNKC` / `n_KC` | `connected_PNKC` | `maxg_PNKC` (nS) |
+|---|---|---|---|---|---|---|
+| 0 | 64 | 0.2 | 332 → 683 | 0.38 → 0.59 | 896 → 1180 | 74 → 244 |
+| 1 | 120 | 0.7 | 1131 → 1758 | 0.45 → 0.72 | 1974 → 2479 | 413 → 1310 |
+| 2 | 24 | 0.2 | 405 → 594 | 1.00 → 0.96 | 711 → 800 | 71 → 167 |
+| 3 | 120 | 0.9 | 2600 → 3844 | 0.88 → 0.95 | 4058 → 4650 | 539 → 1080 |
+
+Connected pairs rose much less (12–31%) than usable pairs and `maxg`, so most
+new synapses land on pairs that were already connected. Thresholds were kept
+(7 inputs / 3.92 nS and 1 input / 27.44 nS): they express activation
+requirements and were not tuned to the old spread.
+
+### Full rerun (all 700 samples, 2026-12-02/03)
+
+- **Build and settings:** NES `f19b472`, NetmorphCMake `v2026.11.0`, contact
+  formula `corrected (tx/PQ)`, seed 20240628, script 0.3.0, one NES server for
+  all samples. Samples 0–3 were taken from the smoke batch (same build and
+  seed); the rest ran with
+  `./gen_autonm_labels.py -fitcpus -deleteresident -excel NetmorphParOptim/MushroomBody_ParSpace_700_samples_nm2026.11.0.xlsx -ExpsDB ./ExpsDB_nm2026.11.0.json`.
+  All 700 ExpsDB entries record these versions and formula.
+- **Run time:** 18:25 to 06:44, about 12 h 20 min. **700 completed, 0 failed.**
+- **Results:**
+  `NetmorphParOptim/MushroomBody_ParSpace_700_samples_nm2026.11.0-labeled-RS20240628.xlsx`
+  (force-added) and `ExpsDB_nm2026.11.0.json`. The old results above are kept
+  unchanged.
+- The old batch's Netmorph output directories (and other unreferenced ones of
+  ours) were deleted from `/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput`
+  to make room. Their scores are in the old spreadsheet.
+
+Spread across samples:
+
+| score | min | 10% | median | 90% | max |
+|---|---|---|---|---|---|
+| `usable_PNKC` | 91 | 319 | 951 | 2607 | 4836 |
+| `usable_PNKC` / `pairs_PNKC` | 0.08 | 0.14 | 0.29 | 0.63 | 0.86 |
+| `drivable_PNKC` | 6 | 14 | 42 | 86 | 125 |
+| `drivable_PNKC` / `n_KC` | 0.21 | 0.35 | 0.66 | 0.95 | 1.00 |
+| `connected_PNKC` / `pairs_PNKC` | 0.13 | 0.21 | 0.43 | 0.79 | 0.97 |
+| `usable_KCMBON` | 8 | 102 | 346 | 761 | 1294 |
+| `drivable_KCMBON` (of 34) | 4 | 19 | 26 | 32 | 34 |
+| `maxg_PNKC` (nS) | 25 | 171 | 539 | 1294 | 3195 |
+
+- **Everything shifted up, but the ordering of samples held.** Per sample,
+  `usable_PNKC` rose by a median factor of 1.5 and the drivable KC fraction by
+  a median of +0.12. The Spearman correlation between old and new drivable
+  fractions is 0.95.
+- **The conclusions of "Interpretation" still hold.** `KC.shape.radius` still
+  dominates (ρ -0.93 usable fraction, -0.91 drivable fraction). `dm.weight`
+  still has almost no effect on the PN → KC fractions (ρ -0.08) while it raises
+  `maxg_PNKC` (ρ +0.81). The other parameters are weak (|ρ| ≤ 0.18).
+- **The drivable fraction now saturates for small KC discs.** 79 samples (11%)
+  reach ≥ 0.95, and 19 reach 1.00 (old batch: 9 and 3). All of them have
+  `KC.shape.radius` ≤ 400 µm: half of the radius 200 and 250 samples saturate,
+  and none above 400. That is where the KC disc lies mostly under the 300 µm PN
+  disc. A predictive model has little to separate there, but it is the
+  low-radius corner of parameter space, and the rest of the range still varies.
+- **KC → MBON (reference only):** drivable MBONs median 26 of 34 (old: 16).
+  This pathway now follows `KC.pyramidal` (ρ +0.54) more than `dm.weight`
+  (+0.29). The drivable fractions of the two pathways remain anti-correlated
+  (ρ -0.35).
+- **Not checked:** whether a repeated sample reproduces exactly with this
+  build. Samples 0–3 were reused rather than rerun.
+- **NES memory:** after the batch, the NES server still held about 225 GB RSS,
+  despite `-deleteresident`. Whether this is a leak or freed heap the allocator
+  keeps for reuse is to be checked.
 
 ## Open issues
 
@@ -303,9 +376,14 @@ What this means for this work:
    "Full batch" above.
 2. Give the labeled spreadsheet to Marianna, mentioning the reproducibility
    noise and the dominance of `KC.shape.radius`.
-3. Rerun the sample collection with the fixed Netmorph (see "Netmorph
-   synapse-contact fix and rerun"). Start with a smoke batch to check the
-   score spread and the thresholds.
+3. ~~Rerun the sample collection with the fixed Netmorph.~~ Done; see "Full
+   rerun" above. Give the new spreadsheet to Tiffany
+   (`RERUN_nm2026.11.0_RESULTS.md` explains it).
+4. Inspect a few grown networks in 3D: relative placement of the PN and KC
+   layers, axon trends (wrapping, convergence on a center), dendrite extents.
+   Consider applying the realism-tester app from the parameter-space
+   programming work with John.
+5. Check whether NES leaks memory when simulations are deleted.
 
 ## Handoff to the VM session (2026-11-10)
 
