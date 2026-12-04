@@ -215,6 +215,9 @@ Spread across samples:
   nearest dendrites dominate it. A small, persistent bias already steers axons to
   the KC layer, and a stronger one mostly makes axons wrap the dendrites they
   already reach.
+  **Correction (2026-12-04):** `dm.weight` does affect the scores, once radius
+  is held roughly fixed. See "3D inspection and the `dm.weight` correction"
+  below.
 - **Decision for now:** this is acceptable as long as there are enough usable
   and drivable connections. Excess synaptic input can be scaled down by setting
   some synapse weights to 0. Making the morphology more realistic (less
@@ -312,10 +315,11 @@ Spread across samples:
   `usable_PNKC` rose by a median factor of 1.5 and the drivable KC fraction by
   a median of +0.12. The Spearman correlation between old and new drivable
   fractions is 0.95.
-- **The conclusions of "Interpretation" still hold.** `KC.shape.radius` still
-  dominates (ρ -0.93 usable fraction, -0.91 drivable fraction). `dm.weight`
-  still has almost no effect on the PN → KC fractions (ρ -0.08) while it raises
-  `maxg_PNKC` (ρ +0.81). The other parameters are weak (|ρ| ≤ 0.18).
+- **`KC.shape.radius` still dominates** (ρ -0.93 usable fraction, -0.91
+  drivable fraction). Over the whole dataset `dm.weight` correlates only weakly
+  with the PN → KC fractions (ρ -0.08) while it raises `maxg_PNKC` (ρ +0.81),
+  but that hides a real effect: see "3D inspection and the `dm.weight`
+  correction" below. The other parameters are weak (|ρ| ≤ 0.18).
 - **The drivable fraction now saturates for small KC discs.** 79 samples (11%)
   reach ≥ 0.95, and 19 reach 1.00 (old batch: 9 and 3). All of them have
   `KC.shape.radius` ≤ 400 µm: half of the radius 200 and 250 samples saturate,
@@ -331,6 +335,61 @@ Spread across samples:
 - **NES memory:** after the batch, the NES server still held about 225 GB RSS,
   despite `-deleteresident`. Whether this is a leak or freed heap the allocator
   keeps for reuse is to be checked.
+
+### 3D inspection and the `dm.weight` correction (2026-12-04)
+
+`netmorph_inspect.py` reads a sample's Netmorph output (via the ExpsDB) and
+writes its node trees and structural statistics for a 3D viewer. Four samples
+were inspected: 212 (KC radius 200, saturated), 613 (radius 750, low score),
+and 546 and 10 (same 450 × 200 µm KC disc, `dm.weight` 0.1 and 1.0). The
+viewer and the full interpretation are in the "Mushroom Body Morphology"
+artifact.
+
+- **PN axons converge on the center of the KC layer.** PN somas sit at a
+  median radius of 217 µm, but in the KC layer their axons run at a median
+  radius of 89–171 µm. The summed `cell_attraction` pull points toward the
+  middle of the KC population. This is the mechanism behind the radius effect:
+  in sample 613 the KCs sit at a median radius of 582 µm and PN axons near
+  115 µm (overlap index 0.05; 0.18 for sample 212).
+- **Stronger guidance wraps axons and lowers connectivity.** Sample 10 vs 546:
+  PN axon coiling 14.8 vs 9.8 µm per 10 µm voxel, 90% of PN axon within 188 vs
+  295 µm radius, overlap index 0.10 vs 0.22, PN → KC synapses 98,610 vs
+  41,806, at most 1,137 vs 309 on one pair, connected pairs 43% vs 66%.
+- **Across all 700 samples, within KC radius bands** (200–300, 350–450,
+  500–600, 650–800 µm), `dm.weight` correlates with the connected fraction at
+  ρ -0.56 to -0.61, with the drivable fraction at -0.18 to -0.39 (strongest at
+  350–450), and with the usable fraction at about -0.30. In the mid band the
+  median drivable fraction is 0.88 for `dm.weight` ≤ 0.3 and 0.75 for ≥ 0.8.
+- **This is stronger after the Netmorph fix.** In the November data, the
+  within-band effect on the drivable fraction was -0.06 to -0.24 and on the
+  usable fraction about zero. Only the connected fraction showed it clearly
+  (about -0.5).
+
+**What this means for the predictive model:**
+
+- **The data are unaffected.** The labels are measurements and stay valid; only
+  the earlier reading of them was incomplete. Nothing needs rerunning.
+- **Keep `dm.weight` as a model input.** Judged by its whole-dataset
+  correlation it looks irrelevant, and it adds only about 1% of explained
+  variance to a linear fit of the drivable fraction (R² 0.832 → 0.843), so it
+  could be mistaken for a feature to drop. It is the second real lever after
+  radius, and it interacts with radius, which tree models such as the random
+  forest capture.
+- **The optimum will favor low `dm.weight`** for the connected, usable and
+  drivable fractions. That agrees with realism, since high `dm.weight` produces
+  wrapped axons and very uneven synapse counts. Results are only supported
+  within the sampled range (0.1–1.0); below 0.1 is untested, and without
+  guidance (smoke tests 1 and 2) the axons behaved differently.
+- **Don't use `maxg_*` or raw synapse counts as targets:** they reward wrapping
+  and would push `dm.weight` up.
+- **Don't carry November conclusions about `dm.weight` over.** In that data
+  its effect on usable and drivable fractions was mostly absent.
+- **Morphology caveat.** Some of what is seen (convergence, wrapping) may
+  shrink once Netmorph detects 3D collisions using real neurite diameters and
+  prevents fibers from running through other fibers or somas. Growth resources
+  delivered from the soma would then go into other directions. Predictive
+  models trained on this data describe the current Netmorph, not that future
+  version.
 
 ## Open issues
 
@@ -379,10 +438,11 @@ Spread across samples:
 3. ~~Rerun the sample collection with the fixed Netmorph.~~ Done; see "Full
    rerun" above. Give the new spreadsheet to Tiffany
    (`RERUN_nm2026.11.0_RESULTS.md` explains it).
-4. Inspect a few grown networks in 3D: relative placement of the PN and KC
-   layers, axon trends (wrapping, convergence on a center), dendrite extents.
-   Consider applying the realism-tester app from the parameter-space
-   programming work with John.
+4. ~~Inspect a few grown networks in 3D.~~ Done for four samples; see "3D
+   inspection and the `dm.weight` correction". Next: generalize
+   `netmorph_inspect.py` into a viewer and metrics tool in `src/components/`
+   for any Netmorph model, sharing its metrics with the realism-tester from
+   the parameter-space programming work with John.
 5. Check whether NES leaks memory when simulations are deleted.
 
 ## Handoff to the VM session (2026-11-10)

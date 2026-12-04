@@ -74,11 +74,19 @@ Spread across the 700 samples, PN → KC:
 - **`KC.shape.radius` still matters most.** Its rank correlation with the PN →
   KC fractions is about -0.9: smaller KC discs give more connectivity. The PN
   disc has a fixed radius of 300 µm, and a small KC disc lies mostly under it.
-  `dm.weight` (axon guidance strength) still has almost no effect on these
-  fractions. It does make the strongest pairs much stronger (`maxg_PNKC`),
-  because the guided axons pile synapses onto dendrites they already reach.
   The other parameters have small effects; longer growth (`days`) helps a
   little.
+- **`dm.weight` (axon guidance strength) matters more than it first appears
+  (correction, 4 December).** Across the whole dataset it hardly correlates
+  with the scores (about -0.08), because radius dominates. But comparing
+  samples with similar KC radius, a higher `dm.weight` clearly lowers the
+  connected fraction (rank correlation about -0.6) and lowers the usable and
+  drivable fractions (about -0.2 to -0.4). For example, at a KC radius of
+  350–450 µm the median drivable fraction is 0.88 with `dm.weight` ≤ 0.3 and
+  0.75 with `dm.weight` ≥ 0.8. Looking at the grown networks in 3D shows why:
+  strong guidance makes PN axons gather near the center of the KC layer and
+  coil around dendrites they already reach, piling many synapses onto fewer
+  pairs (this is also why it raises `maxg_PNKC`).
 - **The drivable fraction now tops out for small KC discs.** 79 samples (11%)
   have `drivable_PNKC / n_KC` of 0.95 or more, and 19 reach 1.00 (in November:
   9 and 3). All of them have `KC.shape.radius` of 400 µm or less. In that
@@ -92,6 +100,22 @@ Spread across the 700 samples, PN → KC:
 - **The results are relative to the fixed PN layer.** Since the radius effect
   comes from how much of the KC disc lies under the PN disc, a different PN
   layer would probably shift the best KC settings.
+
+## What this means for the predictive model
+
+- **The data are fine.** The correction above is about how we read the
+  results, not the results themselves. Nothing needs rerunning.
+- **Keep `dm.weight` as an input,** even though a simple correlation over the
+  whole dataset makes it look irrelevant. It is the second real lever after
+  `KC.shape.radius`, and its effect depends on radius, which a random forest
+  can capture.
+- **Expect the optimum to favor low `dm.weight`** (within the sampled range,
+  0.1–1.0) when the target is a connected, usable or drivable fraction. That
+  fits with realism: high `dm.weight` produces wrapped axons.
+- **Avoid `maxg_*` or raw synapse counts as targets.** They reward the
+  wrapping and would push `dm.weight` up.
+- **Don't carry over conclusions about `dm.weight` from the November data.**
+  Before the Netmorph fix its effect on these scores was much weaker.
 
 ## The run record (`ExpsDB_nm2026.11.0.json`)
 
