@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mushroom Body Morphology</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineering datasheet; exact, calm, findings first.
+   IDEA: a lab inspection sheet for grown networks: one specimen in the viewer, measurements beside it.
+   PICTURE: the rotatable 3D tree of the selected sample, layers PN / KC / MBON stacked.
+   COLOUR and TYPE: cobalt title strip, white sheet, population hues (PN orange, KC blue, MBON violet, APL green); Space Grotesk + Inter.
+   LAYOUT: title strip, findings, viewer with controls, comparison table, profile charts, overlap maps. */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#566079,#97a1bb);
+--pale:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#252d48);--cobalt:#1240e0;--strip-ink:#ffffff;
+--pn:#f08a24;--pnd:#f7c48e;--kc:#2f7bf5;--kcd:#8fd0ff;--mb:#9b5cf6;--mbd:#d2b8ff;--apl:#2fb67c;--apld:#9ee6c3;--view:#070a14}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,4.2vw,46px);text-wrap:balance}
+h2{font-size:24px;margin-bottom:6px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+.strip{background:var(--cobalt);color:var(--strip-ink)}
+.strip p{max-width:70ch;margin:12px 0 0;opacity:.92}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:4px}
+.lede div{background:var(--pale);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.lede b{display:block;font-family:"Space Grotesk";font-size:30px;line-height:1.1}
+.lede span{color:var(--mute);font-size:14px}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:18px;align-items:start}
+.fig{position:relative;min-height:560px;background:var(--view);border-radius:8px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:12px;bottom:10px;color:#aab3cc;font-size:13px;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6ea;font-size:15px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+button{font:500 15px Inter,sans-serif;min-height:44px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--cobalt);border-color:var(--cobalt);color:#fff}
+button:focus-visible,input:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.params{font-size:14px;color:var(--mute);background:var(--pale);border-radius:6px;padding:10px 12px}
+.params b{color:var(--ink);font-weight:600}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;font-size:14px}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:32px;cursor:pointer}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+input[type=checkbox]{width:18px;height:18px;margin:0}
+.views{display:flex;flex-wrap:wrap;gap:6px}
+.note{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+thead th{font-family:"Space Grotesk";font-weight:600;border-bottom:2px solid var(--ink)}
+tbody tr.sec td{font-weight:600;background:var(--pale);text-align:left}
+.scroll{overflow-x:auto}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.chart{border:1px solid var(--line);border-radius:8px;padding:14px}
+.chart svg{width:100%;height:300px;display:block}
+.chart p{margin:4px 0 8px;font-size:14px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:6px;vertical-align:middle}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.maps canvas{width:100%;image-rendering:pixelated;background:#000;border-radius:6px;display:block}
+.maps figcaption{font-size:14px;color:var(--mute);margin-top:6px}
+figure{margin:0}
+ul.find{margin:10px 0 0;padding-left:20px;max-width:80ch}
+ul.find li{margin:6px 0}
+@media(max-width:900px){.viewer{grid-template-columns:minmax(0,1fr)}.fig{min-height:420px}.lede{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.charts,.maps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){table{font-size:13px}.fig{min-height:360px}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="band strip"><div class="wrap">
+<h1>PN axons aim at the center of the KC layer</h1>
+<p>Four mushroom body networks from the December rerun (Netmorph v2026.11.0), grown by Netmorph and drawn as their node trees. Rotate and zoom the viewer; the table and charts below compare the four samples.</p>
+</div></header>
+
+<section class="band"><div class="wrap">
+<div class="lede" id="lede"></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>What the measurements show</h2>
+<p class="note" style="margin:0 0 6px">Interpretation written on 4 December 2026 from the measurements on this page and the 700-sample rerun. The numbers are computed; the reading of them is not.</p>
+<ol class="find">
+<li><b>PN axons converge on the center of the KC layer.</b> PN somas sit at a median radius of 217 µm from the central axis, but within the KC layer their axons run at a median radius of 89–171 µm. Netmorph's <code>cell_attraction</code> guidance sums a 1/distance² pull toward every KC dendrite segment, and that sum points toward the middle of the KC population, so axons gather near the axis instead of spreading over the KC disc.</li>
+<li><b>That is why KC disc radius dominates the scores.</b> In sample 613 (KC radius 750 µm) the KCs sit at a median radius of 582 µm while PN axons stay near 115 µm. The overlap index is 0.05 (0.18 for the 200 µm disc of sample 212), and only 16% of PN–KC pairs connect.</li>
+<li><b>Stronger guidance wraps axons and reduces how many pairs connect.</b> Samples 546 and 10 share the same KC disc (450 × 200 µm) and differ mainly in <code>dm.weight</code>:
+<div class="scroll" style="margin:10px 0"><table style="max-width:640px">
+<thead><tr><th></th><th>546 · dm.weight 0.1</th><th>10 · dm.weight 1.0</th></tr></thead>
+<tbody>
+<tr><td>PN axon coiling (µm per 10 µm voxel)</td><td>9.8</td><td>14.8</td></tr>
+<tr><td>PN axons in KC layer, 90% within radius</td><td>295 µm</td><td>188 µm</td></tr>
+<tr><td>Overlap index, PN axon × KC dendrite</td><td>0.22</td><td>0.10</td></tr>
+<tr><td>PN→KC synapses</td><td>41,806</td><td>98,610</td></tr>
+<tr><td>Most synapses on one PN–KC pair</td><td>309</td><td>1,137</td></tr>
+<tr><td>Connected PN–KC pairs</td><td>66%</td><td>43%</td></tr>
+</tbody></table></div>
+The guided axons fold back on dendrites they already reach: more synapses, piled on fewer pairs.</li>
+<li><b>The same holds across all 700 samples once radius is held roughly fixed.</b> Over the whole dataset, <code>dm.weight</code> seemed to have almost no effect on the drivable KC fraction (Spearman ρ −0.08), because KC radius accounts for most of the variation. Within narrow radius bands the effect is clear:
+<div class="scroll" style="margin:10px 0"><table style="max-width:640px">
+<thead><tr><th>KC radius (µm)</th><th>samples</th><th>ρ(dm.weight, connected fraction)</th><th>ρ(dm.weight, drivable fraction)</th></tr></thead>
+<tbody>
+<tr><td>200–300</td><td>162</td><td>−0.56</td><td>−0.32</td></tr>
+<tr><td>350–450</td><td>161</td><td>−0.60</td><td>−0.39</td></tr>
+<tr><td>500–600</td><td>162</td><td>−0.61</td><td>−0.21</td></tr>
+<tr><td>650–800</td><td>215</td><td>−0.56</td><td>−0.18</td></tr>
+</tbody></table></div>
+This corrects the earlier reading that <code>dm.weight</code> only concentrates synapses without affecting the scores: it lowers the fraction of connected pairs and, less strongly, of drivable KCs. The effect is stronger since the Netmorph synapse-contact fix; in the November data it was mostly absent. For a predictive model the data stay valid, but <code>dm.weight</code> should be kept as an input, and targets such as <code>maxg</code> or raw synapse counts, which reward wrapping, avoided.</li>
+<li><b>What a realism check could flag.</b> Axons that converge on a point instead of spreading over their target field; axons coiling well above a straight pass (about 10 µm per 10 µm voxel); little overlap between an axon field and its target dendrite field; and synapses concentrated on few pairs, such as over a thousand on one PN–KC pair.</li>
+<li><b>Some of this may be Netmorph's current physics.</b> Netmorph does not yet detect 3D collisions using real neurite diameters, so fibers can run through other fibers and through somas. Once it prevents that, growth resources delivered from the soma would go into other directions, which may reduce the wrapping and convergence seen here.</li>
+</ol>
+<p class="note">Caveats: four samples were drawn, and the coiling and overlap measures are first versions. Synapse counts are Netmorph's candidate synapses, before conversion to NES.</p>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap viewer">
+<div class="fig" id="fig"><canvas id="cv"></canvas><div class="load" id="load">Loading samples…</div><div class="hud">Drag to rotate · scroll or pinch to zoom · right-drag to pan</div></div>
+<div class="panel">
+<div><h3 style="font-size:17px;margin-bottom:8px">Sample</h3><div class="tabs" id="tabs"></div></div>
+<div class="params" id="params"></div>
+<div><h3 style="font-size:17px;margin-bottom:6px">Show</h3><div class="toggles" id="toggles"></div></div>
+<div class="views"><button id="vIso">3D</button><button id="vSide">Side</button><button id="vTop">Top</button></div>
+<p class="note" id="drawnote"></p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Measurements</h2>
+<p class="note" style="margin:0 0 10px">Overlap index: the shared fraction of PN axon and KC dendrite length on a 20 µm voxel grid (0 = none, 1 = identical distributions). Coiling: axon length per occupied 10 µm voxel; a straight pass through a voxel is about 10 µm, more means the axon folds back. Synapse counts are Netmorph's, before conversion to NES.</p>
+<div class="scroll"><table id="cmp"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Profiles for sample <span class="cur"></span></h2>
+<div class="charts">
+<div class="chart"><h3 style="font-size:17px">Fibre length by depth</h3><p>µm of fibre per 20 µm depth slice. PN at 0, KC at −500, MBON at −1000 µm.</p><svg id="cz"></svg><div class="legend" id="lz"></div></div>
+<div class="chart"><h3 style="font-size:17px">Radius within the KC layer</h3><p>Share of each population at each distance from the central axis, inside the KC depth band.</p><svg id="cr"></svg><div class="legend" id="lr"></div></div>
+<div class="chart"><h3 style="font-size:17px">Synapses per connected pair</h3><p>Number of PN→KC and KC→MBON pairs by how many synapses they carry (200+ grouped).</p><svg id="cp"></svg><div class="legend" id="lp"></div></div>
+<div class="chart"><h3 style="font-size:17px">Where PN→KC synapses form</h3><p>Synapse count by distance from the axis, with KC soma positions for reference.</p><svg id="cs"></svg><div class="legend" id="ls"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Overlap maps for sample <span class="cur"></span></h2>
+<p class="note" style="margin:0 0 12px">Orange: PN axon density. Cyan: KC dendrite density. Where both are present the colours add toward white. Log scale, 40 µm cells.</p>
+<div class="maps">
+<figure><canvas id="mside"></canvas><figcaption>Side view (x across, depth down), all layers.</figcaption></figure>
+<figure><canvas id="mtop"></canvas><figcaption>Top view of the KC depth band.</figcaption></figure>
+</div>
+</div></section>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const SAMPLES=[212,613,546,10];
+const NAMES={212:'Small disc',613:'Large disc',546:'Weak guidance',10:'Strong guidance'};
+const CATS=[['PN axon','--pn'],['PN dendrite','--pnd'],['KC axon','--kc'],['KC dendrite','--kcd'],['MBON axon','--mb'],['MBON dendrite','--mbd'],['APL axon','--apl'],['APL dendrite','--apld']];
+const RCOL={PN:'--pn',KC:'--kc',MBON:'--mb',APL:'--apl'};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const D={};let cur=null;
+const show=Object.fromEntries(CATS.map(([c])=>[c,c!=='MBON axon'&&c!=='APL axon'&&c!=='APL dendrite']));
+show.somas=true;show.syn=false;
+
+// three.js scene
+const cv=document.getElementById('cv'),fig=document.getElementById('fig');
+const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070a14);
+const cam=new THREE.PerspectiveCamera(40,1,1,20000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;ctl.target.set(0,-500,0);
+const groups={};
+function size(){const w=fig.clientWidth,h=fig.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(fig);
+function view(k){const t=ctl.target;if(k==='side')cam.position.set(0,-500,2600);else if(k==='top')cam.position.set(0.01,2200,0.01);else cam.position.set(1700,300,1900);cam.lookAt(t);ctl.update()}
+document.getElementById('vIso').onclick=()=>view('iso');document.getElementById('vSide').onclick=()=>view('side');document.getElementById('vTop').onclick=()=>view('top');
+(function loop(){ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+
+function i16(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int16Array(u.buffer)}
+// Netmorph (x,y,z) with z vertical -> three (x, z, -y)
+function toPos(a){const n=a.length/3,p=new Float32Array(a.length);for(let i=0;i<n;i++){p[3*i]=a[3*i];p[3*i+1]=a[3*i+2];p[3*i+2]=-a[3*i+1]}return p}
+
+function build(s){
+  for(const k in groups){scene.remove(groups[k]);groups[k].traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose()})}
+  const d=D[s];
+  for(const [c,v] of CATS){const seg=d.segments[c];if(!seg)continue;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(toPos(i16(seg.xyz)),3));
+    const m=new THREE.LineBasicMaterial({color:new THREE.Color(css(v)),transparent:true,opacity:c.includes('axon')?0.55:0.35});
+    groups[c]=new THREE.LineSegments(g,m);scene.add(groups[c])}
+  const sg=new THREE.Group();const geo=new THREE.SphereGeometry(1,10,8);
+  for(const [x,y,z,r,rad] of d.somas){const m=new THREE.Mesh(geo,new THREE.MeshBasicMaterial({color:new THREE.Color(css(RCOL[r]))}));m.position.set(x,z,-y);m.scale.setScalar(Math.max(rad,6)*1.6);sg.add(m)}
+  groups.somas=sg;scene.add(sg);
+  const pg=new THREE.BufferGeometry();pg.setAttribute('position',new THREE.BufferAttribute(toPos(i16(d.synapse_points['PN→KC'])),3));
+  groups.syn=new THREE.Points(pg,new THREE.PointsMaterial({color:0xffffff,size:3,sizeAttenuation:false,transparent:true,opacity:0.7}));scene.add(groups.syn);
+  for(const k in groups)groups[k].visible=!!show[k];
+}
+
+function toggles(){
+  const el=document.getElementById('toggles');
+  const items=CATS.map(([c,v])=>[c,c,v]).concat([['somas','Somas','--ink'],['syn','PN→KC synapses','--ink']]);
+  el.innerHTML=items.map(([k,l,v])=>`<label><input type="checkbox" data-k="${esc(k)}" ${show[k]?'checked':''}><i class="sw" style="background:var(${v})"></i>${esc(l)}</label>`).join('');
+  el.onchange=e=>{const k=e.target.dataset.k;show[k]=e.target.checked;if(groups[k])groups[k].visible=show[k]};
+}
+
+const f0=x=>Math.round(x).toLocaleString('en-US'),f2=x=>x.toFixed(2),pct=x=>Math.round(100*x)+'%';
+function select(s){
+  cur=s;const d=D[s],p=d.params,sc=d.scores;
+  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==s));
+  document.querySelectorAll('.cur').forEach(e=>e.textContent=s);
+  document.getElementById('params').innerHTML=`<b>Sample ${s}</b> · ${esc(NAMES[s])}<br>KC disc <b>${p['KC.shape.radius']}</b> × ${p['KC.shape.thickness']} µm · <b>${p['KC.pyramidal']}</b> KCs<br>dm.weight <b>${p['dm.weight']}</b> · ${p.days} days · separation ${p['KC.minneuronseparation']} µm<br>Drivable KCs <b>${pct(sc.drivable_PNKC/sc.n_KC)}</b> · connected pairs <b>${pct(sc.connected_PNKC/sc.pairs_PNKC)}</b>`;
+  const n=Object.values(d.segments).reduce((a,v)=>a+v.n,0);
+  document.getElementById('drawnote').textContent=`Drawn: ${f0(n)} segments, every ${d.keepevery}th node along unbranched stretches (of ${f0(d.nodes)} nodes). Measurements use all nodes.`;
+  build(s);charts();maps();
+}
+
+function table(){
+  const rows=[['Parameters'],['KC disc radius (µm)',d=>d.params['KC.shape.radius']],['KC disc thickness (µm)',d=>d.params['KC.shape.thickness']],['dm.weight',d=>d.params['dm.weight']],['KCs',d=>d.params['KC.pyramidal']],['days',d=>d.params.days],
+  ['Scores'],['Drivable KC fraction',d=>f2(d.scores.drivable_PNKC/d.scores.n_KC)],['Connected PN–KC pairs',d=>pct(d.scores.connected_PNKC/d.scores.pairs_PNKC)],['maxg PN→KC (nS)',d=>f0(d.scores.maxg_PNKC)],
+  ['Geometry in the KC layer'],['PN soma radius, median (µm)',d=>f0(d.stats.pn_axon.median_pn_soma_radius)],['PN axon radius, median (µm)',d=>f0(d.stats.pn_axon.median_radius_in_kc_band)],['PN axon radius, 90% within (µm)',d=>f0(d.stats.pn_axon.p90_radius_in_kc_band)],['KC soma radius, median (µm)',d=>f0(d.stats.pn_axon.median_kc_soma_radius)],['KC dendrite radius, median (µm)',d=>f0(d.stats.pn_axon.median_kc_dendrite_radius)],['PN axon length in KC band',d=>pct(d.stats.pn_axon.frac_length_in_kc_band)],['Overlap index, PN axon × KC dendrite',d=>f2(d.stats.overlap_pnaxon_kcdendrite)],
+  ['Axons'],['PN axon coiling (µm per 10 µm voxel)',d=>d.stats.coiling.PN.median_um_per_voxel.toFixed(1)],['PN axon length per neuron, median (µm)',d=>f0(d.stats.coiling.PN.median_axon_length_um)],
+  ['PN→KC synapses'],['Synapses',d=>f0(d.stats.synapses['PN→KC'].synapses)],['Median per connected pair',d=>f0(d.stats.synapses['PN→KC'].per_pair_quantiles['0.5'])],['Most on one pair',d=>f0(d.stats.synapses['PN→KC'].max_per_pair)],['Share held by top 10% of pairs',d=>pct(d.stats.synapses['PN→KC'].share_in_top10pct_pairs)]];
+  const t=document.getElementById('cmp');
+  t.innerHTML=`<thead><tr><th>Sample</th>${SAMPLES.map(s=>`<th>${s}<br><span class="note">${esc(NAMES[s])}</span></th>`).join('')}</tr></thead><tbody>`+
+  rows.map(r=>r.length===1?`<tr class="sec"><td colspan="${SAMPLES.length+1}">${esc(r[0])}</td></tr>`:`<tr><td>${esc(r[0])}</td>${SAMPLES.map(s=>`<td>${esc(r[1](D[s]))}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  const a=D[546].stats,b=D[10].stats;
+  document.getElementById('lede').innerHTML=[
+   [f0(D[10].stats.pn_axon.median_radius_in_kc_band)+' µm','median radius of PN axons in the KC layer at dm.weight 1.0, vs '+f0(D[10].stats.pn_axon.median_kc_dendrite_radius)+' µm for KC dendrites'],
+   [f2(D[613].stats.overlap_pnaxon_kcdendrite),'PN axon × KC dendrite overlap with a 750 µm KC disc, vs '+f2(D[212].stats.overlap_pnaxon_kcdendrite)+' at 200 µm'],
+   [(b.coiling.PN.median_um_per_voxel/a.coiling.PN.median_um_per_voxel).toFixed(1)+'×','PN axon coiling at dm.weight 1.0 vs 0.1, same KC disc']
+  ].map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+}
+
+// small SVG chart helper: series [{name,color,xs,ys}]
+function chart(id,legend,series,o){
+  const s=document.getElementById(id),W=s.clientWidth||400,H=s.clientHeight||300,m={l:56,r:12,t:10,b:38};
+  const xs=series.flatMap(q=>q.xs),ys=series.flatMap(q=>q.ys);
+  const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs),y0=o.y0??Math.min(0,...ys),y1=o.y1??(Math.max(...ys)||1);
+  const X=v=>m.l+(v-x0)/(x1-x0)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);
+  const nt=W<520?3:5,tk=(a,b)=>Array.from({length:nt+1},(_,i)=>a+(b-a)*i/nt);
+  const fmt=o.fmt||(v=>Math.abs(v)>=1000?(v/1000).toFixed(0)+'k':(+v.toFixed(2)).toString());
+  let g=`<g stroke="var(--line)">${tk(y0,y1).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}</g>`;
+  g+=`<g fill="var(--mute)" font-size="12">${tk(y0,y1).map(v=>`<text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${(o.yfmt||fmt)(v)}</text>`).join('')}${tk(x0,x1).map(v=>`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle">${(o.xfmt||fmt)(v)}</text>`).join('')}<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${esc(o.xl)}</text><text transform="translate(12 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text></g>`;
+  for(const q of series){const pts=q.xs.map((x,i)=>`${X(x).toFixed(1)},${Y(q.ys[i]).toFixed(1)}`).join(' ');g+=`<polyline fill="none" stroke="${q.color}" stroke-width="2" ${q.dash?'stroke-dasharray="5 4"':''} points="${pts}"/>`}
+  s.innerHTML=g;
+  document.getElementById(legend).innerHTML=series.map(q=>`<span><i style="background:${q.color}"></i>${esc(q.name)}</span>`).join('');
+}
+const mids=e=>e.slice(0,-1).map((v,i)=>(v+e[i+1])/2);
+function charts(){
+  const d=D[cur],st=d.stats;
+  // depth profile: depth on y, length on x
+  const zm=mids(st.zedges),zc=['PN axon','KC dendrite','KC axon','MBON dendrite'];
+  chart('cz','lz',zc.filter(c=>st.zprofile[c]).map(c=>({name:c,color:css(CATS.find(x=>x[0]===c)[1]),xs:st.zprofile[c],ys:zm})),{xl:'fibre length per slice (µm)',yl:'depth z (µm)',x0:0,y0:Math.min(...zm),y1:Math.max(...zm)});
+  const rm=mids(st.redges),norm=a=>{const t=a.reduce((x,y)=>x+y,0)||1;return a.map(v=>v/t)};
+  const rmax=Math.max(d.params['KC.shape.radius']+100,400),cut=rm.filter(r=>r<=rmax).length;
+  chart('cr','lr',[
+    {name:'PN axon',color:css('--pn'),xs:rm.slice(0,cut),ys:norm(st.radial_in_kc_band['PN axon']).slice(0,cut)},
+    {name:'KC dendrite',color:css('--kcd'),xs:rm.slice(0,cut),ys:norm(st.radial_in_kc_band['KC dendrite']).slice(0,cut)},
+    {name:'KC somas',color:css('--kc'),dash:1,xs:rm.slice(0,cut),ys:norm(st.soma_radial.KC).slice(0,cut)},
+    {name:'PN somas',color:css('--pnd'),dash:1,xs:rm.slice(0,cut),ys:norm(st.soma_radial.PN).slice(0,cut)}],{xl:'distance from axis (µm)',yl:'share per 20 µm',y0:0,yfmt:v=>Math.round(v*100)+'%'});
+  const bins=a=>{const o=new Array(21).fill(0);a.forEach((v,i)=>{if(i>0)o[Math.min(20,Math.floor((i-1)/10))]+=v});return o};
+  const bx=Array.from({length:21},(_,i)=>i*10+5);
+  chart('cp','lp',[{name:'PN→KC',color:css('--pn'),xs:bx,ys:bins(st.synapses['PN→KC'].per_pair_hist)},{name:'KC→MBON',color:css('--kc'),xs:bx,ys:bins(st.synapses['KC→MBON']?.per_pair_hist||[])}],{xl:'synapses on the pair (bins of 10)',yl:'pairs',x0:0,x1:210,y0:0,xfmt:v=>v>=200?'200+':Math.round(v)});
+  const sr=st.synapses['PN→KC'].rhist,ks=st.soma_radial.KC,ms=Math.max(...sr)/Math.max(...ks,1);
+  chart('cs','ls',[{name:'PN→KC synapses',color:css('--pn'),xs:rm.slice(0,cut),ys:sr.slice(0,cut)},{name:'KC somas (scaled)',color:css('--kc'),dash:1,xs:rm.slice(0,cut),ys:ks.map(v=>v*ms).slice(0,cut)}],{xl:'distance from axis (µm)',yl:'synapses per 20 µm',y0:0});
+}
+
+function heat(id,A,B){
+  const c=document.getElementById(id),nx=A.length,ny=A[0].length;c.width=nx;c.height=ny;
+  const ctx=c.getContext('2d'),im=ctx.createImageData(nx,ny);
+  const mx=a=>Math.log1p(Math.max(...a.flat())),ma=mx(A)||1,mb=mx(B)||1;
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=Math.log1p(A[i][j])/ma,b=Math.log1p(B[i][j])/mb,k=4*((ny-1-j)*nx+i);
+    im.data[k]=Math.min(255,255*a+60*b);im.data[k+1]=Math.min(255,140*a+220*b);im.data[k+2]=Math.min(255,40*a+255*b);im.data[k+3]=255}
+  ctx.putImageData(im,0,0);
+}
+function maps(){const d=D[cur].density;heat('mside',d.side['PN axon'],d.side['KC dendrite']);heat('mtop',d.top_kc_band['PN axon'],d.top_kc_band['KC dendrite'])}
+
+async function init(){
+  const L=document.getElementById('load');let done=0;
+  await Promise.all(SAMPLES.map(async s=>{const r=await fetch(`data/${s}.json`);if(!r.ok)throw new Error('sample '+s);D[s]=await r.json();L.textContent=`Loading samples… ${++done} of ${SAMPLES.length}`}));
+  L.remove();
+  document.getElementById('tabs').innerHTML=SAMPLES.map(s=>`<button data-s="${s}" aria-pressed="false">${s}</button>`).join('');
+  document.getElementById('tabs').onclick=e=>{const b=e.target.closest('button');if(b)select(+b.dataset.s)};
+  toggles();table();size();view('iso');select(SAMPLES[0]);
+  new ResizeObserver(()=>cur&&charts()).observe(document.getElementById('cz'));
+}
+init().catch(e=>{document.getElementById('load').textContent='Could not load data: '+e.message});
+}
+</script>
+</body>
+</html>
