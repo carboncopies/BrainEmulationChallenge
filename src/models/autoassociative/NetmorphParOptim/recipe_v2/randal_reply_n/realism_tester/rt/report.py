@@ -16,8 +16,10 @@ def dequantise(d, shape):
     v = np.where(q == 0, 0.0, d['vmin'] * np.exp((q - 1) / 254 * np.log(d['vmax'] / d['vmin'])) if d['vmax'] > 0 else 0.0)
     return v.reshape(shape[2], shape[1], shape[0]).transpose(2, 1, 0)
 
+from .compare import verification_counts, verification_text
+
 def write(path, models, profile, generated):
-    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), species=profile.get('species'), tissue=profile.get('tissue')), models=models)
+    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), verification=verification_counts(profile), verification_text=verification_text(profile), species=profile.get('species'), tissue=profile.get('tissue')), models=models)
     data = json.dumps(payload, separators=(',', ':'), default=lambda o: None).replace('</', '<\\/')
     open(path, 'w').write(PAGE.replace('/*DATA*/null', data))
 
@@ -44,7 +46,7 @@ th{font-weight:600;color:var(--mut);position:sticky;top:0;background:var(--card)
 .sum span{margin-right:14px}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}.small{font-size:12px}
 #rad{background:var(--card)}
 </style></head><body>
-<header><h1>Realism tester</h1><label>Model <select id="msel"></select></label><span class="mut small" id="hdr"></span></header>
+<header><h1>Realism tester</h1><label>Model <select id="msel"></select></label><span class="badge" id="vbadge" style="font-weight:600"></span><span class="mut small" id="hdr"></span></header>
 <main>
 <nav id="tabs"></nav>
 <section id="t_checks"></section><section id="t_heat" hidden></section><section id="t_radial" hidden></section><section id="t_all" hidden></section><section id="t_model" hidden></section>
@@ -65,7 +67,7 @@ function lit(r){if(r.range){const[a,b]=r.range;return (a==null?'≥?':fmt(a))+' 
 function checks(){
  const C=M.comparisons, cnt={};C.forEach(r=>cnt[r.status]=(cnt[r.status]||0)+1);
  let h=`<div class="card sum"><b>Profile ${esc(DATA.profile.name)}</b> <span class="mut">${esc(DATA.profile.description)}</span><div class="row">`+['pass','flag','unknown','info','n/a'].map(s=>`<span class="badge ${s=='n/a'?'na':s}">${s} ${cnt[s]||0}</span>`).join(' ')+`</div>
- <div class="small mut">pass = inside the literature range (or within ${M.defaults.sd_k} SD, or within ±${M.defaults.tolerance_rel*100}% of a single value); flag = outside; unknown = no literature number yet (TODO); info = not like-for-like (e.g. whole-cell axon vs a local patch); n/a = the model has no such metric. Every literature number in this profile is unverified (see the evidence column).</div></div>`;
+ <div class="small mut">pass = inside the literature range (or within ${M.defaults.sd_k} SD, or within ±${M.defaults.tolerance_rel*100}% of a single value); flag = outside; unknown = no literature number yet (TODO); info = not like-for-like (e.g. whole-cell axon vs a local patch); n/a = the model has no such metric. Verification status of this profile: ${esc(DATA.profile.verification_text)}. Check the evidence column per row.</div></div>`;
  for(const[title,pre] of GROUPS){
   const keys=Object.keys(M.metrics).filter(k=>k===pre||k.startsWith(pre+'.')).filter(k=>!(pre==='targets'||pre==='sources'||pre==='syn_axon'||pre==='syn_dendrite')||true);
   if(!keys.length&&!C.some(r=>r.metric.startsWith(pre)))continue;
@@ -139,7 +141,7 @@ function drawRadial(){if(!$('#rad'))radialUI();const P=M.radial,c=$('#rad'),ctx=
  for(let i=0;i<=4;i++){const yv=lg?ymin*Math.pow(ymax/ymin,i/4):ymax*i/4;ctx.fillText(fmt(yv),4,Y(yv)+4)}
  ctx.setLineDash([4,4]);[P.R_um/3,2*P.R_um/3,P.R_um].forEach(x=>{ctx.beginPath();ctx.moveTo(X(x),t);ctx.lineTo(X(x),H-b);ctx.stroke()});ctx.setLineDash([]);
  sel.forEach((k,i)=>{ctx.strokeStyle=PAL[i%PAL.length];ctx.lineWidth=2;ctx.beginPath();P.series[k][mode].forEach((v,j)=>{const x=X(mid[j]),y=Y(v);j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle=PAL[i%PAL.length];ctx.fillText(k,W-r-170,t+14+14*i)});ctx.lineWidth=1}
-function load(i){M=DATA.models[i];$('#hdr').textContent=`profile ${DATA.profile.name} · generated ${DATA.generated} · ${M.meta.input_format} · ${M.meta.path}`;
+function load(i){M=DATA.models[i];$('#vbadge').textContent='profile '+DATA.profile.name+': '+DATA.profile.verification.verified+' verified / '+DATA.profile.verification.unverified+' unverified';$('#vbadge').title=DATA.profile.verification_text;$('#hdr').textContent=`profile ${DATA.profile.name} · generated ${DATA.generated} · ${M.meta.input_format} · ${M.meta.path}`;
  ['t_heat','t_radial'].forEach(t=>$('#'+t).innerHTML='');checks();allm();modelTab();const vis=TABS.find(([k])=>!$('#t_'+k).hidden);show(vis?vis[0]:'checks')}
 DATA.models.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name;$('#msel').appendChild(o)});$('#msel').onchange=e=>load(+e.target.value);
 const HP=new URLSearchParams(location.hash.slice(1));const m0=Math.min(+(HP.get('model')||0),DATA.models.length-1);$('#msel').value=m0;tabs();load(m0);if(HP.get('tab'))show(HP.get('tab'));

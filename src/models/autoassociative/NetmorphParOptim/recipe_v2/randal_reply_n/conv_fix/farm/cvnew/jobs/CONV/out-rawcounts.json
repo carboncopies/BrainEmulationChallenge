@@ -1,0 +1,130 @@
+{
+ "0": {
+  "runID": 0,
+  "status": "completed",
+  "pars": [
+   22,
+   16,
+   16,
+   15,
+   200,
+   50,
+   1.0
+  ],
+  "rawcounts": {
+   "agg_int_incoming_AMPA_from_pyr_nS": {
+    "mean": 0.17499999276229314,
+    "max": 1.959999918937683,
+    "per_neuron": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     1.959999918937683,
+     1.959999918937683,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.9799999594688416,
+     0.0,
+     0.0
+    ]
+   },
+   "agg_pyr_incoming_GABA_from_int_nS": {
+    "mean": 1.9999998807907104,
+    "max": 3.999999761581421,
+    "per_neuron": [
+     0.7999999523162842,
+     0.7999999523162842,
+     2.3999998569488525,
+     3.999999761581421
+    ]
+   },
+   "n_int_with_zero_incoming_AMPA_from_pyr": 25,
+   "n_pyr_with_zero_incoming_GABA_from_int": 0,
+   "num_neurons": 32,
+   "num_pyramidal": 4,
+   "num_interneurons": 28,
+   "num_unknown_type_reported_by_NES": 16,
+   "unknown_inferred_as_interneuron": true,
+   "targets_nS": {
+    "PYRINT_TARGET_nS": 0.98,
+    "INTPYR_TARGET_nS": 0.8,
+    "INTINT_TARGET_nS": 0.8,
+    "PYRINT_AGG_TARGET_nS": 7.84,
+    "INTPYR_AGG_TARGET_nS": 16.0,
+    "INTPYR_AGG_WEIGHT": 0.5
+   },
+   "classes": {
+    "int->int:2": {
+     "connections": 17,
+     "pairs": 17,
+     "g_peak_sum_nS": 14.399999141693115,
+     "num_receptors": 18,
+     "max_pair_g_peak_sum_nS": 1.5999999046325684
+    },
+    "int->pyr:2": {
+     "connections": 9,
+     "pairs": 9,
+     "g_peak_sum_nS": 7.999999523162842,
+     "num_receptors": 10,
+     "max_pair_g_peak_sum_nS": 1.5999999046325684
+    },
+    "pyr->int:1": {
+     "connections": 4,
+     "pairs": 4,
+     "g_peak_sum_nS": 4.899999797344208,
+     "num_receptors": 5,
+     "max_pair_g_peak_sum_nS": 1.959999918937683
+    },
+    "pyr->int:3": {
+     "connections": 1,
+     "pairs": 1,
+     "g_peak_sum_nS": 0.550000011920929,
+     "num_receptors": 1,
+     "max_pair_g_peak_sum_nS": 0.550000011920929
+    },
+    "pyr->pyr:1": {
+     "connections": 1,
+     "pairs": 1,
+     "g_peak_sum_nS": 0.9799999594688416,
+     "num_receptors": 1,
+     "max_pair_g_peak_sum_nS": 0.9799999594688416
+    },
+    "pyr->pyr:3": {
+     "connections": 1,
+     "pairs": 1,
+     "g_peak_sum_nS": 0.550000011920929,
+     "num_receptors": 1,
+     "max_pair_g_peak_sum_nS": 0.550000011920929
+    }
+   }
+  },
+  "labels": {
+   "usable_conns1": 9,
+   "usable_conns2": 0,
+   "usable_pyr_int": 1,
+   "usable_int_pyr": 1,
+   "usable_int_int": 1,
+   "frac_int_driven": 0.0,
+   "frac_pyr_inhibited": 0.0,
+   "frac_pyr_inhibited_w05": 0.0
+  }
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "chain_spacing_ms": 0.1,
+ "cores": "E1 48-50, E2 51-53, E3 54-55",
+ "init_ampa_weight": 0.01,
+ "nets": {
+  "G300W": {
+   "S_median": 23.52,
+   "T_design": 31.0,
+   "cue_key": "ON28EG-",
+   "design": "overnight/recall/designs_G300W.json:f2",
+   "dose_primary": 190,
+   "dose_secondary": 380,
+   "f_target": 0.9,
+   "rate_per_volley": 0.0047,
+   "spec": "overnight/recall/spec_G300W.json"
+  },
+  "V2T140": {
+   "S_median": 18.62,
+   "T_design": 41.0,
+   "cue_key": "ON28EV-",
+   "design": "overnight/recall/designs_V2T140.json:c2",
+   "dose_primary": 180,
+   "dose_secondary": 360,
+   "f_target": 0.9,
+   "rate_per_volley": 0.005,
+   "spec": "overnight/recall/spec_V2T140.json"
+  }
+ },
+ "nmda_rule": "Pyr->Pyr NMDA as built (not hand-set); non-member pyramid / interneuron cap scaling and member->interneuron AMPA, GABA from eq2_tables of the frozen design",
+ "pass_rules": "PREREG_encode.md section 7",
+ "ports": "8200,8205,8210 (+2 NES)",
+ "ram_rule": "free -g available >= 25 GB before each launch",
+ "t0_ms": 20.0,
+ "test_dt_ms": 0.1,
+ "train_dt_ms": 0.1,
+ "train_order": "R1: fresh random permutation of members per volley, seed crc32(enc-train-NET-PROTO); biased control: all members at the same time",
+ "transfer": "all Pyr->Pyr AMPA = learned weight x G; then trim_combined (AMPA+NMDA<=6.86) then per-cell scaling of incoming AMPA so AMPA+NMDA<=49.5 (down only); Pyr->Int AMPA, GABA, NMDA reprogrammed to frozen design values; STDP off",
+ "version": "A",
+ "volley_interval_ms": 150.0
+}

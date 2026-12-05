@@ -1,0 +1,42 @@
+2026-12-04 23:26:52 [pds] runner pid 1775153: 9 jobs (0 already done) on instances [0, 1, 2], max 3 slots each
+2026-12-04 23:26:53 [pds] job S0 -> i0 (port 8270) pid 1775226 [1/3 slots]
+2026-12-04 23:26:59 [pds] job S1 -> i1 (port 8280) pid 1775429 [1/3 slots]
+2026-12-04 23:27:04 [pds] job S2 -> i2 (port 8290) pid 1775516 [1/3 slots]
+2026-12-04 23:27:10 [pds] job S3 -> i0 (port 8270) pid 1775626 [2/3 slots]
+2026-12-04 23:27:15 [pds] job S4 -> i1 (port 8280) pid 1775735 [2/3 slots]
+2026-12-04 23:27:21 [pds] job S5 -> i2 (port 8290) pid 1775870 [2/3 slots]
+2026-12-04 23:27:32 [pds] job S6 -> i0 (port 8270) pid 1776144 [3/3 slots]
+2026-12-04 23:27:38 [pds] job S7 -> i1 (port 8280) pid 1776904 [3/3 slots]
+2026-12-04 23:27:44 [pds] job S8 -> i2 (port 8290) pid 1777118 [3/3 slots]
+2026-12-04 23:36:38 [pds] job S1 on i1 finished rc=0 wall=579s 
+2026-12-04 23:38:14 [pds] job S2 on i2 finished rc=0 wall=670s 
+2026-12-04 23:38:16 [pds] job S6 on i0 finished rc=0 wall=644s 
+2026-12-04 23:38:38 [pds] job S0 on i0 finished rc=0 wall=705s 
+2026-12-04 23:39:05 [pds] job S3 on i0 finished rc=0 wall=715s 
+2026-12-04 23:39:21 [pds] job S7 on i1 finished rc=0 wall=703s 
+2026-12-04 23:40:30 [pds] job S8 on i2 finished rc=0 wall=766s 
+2026-12-04 23:40:36 [pds] job S4 on i1 finished rc=0 wall=800s 
+2026-12-04 23:42:32 [pds] job S5 on i2 finished rc=0 wall=911s 
+2026-12-04 23:42:34 [pds] runner done: 0 pending left, 0 failed
+2026-12-04 23:44:15 [pds] runner pid 1843133: 6 jobs (0 already done) on instances [0, 1, 2], max 3 slots each
+2026-12-04 23:44:16 [pds] job R1 -> i0 (port 8270) pid 1843162 [1/3 slots]
+2026-12-04 23:44:22 [pds] job R2 -> i1 (port 8280) pid 1843932 [1/3 slots]
+2026-12-04 23:44:27 [pds] job R3 -> i2 (port 8290) pid 1845383 [1/3 slots]
+2026-12-04 23:44:33 [pds] job R4 -> i0 (port 8270) pid 1847068 [2/3 slots]
+2026-12-04 23:44:38 [pds] job R5 -> i1 (port 8280) pid 1848824 [2/3 slots]
+2026-12-04 23:44:44 [pds] job R6 -> i2 (port 8290) pid 1849960 [2/3 slots]
+2026-12-04 23:52:37 [pds] job R2 on i1 finished rc=0 wall=495s 
+2026-12-04 23:52:49 [pds] job R1 on i0 finished rc=0 wall=512s 
+2026-12-04 23:54:28 [pds] job R6 on i2 finished rc=0 wall=583s 
+2026-12-04 23:54:36 [pds] job R4 on i0 finished rc=0 wall=603s 
+2026-12-04 23:54:40 [pds] job R5 on i1 finished rc=0 wall=601s 
+2026-12-04 23:56:17 [pds] job R3 on i2 finished rc=0 wall=709s 
+2026-12-04 23:56:19 [pds] runner done: 0 pending left, 0 failed
+2026-12-04 23:57:21 [pds] runner pid 1882119: 3 jobs (0 already done) on instances [0, 1, 2], max 3 slots each
+2026-12-04 23:57:32 [pds] job C1 -> i0 (port 8270) pid 1882165 [1/3 slots]
+2026-12-04 23:57:37 [pds] job C2 -> i1 (port 8280) pid 1882480 [1/3 slots]
+2026-12-04 23:57:43 [pds] job C3 -> i2 (port 8290) pid 1882687 [1/3 slots]
+2026-12-05 00:28:16 [pds] job C1 on i0 finished rc=0 wall=1844s 
+2026-12-05 00:28:34 [pds] job C2 on i1 finished rc=0 wall=1856s 
+2026-12-05 00:30:54 [pds] job C3 on i2 finished rc=0 wall=1991s 
+2026-12-05 00:30:56 [pds] runner done: 0 pending left, 0 failed

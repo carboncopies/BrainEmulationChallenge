@@ -22,6 +22,15 @@ def load_profile(name_or_path):
     prof.setdefault('type_map', {}); prof.setdefault('defaults', {}); prof.setdefault('literature', []); prof.setdefault('comments', {})
     return prof
 
+def verification_counts(prof):
+    L = prof.get('literature', []); v = sum(1 for e in L if e.get('verified'))
+    return dict(entries=len(L), verified=v, unverified=len(L) - v)
+
+def verification_text(prof):
+    c = verification_counts(prof)
+    st = 'ALL UNVERIFIED' if c['verified'] == 0 and c['entries'] else ('empty stub' if not c['entries'] else 'partly verified')
+    return '%d entries: %d verified, %d unverified (%s); notes: profiles/VERIFICATION_NOTES.md' % (c['entries'], c['verified'], c['unverified'], st)
+
 def rename_types(metrics, type_map, model_types):
     """metric ids use model type names; rewrite them into profile type names."""
     tm = {t: type_map.get(t, t) for t in model_types}

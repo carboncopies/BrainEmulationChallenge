@@ -1,0 +1,25 @@
+D | V2 p/spp/indeg_max | C1 C2 C3
+0.0075 | V2 0.058/1.44/113 | 0.068/1.55/65 0.069/1.30/92 0.068/1.37/102
+0.01 | V2 0.072/1.55/119 | 0.083/1.72/76 0.087/1.39/106 0.083/1.47/109
+0.015 | V2 0.096/1.75/124 | 0.106/2.01/87 0.115/1.60/121 0.112/1.67/119
+0.02 | V2 0.117/1.93/125 | 0.124/2.31/94 0.138/1.79/125 0.134/1.85/122
+0.03 | V2 0.147/2.33/126 | 0.154/2.78/99 0.174/2.13/127 0.171/2.17/125
+0.05 | V2 0.193/2.94/127 | 0.197/3.57/105 0.225/2.75/127 0.228/2.71/126
+0.075 | V2 0.230/3.69/127 | 0.233/4.47/115 0.267/3.46/127 0.273/3.36/126
+0.1 | V2 0.258/4.40/127 | 0.261/5.34/119 0.301/4.11/127 0.305/4.02/127
+D_PP for p 0.05 V2 0.0063 C1-3 [0.0047, 0.005, 0.0052]
+D_PP for p 0.096 V2 0.0151 C1-3 [0.0129, 0.0115, 0.0122]
+D_PP for p 0.141 V2 0.028 C1-3 [0.0258, 0.0207, 0.0218]
+length.dendrite.pyramidal V2 mean 2.025e+04 | C1-3 mean 1.21e+04 1.256e+04 1.268e+04
+reach_max.dendrite.pyramidal V2 mean 579.5 | C1-3 mean 547.1 557.2 559.9
+ball_index.dendrite.pyramidal V2 mean 1.546 | C1-3 mean 1.393 1.448 1.365
+length.dendrite.interneuron V2 mean 5738 | C1-3 mean 5681 6632 5832
+length.axon.interneuron V2 mean 5.149e+04 | C1-3 mean 5.128e+04 5.233e+04 5.358e+04
+reach_max.axon.interneuron V2 mean 383.3 | C1-3 mean 378.7 402.4 406.1
+ball_index.axon.interneuron V2 mean 7.771 | C1-3 mean 6.267 6.21 5.331
+conn_prob.pyramidal.to.pyramidal V2 mean 0.1043 | C1-3 mean 0.1121 0.124 0.1198
+syn_per_pair.pyramidal.to.pyramidal V2 mean 1.777 | C1-3 mean 2.144 1.682 1.748
+conn_prob.interneuron.to.pyramidal V2 mean 0.8247 | C1-3 mean 0.7804 0.8183 0.8067
+syn_per_pair.interneuron.to.pyramidal V2 mean 3.87 | C1-3 mean 3.365 3.328 3.374
+syn_dendrite.pyramidal.from.pyramidal V2 mean 23.54 | C1-3 mean 30.52 26.48 26.61
+median pyr dend [11195, 11912, 11627] V2 15292

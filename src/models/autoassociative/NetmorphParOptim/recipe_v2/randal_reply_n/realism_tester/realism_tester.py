@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Realism tester: compute Randal's realism checks for a grown model and compare them with a tissue profile.
 
-usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3 --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
+usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
                          [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V]
   --model  a NetMorph output folder, a NES saved model file, or an id resolved through roots.json (alias, NetMorph uuid or NES model name).
@@ -87,7 +87,7 @@ def run_one(path, fmt, name, prof, args, outdir):
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):
-    out = ['Realism tester summary (profile %s)' % prof['name']]
+    out = ['Realism tester summary (profile %s; %s)' % (prof['name'], CP.verification_text(prof))]
     for M in models:
         out += ['', '== %s (%s) %s' % (M['name'], M['meta']['input_format'], M['meta']['path']), 'cells %s; volume %s um^3 (%s); contacts %d' % (M['info']['types'], M['info']['volume_um3'], M['info']['volume_source'], M['info']['n_contacts'])]
         for n in M['notes']: out.append('NOTE ' + n)
@@ -100,18 +100,18 @@ def summary_text(models, prof):
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3')
+    ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3_verified', help='profile name or path (default ca3_verified; the old ca3 profile is entirely unverified)')
     ap.add_argument('--out', required=True); ap.add_argument('--format', default='auto', choices=['auto', 'netmorph', 'nes']); ap.add_argument('--voxel', type=float, default=20.0)
     ap.add_argument('--cell-types'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
     args = ap.parse_args(argv)
-    prof = CP.load_profile(args.profile); os.makedirs(args.out, exist_ok=True); models = []
+    prof = CP.load_profile(args.profile); print('profile %s: %s (%s)' % (prof['name'], CP.verification_text(prof), prof['_path'])); os.makedirs(args.out, exist_ok=True); models = []
     for i, spec in enumerate(args.model):
         path = resolve(spec, args.format); name = (args.name[i] if args.name and i < len(args.name) else re.sub(r'[^A-Za-z0-9_.-]', '_', spec if not os.path.exists(spec) else os.path.basename(os.path.normpath(spec))))
         models.append(run_one(path, args.format, name, prof, args, args.out))
     gen = time.strftime('%Y-%m-%d %H:%M')
     RP.write(os.path.join(args.out, 'report.html'), models, prof, gen)
     res = [{k: v for k, v in M.items() if k not in ('grids', 'radial')} for M in models]
-    json.dump(dict(generated=gen, profile=prof['name'], profile_path=prof['_path'], models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
+    json.dump(dict(generated=gen, profile=prof['name'], profile_path=prof['_path'], profile_verification=CP.verification_counts(prof), models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
     json.dump({M['name']: M['radial'] for M in models}, open(os.path.join(args.out, 'radial.json'), 'w'), indent=1)
     open(os.path.join(args.out, 'summary.txt'), 'w').write(summary_text(models, prof))
     print('wrote', os.path.join(args.out, 'report.html'))

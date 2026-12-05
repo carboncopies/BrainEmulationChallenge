@@ -1,0 +1,89 @@
+{
+ "_comment": "W1 overnight",
+ "defaults": {
+  "slots": 3,
+  "stdin": "n\n",
+  "cwd": "{job_dir}",
+  "timeout_s": 86400,
+  "env": {
+   "PYTHONPATH": "/home/johnjose/BrainGenix/BrainEmulationChallenge/PythonClient:/home/johnjose/BrainGenix/wt/bec-netmorph/src/models/autoassociative:/home/johnjose/BrainGenix/wt/bec-netmorph/src/components:/home/johnjose/cos/netmorph_work/extra"
+  }
+ },
+ "jobs": [
+  {
+   "name": "C1",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/gen_mt2_p1000.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C1/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C1/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "C2",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/gen_mt2_p1000.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C2/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C2/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  },
+  {
+   "name": "C3",
+   "cmd": [
+    "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/gen_mt2_p1000.py",
+    "-excel",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C3/design/sheets/sheet_000.xlsx",
+    "-out",
+    "{job_dir}/out.xlsx",
+    "-modelfile",
+    "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/confirm/C3/design/sheets/modelfile.netmorph",
+    "-modelname",
+    "{tag}-{name}-",
+    "-deleteresident",
+    "-batchlimit",
+    "3",
+    "-vizdir",
+    "{job_dir}/viz",
+    "-randomseed",
+    "20240628",
+    "-Port",
+    "{port}"
+   ],
+   "slots": 1
+  }
+ ]
+}

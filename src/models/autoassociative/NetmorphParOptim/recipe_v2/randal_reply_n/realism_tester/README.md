@@ -3,7 +3,7 @@
 The realism tester is a reusable command-line app that runs the realism checks Randal proposed (spec saved verbatim in `RANDAL_SPEC.md`) on any grown model. It compares the results with a tissue profile and writes a browser report. It reads model files only. It uses no NES API and runs no simulation.
 
 ```
-python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3 --out report/<name>
+python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/<name>
 ```
 
 - `--model` takes any of:
@@ -13,7 +13,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3 --out
 
   You can repeat `--model`; the report then has a model selector.
 - `--format auto|netmorph|nes`: `auto` detects the format, a folder with `*_net.txt.neurons` means NetMorph, and a file with a valid NES saver header means NES. For an alias that has both forms, `auto` picks NetMorph.
-- `--profile ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`
+- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (46 entries, 32 verified, 14 unverified); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
 - `--name LABEL` (one per `--model`) labels each model in the report.
 - `--voxel 20` sets the heat-map voxel size in µm.
 - `--region disc:cx,cy,cz,R,T` or `--region-from <NetMorph folder>` sets the model volume and centre. NES files carry no region geometry, so without this option the convex hull of the somata is used.
@@ -71,7 +71,7 @@ A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mus
   - **unknown**: no literature number.
   - **n/a**: the model has no such metric.
 
-The `ca3` profile holds 33 entries copied from `../CA3_MORPH_COMPARE.md` and `../../CA3_NATURAL_RANGES.md`, with their own evidence tags. **All are `verified: false`**, because those notes say the numbers were seen through snippets or summarising fetches, not the papers. The ball-index range (0.5–2) is my own expectation for uniform neuropil, not literature.
+The old `ca3` profile (no longer the default) holds 33 entries copied from `../CA3_MORPH_COMPARE.md` and `../../CA3_NATURAL_RANGES.md`, with their own evidence tags. **All are `verified: false`**, because those notes say the numbers were seen through snippets or summarising fetches, not the papers. The ball-index range (0.5–2) is my own expectation for uniform neuropil, not literature.
 
 ## Demos (s66666 and s77777, 2026-11-24)
 - `report/demo_netmorph/`: NetMorph input, both models, one report.

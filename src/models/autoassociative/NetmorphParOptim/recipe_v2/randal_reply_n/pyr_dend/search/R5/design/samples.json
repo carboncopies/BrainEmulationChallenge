@@ -1,0 +1,232 @@
+{
+ "architecture": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_arch.json",
+ "his_tool": "/tmp/claude-1002/-home-johnjose-cos/6da064c3-cb94-4361-9fe2-2448823825e6/scratchpad/swastik/repo2/Tools/netmorph_arch",
+ "varied_directive_schema_status": {
+  "In.pyramidal": "other",
+  "all_interneuron_axons.axondm.direction_model": "used",
+  "all_interneuron_axons.tau": "used",
+  "In.shape.radius": "other",
+  "In_int.minneuronseparation": "other",
+  "D_synmax.interneuron.pyramidal": "other",
+  "In_int.interneuron": "other",
+  "D_synmax.pyramidal.pyramidal": "other",
+  "In_int.shape.thickness": "other",
+  "all_interneuron_axons.direction_model": "used",
+  "In_int.shape.radius": "other",
+  "all_interneuron_axons.axondm.dm_weight": "used",
+  "all_interneuron_axons.dm_label": "used",
+  "In.minneuronseparation": "other",
+  "In.shape.thickness": "other",
+  "all_interneuron_axons.B_inf": "used",
+  "all_axons.axondm.dm_weight": "used",
+  "all_interneuron_axons.E": "used",
+  "days": "other",
+  "pyr1.tuft.B_inf": "other"
+ },
+ "spec": {
+  "n": 1,
+  "seed": 1,
+  "design": "random",
+  "rows_per_sheet": 1,
+  "params": {
+   "pyramidal": {
+    "type": "fixed",
+    "value": 48
+   },
+   "interneuron": {
+    "type": "fixed",
+    "value": 16
+   },
+   "all_interneuron_axons.dm_label": {
+    "type": "fixed",
+    "value": "axondm"
+   },
+   "all_interneuron_axons.axondm.direction_model": {
+    "type": "fixed",
+    "value": "cell_attraction"
+   },
+   "all_interneuron_axons.direction_model": {
+    "type": "fixed",
+    "value": "segment_history_tension"
+   },
+   "shape.radius": {
+    "type": "fixed",
+    "value": 200
+   },
+   "shape.thickness": {
+    "type": "fixed",
+    "value": 50
+   },
+   "all_interneuron_axons.axondm.dm_weight": {
+    "type": "fixed",
+    "value": 0.1
+   },
+   "days": {
+    "type": "fixed",
+    "value": 22
+   },
+   "minneuronseparation": {
+    "type": "fixed",
+    "value": 15
+   },
+   "dm.weight": {
+    "type": "fixed",
+    "value": 1.0
+   },
+   "all_interneuron_axons.B_inf": {
+    "type": "fixed",
+    "value": 37.165
+   },
+   "all_interneuron_axons.tau": {
+    "type": "fixed",
+    "value": 795517
+   },
+   "all_interneuron_axons.E": {
+    "type": "fixed",
+    "value": 0.5674
+   },
+   "pyr1.tuft.B_inf": {
+    "type": "fixed",
+    "value": 13
+   },
+   "randomseed": {
+    "type": "fixed",
+    "value": 64105
+   },
+   "D_synmax.pyramidal.pyramidal": {
+    "type": "fixed",
+    "value": 0.017
+   },
+   "D_synmax.pyramidal.interneuron": {
+    "type": "fixed",
+    "value": 0.03
+   },
+   "D_synmax.interneuron.pyramidal": {
+    "type": "fixed",
+    "value": 0.15
+   },
+   "D_synmax.interneuron.interneuron": {
+    "type": "fixed",
+    "value": 0.03
+   }
+  },
+  "nesfarm": {
+   "generator": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/gen_mt2_p1000.py"
+  }
+ },
+ "base": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4",
+ "limits_file": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/bio_ranges_Q1.json",
+ "limits_mode": "reject",
+ "log": [
+  "architecture /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_arch.json; base /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/faster_path/D_tool/ca3_base_E4; n=1 seed=1 design=random",
+  "hard limits: /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/overnight/grow/bio_ranges_Q1.json; mode --limits reject",
+  "schema: varied directive D_synmax.interneuron.pyramidal: other",
+  "schema: varied directive D_synmax.pyramidal.pyramidal: other",
+  "schema: varied directive In.minneuronseparation: other",
+  "schema: varied directive In.pyramidal: other",
+  "schema: varied directive In.shape.radius: other",
+  "schema: varied directive In.shape.thickness: other",
+  "schema: varied directive In_int.interneuron: other",
+  "schema: varied directive In_int.minneuronseparation: other",
+  "schema: varied directive In_int.shape.radius: other",
+  "schema: varied directive In_int.shape.thickness: other",
+  "schema: varied directive all_axons.axondm.dm_weight: used",
+  "schema: varied directive all_interneuron_axons.B_inf: used",
+  "schema: varied directive all_interneuron_axons.E: used",
+  "schema: varied directive all_interneuron_axons.axondm.direction_model: used",
+  "schema: varied directive all_interneuron_axons.axondm.dm_weight: used",
+  "schema: varied directive all_interneuron_axons.direction_model: used",
+  "schema: varied directive all_interneuron_axons.dm_label: used",
+  "schema: varied directive all_interneuron_axons.tau: used",
+  "schema: varied directive days: other",
+  "schema: varied directive pyr1.tuft.B_inf: other",
+  "1/1 samples ok, 0 rejected, 0 with clipped values",
+  "sheets: 1 sheet(s), 15 nm.* column(s): ['pyr1.tuft.B_inf', 'D_synmax.pyramidal.pyramidal', 'D_synmax.interneuron.pyramidal', 'all_interneuron_axons.B_inf', 'all_interneuron_axons.tau', 'all_interneuron_axons.E', 'In_int.interneuron', 'In_int.minneuronseparation', 'In_int.shape.radius', 'In_int.shape.thickness', 'all_interneuron_axons.dm_label', 'all_interneuron_axons.axondm.direction_model', 'all_interneuron_axons.direction_model', 'all_interneuron_axons.axondm.dm_weight', 'In.interneuron']; self-check (effective gen_autonm config == sampled config): OK for all rows"
+ ],
+ "samples": [
+  {
+   "id": "s0000",
+   "values": {
+    "pyramidal": 48,
+    "interneuron": 16,
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.direction_model": "segment_history_tension",
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "all_interneuron_axons.axondm.dm_weight": 0.1,
+    "days": 22,
+    "minneuronseparation": 15,
+    "dm.weight": 1.0,
+    "all_interneuron_axons.B_inf": 37.165,
+    "all_interneuron_axons.tau": 795517,
+    "all_interneuron_axons.E": 0.5674,
+    "pyr1.tuft.B_inf": 13,
+    "randomseed": 64105,
+    "D_synmax.pyramidal.pyramidal": 0.017,
+    "D_synmax.pyramidal.interneuron": 0.03,
+    "D_synmax.interneuron.pyramidal": 0.15,
+    "D_synmax.interneuron.interneuron": 0.03
+   },
+   "status": "ok",
+   "clipped": [],
+   "reasons": [],
+   "warnings": [
+    "path 'In->In' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "path 'In_int->In_int' targets its own region, which produces recurrent connectivity within it (self-attraction of a neuron to itself is suppressed by Netmorph)",
+    "distinct regions In, In_int occupy the same center (0, 0, -300), so their 64 neurons compete for one volume; the per-region density estimates above do not account for that"
+   ],
+   "sheet": {
+    "days": 22,
+    "pyramidal": 48,
+    "interneuron": 16,
+    "minneuronseparation": 15,
+    "shape.radius": 200,
+    "shape.thickness": 50,
+    "dm.weight": 1.0
+   },
+   "config": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/search/R5/design/configs/s0000.netmorph",
+   "varied_directives": [
+    "D_synmax.interneuron.pyramidal",
+    "D_synmax.pyramidal.pyramidal",
+    "In.minneuronseparation",
+    "In.pyramidal",
+    "In.shape.radius",
+    "In.shape.thickness",
+    "In_int.interneuron",
+    "In_int.minneuronseparation",
+    "In_int.shape.radius",
+    "In_int.shape.thickness",
+    "all_axons.axondm.dm_weight",
+    "all_interneuron_axons.B_inf",
+    "all_interneuron_axons.E",
+    "all_interneuron_axons.axondm.direction_model",
+    "all_interneuron_axons.axondm.dm_weight",
+    "all_interneuron_axons.direction_model",
+    "all_interneuron_axons.dm_label",
+    "all_interneuron_axons.tau",
+    "days",
+    "pyr1.tuft.B_inf"
+   ],
+   "nm": {
+    "pyr1.tuft.B_inf": "13",
+    "D_synmax.pyramidal.pyramidal": "0.017",
+    "D_synmax.interneuron.pyramidal": "0.15",
+    "all_interneuron_axons.B_inf": "37.165",
+    "all_interneuron_axons.tau": "795517",
+    "all_interneuron_axons.E": "0.5674",
+    "In_int.interneuron": "16",
+    "In_int.minneuronseparation": "15",
+    "In_int.shape.radius": "200",
+    "In_int.shape.thickness": "50",
+    "all_interneuron_axons.dm_label": "axondm",
+    "all_interneuron_axons.axondm.direction_model": "cell_attraction",
+    "all_interneuron_axons.direction_model": "segment_history_tension",
+    "all_interneuron_axons.axondm.dm_weight": "0.1",
+    "In.interneuron": "0"
+   },
+   "sheet_problems": [],
+   "sheet_file": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/search/R5/design/sheets/sheet_000.xlsx"
+  }
+ ]
+}

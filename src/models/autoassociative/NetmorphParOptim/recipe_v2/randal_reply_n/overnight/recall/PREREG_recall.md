@@ -200,3 +200,5 @@ Total ~4-4.5 h wall, 4 instances x 1 core, RAM as before.
 
 ## Round closed (2026-11-27, cos): recall instances shut down
 - No rc_run.py process was active. Stopped by verified PID (each pid file checked against the process cwd = instances/kN/nes or /api, via inst.sh stop): k0 NES 2838471, API 2839327; k1 NES 2217890, API 2218732; k2 NES 2750486, API 2751745; k3 NES 2841899, API 2842609; k4 NES 3047520, API 3048247; k5 was never started (no pids). All stopped, none left alive; ports 9400-9429 free. Main NES 3156209 and API 1972355 (checked still running) and every farm instance untouched. All files kept on disk (runs/, logs/, frozen/, instances/ dirs, PREREG_recall.md).
+
+(2026-12-04, separate task: STDP bias/encode plan in `stdp_enc/`; own instances ports 8200-8212 started and stopped by verified PID; no recall instance involved.)

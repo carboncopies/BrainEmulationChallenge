@@ -90,6 +90,14 @@ class TestCompare(unittest.TestCase):
             for e in p['literature']:
                 for f in ('metric', 'reference', 'evidence', 'verified', 'derived_estimate'): self.assertIn(f, e, (n, e))
 
+class TestProfileDefault(unittest.TestCase):
+    def test_default_is_verified_profile_with_counts(self):
+        import realism_tester as RT, argparse
+        src = open(RT.__file__).read(); self.assertIn("'--profile', default='ca3_verified'", src)
+        c = compare.verification_counts(compare.load_profile('ca3_verified')); self.assertEqual(c['entries'], c['verified'] + c['unverified']); self.assertGreater(c['verified'], 0)
+        self.assertEqual(compare.verification_counts(compare.load_profile('ca3'))['verified'], 0)
+        self.assertIn('verified', compare.verification_text(compare.load_profile('ca3_verified')))
+
 class TestAdapters(unittest.TestCase):
     def test_netmorph_roundtrip(self):
         d = tempfile.mkdtemp(); labs = ['100', '101', '102']; m = tiny()

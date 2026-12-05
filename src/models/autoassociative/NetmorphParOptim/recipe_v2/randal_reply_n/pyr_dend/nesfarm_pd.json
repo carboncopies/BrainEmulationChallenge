@@ -1,0 +1,4 @@
+{"_comment":"pyr_dend farm: own state, ports 8270+, <=16 cores (CPUs 48-63), my instances <=40 GB (4 x rss_restart 8 GB); machine-wide RAM cap set to 300 because Randal NES holds 236 GB","farm_root":"/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/pyr_dend/farm",
+"api_binary":"/home/johnjose/BrainGenix/wt/linefix-instance/api/BrainGenix-API","users_json":"/home/johnjose/BrainGenix/wt/linefix-instance/Source/Core/Config/users.json",
+"nes_venv":"/home/johnjose/BrainGenix/BrainGenix-NES/venv","max_cores":16,"max_ram_gb":300,"rss_restart_gb":8,"max_jobs_per_instance":3,
+"protected_pids":[3156209,1972355]}
