@@ -130,7 +130,9 @@ has two parts:
   `synapse_contact_fraction` (`corrected (tx/PQ)` for every sample, confirming
   the fix was active), `report_randomseed` (the seed Netmorph reports it used)
   and `NetmorphOutputDirectory` (where the grown network is stored on the VM,
-  in case we want to inspect it).
+  in case we want to inspect it). Since 2026-12-05 the large files there are
+  zstd-compressed (`<name>.zst`) to save space: read one with
+  `zstd -dc <file>.zst`. `netmorph_inspect.py` reads them directly.
 
 The record exists so that every row in the spreadsheet can be traced back to
 the exact build, settings and network that produced it.

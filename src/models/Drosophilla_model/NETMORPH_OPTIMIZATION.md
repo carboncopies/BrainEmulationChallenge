@@ -297,6 +297,12 @@ requirements and were not tuned to the old spread.
 - The old batch's Netmorph output directories (and other unreferenced ones of
   ours) were deleted from `/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput`
   to make room. Their scores are in the old spreadsheet.
+- On 2026-12-05 this rerun's 700 output directories were compressed with zstd
+  to free space on the VM (103 GB down to 30 GB). Each `*_net.txt.*`,
+  `*_stats.m` and `*_report` file is now `<name>.zst`; read one with
+  `zstd -dc <file>.zst`, or restore it with `zstd -d --rm <file>.zst`.
+  `netmorph_inspect.py` reads both forms, and its output for samples 10, 212,
+  546 and 613 is unchanged.
 
 Spread across samples:
 

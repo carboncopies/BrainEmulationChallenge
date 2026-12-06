@@ -12,8 +12,10 @@
 import argparse
 import base64
 import glob
+import io
 import json
 import os
+import subprocess
 
 import numpy as np
 import pandas as pds
@@ -36,19 +38,28 @@ def get_Args():
 
 
 def netmorph_files(outdir: str) -> dict:
+    # Each file may be plain or zstd-compressed (<name>.zst).
     files = {}
     for k in ['rootnodes', 'bifurcationnodes', 'continuationnodes', 'growthcones', 'neurons', 'synapses']:
-        found = glob.glob(os.path.join(outdir, '*_net.txt.'+k))
+        found = glob.glob(os.path.join(outdir, '*_net.txt.'+k)) + glob.glob(os.path.join(outdir, '*_net.txt.'+k+'.zst'))
         if len(found) != 1:
-            raise RuntimeError('Expected one %s file in %s' % (k, outdir))
+            raise RuntimeError('Expected one %s file (plain or .zst) in %s, found %d' % (k, outdir, len(found)))
         files[k] = found[0]
     return files
+
+
+def read_table(path: str, **kw) -> pds.DataFrame:
+    # Decompress .zst files with the zstd command, so no extra Python package is needed.
+    if path.endswith('.zst'):
+        data = subprocess.run(['zstd', '-dcq', path], check=True, stdout=subprocess.PIPE).stdout
+        return pds.read_csv(io.BytesIO(data), comment='#', header=None, **kw)
+    return pds.read_csv(path, comment='#', header=None, **kw)
 
 
 def load_nodes(files: dict) -> pds.DataFrame:
     parts = []
     for kind in ['rootnodes', 'bifurcationnodes', 'continuationnodes', 'growthcones']:
-        d = pds.read_csv(files[kind], comment='#', header=None)
+        d = read_table(files[kind])
         if kind == 'rootnodes':
             d = d.iloc[:, [0, 2, 3, 4, 5, 6]]
             d.columns = ['i', 't', 'x', 'y', 'z', 'soma']
@@ -106,7 +117,7 @@ def main():
     for s in Args.samples:
         e = db[s]
         files = netmorph_files(e['OUT']['NetmorphOutputDirectory'])
-        neu = pds.read_csv(files['neurons'], comment='#', header=None)
+        neu = read_table(files['neurons'])
         neu.columns = ['n', 'label', 'ntype', 'region', 'x', 'y', 'z', 'r']
         region_of = dict(zip(neu.label, neu.region))
         N = load_nodes(files)
@@ -194,7 +205,7 @@ def main():
         stats['coiling'] = coil
 
         # Synapses per region pair: spread over pairs and location
-        syn = pds.read_csv(files['synapses'], comment='#', header=None, usecols=[1, 5, 6, 7, 10, 11])
+        syn = read_table(files['synapses'], usecols=[1, 5, 6, 7, 10, 11])
         syn.columns = ['rec', 'x', 'y', 'z', 'pre', 'post']
         syn['preR'] = syn.pre.map(region_of)
         syn['postR'] = syn.post.map(region_of)
