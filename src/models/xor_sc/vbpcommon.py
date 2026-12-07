@@ -29,3 +29,21 @@ def SetLogin(ClientCfg, Args=None):
         print('Warning: %s\nWarning: using the shared login Admonishing for now.' % e)
         ClientCfg.Username = "Admonishing"
         ClientCfg.Password = "Instruction"
+
+def LoginFor(Host, Port, UseHTTPS=False, Args=None):
+    """Returns (user, password) for the server at Host:Port, found as SetLogin
+    finds them; for code that takes a login rather than a ClientCfg."""
+    class _Cfg:
+        pass
+    Cfg = _Cfg()
+    Cfg.Host, Cfg.Port, Cfg.UseHTTPS = Host, int(Port), UseHTTPS
+    Cfg.Username = Cfg.Password = ""
+    SetLogin(Cfg, Args)
+    return Cfg.Username, Cfg.Password
+
+def SetBGAPILogin(bg_api, Args=None):
+    """Gives a BG_API object (from BG_API_Setup) its login, found as SetLogin
+    finds it, for the server it will use: call it after set_local()."""
+    from BrainGenix.BG_API import Credentials as _BGCredentials
+    User, Password = LoginFor(bg_api.uri_host, bg_api.uri_port, bg_api.use_https, Args)
+    bg_api.credentials = _BGCredentials(user=User, passwd=Password)

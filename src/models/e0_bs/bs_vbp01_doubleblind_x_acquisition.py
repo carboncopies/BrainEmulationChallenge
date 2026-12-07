@@ -44,6 +44,7 @@ Parser.add_argument("-RenderVisualization", action='store_true', help="Enable or
 Parser.add_argument("-RenderEM", action='store_true', help="Enable or disable em stack rendering")
 Parser.add_argument("-RenderCA", action='store_true', help="Enable or disable Calcium imaging rendering")
 Parser.add_argument("-Local", action='store_true', help="Render remotely or on localhost")
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 
@@ -64,9 +65,10 @@ figspecs = {
 
 # 1. Init NES connection
 
-bg_api = BG_API_Setup(user='Admonishing', passwd='Instruction')
+bg_api = BG_API_Setup(user='', passwd='')
 if api_is_local:
     bg_api.set_local()
+vbpcommon.SetBGAPILogin(bg_api, Args)
 if not bg_api.BGNES_QuickStart(scriptversion, versionmustmatch=False, verbose=False):
     print('BG NES Interface access failed.')
     exit(1)

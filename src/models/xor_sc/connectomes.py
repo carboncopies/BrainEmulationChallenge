@@ -128,7 +128,7 @@ class System:
             soma_coords.append( [s['CenterPosX_um'], s['CenterPosY_um'], s['CenterPosZ_um']] )
         return soma_coords
 
-def get_connectomes(Args, user:str, passwd:str)->tuple:
+def get_connectomes(Args, user:str='', passwd:str='')->tuple:
     #default:
     api_is_local=True
     if Args.Remote:
@@ -138,6 +138,11 @@ def get_connectomes(Args, user:str, passwd:str)->tuple:
 
     # 1. Init NES connection
 
+    # Without a login given here: -user/-password, else the saved login.
+    if not (user and passwd):
+        import vbpcommon
+        user, passwd = vbpcommon.LoginFor('localhost', 8000, False, Args) if api_is_local \
+            else vbpcommon.LoginFor('api.braingenix.org', 443, True, Args)
     credentials = Credentials(user=user, passwd=passwd)
     client = SimClient(credentials, api_is_local)
 
