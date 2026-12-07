@@ -11,7 +11,7 @@
 #
 # E.g. Run this as: ./gen_autonm_labels.py -fitcpus -deleteresident
 
-scriptversion='0.1.0'
+scriptversion='0.2.0'
 
 import numpy as np
 from datetime import datetime
@@ -26,6 +26,8 @@ import copy
 import psutil
 import tqdm
 import random
+import subprocess
+import glob
 
 import vbpcommon as vbp
 from BrainGenix.BG_API import NES
@@ -64,14 +66,67 @@ def get_Args():
     Parser.add_argument("-RCIncludeHeap", action="store_true", help="Include slow search of heap in resource check (def: False)")
     Parser.add_argument("-rerunfailed", action="store_true", help="Auto-rerun rather than mark failed samples (def: False)")
     Parser.add_argument("-randomseed", default=20240628, type=int, help="Specify a random seed (def: 20240628, 0: auto-pick)")
+    Parser.add_argument("-NESsrc", default=os.path.expanduser("~/src/BrainGenix-NES"), type=str, help="NES source checkout the running NES server was built from, used to record versions (def: ~/src/BrainGenix-NES)")
+    Parser.add_argument("-netmorphversion", default="", type=str, help="NetmorphCMake version to record (def: detect from NESsrc)")
     return Parser.parse_args()
 
 # Load samples parameter values from Excel file, return data frame and column identifiers
+# Spreadsheet columns this script applies, and label columns it may find and ignore.
+# Any other column is an error, so that a misspelled header (e.g. 'dm.weight '
+# with a trailing space) cannot silently fall back to a default value.
+PARAMETER_COLUMNS = ['days', 'pyramidal', 'interneuron', 'minneuronseparation', 'shape.radius', 'shape.thickness', 'dm.weight']
+LABEL_COLUMNS = ['usable_conns1', 'usable_conns2']
+
 def get_sample_data(Args)->tuple:
     df = pds.read_excel(open(Args.excel,'rb'))
+    df.columns = [str(c).strip() for c in df.columns]
+    unknown = [c for c in df.columns if c not in PARAMETER_COLUMNS + LABEL_COLUMNS and not c.startswith('Pred_')]
+    if unknown:
+        print('Error: unrecognized spreadsheet columns %s. Known parameters: %s' % (unknown, PARAMETER_COLUMNS))
+        exit(1)
+    print('Parameters taken from the spreadsheet: %s' % [c for c in PARAMETER_COLUMNS if c in df.columns])
+    print('Parameters using script defaults: %s' % [c for c in PARAMETER_COLUMNS if c not in df.columns])
     print(df.head(10))
     print(df.shape)
     return df, df.columns
+
+# Version of the NES checkout and its NetmorphCMake submodule. This is the
+# source tree, so it is only right if the running NES was built from it.
+def get_build_versions(Args)->dict:
+    def git(repo:str, *gitargs)->str:
+        try:
+            return subprocess.run(['git', '-C', repo]+list(gitargs), capture_output=True, text=True, check=True).stdout.strip()
+        except Exception:
+            return 'unknown'
+    versions = {
+        'nes_commit': git(Args.NESsrc, 'rev-parse', '--short', 'HEAD'),
+        'netmorph_version': Args.netmorphversion,
+    }
+    if not versions['netmorph_version']:
+        versions['netmorph_version'] = git(os.path.join(Args.NESsrc, 'ThirdParty', 'NetmorphCMake'), 'describe', '--tags', '--always')
+    return versions
+
+# Read the synapse contact formula and random seed from a Netmorph _report file
+# (plain or zstd-compressed).
+def read_netmorph_report(outputdir:str)->dict:
+    info = {'synapse_contact_fraction': 'unknown', 'report_randomseed': 'unknown'}
+    reports = glob.glob(os.path.join(outputdir, '*_report')) + glob.glob(os.path.join(outputdir, '*_report.zst'))
+    if len(reports) != 1:
+        return info
+    try:
+        if reports[0].endswith('.zst'):
+            text = subprocess.run(['zstd', '-dc', reports[0]], capture_output=True, text=True, errors='replace').stdout
+        else:
+            with open(reports[0], errors='replace') as f:
+                text = f.read()
+        for line in text.splitlines():
+            if '(synapse_contact_fraction):' in line:
+                info['synapse_contact_fraction'] = line.split('):', 1)[1].strip()
+            elif line.startswith('random seed set to'):
+                info['report_randomseed'] = line.split('random seed set to', 1)[1].strip()
+    except Exception:
+        pass
+    return info
 
 # Usable connections interpretation
 # --- Based on the version in autoassociative_connectome_myg.py
@@ -349,6 +404,11 @@ def extra_prep(batchinfo:dict, idx:int, extraprepdata:dict)->bool:
         _initIN = {
             'modelfile': extraprepdata['modelfile'],
             'growdays_override': growdays,
+            'sample': str(idx),
+            'pars': dict(zip(['days', 'pyramidal', 'interneuron', 'minneuronseparation', 'shape.radius', 'shape.thickness', 'dm.weight'], pars)),
+            'randomseed': extraprepdata['launchdata']['randomseed'],
+            'nes_commit': extraprepdata['versions']['nes_commit'],
+            'netmorph_version': extraprepdata['versions']['netmorph_version'],
         },
         _initOUT = {
             'modelname': modelname,
@@ -423,6 +483,13 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
 def update_experiments_database(batchinfo:dict):
     for netmorphrun in batchinfo.values():
         if 'DBdata' in netmorphrun and netmorphrun['status'] != 'prepped': # only ones that were just run and completed or failed
+            for k in ['usable_conns1', 'usable_conns2']:
+                if k in netmorphrun:
+                    vbp.AddOutputToDB(netmorphrun['DBdata'], k, netmorphrun[k])
+            outputdir = netmorphrun['DBdata']['entry']['OUT'].get('NetmorphOutputDirectory')
+            if outputdir:
+                for k, v in read_netmorph_report(outputdir).items():
+                    vbp.AddOutputToDB(netmorphrun['DBdata'], k, v)
             vbp.UpdateExpsDB(netmorphrun['DBdata'])
 
 # Save resulting label data for all completed runs to excel file
@@ -521,6 +588,8 @@ if __name__ == '__main__':
     if Args.randomseed == 0:
         Args.randomseed = random.randint(1, 99999999)
     print('Random seed is: '+str(Args.randomseed))
+    versions = get_build_versions(Args)
+    print('NES commit %s, NetmorphCMake %s (from %s; make sure the running NES was built from it)' % (versions['nes_commit'], versions['netmorph_version'], Args.NESsrc))
 
     df, cols = get_sample_data(Args)
 
@@ -530,6 +599,7 @@ if __name__ == '__main__':
         "dataframe": df,
         "cols": cols,
         "ExpsDB": Args.ExpsDB,
+        "versions": versions,
     }
 
     # Find out total conductance that needs to be possible through the combination of
