@@ -178,6 +178,12 @@ def GetMostRecentDBEntryOUT(DBdata:dict, key:str, modelfromIN:bool, modelname:st
         return ExitOrReturn(DBdata, exit_on_error, 'Experiments database error: Database format is corrupted: missing OUT')
     return DBentry['OUT']
 
+def AddLoginArgs(Parser):
+    """Adds -user and -password; without them the login comes from BRAINGENIX_USER/
+    BRAINGENIX_PASSWORD or the credentials file (python -m BrainGenix.Tools.Login)."""
+    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: from the credentials file)")
+    Parser.add_argument("-password", default="", type=str, help="BrainGenix API password (better: use the credentials file, see python -m BrainGenix.Tools.Login)")
+
 def ClientFromArgs(DBdata:dict, Args):
     # Create Client Configuration For Local Simulation
     print(" -- Creating Client Configuration For Local Simulation")
@@ -186,9 +192,18 @@ def ClientFromArgs(DBdata:dict, Args):
     ClientCfg.Host = Args.Host
     ClientCfg.Port = Args.Port
     ClientCfg.UseHTTPS = Args.UseHTTPS
+    # Login: -user/-password if given, else BRAINGENIX_USER/BRAINGENIX_PASSWORD
+    # or the credentials file (set up once with: python -m BrainGenix.Tools.Login).
     ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-    ClientCfg.Username = "Admonishing"
-    ClientCfg.Password = "Instruction"
+    try:
+        if not hasattr(NES.Client, 'Credentials'):
+            raise ImportError('this PythonClient version has no credentials lookup')
+        NES.Client.Credentials.Fill(ClientCfg, getattr(Args, 'user', ''), getattr(Args, 'password', ''))
+    except (ImportError, ValueError) as e:
+        # TRANSITION: until everyone has a login, fall back to the shared one.
+        print('Warning: %s\nWarning: using the shared login Admonishing for now.' % e)
+        ClientCfg.Username = "Admonishing"
+        ClientCfg.Password = "Instruction"
 
     # Create Client Instance
     print(" -- Creating Client Instance")
