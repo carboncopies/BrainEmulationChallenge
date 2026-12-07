@@ -18,15 +18,22 @@
 #   ./netmorph_viewer.py -outputs 496a3363-6945-4e17-b232-8ff602aed3ac /path/to/NetmorphOutput/<id>/ -out ./viewer
 #   # List the output IDs available (disk or -api):
 #   ./netmorph_viewer.py -list
+#   # View a viewer folder made earlier:
+#   ./netmorph_viewer.py -out ./viewer_phase0 -serve
 #
-# Output: <out>/data/<OutputID>.json per network and <out>/data/index.json.
-# Files are read as they are, plain or zstd-compressed (<name>.zst).
+# Output: a viewer folder <out> with the page (index.html, vendor/three.js) and
+# data/<OutputID>.json per network plus data/index.json. Running again with the
+# same -out adds networks. Browsers don't let a page opened from disk read its
+# data files, so view the folder over HTTP: -serve does that on localhost, or
+# upload the folder to any static web host.
+# Netmorph files are read as they are, plain or zstd-compressed (<name>.zst).
 
 import argparse
 import base64
 import io
 import json
 import os
+import shutil
 import subprocess
 import sys
 import time
@@ -57,6 +64,8 @@ def get_Args():
     P.add_argument('-cache', default=os.path.expanduser('~/.cache/netmorph_viewer'), help='Where -api keeps fetched files')
     P.add_argument('-keepevery', default=6, type=int, help='Keep every n-th node along unbranched fibre in the drawing (stats use all; def: 6)')
     P.add_argument('-maxsynpoints', default=20000, type=int, help='Most synapse points drawn per pathway (def: 20000)')
+    P.add_argument('-serve', action='store_true', help='Then serve the viewer folder on localhost and open it in a browser')
+    P.add_argument('-serveport', default=8765, type=int, help='Port for -serve (def: 8765)')
     return P.parse_args()
 
 
@@ -391,8 +400,39 @@ def networks_from_ExpsDB(path: str, samples: list) -> list:
     return res
 
 
+def install_site(out: str):
+    site = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'site')
+    os.makedirs(out, exist_ok=True)
+    shutil.copy2(os.path.join(site, 'index.html'), os.path.join(out, 'index.html'))
+    shutil.copytree(os.path.join(site, 'vendor'), os.path.join(out, 'vendor'), dirs_exist_ok=True)
+
+
+def serve(out: str, port: int):
+    import functools
+    import http.server
+    import webbrowser
+    handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory=out)
+    handler.log_message = lambda *a: None
+    httpd = http.server.ThreadingHTTPServer(('127.0.0.1', port), handler)
+    url = 'http://localhost:%d/' % port
+    print('Serving %s at %s (Ctrl-C to stop).' % (out, url))
+    print('On a remote machine, forward the port first, e.g.: ssh -L %d:localhost:%d <host>' % (port, port))
+    try:
+        webbrowser.open(url)
+    except Exception:
+        pass
+    try:
+        httpd.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
 def main():
     Args = get_Args()
+    if Args.serve and Args.out and not (Args.outputs or Args.samples or Args.list):
+        install_site(Args.out)
+        serve(Args.out, Args.serveport)
+        return
     source = APISource(Args) if Args.api else LocalSource(Args.root)
 
     if Args.list:
@@ -415,6 +455,7 @@ def main():
     if not Args.out:
         sys.exit('Give -out <viewer folder>')
 
+    install_site(Args.out)
     datadir = os.path.join(Args.out, 'data')
     os.makedirs(datadir, exist_ok=True)
     indexpath = os.path.join(datadir, 'index.json')
@@ -432,12 +473,16 @@ def main():
         with open(path, 'w') as f:
             json.dump(data, f, separators=(',', ':'))
         index[outid] = {'id': outid, 'label': n['label'], 'sample': n.get('sample'), 'params': n['params'],
-                        'groups': data['groups'], 'neurons': data['neurons']}
+                        'scores': n['scores'], 'groups': data['groups'], 'neurons': data['neurons'], 'expsdb': n.get('expsdb'),
+                        'conn_prob': {k[len('conn_prob.'):]: v for k, v in data['metrics'].items() if k.startswith('conn_prob.')}}
         print('  %d neurons in groups %s, %d nodes; pathways: %s' % (data['neurons'], data['groups'], data['nodes'],
               ', '.join('%s→%s %d' % (p['pre'], p['post'], p['contacts']) for p in data['pathways'])))
         print('  wrote %s (%.1f MB) in %.0f s' % (path, os.path.getsize(path)/1e6, time.time()-t))
     with open(indexpath, 'w') as f:
-        json.dump(sorted(index.values(), key=lambda e: (e['sample'] is None, e['sample'] or 0, e['label'])), f, indent=1)
+        json.dump(sorted(index.values(), key=lambda e: (e.get('expsdb') or '', e['sample'] is None, e['sample'] or 0, e['label'])), f, indent=1)
+    print('Viewer folder: %s (%d networks)' % (Args.out, len(index)))
+    if Args.serve:
+        serve(Args.out, Args.serveport)
 
 
 if __name__ == '__main__':

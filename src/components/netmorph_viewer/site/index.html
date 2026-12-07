@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netmorph network viewer</title>
+<style>
+/* A generic inspection sheet for networks grown by Netmorph: one network in
+   the 3D viewer, its measurements beside and below it. Cell groups, fibre
+   classes and pathways come from the data files (see netmorph_viewer.py). */
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#566079,#97a1bb);
+--pale:light-dark(#eef2ff,#141a2e);--line:light-dark(#d6dcf0,#252d48);--accent:#1240e0;--view:#070a14}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:650;line-height:1.15;margin:0}
+h1{font-size:clamp(24px,3.2vw,34px)}
+h2{font-size:21px;margin-bottom:6px}
+h3{font-size:16px;margin-bottom:6px}
+.band{padding:clamp(18px,3vw,36px) max(4vw,14px)}
+.strip{background:var(--accent);color:#fff}
+.strip p{max-width:80ch;margin:8px 0 0;opacity:.92}
+.wrap{max-width:1320px;margin:0 auto}
+.viewer{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px;align-items:start}
+.fig{position:relative;min-height:600px;background:var(--view);border-radius:8px;overflow:hidden}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hud{position:absolute;left:12px;bottom:10px;color:#aab3cc;font-size:13px;pointer-events:none}
+.load{position:absolute;inset:0;display:grid;place-items:center;color:#cfd6ea;font-size:15px;text-align:center;padding:20px}
+.panel{display:flex;flex-direction:column;gap:12px}
+select,button{font:inherit;min-height:40px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+select{width:100%}
+button{cursor:pointer}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:#fff}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ff9d2e;outline-offset:2px}
+.info{font-size:13.5px;background:var(--pale);border-radius:6px;padding:10px 12px}
+.info dl{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;margin:4px 0 0}
+.info dt{color:var(--mute)}.info dd{margin:0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.info .k{font-weight:600;margin-top:6px}
+.toggles{display:flex;flex-direction:column;gap:2px;font-size:14px}
+.toggles .grp{font-weight:600;margin-top:6px}
+.toggles label{display:flex;align-items:center;gap:8px;min-height:28px;cursor:pointer}
+.sw{width:14px;height:14px;border-radius:3px;flex:none}
+input[type=checkbox]{width:17px;height:17px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.note{font-size:13px;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:6px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+thead th{font-weight:650;border-bottom:2px solid var(--ink);vertical-align:bottom}
+tbody tr.sec td{font-weight:650;background:var(--pale);text-align:left}
+tr.cur td{background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.scroll{overflow-x:auto}
+code{font-size:.92em}
+.charts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.chart{border:1px solid var(--line);border-radius:8px;padding:12px}
+.chart svg{width:100%;height:280px;display:block}
+.chart p{margin:2px 0 6px;font-size:13px;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:3px 12px;font-size:12.5px;color:var(--mute)}
+.legend i{display:inline-block;width:12px;height:3px;margin-right:5px;vertical-align:middle}
+.maps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.maps canvas{width:100%;image-rendering:pixelated;background:#000;border-radius:6px;display:block}
+.maps figcaption{font-size:13px;color:var(--mute);margin-top:6px}
+figure{margin:0}
+@media(max-width:1000px){.viewer{grid-template-columns:minmax(0,1fr)}.fig{min-height:440px}.charts{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.maps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/controls/":"./vendor/three/controls/"}}</script>
+</head>
+<body>
+<header class="band strip"><div class="wrap">
+<h1 id="title">Netmorph network viewer</h1>
+<p id="subtitle">Networks grown by Netmorph, drawn from their node trees. Choose a network on the right; rotate and zoom the view.</p>
+</div></header>
+
+<section class="band"><div class="wrap viewer">
+<div class="fig" id="fig"><canvas id="cv"></canvas><div class="load" id="load">Loading…</div><div class="hud">Drag to rotate · scroll or pinch to zoom · right-drag to pan</div></div>
+<div class="panel">
+<div><h3>Network</h3><select id="pick" aria-label="Network"></select></div>
+<div class="info" id="info"></div>
+<div class="row"><button id="vIso">3D</button><button id="vSide">Side</button><button id="vTop">Top</button><button id="vAll">All on</button><button id="vAxons">Axons only</button></div>
+<div><h3>Show</h3><div class="toggles" id="toggles"></div></div>
+<p class="note" id="drawnote"></p>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Pathways in <span class="cur"></span></h2>
+<p class="note" style="margin:0 0 8px">Contacts: one per AMPAR or GABAR synapse line in Netmorph's output (NMDAR lines repeat an AMPAR contact), autapses excluded. These are Netmorph's synapses, before conversion to NES. Metric names in brackets are the realism tester's.</p>
+<div class="scroll"><table id="ptab"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Cells in <span class="cur"></span></h2>
+<div class="scroll"><table id="ctab"></table></div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Profiles of <span class="cur"></span></h2>
+<div class="charts">
+<div class="chart"><h3>Fibre length by depth</h3><p>µm of fibre per depth slice, per group and fibre class.</p><svg id="cz"></svg><div class="legend" id="lz"></div></div>
+<div class="chart"><h3>Contacts per connected pair</h3><p>Share of each pathway's connected pairs by how many contacts they carry.</p><svg id="cp"></svg><div class="legend" id="lp"></div></div>
+<div class="chart"><h3>Where contacts form</h3><p>Contacts per depth slice, per pathway.</p><svg id="cs"></svg><div class="legend" id="ls"></div></div>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+<h2>Axon and dendrite fields in <span class="cur"></span></h2>
+<div class="row" style="margin-bottom:8px"><label for="mpath">Pathway</label> <select id="mpath" style="width:auto"></select></div>
+<p class="note" style="margin:0 0 10px" id="mapnote"></p>
+<div class="maps">
+<figure><canvas id="mside"></canvas><figcaption>Side view: x across, depth up.</figcaption></figure>
+<figure><canvas id="mtop"></canvas><figcaption id="mtopcap">Top view of the postsynaptic depth band.</figcaption></figure>
+</div>
+</div></section>
+
+<section class="band" style="padding-top:0" id="cmpsec"><div class="wrap">
+<h2>All networks in this viewer</h2>
+<p class="note" style="margin:0 0 8px">Parameters and scores as recorded by the batch script, and connection probability per pathway. Click a row to view that network.</p>
+<div class="scroll"><table id="cmp"></table></div>
+</div></section>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const f0=x=>x==null?'':Math.round(x).toLocaleString('en-US');
+const fx=(x,d=2)=>x==null?'':(+x).toFixed(d);
+const pct=x=>x==null?'':(100*x).toFixed(x<0.1?1:0)+'%';
+const num=v=>typeof v==='number'?(Number.isInteger(v)?v.toLocaleString('en-US'):(+v.toPrecision(4)).toString()):esc(v);
+
+// Group colours: a hue per group; axons full colour, dendrites lighter, oblique and tuft branches lighter still.
+const HUES=['#f08a24','#2f7bf5','#9b5cf6','#2fb67c','#e5484d','#d4b106','#14b8a6','#ec4899','#8a8f99','#7c5c3e'];
+const mix=(hex,t)=>{const n=parseInt(hex.slice(1),16),r=n>>16,g=n>>8&255,b=n&255;const m=v=>Math.round(v+(255-v)*t);return `rgb(${m(r)},${m(g)},${m(b)})`};
+function fibreColour(gidx,fibre){const h=HUES[gidx%HUES.length];
+  if(fibre==='axon')return h;if(fibre.includes('tuft'))return mix(h,0.75);if(fibre.includes('oblique'))return mix(h,0.62);return mix(h,0.45)}
+
+const INDEX=[],D={};let cur=null;const show={};
+
+// three.js scene. Netmorph (x,y,z) with z up -> three (x, z, -y)
+const cv=document.getElementById('cv'),fig=document.getElementById('fig');
+let renderer=null,glError=null;
+try{renderer=new THREE.WebGLRenderer({canvas:cv,antialias:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2))}
+catch(e){glError=e}
+const scene=new THREE.Scene();scene.background=new THREE.Color(0x070a14);
+const cam=new THREE.PerspectiveCamera(40,1,1,50000);
+const ctl=new OrbitControls(cam,cv);ctl.enableDamping=true;
+const objs={};let radius=1000;
+function size(){const w=fig.clientWidth,h=fig.clientHeight;if(renderer)renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(size).observe(fig);
+function view(k){const t=ctl.target,r=radius*2.6;
+  if(k==='side')cam.position.set(t.x,t.y,t.z+r);else if(k==='top')cam.position.set(t.x+0.01,t.y+r,t.z+0.01);else cam.position.set(t.x+r*0.65,t.y+r*0.25,t.z+r*0.72);
+  cam.near=Math.max(0.5,r/1000);cam.far=r*20;cam.updateProjectionMatrix();cam.lookAt(t);ctl.update()}
+for(const [id,k] of [['vIso','iso'],['vSide','side'],['vTop','top']])document.getElementById(id).onclick=()=>view(k);
+(function loop(){if(!renderer)return;ctl.update();renderer.render(scene,cam);requestAnimationFrame(loop)})();
+
+function i16(b64){const s=atob(b64),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new Int16Array(u.buffer)}
+function toPos(a){const n=a.length/3,p=new Float32Array(a.length);for(let i=0;i<n;i++){p[3*i]=a[3*i];p[3*i+1]=a[3*i+2];p[3*i+2]=-a[3*i+1]}return p}
+const split=c=>{const i=c.indexOf('|');return [c.slice(0,i),c.slice(i+1)]};
+const catColour=(d,c)=>{const [g,f]=split(c);return fibreColour(d.groups.indexOf(g),f)};
+const pwKey=p=>p.pre+'.to.'+p.post,pwName=p=>p.pre+' → '+p.post;
+
+function buildScene(d){
+  for(const k in objs){scene.remove(objs[k]);objs[k].traverse(o=>{o.geometry&&o.geometry.dispose();o.material&&o.material.dispose()});delete objs[k]}
+  for(const c of d.categories){const seg=d.segments[c];if(!seg)continue;
+    const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(toPos(i16(seg.xyz)),3));
+    const m=new THREE.LineBasicMaterial({color:new THREE.Color(catColour(d,c)),transparent:true,opacity:split(c)[1]==='axon'?0.6:0.4});
+    objs[c]=new THREE.LineSegments(g,m);scene.add(objs[c])}
+  const sg=new THREE.Group(),geo=new THREE.SphereGeometry(1,10,8),mats=d.groups.map((g,i)=>new THREE.MeshBasicMaterial({color:new THREE.Color(HUES[i%HUES.length])}));
+  for(const [x,y,z,gi,r] of d.somas){const m=new THREE.Mesh(geo,mats[gi]);m.position.set(x,z,-y);m.scale.setScalar(Math.max(r,3)*1.4);sg.add(m)}
+  objs.somas=sg;scene.add(sg);
+  for(const p of d.pathways){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(toPos(i16(p.points)),3));
+    objs['syn:'+pwKey(p)]=new THREE.Points(g,new THREE.PointsMaterial({color:new THREE.Color(HUES[d.groups.indexOf(p.pre)%HUES.length]).lerp(new THREE.Color(0xffffff),0.5),size:3,sizeAttenuation:false,transparent:true,opacity:0.8}));
+    scene.add(objs['syn:'+pwKey(p)])}
+  for(const k in objs)objs[k].visible=show[k]??(k==='somas'||!k.startsWith('syn:'));
+  const b=d.bounds,c=[(b.min[0]+b.max[0])/2,(b.min[1]+b.max[1])/2,(b.min[2]+b.max[2])/2];
+  radius=Math.max(b.max[0]-b.min[0],b.max[1]-b.min[1],b.max[2]-b.min[2])/2||500;
+  ctl.target.set(c[0],c[2],-c[1]);
+}
+
+function toggles(d){
+  const el=document.getElementById('toggles');let h='';
+  for(const g of d.groups){h+=`<div class="grp">${esc(g)}</div>`;
+    for(const c of d.categories.filter(c=>split(c)[0]===g)){const on=objs[c]?.visible;
+      h+=`<label><input type="checkbox" data-k="${esc(c)}" ${on?'checked':''}><i class="sw" style="background:${catColour(d,c)}"></i>${esc(split(c)[1])} <span class="note">${f0(d.length_total_um[c]/1000)} mm</span></label>`}}
+  h+=`<div class="grp">Somas and contacts</div><label><input type="checkbox" data-k="somas" ${objs.somas.visible?'checked':''}><i class="sw" style="background:#fff;border:1px solid var(--line)"></i>somas</label>`;
+  for(const p of d.pathways){const k='syn:'+pwKey(p);
+    h+=`<label><input type="checkbox" data-k="${esc(k)}" ${objs[k].visible?'checked':''}><i class="sw" style="background:${mix(HUES[d.groups.indexOf(p.pre)%HUES.length],0.5)}"></i>${esc(pwName(p))} <span class="note">${p.npoints<p.contacts?f0(p.npoints)+' of ':''}${f0(p.contacts)}</span></label>`}
+  el.innerHTML=h;
+  el.onchange=e=>{const k=e.target.dataset.k;show[k]=e.target.checked;if(objs[k])objs[k].visible=show[k]};
+}
+function setAll(pred){for(const k in objs){objs[k].visible=show[k]=pred(k)}toggles(D[cur])}
+document.getElementById('vAll').onclick=()=>setAll(k=>!k.startsWith('syn:'));
+document.getElementById('vAxons').onclick=()=>setAll(k=>k==='somas'||split(k)[1]==='axon');
+
+function info(d){
+  const sec=(t,o)=>{const e=Object.entries(o||{});return e.length?`<div class="k">${esc(t)}</div><dl>${e.map(([k,v])=>`<dt>${esc(k)}</dt><dd>${Array.isArray(v)?esc(v.join(', ')):num(v)}</dd>`).join('')}</dl>`:''};
+  document.getElementById('info').innerHTML=`<b>${esc(d.label)}</b>${d.expsdb?` <span class="note">from ${esc(d.expsdb)}</span>`:''}<br><span class="note">output ${esc(d.id)}</span>`+
+    sec('Parameters',d.params)+sec('Scores',d.scores)+sec('Versions',d.versions)+
+    sec('Network',{neurons:d.neurons,groups:d.groups.join(', '),nodes:d.nodes});
+}
+
+function tables(d){
+  const M=d.metrics,st=(k,f=f0)=>M[k]?.n?`${f(M[k].median)} <span class="note">(${f(M[k].mean)})</span>`:'';
+  document.getElementById('ptab').innerHTML=`<thead><tr><th>Pathway</th><th>Receptor</th><th>Contacts</th><th>Connected pairs<br><span class="note">[conn_prob]</span></th><th>Contacts per pair<br><span class="note">median (mean) [syn_per_pair]</span></th><th>Most on one pair</th><th>Share in top 10% of pairs</th><th>Targets per cell<br><span class="note">median (mean) [targets]</span></th><th>Sources per cell<br><span class="note">median (mean) [sources]</span></th></tr></thead><tbody>`+
+   d.pathways.map(p=>{const k=pwKey(p);return `<tr><td>${esc(pwName(p))}</td><td>${esc(p.receptor)}</td><td>${f0(p.contacts)}</td><td>${pct(M['conn_prob.'+k])} <span class="note">of ${f0(p.pairs_possible)}</span></td><td>${st('syn_per_pair.'+k,x=>fx(x,1))}</td><td>${f0(p.max_per_pair)}</td><td>${pct(p.share_in_top10pct_pairs)}</td><td>${st('targets.'+k,x=>fx(x,1))}</td><td>${st('sources.'+p.post+'.from.'+p.pre,x=>fx(x,1))}</td></tr>`}).join('')+'</tbody>';
+  document.getElementById('ctab').innerHTML=`<thead><tr><th>Group</th><th>Cells</th><th>Share<br><span class="note">[proportion]</span></th><th>Axon length per cell, µm<br><span class="note">median (mean) [length.axon]</span></th><th>Dendrite length per cell, µm<br><span class="note">median (mean) [length.dendrite]</span></th><th>Longest dendrite total, µm</th></tr></thead><tbody>`+
+   d.groups.map(g=>`<tr><td>${esc(g)}</td><td>${f0(M['length.axon.'+g]?.n)}</td><td>${pct(M['proportion.'+g])}</td><td>${st('length.axon.'+g)}</td><td>${st('length.dendrite.'+g)}</td><td>${f0(M['length.dendrite.'+g]?.max)}</td></tr>`).join('')+'</tbody>';
+}
+
+// Small SVG line chart: series [{name,color,xs,ys}]
+function chart(id,legend,series,o){
+  const s=document.getElementById(id),W=s.clientWidth||400,H=s.clientHeight||280,m={l:58,r:10,t:8,b:38};
+  const xs=series.flatMap(q=>q.xs),ys=series.flatMap(q=>q.ys);
+  if(!xs.length){s.innerHTML='';document.getElementById(legend).innerHTML='';return}
+  const x0=o.x0??Math.min(...xs),x1=o.x1??Math.max(...xs),y0=o.y0??Math.min(0,...ys),y1=o.y1??(Math.max(...ys)||1);
+  const X=v=>m.l+(v-x0)/((x1-x0)||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/((y1-y0)||1)*(H-m.t-m.b);
+  const nt=W<420?3:5,tk=(a,b)=>{const raw=(b-a)/nt||1,p=10**Math.floor(Math.log10(raw)),st=[1,2,2.5,5,10].map(k=>k*p).find(k=>k>=raw)||raw;
+    const out=[];for(let v=Math.ceil(a/st-1e-9)*st;v<=b+1e-9;v+=st)out.push(+v.toPrecision(12));return out};
+  const fmt=o.fmt||(v=>Math.abs(v)>=1000?(v/1000).toFixed(Math.abs(v)>=10000?0:1)+'k':(+v.toFixed(2)).toString());
+  const xt=o.xticks||tk(x0,x1).map(v=>[v,(o.xfmt||fmt)(v)]);
+  let g=`<g stroke="var(--line)">${tk(y0,y1).map(v=>`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}"/>`).join('')}</g>`;
+  g+=`<g fill="var(--mute)" font-size="11.5">${tk(y0,y1).map(v=>`<text x="${m.l-6}" y="${Y(v)+4}" text-anchor="end">${(o.yfmt||fmt)(v)}</text>`).join('')}${xt.map(([v,l])=>`<text x="${X(v)}" y="${H-m.b+15}" text-anchor="middle">${esc(l)}</text>`).join('')}<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${esc(o.xl)}</text><text transform="translate(12 ${(H-m.b+m.t)/2}) rotate(-90)" text-anchor="middle">${esc(o.yl)}</text></g>`;
+  for(const q of series){const pts=q.xs.map((x,i)=>`${X(x).toFixed(1)},${Y(q.ys[i]).toFixed(1)}`).join(' ');g+=`<polyline fill="none" stroke="${q.color}" stroke-width="2" ${q.dash?'stroke-dasharray="5 4"':''} points="${pts}"/>`}
+  s.innerHTML=g;
+  document.getElementById(legend).innerHTML=series.map(q=>`<span><i style="background:${q.color}"></i>${esc(q.name)}</span>`).join('');
+}
+const mids=e=>e.slice(0,-1).map((v,i)=>(v+e[i+1])/2);
+// Contacts-per-pair bins: 1, 2, 3, 4, 5, 6-10, 11-20, 21-50, 51-100, 101-200, 200+
+const PB=[[1,1],[2,2],[3,3],[4,4],[5,5],[6,10],[11,20],[21,50],[51,100],[101,199],[200,1e9]],PBL=['1','2','3','4','5','6–10','11–20','21–50','51–100','101–199','200+'];
+function charts(){
+  const d=D[cur],zm=mids(d.zedges),zr=d.zedges[1]-d.zedges[0];
+  const cats=[...d.categories].sort((a,b)=>d.length_total_um[b]-d.length_total_um[a]).slice(0,8);
+  chart('cz','lz',cats.map(c=>({name:c.replace('|',' '),color:catColour(d,c),xs:d.length_by_depth[c],ys:zm,dash:split(c)[1]!=='axon'})),{xl:`fibre length per ${zr} µm slice (µm)`,yl:'depth z (µm)',x0:0,y0:Math.min(...zm),y1:Math.max(...zm)});
+  const pws=d.pathways.slice(0,6),pc=p=>HUES[d.groups.indexOf(p.pre)%HUES.length],pd=p=>d.groups.indexOf(p.post)!==d.groups.indexOf(p.pre);
+  chart('cp','lp',pws.map(p=>{const h=p.per_pair_hist,t=h.reduce((a,b)=>a+b,0)||1;
+    return {name:pwName(p),color:pc(p),dash:pd(p),xs:PB.map((_,i)=>i),ys:PB.map(([a,b])=>h.slice(a,b+1).reduce((x,y)=>x+y,0)/t)}}),
+    {xl:'contacts on the pair',yl:'share of connected pairs',x0:0,x1:PB.length-1,y0:0,yfmt:v=>Math.round(v*100)+'%',xticks:PBL.map((l,i)=>[i,l]).filter((_,i)=>i%2===0)});
+  chart('cs','ls',pws.map(p=>({name:pwName(p),color:pc(p),dash:pd(p),xs:p.zhist,ys:zm})),{xl:`contacts per ${zr} µm slice`,yl:'depth z (µm)',x0:0,y0:Math.min(...zm),y1:Math.max(...zm)});
+}
+
+function heat(id,A,B){
+  const c=document.getElementById(id),nx=A.length,ny=A[0].length;c.width=nx;c.height=ny;
+  const ctx=c.getContext('2d'),im=ctx.createImageData(nx,ny);
+  const mx=a=>Math.log1p(Math.max(...a.flat())),ma=mx(A)||1,mb=mx(B)||1;
+  for(let i=0;i<nx;i++)for(let j=0;j<ny;j++){const a=Math.log1p(A[i][j])/ma,b=Math.log1p(B[i][j])/mb,k=4*((ny-1-j)*nx+i);
+    im.data[k]=Math.min(255,255*a+60*b);im.data[k+1]=Math.min(255,140*a+220*b);im.data[k+2]=Math.min(255,40*a+255*b);im.data[k+3]=255}
+  ctx.putImageData(im,0,0);
+}
+function maps(){
+  const d=D[cur],sel=document.getElementById('mpath'),k=sel.value,m=d.density.maps[k];if(!m)return;
+  const [pre,post]=k.split('.to.');
+  heat('mside',m.pre_axon.side,m.post_dendrite.side);heat('mtop',m.pre_axon.top,m.post_dendrite.top);
+  document.getElementById('mapnote').textContent=`Orange: ${pre} axon length. Cyan: ${post} dendrite length. Where both are present the colours add toward white. Log scale, each normalized to its own maximum; ${d.density.grid} µm cells.`;
+  document.getElementById('mtopcap').textContent=`Top view of the ${post} soma depth band (z ${Math.round(m.band[0])} to ${Math.round(m.band[1])} µm).`;
+}
+document.getElementById('mpath').onchange=maps;
+
+function compare(){
+  const sec=document.getElementById('cmpsec');if(INDEX.length<2){sec.hidden=true;return}
+  const keys=(f)=>[...new Set(INDEX.flatMap(e=>Object.keys(e[f]||{})))];
+  const P=keys('params'),S=keys('scores'),C=keys('conn_prob');
+  const multi=new Set(INDEX.map(e=>e.expsdb||'')).size>1;
+  document.getElementById('cmp').innerHTML=`<thead><tr><th>Network</th>${multi?'<th>Batch record</th>':''}${P.map(k=>`<th>${esc(k)}</th>`).join('')}${S.map(k=>`<th>${esc(k)}</th>`).join('')}${C.map(k=>`<th>conn_prob<br>${esc(k.replace('.to.',' → '))}</th>`).join('')}</tr></thead><tbody>`+
+   INDEX.map(e=>`<tr data-id="${esc(e.id)}" style="cursor:pointer"><td>${esc(e.label)}</td>${multi?`<td style="text-align:left">${esc(e.expsdb||'')}</td>`:''}${P.map(k=>`<td>${num(e.params?.[k]??'')}</td>`).join('')}${S.map(k=>`<td>${num(e.scores?.[k]??'')}</td>`).join('')}${C.map(k=>`<td>${pct(e.conn_prob?.[k])}</td>`).join('')}</tr>`).join('')+'</tbody>';
+  document.getElementById('cmp').onclick=e=>{const r=e.target.closest('tr[data-id]');if(r){select(r.dataset.id);document.getElementById('fig').scrollIntoView({behavior:'smooth'})}};
+}
+
+async function select(id){
+  const L=document.getElementById('load');
+  if(!D[id]){L.hidden=false;L.textContent='Loading '+id+'…';
+    const r=await fetch(`data/${id}.json`);if(!r.ok)throw new Error(`data/${id}.json: ${r.status}`);D[id]=await r.json()}
+  if(glError){L.hidden=false;L.textContent='The 3D view needs WebGL, which this browser could not start ('+glError.message+'). The measurements below still work.'}else L.hidden=true;
+  cur=id;const d=D[id];
+  document.getElementById('pick').value=id;
+  document.querySelectorAll('.cur').forEach(e=>e.textContent=d.label);
+  document.querySelectorAll('#cmp tr[data-id]').forEach(r=>r.classList.toggle('cur',r.dataset.id===id));
+  info(d);buildScene(d);toggles(d);tables(d);
+  const n=Object.values(d.segments).reduce((a,v)=>a+v.n,0);
+  document.getElementById('drawnote').textContent=`Drawn: ${f0(n)} segments, keeping every ${d.keepevery}th node along unbranched fibre (of ${f0(d.nodes)} nodes). Measurements use all nodes. Built ${d.built}.`;
+  const ms=document.getElementById('mpath'),prev=ms.value;
+  ms.innerHTML=d.pathways.map(p=>`<option value="${esc(pwKey(p))}">${esc(pwName(p))}</option>`).join('');
+  if([...ms.options].some(o=>o.value===prev))ms.value=prev;
+  size();view('iso');charts();maps();
+  history.replaceState(null,'','#'+id);
+  document.body.dataset.ready=id;
+}
+
+async function init(){
+  const r=await fetch('data/index.json');if(!r.ok)throw new Error('data/index.json: '+r.status+' (serve this folder over HTTP, e.g. netmorph_viewer.py -serve)');
+  INDEX.push(...await r.json());
+  if(!INDEX.length)throw new Error('data/index.json lists no networks');
+  document.getElementById('subtitle').textContent=`${INDEX.length} network${INDEX.length>1?'s':''} grown by Netmorph, drawn from their node trees. Choose a network on the right; rotate and zoom the view.`;
+  const pick=document.getElementById('pick');
+  pick.innerHTML=INDEX.map(e=>`<option value="${esc(e.id)}">${esc(e.label)} · ${esc((e.groups||[]).join(', '))}${e.expsdb?' · '+esc(e.expsdb):''}</option>`).join('');
+  pick.onchange=()=>select(pick.value);
+  compare();
+  const want=decodeURIComponent(location.hash.slice(1));
+  await select(INDEX.some(e=>e.id===want)?want:INDEX[0].id);
+  new ResizeObserver(()=>cur&&charts()).observe(document.getElementById('cz'));
+}
+init().catch(e=>{const L=document.getElementById('load');L.hidden=false;L.textContent='Could not load data: '+e.message});
+}
+</script>
+</body>
+</html>
