@@ -510,8 +510,22 @@ def write_excel_with_results(batchrun, df, Args):
 
     path = Path(Args.excel)
     labeldate = datetime.now().strftime('%Y%m%d')
-    labeledpath = str(path.with_suffix(""))+'-labeled-'+labeldate+'-RS'+str(Args.randomseed)+'.xlsx'
-    df.to_excel(labeledpath, index=False)
+    labeledbase = str(path.with_suffix(""))+'-labeled-'+labeldate+'-RS'+str(Args.randomseed)
+    # Never overwrite an existing labeled sheet: a rerun of part of a batch on the
+    # same day with the same input and seed would otherwise replace earlier labels.
+    # Opening with 'xb' fails if the file exists, so pick the next free name.
+    labeledpath = labeledbase+'.xlsx'
+    version = 1
+    while True:
+        try:
+            with open(labeledpath, 'xb') as f:
+                df.to_excel(f, index=False)
+            break
+        except FileExistsError:
+            version += 1
+            labeledpath = labeledbase+'-'+str(version)+'.xlsx'
+    if version > 1:
+        print('Note: '+labeledbase+'.xlsx already exists, so it was not overwritten.')
     print('Results written to: '+labeledpath)
     print('Note that %s in the file name is the date the labels were written and RS%d the random seed used.' % (labeldate, Args.randomseed))
     return completed_batchinfo
