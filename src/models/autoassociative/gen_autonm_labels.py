@@ -19,6 +19,7 @@ from time import sleep
 import json
 import base64
 import argparse
+import sys
 import os
 from pathlib import Path
 import pandas as pds
@@ -698,7 +699,8 @@ if __name__ == '__main__':
 
     completed_batchinfo = write_excel_with_results(batchrun, df, Args)
 
-    docompare = input('Shall we compare the results from the two label interpretation methods? (y/N) ')
+    # Ask only when someone is at the terminal (unattended batches have stdin closed)
+    docompare = input('Shall we compare the results from the two label interpretation methods? (y/N) ') if sys.stdin.isatty() else 'n'
     if docompare == 'y':
         print("Let's compare the results from the two label interpretation methods:")
         sorted_batchinfo = {k: completed_batchinfo[k] for k in sorted(completed_batchinfo)}
