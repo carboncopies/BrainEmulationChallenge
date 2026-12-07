@@ -52,6 +52,7 @@ Parser.add_argument("-SubdivideSize", default=5, type=int, help="Amount to subdi
 Parser.add_argument("-UseHTTPS", default=False, type=bool, help="Enable or disable HTTPS")
 Parser.add_argument("-DownloadEM", action="store_true", help="Enable downloading of EM Images")
 Parser.add_argument("-ExpsDB", default="./ExpsDB.json", type=str, help="Path to experiments database JSON file")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 if Args.simID:
@@ -114,9 +115,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 
 # Create Client Instance

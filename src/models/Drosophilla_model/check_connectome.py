@@ -15,6 +15,7 @@ Parser.add_argument("-Host", default="localhost", type=str)
 Parser.add_argument("-Port", default=8000, type=int)
 Parser.add_argument("-UseHTTPS", default=False, type=bool)
 Parser.add_argument("-modelname", default="mushroombody", type=str)
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 ClientCfg = NES.Client.Configuration()
@@ -22,9 +23,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 print(" -- Creating Client Instance")
 ClientInstance = NES.Client.Client(ClientCfg)

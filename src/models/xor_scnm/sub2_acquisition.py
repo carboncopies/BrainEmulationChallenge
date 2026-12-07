@@ -34,6 +34,7 @@ Parser.add_argument("-ExpsDB", default="./ExpsDB.json", type=str, help="Path to 
 Parser.add_argument("-runtime_ms", default=500, type=float, help="Runtime of functional experiment (ms)")
 Parser.add_argument("-timeout_s", default=120.0, type=float, help="RunAndWait timeout (s)")
 Parser.add_argument("-groundtruth", action='store_true', help="Run as ground-truth for comparative output")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 def save_nes_recording_csv(recording_dict: dict, out_csv: str) -> None:
@@ -105,9 +106,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 
 # Create Client Instance (Necessary)

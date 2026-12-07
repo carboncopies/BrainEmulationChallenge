@@ -45,6 +45,7 @@ Parser.add_argument(
 Parser.add_argument(
     "-UseHTTPS", default=False, type=bool, help="Enable or disable HTTPS"
 )
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 # Start Tests
@@ -57,9 +58,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbpcommon.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 # Create Client Instance
 print(" -- Creating Client Instance")
