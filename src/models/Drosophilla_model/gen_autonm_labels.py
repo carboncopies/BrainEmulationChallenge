@@ -123,6 +123,9 @@ def read_netmorph_report(outputdir:str)->dict:
 # Load samples parameter values from Excel file, return data frame and column identifiers
 def get_sample_data(Args)->tuple:
     df = pds.read_excel(open(Args.excel,'rb'))
+    # Strip stray spaces from headers: a header like 'dm.weight ' would
+    # otherwise not match its alias or directive name.
+    df.columns = [str(c).strip() for c in df.columns]
     print(df.head(10))
     print(df.shape)
     return df, df.columns
