@@ -508,10 +508,11 @@ def write_excel_with_results(batchrun, df, Args):
             df.loc[netmorphrun['runID'], 'usable_conns2'] = -1
 
     path = Path(Args.excel)
-    labeledpath = str(path.with_suffix(""))+'-labeled-RS'+str(Args.randomseed)+'.xlsx'
+    labeldate = datetime.now().strftime('%Y%m%d')
+    labeledpath = str(path.with_suffix(""))+'-labeled-'+labeldate+'-RS'+str(Args.randomseed)+'.xlsx'
     df.to_excel(labeledpath, index=False)
     print('Results written to: '+labeledpath)
-    print('Note that RS%d in the file name specifies the random seed used.')
+    print('Note that %s in the file name is the date the labels were written and RS%d the random seed used.' % (labeldate, Args.randomseed))
     return completed_batchinfo
 
 # ===== Start of program steps
