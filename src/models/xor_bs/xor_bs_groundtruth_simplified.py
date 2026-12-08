@@ -29,6 +29,7 @@ import argparse
 Parser = argparse.ArgumentParser(description="vbp script")
 Parser.add_argument("-Local", action='store_true', help="Run on local NES server")
 Parser.add_argument("-Remote", action='store_true', help="Run on remote NES server")
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 #default:
@@ -50,12 +51,13 @@ figspecs = {
 
 # 1. Init NES connection
 
-bg_api = BG_API_Setup(user='Admonishing', passwd='Instruction')
+bg_api = BG_API_Setup(user='', passwd='')
 if api_is_local:
     bg_api.set_local()
     print('Running locally.')
 else:
     print('Running remotely.')
+vbpcommon.SetBGAPILogin(bg_api, Args)
 if not bg_api.BGNES_QuickStart(scriptversion, versionmustmatch=False, verbose=False):
     print('BG NES Interface access failed.')
     exit(1)

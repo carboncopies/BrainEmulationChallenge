@@ -36,6 +36,7 @@ from connectomes import get_connectomes
 Parser = argparse.ArgumentParser(description="vbp validation script")
 Parser.add_argument("-Local", action='store_true', help="Render remotely or on localhost")
 Parser.add_argument("-Remote", action='store_true', help="Run on remote NES server")
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 runtime_ms=500.0
@@ -46,7 +47,7 @@ figspecs = {
     'figext': 'pdf',
 }
 
-groundtruth, emulation = get_connectomes(Args, user='Admonishing', passwd='Instruction')
+groundtruth, emulation = get_connectomes(Args)
 
 # -- Run structure comparison with Metrics N1
 

@@ -44,6 +44,8 @@ def get_Args():
     Parser = argparse.ArgumentParser(description="BrainGenix-API Batch Run Script")
     Parser.add_argument("-Host", default="localhost", type=str, help="Host to connect to")
     Parser.add_argument("-Port", default=8000, type=int, help="Port number to connect to")
+    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: from the credentials file, see python -m BrainGenix.Tools.Login)")
+    Parser.add_argument("-password", default="", type=str, help="BrainGenix API password (better: use the credentials file)")
     Parser.add_argument("-UseHTTPS", default=False, type=bool, help="Enable or disable HTTPS")
     Parser.add_argument("-modelfile", default="nesvbp-autoassociative", type=str, help="File to read model instructions from")
     Parser.add_argument("-modelname", default="autoassociative", type=str, help="Stem name of neuronal circuit models to save")
@@ -568,6 +570,9 @@ if __name__ == '__main__':
     else:
         batchsize = numsamples
 
+    # The login comes from -user/-password if given, else from BRAINGENIX_USER/
+    # BRAINGENIX_PASSWORD or the credentials file (python -m BrainGenix.Tools.Login).
+    loginargs = {'username': Args.user, 'password': Args.password} if (Args.user or Args.password) else {}
     batchrun = BatchRun(
         host=Args.Host,
         port=Args.Port,
@@ -577,7 +582,8 @@ if __name__ == '__main__':
         extraprepdata=EXTRAPREPDATA,
         from_sample=Args.from_sample,
         to_sample=Args.to_sample,
-        rerunfailed=Args.rerunfailed)
+        rerunfailed=Args.rerunfailed,
+        **loginargs)
 
     # Let's add a bit of extra tracking while we're testing large batches
     batchrun.resource_tests['getconn'] = 0
