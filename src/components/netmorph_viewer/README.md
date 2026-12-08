@@ -21,7 +21,7 @@ From `src/components/netmorph_viewer`, with the BrainEmulationChallenge venv:
     # Any output IDs (the UUID at the end of NetmorphOutputDirectory) or directories:
     ./netmorph_viewer.py -outputs 496a3363-6945-4e17-b232-8ff602aed3ac -out ~/viewer_misc
 
-    # What is available:
+    # What is available (on the VM's disk: every user's outputs, with their owner):
     ./netmorph_viewer.py -list
 
 Running again with the same `-out` adds networks to that viewer, so one viewer
@@ -32,10 +32,18 @@ batch record each came from.
 
 Add `-api` with the API's address. Files are fetched with the NES routes
 `Netmorph/ListOutputs`, `Netmorph/ListOutputFiles` and `Netmorph/GetOutputFile`
-(NES branch `rkoene-20261206-netmorph-output-routes` or later; PythonClient with
-`Client.Netmorph_GetOutputFile`) and cached in `~/.cache/netmorph_viewer`:
+(NES 1.8.0 or later, PythonClient 1.1.0 or later) and cached in
+`~/.cache/netmorph_viewer`. It logs in with your saved BrainGenix login (see
+PythonClient `Docs/LoggingIn.md`):
 
-    ./netmorph_viewer.py -api -Host <api host> -Port <port> -UseHTTPS -ExpsDB <ExpsDB.json> -samples 0 1 -out ./viewer -serve
+    # from a laptop
+    ./netmorph_viewer.py -api -Host pve.braingenix.org -Port 8000 -ExpsDB <ExpsDB.json> -samples 0 1 -out ./viewer -serve
+
+Any output can be fetched by its ID, whoever made it. `-list` shows your own
+outputs; add `-owner <user>` for someone else's. Outputs made with the old
+shared login belong to `Admonishing`:
+
+    ./netmorph_viewer.py -api -Host pve.braingenix.org -Port 8000 -list -owner Admonishing
 
 Compressed outputs (`<name>.zst`) are fetched as they are and decompressed
 locally, with the `zstandard` package if installed, else the `zstd` command.

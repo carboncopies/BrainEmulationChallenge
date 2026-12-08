@@ -41,7 +41,7 @@ import time
 import numpy as np
 import pandas as pds
 
-DEFAULT_ROOT = '/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput'
+DEFAULT_BASE = '/var/lib/BrainGenix/NES'  # NES Output_BasePath: <base>/<user>/NetmorphOutput/<OutputID>
 NODE_FILES = ['rootnodes', 'bifurcationnodes', 'continuationnodes', 'growthcones']
 NEEDED = ['neurons', 'synapses'] + NODE_FILES
 OPTIONAL = ['obliquenodes', 'tuftnodes']
@@ -56,7 +56,10 @@ def get_Args():
     P.add_argument('-samples', nargs='+', type=int, default=[], help='Sample numbers (spreadsheet rows) in the ExpsDB')
     P.add_argument('-list', action='store_true', help='List the available output IDs and exit')
     P.add_argument('-out', default=None, help='Viewer folder to write data/ into')
-    P.add_argument('-root', default=DEFAULT_ROOT, help='NetmorphOutput directory when reading from disk (def: %s)' % DEFAULT_ROOT)
+    P.add_argument('-owner', default='', help='Whose outputs -list shows (def: through the API your own, on disk everyone\'s). '
+                   'Outputs made with the old shared login belong to Admonishing')
+    P.add_argument('-base', default=DEFAULT_BASE, help='NES storage folder when reading from disk (def: %s)' % DEFAULT_BASE)
+    P.add_argument('-root', default=None, help='Read from this one NetmorphOutput directory instead of the NES storage folder')
     P.add_argument('-api', action='store_true', help='Fetch files through the NES API instead of reading from disk')
     P.add_argument('-Host', default='localhost', help='API host (def: localhost)')
     P.add_argument('-Port', default=8000, type=int, help='API port (def: 8000)')
@@ -82,21 +85,35 @@ def decompress(name: str, data: bytes) -> bytes:
 
 
 class LocalSource:
-    """Netmorph output directories on this machine."""
-    def __init__(self, root: str):
-        self.root = root
+    """Netmorph output directories on this machine: one NetmorphOutput directory (-root),
+    or those of every user (or of -owner) in the NES storage folder."""
+    def __init__(self, Args):
+        if Args.root:
+            self.roots = {'': Args.root}
+        else:
+            owners = [Args.owner] if Args.owner else sorted(os.listdir(Args.base)) if os.path.isdir(Args.base) else []
+            self.roots = {o: os.path.join(Args.base, o, 'NetmorphOutput') for o in owners
+                          if os.path.isdir(os.path.join(Args.base, o, 'NetmorphOutput'))}
+        self.all = Args.base  # an output ID is looked up under any owner, as NES does
 
     def dir_of(self, outid: str) -> str:
-        return outid if os.path.isdir(outid) else os.path.join(self.root, outid)
+        if os.path.isdir(outid):
+            return outid
+        for root in list(self.roots.values()) + [os.path.join(self.all, o, 'NetmorphOutput') for o in
+                                                 (sorted(os.listdir(self.all)) if os.path.isdir(self.all) else [])]:
+            if os.path.isdir(os.path.join(root, outid)):
+                return os.path.join(root, outid)
+        sys.exit('No output %s on this machine (looked under %s)' % (outid, ', '.join(self.roots.values()) or self.all))
 
     def list_outputs(self) -> list:
         res = []
-        for d in sorted(os.listdir(self.root)):
-            p = os.path.join(self.root, d)
-            if os.path.isdir(p):
-                files = [os.path.join(p, f) for f in os.listdir(p)]
-                res.append({'OutputID': d, 'ModifiedUnix': int(max([os.path.getmtime(f) for f in files], default=0)),
-                            'Bytes': sum(os.path.getsize(f) for f in files), 'NumFiles': len(files)})
+        for owner, root in self.roots.items():
+            for d in sorted(os.listdir(root)):
+                p = os.path.join(root, d)
+                if os.path.isdir(p):
+                    files = [os.path.join(p, f) for f in os.listdir(p)]
+                    res.append({'OutputID': d, 'Owner': owner, 'ModifiedUnix': int(max([os.path.getmtime(f) for f in files], default=0)),
+                                'Bytes': sum(os.path.getsize(f) for f in files), 'NumFiles': len(files)})
         return sorted(res, key=lambda e: e['ModifiedUnix'])
 
     def list_files(self, outid: str) -> dict:
@@ -120,8 +137,12 @@ class APISource:
             sys.exit('This PythonClient has no Netmorph_GetOutputFile: update the PythonClient submodule.')
         self.cache = Args.cache
 
-    def list_outputs(self) -> list:
-        return self.client.Netmorph_ListOutputs()
+    def list_outputs(self, owner: str = '') -> list:
+        # Netmorph/ListOutputs takes an Owner (data is readable by everyone); PythonClient 1.1.0's
+        # Netmorph_ListOutputs() doesn't pass one yet, so ask the route directly.
+        r = self.client._NetmorphOutputQuery('Netmorph/ListOutputs', {'Owner': owner} if owner else {})
+        self.owner = r.get('Owner', owner)
+        return [dict(o, Owner=self.owner) for o in r['Outputs']]
 
     def list_files(self, outid: str) -> dict:
         return {f['Name']: f['Bytes'] for f in self.client.Netmorph_ListOutputFiles(outid)}
@@ -433,12 +454,17 @@ def main():
         install_site(Args.out)
         serve(Args.out, Args.serveport)
         return
-    source = APISource(Args) if Args.api else LocalSource(Args.root)
+    source = APISource(Args) if Args.api else LocalSource(Args)
 
     if Args.list:
-        for o in source.list_outputs():
-            print('%s  %s  %8.1f MB  %3d files' % (o['OutputID'], time.strftime('%Y-%m-%d %H:%M', time.localtime(o['ModifiedUnix'])),
-                                                  o['Bytes']/1e6, o['NumFiles']))
+        outputs = source.list_outputs(Args.owner) if Args.api else source.list_outputs()
+        for o in outputs:
+            print('%s  %-12s  %s  %8.1f MB  %3d files' % (o['OutputID'], o['Owner'], time.strftime('%Y-%m-%d %H:%M', time.localtime(o['ModifiedUnix'])),
+                                                          o['Bytes']/1e6, o['NumFiles']))
+        if not outputs:
+            print('No outputs%s.' % (' of %s' % (Args.owner or source.owner) if Args.api else ''))
+        if Args.api and not Args.owner:
+            print('(These are your own. Outputs made with the old shared login: add -owner Admonishing.)')
         return
 
     nets = []
