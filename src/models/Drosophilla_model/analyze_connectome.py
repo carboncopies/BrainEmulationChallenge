@@ -16,6 +16,7 @@ Parser.add_argument("-modelname", default="mushroombody", type=str)
 Parser.add_argument("-NumPN", default=50, type=int, help="Number of PN cells (must match what was actually grown)")
 Parser.add_argument("-NumKC", default=2000, type=int, help="Number of KC cells (must match what was actually grown)")
 Parser.add_argument("-NumMBON", default=34, type=int, help="Number of MBON cells (must match what was actually grown)")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 ClientCfg = NES.Client.Configuration()
@@ -23,9 +24,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 print(" -- Creating Client Instance")
 ClientInstance = NES.Client.Client(ClientCfg)

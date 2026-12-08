@@ -78,6 +78,7 @@ Parser.add_argument("-PNKCGPeakSumTarget", type=float,
 Parser.add_argument("-KCMBONGPeakSumTarget", type=float,
     help="Same as -PNKCGPeakSumTarget, but for the KC->MBON pathway. May reasonably differ from the "
          "PN->KC target since the two pathways have very different intended connectivity densities.") 
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 if Args.DoBlend:
@@ -159,9 +160,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 
 # Create Client Instance
