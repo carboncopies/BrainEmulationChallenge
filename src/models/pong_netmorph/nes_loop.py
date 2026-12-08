@@ -12,16 +12,27 @@ import numpy as np
 import BrainGenix.NES as NES  # noqa: E402  (BrainGenix symlink in this dir)
 
 
-def connect(host, port, use_https=False):
+def connect(host, port, use_https=False, user="", password=""):
     """Connect with the same credentials vbpcommon.ClientFromArgs uses."""
     cfg = NES.Client.Configuration()
     cfg.Mode = NES.Client.Modes.Remote
     cfg.Host = host
     cfg.Port = port
     cfg.UseHTTPS = use_https
+    # Login: user/password if given, else BRAINGENIX_USER/BRAINGENIX_PASSWORD or
+    # the login saved with: python -m BrainGenix.Tools.Login
     cfg.AuthenticationMethod = NES.Client.Authentication.Password
-    cfg.Username = "Admonishing"
-    cfg.Password = "Instruction"
+    try:
+        if not hasattr(NES.Client, 'Credentials'):
+            raise ImportError('this PythonClient version has no saved-login support')
+        NES.Client.Credentials.Fill(cfg, user, password)
+    except (ImportError, ValueError) as e:
+        if user:
+            raise
+        # TRANSITION: until everyone has a login, fall back to the shared one.
+        print('Warning: %s\nWarning: using the shared login Admonishing for now.' % e)
+        cfg.Username = "Admonishing"
+        cfg.Password = "Instruction"
     client = NES.Client.Client(cfg)
     if not client.IsReady():
         raise RuntimeError('NES client not ready at %s:%s' % (host, port))

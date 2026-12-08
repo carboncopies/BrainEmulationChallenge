@@ -39,6 +39,7 @@ Parser.add_argument("-Autoassociative", action="store_true", help="Autoassociati
 Parser.add_argument("-Patterns", default=1, type=int, help="Number of patterns")
 Parser.add_argument("-Dt", default=1.0, type=float, help="Simulation step size in ms")
 Parser.add_argument("-T", type=float, help="Simulation time in ms")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 # Initialize data collection for entry in DB file

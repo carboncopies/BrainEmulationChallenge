@@ -63,6 +63,7 @@ Parser.add_argument("-Patterns", default=2, type=int, help="Number of patterns t
 Parser.add_argument("-Dt", default=1.0, type=float, help="Simulation step size in ms")
 Parser.add_argument("-STDP", action="store_true", help="Enable STDP")
 Parser.add_argument("-batchsize", default=10, type=int, help="Number of Netmorph sample runs at once")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 # if Args.DoBlend:
@@ -121,9 +122,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 # Create Client Instance
 print(" -- Creating Client Instance")

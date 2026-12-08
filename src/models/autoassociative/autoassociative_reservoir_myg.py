@@ -53,6 +53,7 @@ Parser.add_argument("-shapeRadius", type=int, help="Together radius and thicknes
 Parser.add_argument("-shapeThickness", type=int, help="Together radius and thickness determine the volume of a disc-shaped region in which cells are uniform randomly placed. ")
 Parser.add_argument("-dmWeight", type=float, help="The weighting of the chosen Direction Model")
 
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 if Args.DoBlend:
@@ -146,9 +147,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password
-ClientCfg.Username = "Admonishing"
-ClientCfg.Password = "Instruction"
+vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
 
 
 # Create Client Instance

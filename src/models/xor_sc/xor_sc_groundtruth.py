@@ -33,6 +33,7 @@ Parser.add_argument("-Remote", action='store_true', help="Run on remote NES serv
 Parser.add_argument("-Address", default="api.braingenix.org", help="Remote server address")
 Parser.add_argument("-Port", default=443, help="Remote server port")
 Parser.add_argument("-NoHttps", action='store_true', help="Override to use https on remote server")
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 #default:
@@ -57,12 +58,13 @@ figspecs = {
 
 # 1. Init NES connection
 
-bg_api = BG_API_Setup(user='Admonishing', passwd='Instruction', remote_host=Args.Address, remote_port=Args.Port, remote_https=remote_https)
+bg_api = BG_API_Setup(user='', passwd='', remote_host=Args.Address, remote_port=Args.Port, remote_https=remote_https)
 if api_is_local:
     bg_api.set_local()
     print('Running locally.')
 else:
     print('Running remotely.')
+vbpcommon.SetBGAPILogin(bg_api, Args)
 if not bg_api.BGNES_QuickStart(scriptversion, versionmustmatch=False, verbose=False):
     print('BG NES Interface access failed.')
     exit(1)

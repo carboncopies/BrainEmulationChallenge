@@ -47,6 +47,7 @@ Parser.add_argument("-Seed", default=0, type=int, help="Set random seed")
 Parser.add_argument("-Reload", action="store_true", help="Reload saved model")
 Parser.add_argument("-Burst", action="store_true", help="Burst input")
 Parser.add_argument("-Long", action="store_true", help="Long burst driver")
+vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 print(f"Args: {Args}")

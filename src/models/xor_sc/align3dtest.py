@@ -26,6 +26,7 @@ from connectomes import get_connectomes
 Parser = argparse.ArgumentParser(description="test 3D alignment of point clouds")
 Parser.add_argument("-Local", action='store_true', help="Run on local NES server")
 Parser.add_argument("-Remote", action='store_true', help="Run on remote NES server")
+vbpcommon.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
 runtime_ms=500.0
@@ -36,7 +37,7 @@ figspecs = {
     'figext': 'pdf',
 }
 
-groundtruth, emulation = get_connectomes(Args, user='Admonishing', passwd='Instruction')
+groundtruth, emulation = get_connectomes(Args)
 
 # The first test will use pyCPD, a Python package on PiPy that used CPD for
 # point cloud registration.
