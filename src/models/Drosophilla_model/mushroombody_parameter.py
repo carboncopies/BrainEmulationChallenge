@@ -7,11 +7,18 @@ import warnings
 warnings.filterwarnings('ignore')
 import os
 
-path='/home/tifftma/BrainGenix/BrainEmulationChallenge/src/models/Drosophilla_model'
+import sys
 
-os.chdir(path)
+# Write the samples to NetmorphParOptim/ next to this script, where
+# gen_autonm_labels.py reads them (-excel), wherever the script is run from.
+OUTDIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'NetmorphParOptim')
+# parspace.py (shared with the autoassociative example) writes the parameter-space
+# definition that Phase 1 builds its prediction grid from.
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)),
+                                '..', 'autoassociative', 'NetmorphParOptim'))
+import parspace
 
-# Parameters under investigation (Min-Max, # of bins): TOTAL par space = 5*13*9*5*10*15 = 439,875
+# Parameters under investigation (Min-Max, # of bins): TOTAL par space = 5*13*9*5*10*15 = 438,750
 # Parameters under investigation (Min-Max, # of bins):
 #   days                  19 - 23   5
 #   KC.shape.radius       200 - 800 13
@@ -67,7 +74,17 @@ df.reset_index(drop=True, inplace=True)
 print(f"\nFinal sample sheet shape: {df.shape}")
 print(df.head(20))
  
-with pd.ExcelWriter('MushroomBody_ParSpace_700_samples.xlsx') as writer:
+SAMPLES_XLSX = os.path.join(OUTDIR, 'MushroomBody_ParSpace_700_samples.xlsx')
+# Never replace samples that may already be labeled: the same rng seed can give
+# a different draw with another SciPy version. Move the old file away first.
+if os.path.exists(SAMPLES_XLSX):
+    sys.exit("%s exists. Move it away to write new samples." % SAMPLES_XLSX)
+with pd.ExcelWriter(SAMPLES_XLSX) as writer:
     df.to_excel(writer, index=False)
- 
-print("\nSaved to MushroomBody_ParSpace_700_samples.xlsx")
+print("\nSaved to", SAMPLES_XLSX)
+
+# The parameter space, for Phase 1 and 2 to build their prediction grid from
+# (u_bounds is one increment above the largest level, as parspace expects).
+PARSPACE_JSON = os.path.join(OUTDIR, 'MushroomBody_ParSpace_700_samples_parspace.json')
+parspace.save_parspace(PARSPACE_JSON, cols, l_bounds, u_bounds, increments)
+print("Saved to", PARSPACE_JSON)
