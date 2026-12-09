@@ -8,11 +8,11 @@ from scipy.stats import qmc   # for Latin Hypercube
 import warnings
 warnings.filterwarnings('ignore')
 import os
+from pathlib import Path
 
+import parspace   # parspace.py in this directory
 
-path='/home/mgabr001/BrainGenix/BrainEmulationChallenge/src/models/autoassociative/NetmorphParOptim'
-
-os.chdir(path)
+# Output files are written to the current directory.
 
 # Parameters under investigation (Min-Max, # of bins): TOTAL par space = 6 * 15 * 15 * 6 * 11 * 4 * 10 = 3,564,000
 # days                20 - 25    # 6
@@ -58,7 +58,7 @@ print(scaled_smp.shape)
 
 # Create Dataframe based from scaled_smp data.
 
-cols = ['days','pyramidal','interneuron','minneuronseparation','shape.radius','shape.thickness','dm.weight ']
+cols = ['days','pyramidal','interneuron','minneuronseparation','shape.radius','shape.thickness','dm.weight']
 df = pd.DataFrame(data = scaled_smp, columns = cols)
 
 df = df.astype({'days':'int'})
@@ -67,13 +67,20 @@ df = df.astype({'interneuron':'int'})
 df = df.astype({'minneuronseparation':'int'})
 df = df.astype({'shape.radius':'int'})
 df = df.astype({'shape.thickness':'int'})
-df = df.astype({'dm.weight ':'float'})
+df = df.astype({'dm.weight':'float'})
 
 # Drop Index inplace
 df.reset_index(drop=True, inplace=True)
 # write 700 samples into the excel file.
-with pd.ExcelWriter("ParameterSpace_set1_700_samples.xlsx") as writer:
+xlsx_file = "ParameterSpace_set1_700_samples.xlsx"
+with pd.ExcelWriter(xlsx_file) as writer:
     df.iloc[:700].to_excel(writer, index=False)  
+
+# Write the parameter-space definition next to the samples. Phase 1/2 build their
+# prediction grid from this file, so the grid has exactly the levels sampled here.
+parspace_file = Path(xlsx_file).stem + "_parspace.json"
+parspace.save_parspace(parspace_file, cols, l_bounds, u_bounds, increments)
+print("Wrote", xlsx_file, "and", parspace_file)
    
 print(df.shape)
 print(df.head(10))
