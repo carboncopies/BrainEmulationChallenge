@@ -60,8 +60,9 @@ superseded by `Phase1_Optim.ipynb`. Do not use it as a template.
 - Before asking for more samples, look at the learning curve and at the scatter
   between seed replicates. If the curve has leveled off, or the error is close to
   the replicate scatter, more samples of the same kind will not help.
-- Set your own bin edges for sample selection (`BIN_EDGES`). The values in these
-  notebooks are for `usable_conns2` of this example. The same goes for the
+- Set your own bin edges and sample counts for sample selection (`BIN_EDGES`,
+  `SAMPLES_PER_BIN`). The values in these notebooks are for `usable_conns2` of
+  this example. The same goes for the
   `desired_range` and `permitted_range` in the DiCE cells, which are typed in.
 - Name the parameter columns exactly as `../gen_autonm_labels.py` expects. A
   column it does not recognize (for example `'dm.weight '` with a trailing space)
