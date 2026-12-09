@@ -28,6 +28,14 @@ the next samples from the predictions.
 `parspace.py` holds the helpers that build the prediction grid from the
 parameter-space definition and check its range.
 
+`seed_replicates.py` measures the scatter between repeated simulations of the
+same parameters with different random seeds, the noise floor no model can beat,
+and compares it with the model's out-of-bag error. `select` picks about 12
+labeled samples spread over the parameter space and writes a script that reruns
+them with new seeds (run it where NES runs); `analyze` reports the pooled scatter
+and the model error, by band if asked. See `seed_replicates.py --help`. It works
+for any example that has a `gen_autonm_labels.py`.
+
 ## Data files
 
 - `ParameterSpace_700_samples.xlsx`: Phase 0 samples (700).
@@ -58,7 +66,7 @@ superseded by `Phase1_Optim.ipynb`. Do not use it as a template.
 - Judge the fit on the training set with out-of-bag (OOB) predictions, not
   in-sample predictions.
 - Before asking for more samples, look at the learning curve and at the scatter
-  between seed replicates. If the curve has leveled off, or the error is close to
+  between seed replicates (`seed_replicates.py`). If the curve has leveled off, or the error is close to
   the replicate scatter, more samples of the same kind will not help.
 - Set your own bin edges and sample counts for sample selection (`BIN_EDGES`,
   `SAMPLES_PER_BIN`). The values in these notebooks are for `usable_conns2` of
