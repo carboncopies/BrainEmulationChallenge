@@ -63,7 +63,7 @@ ClientCfg.Mode = NES.Client.Modes.Remote
 ClientCfg.Host = Args.Host
 ClientCfg.Port = Args.Port
 ClientCfg.UseHTTPS = Args.UseHTTPS
-vbpcommon.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
+vbpcommon.SetLogin(ClientCfg, Args)  # your BrainGenix login, see PythonClient/setup-credentials.sh
 
 # Create Client Instance
 print(" -- Creating Client Instance")

@@ -291,13 +291,13 @@ def NewSimulation(DBdata:dict, ClientInstance, Name, Seed=0):
 
 def AddLoginArgs(Parser):
     """Adds -user and -password. Without them, the login comes from BRAINGENIX_USER/
-    BRAINGENIX_PASSWORD or the login saved with: python -m BrainGenix.Tools.Login"""
-    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: your saved login, see python -m BrainGenix.Tools.Login)")
-    Parser.add_argument("-password", default="", type=str, help="BrainGenix API password (better: save your login with python -m BrainGenix.Tools.Login)")
+    BRAINGENIX_PASSWORD or the login saved with: PythonClient/setup-credentials.sh"""
+    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: your saved login, see PythonClient/setup-credentials.sh)")
+    Parser.add_argument("-password", default="", type=str, help="BrainGenix API password (better: save your login with PythonClient/setup-credentials.sh)")
 
 def SetLogin(ClientCfg, Args=None):
     """Sets ClientCfg's login: -user/-password if given, else BRAINGENIX_USER/
-    BRAINGENIX_PASSWORD, else the login saved with python -m BrainGenix.Tools.Login."""
+    BRAINGENIX_PASSWORD, else the login saved with PythonClient/setup-credentials.sh."""
     import BrainGenix.NES as _NES
     ClientCfg.AuthenticationMethod = _NES.Client.Authentication.Password
     User, Password = getattr(Args, 'user', ''), getattr(Args, 'password', '')
