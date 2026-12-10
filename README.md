@@ -51,6 +51,36 @@ The submodule is pinned to a tagged PythonClient release. To move it, name the t
 
 Then push the branch and open an MR. CI fails if the submodule points at an untagged commit.
 
+## Logging in to the BrainGenix API
+
+Scripts log in to the BrainGenix API with your own BrainGenix account, named
+like your account on the VM. Set it up once:
+
+1. **Your password**, once per VM, on that VM, from any folder:
+
+   ```bash
+   sudo braingenix-set-password
+   ```
+
+   It makes your account if you don't have one yet. If you use more than one
+   VM, choose the same password on each. "command not found" means it isn't
+   installed on that VM yet: ask an admin.
+
+2. **Save your login**, once on each computer you run scripts from (the VM,
+   your laptop), after `git submodule update --init PythonClient`:
+
+   ```bash
+   PythonClient/setup-credentials.sh                                             # on the VM
+   PythonClient/setup-credentials.sh --host pve.braingenix.org --port 8000      # on a laptop
+   ```
+
+   It explains and asks for your username and password, checks them with the
+   server and saves them. From then on, scripts log in by themselves.
+
+Details and troubleshooting: `PythonClient/Docs/LoggingIn.md`. Admins manage
+accounts and roles with `Tools/ManageUsers.py` in BrainGenix-API; see its
+`Docs/API.md`, section "Users, roles and passwords".
+
 ## Local server integration
 
 For local development, run BrainGenix-API and BrainGenix-NES first, then run challenge scripts against the local API endpoint. The Python dependencies are listed in `requirements.txt`.
