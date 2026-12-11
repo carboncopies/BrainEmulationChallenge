@@ -1,4 +1,5 @@
 """Adapter: NES saved model file (the converted model, e.g. .../Admonishing/Models/<name>). Read-only (numpy memmap, mode 'r').
+A compressed model file (<name>.zst or <name>.gz) is decompressed into memory instead (about the file's unpacked size in RAM).
 
 Layout (NES Source/Core/Simulator/Structs/Simulation.cpp, Saver::Save):
   SaveLoadPrior (int32) | SaverInfo (9 x size_t: SG, Sph, Cyl, Box, Comp, Rec, Neu, Reg, Circ) | SaverGeometry[SG] (enum + pad + size_t = 16 B)
@@ -17,6 +18,7 @@ Cell type names are not stored: a cell is 'inhibitory' if any of its outgoing re
 'unknown' otherwise, unless types are supplied (--cell-types)."""
 import os, struct, collections, numpy as np
 from .model import Model, AXON, DEND, UNCL
+from . import textio
 
 SG = np.dtype([('Type', '<i4'), ('pad', '<i4'), ('Idx', '<u8')])
 SPH = np.dtype([('vp', '<u8'), ('ID', '<i4'), ('Shape', '<i4'), ('C', '<f4', 3), ('R', '<f4'), ('Parent', '<u8')])
@@ -30,7 +32,7 @@ assert (SPH.itemsize, CYL.itemsize, BOX.itemsize, COMP.itemsize, REC.itemsize) =
 KEYS = ['SG', 'Sph', 'Cyl', 'Box', 'Comp', 'Rec', 'Neu', 'Reg', 'Circ']
 
 def header(path):
-    with open(path, 'rb') as f: b = f.read(76)
+    b = textio.read_head(path, 76)
     if len(b) < 76: return None
     cls = struct.unpack('<i', b[:4])[0]; h = dict(zip(KEYS, struct.unpack('<9Q', b[4:76])))
     return cls, h
@@ -40,7 +42,8 @@ def is_nes_model(path):
     try:
         cls, h = header(path)
         need = 76 + 16 * h['SG'] + 40 * h['Sph'] + 64 * h['Cyl'] + 56 * h['Box'] + 32 * h['Comp'] + 72 * h['Rec']
-        return 0 <= cls < 16 and h['SG'] == h['Sph'] + h['Cyl'] + h['Box'] and 0 < need <= os.path.getsize(path)
+        size_ok = textio.is_compressed(path) or need <= os.path.getsize(path)   # compressed: size is checked when loading
+        return 0 <= cls < 16 and h['SG'] == h['Sph'] + h['Cyl'] + h['Box'] and 0 < need and size_ok
     except Exception: return False
 
 def _arr(mm, off, dt, n):
@@ -85,7 +88,8 @@ def _trees(P0, P1):
     return np.array([find(i) for i in range(n)])
 
 def load(path, cell_types=None, one_axon_per_cell=True):
-    cls, h = header(path); mm = np.memmap(path, dtype='u1', mode='r'); o = 76
+    cls, h = header(path); o = 76
+    mm = np.frombuffer(textio.read_bytes(path), dtype='u1') if textio.is_compressed(path) else np.memmap(path, dtype='u1', mode='r')
     sg, o = _arr(mm, o, SG, h['SG']); sph, o = _arr(mm, o, SPH, h['Sph']); cyl, o = _arr(mm, o, CYL, h['Cyl']); box, o = _arr(mm, o, BOX, h['Box'])
     comp, o = _arr(mm, o, COMP, h['Comp']); rec, o = _arr(mm, o, REC, h['Rec'])
     _check_layout(sg, sph, cyl, box, comp, rec, h)
@@ -112,6 +116,7 @@ def load(path, cell_types=None, one_axon_per_cell=True):
     sxyz = box['C'][sg['Idx'][rec['Shape'][keep]].astype(np.int64)] if h['Box'] else np.zeros((keep.sum(), 3))
     assert (pre >= 0).all() and (post >= 0).all()
     sign = np.where(nt == 1, -1, 1)
+    syn_g = (rec['G'][keep] * rec['W'][keep]).astype(float)   # (added 2026-12-11) conductance x weight per contact, as stored
     # re-label trees in duplicated mode
     relabel = None
     if mode != 'labelled':
@@ -156,4 +161,6 @@ def load(path, cell_types=None, one_axon_per_cell=True):
                 receptors=dict({NT_NAMES[t]: int((rec['NT'] == t).sum()) for t in (0, 1, 2)}), contact_rule='one contact per AMPA or GABA receptor record (NMDA records duplicate AMPA contacts)',
                 radii='cylinder radii from the NES file (mean of the two end radii)',
                 axon_dendrite_labels='read from compartment lists' if mode == 'labelled' else 'inferred per neurite tree from synapse roles (file stores neurites twice without axon/dendrite labels)' + ('; synapse-free trees of a cell with a known axon set to dendrite (one axon per cell)' if one_axon_per_cell else ''))
-    return Model(types, soma, soma_r, seg_cell, seg_kind, P0, P1, R, pre, post, sxyz, sign, None, meta)
+    M = Model(types, soma, soma_r, seg_cell, seg_kind, P0, P1, R, pre, post, sxyz, sign, None, meta)
+    M.syn_g = syn_g
+    return M

@@ -9,7 +9,12 @@
   "projection_neuron": "projection_neuron",
   "mbon": "mbon",
   "dan": "dan",
-  "apl": "apl"
+  "apl": "apl",
+  "PN": "projection_neuron",
+  "KC": "kenyon_cell",
+  "MBON": "mbon",
+  "APL": "apl",
+  "DAN": "dan"
  },
  "defaults": {
   "tolerance_rel": 0.5,
@@ -776,5 +781,25 @@
    "quote": "\"Each KC was found to have 5.2 claws on average\" (mean +/- s.d., 5.2 +/- 1.6)",
    "notes": "Li 2020 says 5.6 and Aso 2014 says 6.4 (Butcher 2012) as secondary statements; honest spread 5.2-7 across methods."
   }
- ]
+ ],
+ "type_source": "region",
+ "type_source_note": "Netmorph mushroom body models grow every cell from the pyramidal or interneuron template; the cell type (PN, KC, MBON, APL) is the region the cell is placed in (added 2026-12-11).",
+ "pathways": {
+  "status": "DRAFT (Claude, 2026-12-11): to be checked by Tiffany / Randal before use as anything but a report",
+  "expected": [
+   "projection_neuron->kenyon_cell",
+   "kenyon_cell->mbon",
+   "kenyon_cell->apl",
+   "apl->kenyon_cell",
+   "kenyon_cell->kenyon_cell"
+  ],
+  "reasons": {
+   "projection_neuron->kenyon_cell": "olfactory input to KCs in the calyx",
+   "kenyon_cell->mbon": "KC output onto MBONs in the lobes, the site of learning",
+   "kenyon_cell->apl": "KCs excite the APL interneuron",
+   "apl->kenyon_cell": "APL feedback inhibition keeps KC responses sparse",
+   "kenyon_cell->kenyon_cell": "KC-KC synapses are abundant in the lobes in EM connectomes; listed so they do not count as off-pathway"
+  },
+  "note": "Pathways not listed (e.g. PN->PN, MBON->MBON, MBON->KC) are reported as not expected. Some exist in the fly at low numbers; whether to list them is part of preparing this profile."
+ }
 }

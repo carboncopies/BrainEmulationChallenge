@@ -906,5 +906,20 @@
    "comparable": false,
    "notes": "Whole-cell recurrent input, mostly from cells outside a local patch (not like-for-like). The primary (Amaral 1990) was not opened. The \"4000\" lower figure in some notes could not be verified."
   }
- ]
+ ],
+ "pathways": {
+  "status": "added 2026-12-11; all four pathways of the two-type CA3 model",
+  "expected": [
+   "pyramidal->pyramidal",
+   "pyramidal->interneuron",
+   "interneuron->pyramidal",
+   "interneuron->interneuron"
+  ],
+  "reasons": {
+   "pyramidal->pyramidal": "CA3 recurrent collaterals",
+   "pyramidal->interneuron": "feedback excitation of interneurons",
+   "interneuron->pyramidal": "perisomatic and dendritic inhibition",
+   "interneuron->interneuron": "interneuron networks"
+  }
+ }
 }

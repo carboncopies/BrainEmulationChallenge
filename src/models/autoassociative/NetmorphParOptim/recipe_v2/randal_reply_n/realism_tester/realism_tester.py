@@ -6,24 +6,24 @@ usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verifi
                          [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
   --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
            writes step1.txt and a 'step1' block per model in results.json, both naming the file version.
-  --model  a NetMorph output folder, a NES saved model file, or an id resolved through roots.json (alias, NetMorph uuid or NES model name).
+  --model  a Netmorph output folder (plain, or files compressed one by one to <name>.zst or .gz), a NES saved model file (plain, .zst or .gz), or an id resolved through roots.json (alias, Netmorph uuid or NES model name).
            With an alias that has both forms, --format picks one (auto = netmorph).
 Outputs in --out: report.html (self-contained), results.json, summary.txt, grids/<name>/<grid>.npy + grids.json, radial.json.
 Reads model files only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, stats, grids as GR, compare as CP, report as RP, step1 as S1
+from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1
 
 def resolve(spec, fmt):
-    if os.path.exists(spec): return os.path.abspath(spec)
+    if textio.existing(spec): return os.path.abspath(textio.existing(spec))
     roots = json.load(open(os.path.join(HERE, 'roots.json')))
     al = roots.get('aliases', {}).get(spec)
     if al:
         f = 'netmorph' if fmt in ('auto', 'netmorph') and 'netmorph' in al else 'nes'
         spec = al[f]; fmt = f
     for r in (roots.get('netmorph_roots', []) if fmt in ('auto', 'netmorph') else []) + (roots.get('nes_model_roots', []) if fmt in ('auto', 'nes') else []):
-        p = os.path.join(r, spec)
-        if os.path.exists(p): return p
+        p = textio.existing(os.path.join(r, spec))
+        if p: return p
     raise SystemExit('model %r not found (not a path, alias or id under roots.json)' % spec)
 
 def detect(path, fmt):
@@ -33,10 +33,11 @@ def detect(path, fmt):
 
 def cell_types_from(spec, model_labels):
     if spec is None: return None
-    if os.path.isdir(spec) or spec.endswith('.neurons'):
-        f = spec if spec.endswith('.neurons') else [os.path.join(spec, x) for x in os.listdir(spec) if x.endswith('_net.txt.neurons')][0]
+    if os.path.isdir(spec) or textio.strip(spec).endswith('.neurons'):
+        f = spec if not os.path.isdir(spec) else textio.find(os.path.join(spec, '*_net.txt.neurons'))[0]
         lab = {}
-        for l in open(f):
+        with textio.open_text(f) as fh: lines = list(fh)
+        for l in lines:
             if l[0] != '#' and l.strip(): p = l.split(','); lab[p[1]] = p[2]
         return [lab[x] for x in model_labels]
     v = json.load(open(spec)); return [v[x] for x in model_labels] if isinstance(v, dict) else list(v)
@@ -64,6 +65,10 @@ def run_one(path, fmt, name, prof, args, outdir):
         m.region = io_netmorph.read_region(args.region_from); m.region['source'] = '--region-from ' + m.region.get('source', '')
     ct = cell_types_from(args.cell_types, m.meta.get('cell_labels', []))
     if ct is not None: m.cell_type = list(ct); m.meta['cell_type_source'] = 'supplied: %s' % args.cell_types
+    elif (args.types_from or prof.get('type_source')) == 'region':   # (added 2026-12-11) e.g. mushroom body: PN, KC, MBON, APL are region names
+        cr = m.meta.get('cell_regions')
+        if cr and all(cr): m.cell_type = list(cr); m.meta['cell_type_source'] = 'region label of each cell in the Netmorph neuron file (%s)' % ('--types-from region' if args.types_from else 'profile type_source')
+        else: print('warning: types from regions asked for, but the input has no region label per cell; types left as given', flush=True)
     raw = {}; metrics, info = stats.compute(m, args.volume_um3, raw=raw)
     G, gmeta, prof_r = GR.build(m, voxel=args.voxel)
     for k, v in prof_r['ball_index'].items():
@@ -71,6 +76,8 @@ def run_one(path, fmt, name, prof, args, outdir):
         note = 'slab density r<R/3 over 2R/3<=r<R (R=%.0f um, %s)' % (prof_r['R_um'], prof_r['centre_source'])
         if v == float('inf'): v, note = 1e9, note + '; rim is empty, index infinite (shown as 1e9)'
         metrics['ball_index.%s' % k] = stats.single(v, note)
+    X, tables, xnotes = EX.compute(m, G, (prof.get('pathways') or {}).get('expected'), tmap={t: prof['type_map'].get(t, t) for t in m.types}, raw=raw)
+    metrics.update(X)
     pm, tmap = CP.rename_types(metrics, prof['type_map'], m.types)
     rows = CP.compare(pm, prof)
     s1 = None
@@ -85,10 +92,10 @@ def run_one(path, fmt, name, prof, args, outdir):
     json.dump(gmeta, open(os.path.join(gd, 'grids.json'), 'w'), indent=1)
     emb = {k: dict(RP.quantise(g), unit=gmeta['units'][k]) for k, g in G.items() if '_volfrac.' not in k and not (k.startswith('soma.') and not k.endswith('.all'))}
     comments = dict(prof.get('comments', {}))
-    notes = notes_for(m, pm, prof)
+    notes = notes_for(m, pm, prof) + xnotes
     meta = dict(m.meta); meta['seconds'] = round(time.time() - t0, 1)
     print('%s: %s, %d cells, %d segments, %d contacts, %.0fs' % (name, kind, m.n_cells, len(m.seg_cell), len(m.syn_pre), time.time() - t0), flush=True)
-    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1,
+    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1, tables=tables,
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):
@@ -101,13 +108,18 @@ def summary_text(models, prof):
             litv = ('%s-%s' % tuple(r['range'])) if r.get('range') else (('%s+/-%s' % (r['value'], r['sd'])) if r.get('sd') else str(r.get('value')))
             f = lambda x: '-' if x is None else ('%.4g' % x)
             out.append('%-46s %10s %10s  %-22s %-8s %s%s' % (r['metric'], f(r['model_mean']), f(r['model_median']), litv[:22], r['status'], 'verified' if r.get('verified') else 'unverified', ', derived estimate' if r.get('derived_estimate') else ''))
+        pw = (M.get('tables') or {}).get('pathways') or []
+        if pw:
+            out += ['', 'pathways (contacts by presynaptic -> postsynaptic type; expected = listed in the profile)', '%-40s %9s %7s %9s %9s %s' % ('pathway', 'contacts', 'share', 'conn_prob', 'syn/pair', 'expected')]
+            for r in pw:
+                out.append('%-40s %9d %7.3f %9.3f %9s %s' % ('%s -> %s' % (r['pre'], r['post']), r['contacts'], r['share'], r['conn_prob'], '-' if r['syn_per_pair_median'] is None else '%g' % r['syn_per_pair_median'], {True: 'yes', False: 'NO', None: '-'}[r['expected']]))
     return '\n'.join(out) + '\n'
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3_verified', help='profile name or path (default ca3_verified; the old ca3 profile is entirely unverified)')
     ap.add_argument('--out', required=True); ap.add_argument('--format', default='auto', choices=['auto', 'netmorph', 'nes']); ap.add_argument('--voxel', type=float, default=20.0)
-    ap.add_argument('--cell-types'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
+    ap.add_argument('--cell-types'); ap.add_argument('--types-from', choices=['netmorph', 'region'], help='where cell types come from in Netmorph input: the type column (default) or the region label (default taken from the profile\'s type_source)'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
     ap.add_argument('--step1', help='versioned STEP1_ASSUMPTIONS_vN.json to evaluate against (targets read from the file)')
     args = ap.parse_args(argv)
     args.step1_doc = S1.load(args.step1) if args.step1 else None

@@ -124,6 +124,17 @@ class TestAdapters(unittest.TestCase):
         self.assertTrue(io_netmorph.is_netmorph_dir(d)); n = io_netmorph.load(d)
         self.assertEqual(len(n.syn_pre), len(SYN)); self.assertAlmostEqual(n.region['volume_um3'], np.pi * 100 ** 2 * 10)
         r, _ = stats.compute(n); self.assertAlmostEqual(r['length.axon.pyramidal']['mean'], 45); self.assertAlmostEqual(r['targets.interneuron']['mean'], 2)
+        # the same folder with its files compressed one by one (as on the VM since Dec 5 2026): .zst, plus one .gz
+        import gzip, shutil, subprocess
+        if shutil.which('zstd'):
+            for f in sorted(os.listdir(d)):
+                p = os.path.join(d, f)
+                if f.endswith('.rootnodes'): open(p + '.gz', 'wb').write(gzip.compress(open(p, 'rb').read())); os.remove(p)
+                else: subprocess.run(['zstd', '-q', '--rm', p], check=True)
+            self.assertFalse([f for f in os.listdir(d) if not f.endswith(('.zst', '.gz'))])
+            self.assertTrue(io_netmorph.is_netmorph_dir(d)); z = io_netmorph.load(d)
+            self.assertEqual(len(z.meta['compressed']), 5); self.assertAlmostEqual(z.region['volume_um3'], n.region['volume_um3'])
+            rz, _ = stats.compute(z); self.assertEqual(json.dumps(rz, sort_keys=True, default=str).replace('.clp.zst', '.clp'), json.dumps(r, sort_keys=True, default=str))
 
     def test_nes_duplicated_roundtrip(self):
         """synthetic NES file in the duplicated-geometry form found in the converted models: dend list == axon list (same cylinders)."""
@@ -164,6 +175,13 @@ class TestAdapters(unittest.TestCase):
         self.assertEqual(m.cell_type, ['excitatory', 'excitatory', 'inhibitory'])
         r, _ = stats.compute(m); self.assertAlmostEqual(r['length.axon.excitatory']['mean'], 45); self.assertAlmostEqual(r['length.dendrite.excitatory']['mean'], 20)
         self.assertAlmostEqual(r['syn_dendrite.inhibitory']['mean'], 1); self.assertAlmostEqual(r['targets.inhibitory']['mean'], 2)
+        # the same file compressed (.gz always; .zst when the zstd command is installed) gives the same numbers
+        import gzip, shutil, subprocess
+        open(p + '.gz', 'wb').write(gzip.compress(open(p, 'rb').read())); comp = [p + '.gz']
+        if shutil.which('zstd'): subprocess.run(['zstd', '-q', '-k', '-f', p, '-o', p + '.zst'], check=True); comp.append(p + '.zst')
+        for q in comp:
+            self.assertTrue(io_nes.is_nes_model(q)); rz, _ = stats.compute(io_nes.load(q))
+            self.assertEqual(json.dumps(rz, sort_keys=True, default=str), json.dumps(r, sort_keys=True, default=str)); os.remove(q)
         os.remove(p)
 
 if __name__ == '__main__': unittest.main()

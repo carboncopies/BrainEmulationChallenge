@@ -7,9 +7,9 @@ python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verif
 ```
 
 - `--model` takes any of:
-  - a NetMorph output folder (`*_net.txt.neurons`, node files, `.synapses`, `.nibr.clp`);
-  - a converted NES model file (the saved model under `.../Admonishing/Models/`);
-  - an id resolved through `roots.json`: an alias such as `s66666`, a NetMorph uuid, or an NES model name.
+  - a Netmorph output folder (`*_net.txt.neurons`, node files, `.synapses`, `.nibr.clp`), with plain files or files compressed one by one to `<name>.zst` (as on the VM since Dec 5 2026) or `<name>.gz`, in any mix. If both a plain and a compressed copy exist, the plain one is read. `.zst` uses the python `zstandard` module if installed, otherwise the `zstd` command;
+  - a converted NES model file (the saved model under `.../Admonishing/Models/`), plain or compressed as `<name>.zst` or `<name>.gz`. A compressed model is unpacked into memory, which takes about its unpacked size in RAM; a plain one is memory-mapped;
+  - an id resolved through `roots.json`: an alias such as `s66666`, a Netmorph uuid, or an NES model name (a compressed `<name>.zst` or `.gz` is found too).
 
   You can repeat `--model`; the report then has a model selector.
 - `--format auto|netmorph|nes`: `auto` detects the format, a folder with `*_net.txt.neurons` means NetMorph, and a file with a valid NES saver header means NES. For an alias that has both forms, `auto` picks NetMorph.
@@ -18,11 +18,12 @@ python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verif
 - `--voxel 20` sets the heat-map voxel size in µm.
 - `--region disc:cx,cy,cz,R,T` or `--region-from <NetMorph folder>` sets the model volume and centre. NES files carry no region geometry, so without this option the convex hull of the somata is used.
 - `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files do not store them, so by default they are inferred from the outgoing receptor type.
+- `--types-from netmorph|region` (added 2026-12-11): in Netmorph input, take each cell's type from the neuron file's type column (default) or from its region label. A profile can set this with `"type_source": "region"`; the mushroom body profile does, because there every cell grows from the pyramidal or interneuron template and the real type (PN, KC, MBON, APL) is the region.
 - `--no-one-axon-rule` turns off a rule for NES input only: by default, synapse-free neurite trees of a cell whose axon is already known count as dendrite.
 - `--volume-um3 V` sets the model volume directly.
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 13 tests on a tiny synthetic model, and they also round-trip a synthetic NetMorph folder and a synthetic NES binary.
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 14 tests on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## Outputs (in `--out`)
 | file | content |
@@ -49,6 +50,15 @@ Every metric is a distribution over cells or pairs. The report shows the mean an
 | 3D heat map of axon and dendrite density | grids `<K>_length.<T>` (km/mm³ = µm/µm³), `<K>_volfrac.<T>` (when radii exist), `soma.*`, `synapse.all`; radial profile and `ball_index.<K>.<T>` = slab density at r < R/3 ÷ density at 2R/3 ≤ r < R |
 
 Contacts: one per synapse, i.e. one per AMPA or GABA record. NMDA records duplicate an AMPA contact and are skipped.
+
+## Measures added 2026-12-11 (`rt/extra.py`)
+
+Definitions are in the docstring of `rt/extra.py`. In short:
+- several regions: Netmorph's space-separated region list is read; the model volume is the union of the region discs, and `cells_per_volume.<T>` uses the region(s) where type T sits. Each type's ball index is taken around its own region when regions differ.
+- pathways: a table of contacts per presynaptic -> postsynaptic type (share, connection probability, synapses per pair), marked against the profile's `"pathways": {"expected": [...]}`; `pathway.off_share` is the share of contacts on unlisted pathways.
+- reach (decision h / C-03): `targets_frac.<T>.to.<U>`, `conn_dist_ratio.<T>.to.<U>` with the full curve in `tables.conn_vs_distance`, `tip_path`, `tortuosity`, `half_length_radius`, and the per-cell radial profile in `tables.own_radial`.
+- pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Report-only until the even-spread reference is computed.
+- conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, from NES model files only.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:
