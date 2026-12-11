@@ -1,0 +1,163 @@
+# Realism tester
+
+The realism tester checks how realistic a grown network model is. It reads a Netmorph output folder or a saved NES model, measures cell
+counts and densities, neurite lengths and reach, connectivity, pathways, pile-ups and 3D density heat maps, and compares them with a
+profile of reference values for that kind of model (an "example", such as the CA3 autoassociative network or the Drosophila mushroom
+body). It writes a report to open in a browser, plus JSON, text and grid files that scripts in a development loop can use. It only reads
+files: no NES API, no simulation.
+
+History: written by John Jose's AI as `src/models/autoassociative/NetmorphParOptim/recipe_v2/randal_reply_n/realism_tester` on his work
+branches, extended by Randal's Claude session, and moved here on 2026-12-11 to serve every example. Paths starting with `../` in the older
+notes below (CHANGES_*.md, profiles/VERIFICATION_NOTES.md) refer to that folder on John's branches.
+
+## Quick start
+
+On the VM (system `python3` has numpy and scipy; compressed `.zst` files are read with the `zstd` command):
+
+```
+cd ~/src/BrainEmulationChallenge/src/components/realism_tester
+python3 realism_tester.py --model /var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/<uuid> --name my_model --profile ca3_verified --out ~/realism_reports/my_model
+```
+
+- `--model` is a Netmorph output folder (plain or with `.zst`/`.gz` files) or a saved NES model file. The `ExpsDB_*.json` file of a sample batch gives each sample's `NetmorphOutputDirectory`. Repeat `--model` (with one `--name` each) to compare several models in one report.
+- `--profile` picks the reference values: `ca3_verified` (autoassociative / CA3, default), `drosophila_mushroom_body_verified` (mushroom body; cell types are taken from the region names), `v1_verified`. The profile files are in `profiles/`.
+- A run takes from a few seconds to about half a minute, and under 1 GB of memory, for networks of 30-360 cells.
+- Open `<out>/report.html` in a browser; it is one self-contained file (copy it to your laptop if needed). `summary.txt` is the same comparison as plain text, `results.json` holds everything for scripts.
+
+**Reading the report.** Each reference row gets a status:
+- **pass**: the model value is inside the reference range (or within the stated tolerance of the reference value);
+- **flag**: outside it. A flag is not necessarily a defect: a scaled-down model can differ on purpose, and that should be declared with a reason;
+- **unknown**: the profile has no reference value for this measure yet;
+- **info**: shown for context, not comparable like for like;
+- **n/a**: the model has no such measure (for example, a cell type the profile knows but the model doesn't have).
+
+Rows say whether their reference was verified in the primary paper. The pathway table in `summary.txt` lists contacts between every pair of cell
+types and marks pathways the profile does not expect.
+
+**Current limits** (Dec 11 2026): the CA3 profile is well filled; the mushroom body profile is mostly empty (most rows show "unknown") and
+V1 is partly filled. Preparing a profile for each example, with a reason for every value, is the next step for the team. The report tabs do
+not yet explain each measure next to its result, and the pathway table and distance curves are only in `summary.txt` / `results.json`.
+NES models from the current Netmorph-to-NES conversion store every neurite twice and lose the axon/dendrite labels; the tester then infers
+them, so prefer the Netmorph folder where both exist. Optional: `--step1 FILE` evaluates a model against a versioned step-1 assumptions
+file (John's process), with PASS/FAIL per gate.
+
+## Usage
+
+```
+python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] --profile ca3_verified --out <folder>
+```
+
+- `--model` takes any of:
+  - a Netmorph output folder (`*_net.txt.neurons`, node files, `.synapses`, `.nibr.clp`), with plain files or files compressed one by one to `<name>.zst` (as on the VM since Dec 5 2026) or `<name>.gz`, in any mix. If both a plain and a compressed copy exist, the plain one is read. `.zst` uses the python `zstandard` module if installed, otherwise the `zstd` command;
+  - a converted NES model file (the saved model under `.../Admonishing/Models/`), plain or compressed as `<name>.zst` or `<name>.gz`. A compressed model is unpacked into memory, which takes about its unpacked size in RAM; a plain one is memory-mapped;
+  - an id resolved through `roots.json`: an alias such as `s66666`, a Netmorph uuid, or an NES model name (a compressed `<name>.zst` or `.gz` is found too).
+
+  You can repeat `--model`; the report then has a model selector.
+- `--format auto|netmorph|nes`: `auto` detects the format, a folder with `*_net.txt.neurons` means NetMorph, and a file with a valid NES saver header means NES. For an alias that has both forms, `auto` picks NetMorph.
+- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (46 entries, 32 verified, 14 unverified); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
+- `--name LABEL` (one per `--model`) labels each model in the report.
+- `--voxel 20` sets the heat-map voxel size in µm.
+- `--region disc:cx,cy,cz,R,T` or `--region-from <NetMorph folder>` sets the model volume and centre. NES files carry no region geometry, so without this option the convex hull of the somata is used.
+- `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files do not store them, so by default they are inferred from the outgoing receptor type.
+- `--types-from netmorph|region` (added 2026-12-11): in Netmorph input, take each cell's type from the neuron file's type column (default) or from its region label. A profile can set this with `"type_source": "region"`; the mushroom body profile does, because there every cell grows from the pyramidal or interneuron template and the real type (PN, KC, MBON, APL) is the region.
+- `--no-one-axon-rule` turns off a rule for NES input only: by default, synapse-free neurite trees of a cell whose axon is already known count as dendrite.
+- `--volume-um3 V` sets the model volume directly.
+- `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
+
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 14 tests on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+
+## Outputs (in `--out`)
+| file | content |
+|---|---|
+| `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Tabs: checks vs literature (status, evidence, reference, tissue, comments); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
+| `results.json` | Every metric with all statistics, every literature comparison with its status, and the model metadata. |
+| `summary.txt` | Plain-text table of the literature comparisons. |
+| `grids/<model>/*.npy`, `grids.json` | Full-precision float32 grids (nx, ny, nz) with their origin, voxel size and units. There are length densities per kind × type, soma and synapse densities, and, for NES input, volume fractions. |
+| `radial.json` | Radial profiles (column and slab) and ball indices. |
+
+## Checks (Randal's list → metric ids)
+Every metric is a distribution over cells or pairs. The report shows the mean and the median, plus n, SD, min, max, p10 and p90.
+| Randal's check | metric id(s) |
+|---|---|
+| proportions of cell types | `proportion.<T>` |
+| cells per volume | `cells_per_volume` (volume: region, `--region`, or soma convex hull; the source is stated) |
+| density per cell type | `cells_per_volume.<T>` |
+| total dendrite / axon length per cell | `length.dendrite.<T>`, `length.axon.<T>` (sum of all segments) |
+| average and max spherical range | `reach_max.<K>.<T>` (farthest arbor point from the soma centre, per cell: the mean and median over cells, and the max over cells); `reach_mean.<K>.<T>` (length-weighted mean distance) |
+| target cells per type and per target type | `targets.<T>`, `targets.<T>.to.<U>` (distinct cells; autapses excluded and counted separately in `autapses.<T>`) |
+| source cells per type and per source type | `sources.<T>`, `sources.<T>.from.<U>` |
+| synapses on axons and dendrites per type | `syn_axon.<T>[.to.<U>]` (contacts made), `syn_dendrite.<T>[.from.<U>]` (contacts received) |
+| (extra) connection probability, contacts per pair | `conn_prob.<T>.to.<U>`, `syn_per_pair.<T>.to.<U>` |
+| 3D heat map of axon and dendrite density | grids `<K>_length.<T>` (km/mm³ = µm/µm³), `<K>_volfrac.<T>` (when radii exist), `soma.*`, `synapse.all`; radial profile and `ball_index.<K>.<T>` = slab density at r < R/3 ÷ density at 2R/3 ≤ r < R |
+
+Contacts: one per synapse, i.e. one per AMPA or GABA record. NMDA records duplicate an AMPA contact and are skipped.
+
+## Measures added 2026-12-11 (`rt/extra.py`)
+
+Definitions are in the docstring of `rt/extra.py`. In short:
+- several regions: Netmorph's space-separated region list is read; the model volume is the union of the region discs, and `cells_per_volume.<T>` uses the region(s) where type T sits. Each type's ball index is taken around its own region when regions differ.
+- pathways: a table of contacts per presynaptic -> postsynaptic type (share, connection probability, synapses per pair), marked against the profile's `"pathways": {"expected": [...]}`; `pathway.off_share` is the share of contacts on unlisted pathways.
+- reach (decision h / C-03): `targets_frac.<T>.to.<U>`, `conn_dist_ratio.<T>.to.<U>` with the full curve in `tables.conn_vs_distance`, `tip_path`, `tortuosity`, `half_length_radius`, and the per-cell radial profile in `tables.own_radial`.
+- pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Report-only until the even-spread reference is computed.
+- conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, from NES model files only.
+
+## Profiles: how to add one, and how to add literature numbers
+A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:
+```json
+{"name": "my_tissue", "description": "...", "species": "...", "tissue": "...",
+ "type_map": {"excitatory": "pyramidal", "inhibitory": "interneuron"},
+ "defaults": {"tolerance_rel": 0.5, "sd_k": 2.0},
+ "comments": {"length.axon": "shown next to every length.axon.* check"},
+ "literature": [
+  {"metric": "length.dendrite.pyramidal", "stat": "mean", "value": 12481, "sd": 2999, "range": null, "unit": "um",
+   "reference": "full citation + doi/PMC", "source_tissue": "rat CA3 pyramidal, slice", "evidence": "READ (abstract) | DERIVED | RECALLED | ...",
+   "verified": false, "derived_estimate": false, "comparable": true, "comment": "optional"}]}
+```
+- `type_map` maps the model's type names to the profile's names. Several model types may not map to one profile type.
+- `metric` uses the ids above, with profile type names. You can give several entries per metric, for example from different sources or tissues; each gets its own status row.
+- Give `range: [lo, hi]` (either end may be `null`), or `value` with `sd`, or `value` alone. Leave both `value` and `range` null for a TODO entry, which shows as **unknown**.
+- Mark `verified: true` only after checking the number in the original paper. Set `derived_estimate: true` when the number is your own derivation, or comes from a similar tissue or a model rather than a direct measurement. Set `comparable: false` when the quantity is not like for like (for example a whole-cell axon against a local patch); it is then shown as **info**.
+- **Status rules:**
+  - **pass**: inside the range, or within `sd_k`·SD of the value, or within ±`tolerance_rel` of a single value.
+  - **flag**: outside.
+  - **unknown**: no literature number.
+  - **n/a**: the model has no such metric.
+
+The old `ca3` profile (no longer the default) holds 33 entries copied from `../CA3_MORPH_COMPARE.md` and `../../CA3_NATURAL_RANGES.md`, with their own evidence tags. **All are `verified: false`**, because those notes say the numbers were seen through snippets or summarising fetches, not the papers. The ball-index range (0.5–2) is my own expectation for uniform neuropil, not literature.
+
+## Demos (s66666 and s77777, 2026-11-24)
+- `report/demo_netmorph/`: NetMorph input, both models, one report.
+- `report/demo_nes/`: the converted NES model files, both models, with `--region disc:0,0,-300,120,30`.
+
+Verification done:
+1. **Cross-validation with earlier scripts:** the s66666 per-type means (lengths, reach) equal `../morph_e4.json` exactly; for example, pyramidal dendrite 27,162 µm and reach 702.8 µm, interneuron axon 45,711 µm. The axon centre/rim ratio is of the same order as `../morph_check.json` (about 1,150–1,400, with different bins).
+2. **NES input against NetMorph input** (same region): all 57 metrics are identical for s66666 (0 differences). Per-cell axon and dendrite lengths agree to 0.00 µm, and the contact matrices are identical (13,108 contacts).
+3. **Grid conservation:** the deposited length equals the segment length (`grids.json` → `length_check_um`).
+4. **Report page:** `node --check` passes on the embedded script. Headless Firefox screenshots of the checks, heat-map, radial and model tabs render, with no external requests.
+5. **Read-only:** model file timestamps are unchanged (2026-11-19).
+
+What the demos show (CA3 profile; s66666 and s77777 give the same pattern; 10 pass, 15 flag, 3 unknown, 5 info):
+- **Axon ball:**
+  - Axon length density is about 40 km/mm³ in the central 10 µm and about 0.01 at the rim, giving a ball index of about 2,500–5,400. The heat map and radial plot show it directly.
+  - Dendrites are nearly uniform (ball index about 1.3–1.6).
+  - Max axon reach is 122–144 µm, against a derived 390–870 µm for basket cells.
+- **Connectivity is far too dense** (connection probabilities 0.29–0.64 against 0.10–0.25 in the Ecker model and < 1% measured for CA3 PC→PC). Contacts per connected pair are within 1–10.
+- **Lengths:**
+  - Interneuron axon length (about 45.7k µm on both models) is inside the slice/SWC range.
+  - Pyramidal dendrite length (s66666: mean 27.2k, median 21.7k µm; s77777: 27.9k, 19.8k) is 1.3–3.0× the Ishizuka values. It is heavy-tailed: the longest cell has 155k µm (s66666) and 221k µm (s77777).
+- **Interneuron fraction** is 17% against 7–15%.
+
+## Limits
+- **NES input:**
+  - The converted model files store every neurite cylinder twice, and the dendrite and axon compartment lists are identical copies that both mix axon and dendrite. The tester uses one copy and infers axon or dendrite per neurite tree from synapse roles, plus the one-axon-per-cell rule. It agreed exactly with NetMorph on s66666/s77777, but a tree with no synapses on a cell without an identified axon stays "unclassified".
+  - Cell type names are not stored and are inferred from the receptor type, or supplied with `--cell-types`.
+  - The struct sizes are those of this x86-64 NES build. `_check_layout` asserts them and will stop with a message if a future build changes them.
+- **NetMorph input has no radii,** so no volume fraction is available, only length density.
+- **Volume:** without a declared region, cells per volume uses the convex hull of the somata, which underestimates the tissue volume.
+- **Literature:** every number is unverified and many come from CA1 or from models. Several CA3 rows are whole-cell quantities that a local patch cannot match (status info). The Drosophila and V1 profiles are empty stubs.
+- **Spherical range** is measured from the soma centre (Euclidean), not along the path.
+- **Heat map:**
+  - Grids are sized to all neurite, so wide arbors make large boxes. The default "region ±3R" view crops the display; the saved grids are full size.
+  - Embedded grids are log-quantised to 8 bits (about 4% steps); the `.npy` files are exact.
+  - Report size is about 5 MB per model at 20 µm voxels.
+- **Scope:** the app reads static structure only. It does not check activity, receptor kinetics, or anything about the NES simulation.
