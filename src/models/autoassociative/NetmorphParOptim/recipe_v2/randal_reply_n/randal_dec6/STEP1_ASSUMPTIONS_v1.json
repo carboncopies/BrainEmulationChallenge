@@ -1,0 +1,970 @@
+{
+ "name": "STEP1_ASSUMPTIONS",
+ "version": "v1",
+ "date": "2026-12-06",
+ "model": "scaled-down CA3-like autoassociative network (Netmorph growth, NES simulation)",
+ "based_on": "randal_dec6/RANDAL_DOC_2026-12-06.md (Randal review doc rev 125, read 2026-12-06)",
+ "supersedes": "Q1-Q5 assumed answers of 2026-11-26 (ASSUMPTIONS_2026-11-26.md)",
+ "status_values": [
+  "decided-by-Randal",
+  "provisional-assumed-by-us",
+  "OPEN"
+ ],
+ "role_values": [
+  "gate",
+  "report",
+  "declaration",
+  "compensation",
+  "process"
+ ],
+ "note": "Draft written by John's AI; not sent. A new version is written for any change; this file is never edited in place to make a result pass.",
+ "entries": [
+  {
+   "id": "GEN-01",
+   "title": "target species",
+   "value_or_rule": "rat",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "rat",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (g): \"rat, judging from most rows\")",
+    "date": "2026-12-06"
+   },
+   "reason": "Species must be stated; non-rat values are allowed only as declared fallbacks, flagged in the report.",
+   "status": "decided-by-Randal",
+   "note": "Randal wrote it as inferred from most rows; confirm once."
+  },
+  {
+   "id": "GEN-02",
+   "title": "geometry",
+   "value_or_rule": "soma disc R = 200 um, T = 50 um; arbors not confined by rule (attractors pull their centre of gravity inside the disc)",
+   "group": "C",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (e)",
+    "date": "2026-12-06"
+   },
+   "reason": "Tissue soma density would squeeze natural-size arbors into less room than one interneuron dendrite reach.",
+   "status": "decided-by-Randal",
+   "note": "T = 50 um is ours (overnight build), not separately decided."
+  },
+  {
+   "id": "GEN-03",
+   "title": "pyramidal cell count N",
+   "value_or_rule": "OPEN (Nov 28 assumed up to ~1,000; current nets N = 128 and 300)",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "Q1 still open as of Dec 6",
+    "date": "2026-12-06"
+   },
+   "reason": "Q1 is the only one of Q1-Q5 not decided.",
+   "status": "OPEN"
+  },
+  {
+   "id": "GEN-04",
+   "title": "memory size K/N, smallest cue fraction c_min, and p: declared together",
+   "value_or_rule": "K/N, c_min and p are chosen jointly so that the recall requirement B-01 holds; tissue p is shown next to the scaled p. Values OPEN; current data: K/N = 100/300 (G300W), 30/128 (V2T140), cues 25/50/75 %",
+   "group": "B",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (a),(b)",
+    "date": "2026-12-06"
+   },
+   "reason": "A member input from other members is ~p(K-1); the next stage (several memories) favours scaling p over large K/N.",
+   "status": "OPEN",
+   "note": "Rule decided; numbers not chosen yet. c_min is needed before B-01 can be evaluated."
+  },
+  {
+   "id": "A-01",
+   "title": "interneuron fraction",
+   "value_or_rule": "0.07-0.125 of all neurons",
+   "group": "A",
+   "role": "gate",
+   "species": "rat (CA3: Czeh 2013 only)",
+   "fallback": true,
+   "source": {
+    "type": "literature + Randal decision",
+    "ref": "ca3_verified [#0],[#2]: Czeh 2013 rat CA3 11.5 %; Aika 1994 rat CA1 7 %; Woodson 1989 rat hippocampus 11 %; Keller 2018 mouse 12.5 % (fallback); RANDAL_DOC_2026-12-06.md (f))",
+    "date": "2026-12-06"
+   },
+   "reason": "Scale-invariant cell-type proportion.",
+   "status": "decided-by-Randal",
+   "fallback_rows": [
+    "Keller 2018 (mouse)"
+   ],
+   "note": "Over-representation only as a declared compensation (COMP-05). Current nets are 17 % (undeclared until now)."
+  },
+  {
+   "id": "A-02",
+   "title": "interneuron minimum 16",
+   "value_or_rule": "dropped",
+   "group": "A",
+   "role": "n/a",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (f): lower edge of the old sampling range, not an NES limit",
+    "date": "2026-12-06"
+   },
+   "reason": "Not a model constraint.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "A-03",
+   "title": "natural interneuron axon length",
+   "value_or_rule": "gate. Band OPEN between (i) verified row 21,535 +/- 12,042 um (juvenile rat CA3b slice, lower bound; 2 sd -> <= 45,619) and (ii) the Q3 band 21,000-59,000 um (includes unverified NeuroMorpho sums)",
+   "group": "A",
+   "role": "gate",
+   "species": "rat",
+   "fallback": false,
+   "source": {
+    "type": "literature + Randal decision",
+    "ref": "ca3_verified [#6],[#7]; RANDAL_DOC_2026-12-06.md (h), Q3",
+    "date": "2026-12-06"
+   },
+   "reason": "Realism gate replacing the reach bar; the 4-10x long axons were the price of chasing reach.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "note": "Gate decided; which band is not. Under (i) V2T140 (51,494) and G300W (53,303) flag; under (ii) they pass."
+  },
+  {
+   "id": "A-04",
+   "title": "neurite pile-up check",
+   "value_or_rule": "gated design check. Reference: stated assumption that real neuropil density is roughly even sideways across a patch this small. Tolerance: simulate evenly spread somata with natural arbors in the same geometry, recomputed per geometry. Proposed measure: unevenness across voxels within each depth layer of the 3D heat map (catches pile-ups anywhere). Supersedes ball index <= 2.",
+   "group": "A",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision (design check, no literature)",
+    "ref": "RANDAL_DOC_2026-12-06.md (i)",
+    "date": "2026-12-06"
+   },
+   "reason": "Ball index sees only centre pile-up; edge effects alone give <= ~1.9 (scaled_ref/ballmc_out.txt) while nets show 8 to >3,000.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "note": "Tolerance not yet computed; the voxel measure is not yet implemented in the tester."
+  },
+  {
+   "id": "A-05",
+   "title": "pyramidal dendrite length",
+   "value_or_rule": "9,300-15,800 um",
+   "group": "A",
+   "role": "gate",
+   "species": "rat",
+   "fallback": false,
+   "source": {
+    "type": "literature",
+    "ref": "ca3_verified [#19] Ishizuka 1995",
+    "date": null
+   },
+   "reason": "Per-cell morphology, scale-invariant.",
+   "status": "provisional-assumed-by-us",
+   "note": "Per-row role from SCALED_REFERENCE_PROPOSAL (group framework accepted Dec 6; row role not individually decided)."
+  },
+  {
+   "id": "A-06",
+   "title": "interneuron dendrite length",
+   "value_or_rule": "4,300-9,032 um (span of verified PV means)",
+   "group": "A",
+   "role": "gate",
+   "species": "rat (CA1 and CA2/3)",
+   "fallback": false,
+   "source": {
+    "type": "literature",
+    "ref": "ca3_verified [#13] Gulyas 1999 CA1, [#10] Tukker 2013 CA2/3",
+    "date": null
+   },
+   "reason": "Per-cell morphology.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "A-07",
+   "title": "interneuron dendrite reach",
+   "value_or_rule": "392 +/- 89 um",
+   "group": "A",
+   "role": "report",
+   "species": "rat",
+   "fallback": false,
+   "source": {
+    "type": "literature",
+    "ref": "ca3_verified [#18] Ascoli 2009",
+    "date": null
+   },
+   "reason": "Dendrites are not confined, so reach is a cell property; under (h) reach measures say little about what an arbor contacts.",
+   "status": "provisional-assumed-by-us",
+   "note": "Set to report (not gate) to follow the spirit of (h); confirm."
+  },
+  {
+   "id": "A-08",
+   "title": "synapses per connected pair, Pyr->Pyr and Pyr->Int",
+   "value_or_rule": "PP 1-2; PI 1-3",
+   "group": "A",
+   "role": "gate",
+   "species": "rat (PP); rat/mouse (PI)",
+   "fallback": false,
+   "source": {
+    "type": "literature",
+    "ref": "ca3_verified [#33] Guzman 2016, [#34] Sik 1993 / Gulyas 1993",
+    "date": null
+   },
+   "reason": "Per-pair, scale-invariant.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "A-09",
+   "title": "synapses per Int->Pyr pair",
+   "value_or_rule": "report only; reference range ~2-12 (guinea pig CA3 2-6, Miles 1996; rat CA1/CA3 EM 10 and 12, Buhl 1995; mouse CA1 11, Foldy 2010 via Bezaire 2016)",
+   "group": "A",
+   "role": "report",
+   "species": "mixed",
+   "fallback": true,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (g)",
+    "date": "2026-12-06"
+   },
+   "reason": "Only one direct CA3 value; reference may be adjusted for the scaled model with reason stated.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "A-10",
+   "title": "synapses per Int->Int pair",
+   "value_or_rule": "1 (CA1 model value)",
+   "group": "A",
+   "role": "report",
+   "species": "mouse/rat model",
+   "fallback": true,
+   "source": {
+    "type": "literature (model)",
+    "ref": "ca3_verified [#36] Bezaire 2016",
+    "date": null
+   },
+   "reason": "Model value only.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "B-01",
+   "title": "recall requirement (functional anchor of group B)",
+   "value_or_rule": "p * c * (K-1) >= n, with n = G_needed / G_pair. G_needed = conductance a non-cue member needs from cued members, measured in NES with the inhibition in use; G_pair = per-pair conductance the encoding can reach within the grown limits; c = smallest cue fraction that must give full recall.",
+   "group": "B",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "functional requirement + Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (b)",
+    "date": "2026-12-06"
+   },
+   "reason": "Ties p and K/N to the recall function itself instead of d* or \"member in-degree >= 6\" (which came from ~5 nS pairs in K40).",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "measurement_plan": [
+    "Calibration net and protocol preregistered; the net used to measure G_needed is not the net then judged against it (fixes mixed item 3).",
+    "In NES, GABA on with the grown inhibition and the frozen inhibitory design actually used for recall; ResetMethod as used (and once with After, see DYN-02).",
+    "Cue c*K member cells as in the recall protocol (same timing jitter), at the c and K to be used, because the cue size sets the feedback inhibition.",
+    "Program cue->target AMPA within the grown pair ceiling (CAP-02) and step the summed cued conductance per target (e.g. 5-60 nS in 2.5 nS steps, several cue subsets); keep recurrent member->member drive off for targets so only cued input counts.",
+    "G_needed = summed cued conductance at which P(fire within 30 ms) >= 0.95 (report the 0.5 point too); repeat GABA off for reference.",
+    "G_pair = median (and 10th percentile) learned member-pair conductance after STDP within the grown limits, from the encoding run.",
+    "Prior from stored data (not the measurement, confounded by recruited members): STDP runs fire 1.0 at >= 15 nS cued AMPA, 0.15-0.95 at 10-15 nS; programmed V2T140_c2 only 0.5-0.86 at 20-35 nS (randal_dec6/rescore/cued_input_out.txt). Randal LIFtest reference 27.44 nS; NES threshold without inhibition ~15 nS."
+   ]
+  },
+  {
+   "id": "B-02",
+   "title": "Pyr->Pyr connection probability",
+   "value_or_rule": "set for the scaled network (e.g. p = d*/(N-1)) jointly with K/N (GEN-04) to meet B-01; set through the D_synmax calibration; report scaled value with the full-CA3 value and slice values 0.0092 / 0.089 beside it (info).",
+   "group": "B",
+   "role": "report",
+   "species": "rat (Guzman) / mouse (Sammons) for info rows",
+   "fallback": true,
+   "source": {
+    "type": "scaling rule + Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (a), third stated-assumption example",
+    "date": "2026-12-06"
+   },
+   "reason": "Full-scale p is not a target in a ~300-cell patch.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "working_assumption": "Changing p does not make a working network much harder to find; check by running one design at two p values (OPEN, not run)."
+  },
+  {
+   "id": "B-03",
+   "title": "recurrent in-degree band d*",
+   "value_or_rule": "no band; d* = p(N-1) derived and reported, not gated",
+   "group": "B",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (b),(c)",
+    "date": "2026-12-06"
+   },
+   "reason": "Too little input is covered by B-01; too much shows as small/unrelated-cue recall and crosstalk.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "B-04",
+   "title": "in-degree spread",
+   "value_or_rule": "report median, 10th percentile, and the fraction of pyramidal cells that qualify as members: d >= n*N/(c*K)",
+   "group": "B",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (d)",
+    "date": "2026-12-06"
+   },
+   "reason": "Means hide hubs (medians 5, 9, 16 vs means 17.9, 28.8, 27.0).",
+   "status": "decided-by-Randal",
+   "value_status": "needs n from B-01"
+  },
+  {
+   "id": "B-05",
+   "title": "inhibitory contacts on the soma per pyramidal cell",
+   "value_or_rule": ">= 140 (lower bound; boutons on the soma, ~90 PV+ and ~50 CB1+, no axo-axonic)",
+   "group": "B",
+   "role": "gate",
+   "species": "mouse",
+   "fallback": true,
+   "source": {
+    "type": "literature + Randal decision",
+    "ref": "Takacs 2015 (ca3_verified [#37], full paper read by Randal Dec 6); RANDAL_DOC_2026-12-06.md (g)",
+    "date": "2026-12-06"
+   },
+   "reason": "Functional gate that targets are reached; a floor (rat CA1 total ~1,700 inhibitory synapses, Megias 2001).",
+   "status": "decided-by-Randal",
+   "note": "Tester currently counts all inhibitory contacts on a pyramid, not soma-only: implementation OPEN."
+  },
+  {
+   "id": "B-06",
+   "title": "pyramidal inputs per interneuron",
+   "value_or_rule": "report; proposal d_PI >= 24 (from one net, V2T140) not adopted",
+   "group": "B",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "our proposal",
+    "ref": "SCALED_REFERENCE_PROPOSAL.md",
+    "date": null
+   },
+   "reason": "No verified local anchor.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "B-07",
+   "title": "Int->Pyr and Int->Int p",
+   "value_or_rule": "report only; Ecker 2022 0.25 is a model parameter",
+   "group": "B",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "literature (model)",
+    "ref": "ca3_verified [#31],[#32]",
+    "date": null
+   },
+   "reason": "Not anatomy.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "C-01",
+   "title": "whole-disc cell density",
+   "value_or_rule": "report (group C); tissue 165,200-172,400 /mm^3 (mouse) shown as info",
+   "group": "C",
+   "role": "report",
+   "species": "mouse",
+   "fallback": true,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (e); ca3_verified [#3]",
+    "date": "2026-12-06"
+   },
+   "reason": "Somata in a thin layer in vivo; model puts somata and arbors in one disc.",
+   "status": "decided-by-Randal",
+   "compensation": "COMP-04"
+  },
+  {
+   "id": "C-02",
+   "title": "interneuron axon reach",
+   "value_or_rule": "380/390 um bar dropped; reach reported; literature reach (460-680 um) not testable while 2R < ~460 um. Returns to group A if geometry later gives room.",
+   "group": "C",
+   "role": "report",
+   "species": "rat",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (h), Q3",
+    "date": "2026-12-06"
+   },
+   "reason": "Reach does not show what an arbor contacts.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "C-03",
+   "title": "functional arbor measures (new, report)",
+   "value_or_rule": "(1) connection probability vs soma distance per pathway; (2) targets contacted per cell as a fraction of the patch; (3) soma-to-tip path length, tortuosity, radial length profile",
+   "group": "C",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (h)",
+    "date": "2026-12-06"
+   },
+   "reason": "Judge arbors by what they reach.",
+   "status": "decided-by-Randal",
+   "note": "Not yet implemented in the tester."
+  },
+  {
+   "id": "C-04",
+   "title": "whole-cell totals (pyramidal axon length/reach, boutons, targets per basket cell, total interneuron inputs, 12,000 recurrent synapses)",
+   "value_or_rule": "not testable at patch scale; report as info",
+   "group": "C",
+   "role": "report",
+   "species": "mixed",
+   "fallback": true,
+   "source": {
+    "type": "our proposal",
+    "ref": "SCALED_REFERENCE_PROPOSAL.md; ca3_verified [#23-26],[#38-40],[#45]",
+    "date": null
+   },
+   "reason": "Mostly outside any patch.",
+   "status": "provisional-assumed-by-us"
+  },
+  {
+   "id": "CAP-01",
+   "title": "6.86 nS pair cap",
+   "value_or_rule": "dropped. Replaced by the sum-over-memory requirement: each non-cue member must receive >= G_needed summed over the cue cells. Reference 27.44 nS (Randal LIFtest: 4 x 6.86 nS, AMPA only, set with strong feedback inhibition) to be re-derived from the NES threshold measured with the inhibition in use (B-01 plan).",
+   "group": "B",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Question 3 and second stated-assumption example",
+    "date": "2026-12-06"
+   },
+   "reason": "6.86 nS was an AMPA-only threshold, never an upper bound; as a cap it pushed memories to 30-100 cells.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "note": "If small cues must not complete, that is a step-4 functional target, not a structural cap."
+  },
+  {
+   "id": "CAP-02",
+   "title": "per-synapse / per-pair ceiling",
+   "value_or_rule": "pair conductance <= grown value (weight <= 1 x synapses x receptors); a per-synapse limit tied to spine size may follow (Randal dev branch)",
+   "group": "n/a",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Limits on runaway activity",
+    "date": "2026-12-06"
+   },
+   "reason": "Observed graded synapse strengths (Bartol 2015; Dorkenwald 2022).",
+   "status": "decided-by-Randal",
+   "note": "The Nov 28 programmed designs used AMPA weights > 1 on 1,161 (G300W_f2) and 239 (V2T140_c2) member pairs: they break this ceiling (rescore/cued_input_out.txt)."
+  },
+  {
+   "id": "CAP-03",
+   "title": "per-cell limit on total excitatory input",
+   "value_or_rule": "kept as a limit; value to be derived (not 3 x threshold). 49.5 nS used so far is provisional.",
+   "group": "n/a",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Q5 and Limits on runaway activity (scaling, heterosynaptic plasticity)",
+    "date": "2026-12-06"
+   },
+   "reason": "Synaptic scaling and heterosynaptic plasticity justify a per-cell total.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN"
+  },
+  {
+   "id": "RUN-01",
+   "title": "limits on runaway activity (fourth assumption)",
+   "value_or_rule": "OPEN: which stability rule the STDP phase uses; whether recurrent transmission is suppressed during encoding (theta/ACh); fast brakes = grown feedback inhibition (in use) plus intrinsic adaptation. Criterion: mechanism observed in recordings, preferably with a proposed mechanism.",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal (open)",
+    "ref": "RANDAL_DOC_2026-12-06.md Limits on runaway activity",
+    "date": "2026-12-06"
+   },
+   "reason": "Strong recurrent excitation needs a stated stop; STDP runs had ~32 extra spikes per training volley, hubs near 160 nS.",
+   "status": "OPEN"
+  },
+  {
+   "id": "RUN-02",
+   "title": "no runaway: measured, not built in",
+   "value_or_rule": "step-4 dynamics: background firing rate; spikes caused per spike outside cued memories (< 1); event duration and spikes per cell per event; GABA-off ablation",
+   "group": "n/a",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Limits on runaway activity",
+    "date": "2026-12-06"
+   },
+   "reason": "Evaluation, not a cap.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "RUN-03",
+   "title": "short-term depression",
+   "value_or_rule": "kept out of NES; only if testing shows it is probably necessary, then as part of LIFC or a selectable neuron implementation",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Model and mechanisms",
+    "date": null
+   },
+   "reason": "No CA3 evidence.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "REC-01",
+   "title": "recall reporting (Q2)",
+   "value_or_rule": "For each cue: proportion and number of engram cells that fired. Only 100 % is \"completed\"; less is \"not completed\" (silence not needed). \"Not completed\" != \"not recalled\"; partial recall is not judged (no downstream circuit defined). Target: 100 % from the stated c_min (may be revisited; a lower threshold must be tested over cue arrangements with a statement of what it implies for full-scale CA3). Smaller, single-cell, unrelated cues and background: report only, as rates, not a ban.",
+   "group": "n/a",
+   "role": "gate (100 % at c_min) + report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Question 2",
+    "date": "2026-12-06"
+   },
+   "reason": "Replaces the strict 25 %-silence rule; recorded as a revision made after seeing G300W stray spikes because the original wording was ambiguous.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "REC-02",
+   "title": "engram definition and four checks",
+   "value_or_rule": "E = every cell that spiked during encoding (forced or recruited); R(c) = retrieved set per cue fraction over several cue subsets; engram = cells retrieved reliably at the minimum cue size. Spurious = spikes from cells outside E. Checks: size (>= stated minimum), consistency (cue subsets retrieve the same core), distinctness (engram overlap no more than encoded-set overlap; unrelated cues do not retrieve), containment (few spikes outside E).",
+   "group": "n/a",
+   "role": "gate",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Question 2",
+    "date": "2026-12-06"
+   },
+   "reason": "Membership by outcome, guarded against circularity.",
+   "status": "decided-by-Randal",
+   "value_status": "OPEN",
+   "open_parts": [
+    "minimum engram size",
+    "reliability threshold (we use >= 80 % of uncued events, provisional)",
+    "number of cue subsets per fraction (6 so far)"
+   ]
+  },
+  {
+   "id": "REC-03",
+   "title": "random-member comparison",
+   "value_or_rule": "report recall for the searched set alongside same-size randomly chosen sets",
+   "group": "n/a",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Q4, first example",
+    "date": "2026-12-06"
+   },
+   "reason": "Shows what the search contributes.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "DYN-01",
+   "title": "dynamic measures before targets",
+   "value_or_rule": "report spikes per member per event and how soon pyramidal spiking ends; 50-100 ms sharp-wave-like event: no target until durations are reported",
+   "group": "n/a",
+   "role": "report",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md dynamic measures",
+    "date": "2026-12-06"
+   },
+   "reason": "Report first, then set targets.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "DYN-02",
+   "title": "LIFC ResetMethod",
+   "value_or_rule": "NES Netmorph-built nets default to 'ToVm' (NetmorphManagerThread.cpp:656); LIFtest.py uses 'After' (-55 mV). Rerun one network with 'After' and compare (asked by Randal; not run).",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal finding",
+    "ref": "RANDAL_DOC_2026-12-06.md Model and mechanisms",
+    "date": "2026-12-06"
+   },
+   "reason": "'ToVm' is a likely cause of the 3-5 ms bursts.",
+   "status": "OPEN"
+  },
+  {
+   "id": "COMP-01",
+   "title": "member search (declared scaling compensation)",
+   "value_or_rule": "members chosen by searching the grown network; preregistered rule: largest K with every member >= 8 member inputs; random sets reported alongside (REC-03)",
+   "group": "n/a",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md Q4, first example",
+    "date": "2026-12-06"
+   },
+   "reason": "Stands in for full-scale size: random members get ~50-150 member inputs in rat CA3 but ~9.5 (N 300, K 100) or ~4 (N 128) here.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "COMP-02",
+   "title": "dense coding",
+   "value_or_rule": "K/N 1/5-1/3 instead of 2-5 %",
+   "group": "n/a",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md first example",
+    "date": "2026-12-06"
+   },
+   "reason": "Same reason as COMP-01; will shrink as p is scaled (GEN-04).",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "COMP-03",
+   "title": "scaled connection probability",
+   "value_or_rule": "p above the tissue value where B-01 needs it",
+   "group": "B",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (a), third example",
+    "date": "2026-12-06"
+   },
+   "reason": "Fewer partner cells in a patch.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "COMP-04",
+   "title": "fewer cells in the same volume",
+   "value_or_rule": "soma density below tissue; p kept by the D_synmax calibration",
+   "group": "C",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (e)",
+    "date": "2026-12-06"
+   },
+   "reason": "Room for natural-size arbors.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "COMP-05",
+   "title": "interneuron over-representation",
+   "value_or_rule": "currently 17 %; allowed only if still needed after fixing the cause (Int->Pyr ~4 synapses per pair vs reference 11)",
+   "group": "A",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision (rule); our current value",
+    "ref": "RANDAL_DOC_2026-12-06.md (f)",
+    "date": "2026-12-06"
+   },
+   "reason": "Makes up for weak per-pair inhibition.",
+   "status": "provisional-assumed-by-us",
+   "note": "Next builds should start at 7-12.5 % and fix inhibition directly."
+  },
+  {
+   "id": "COMP-06",
+   "title": "strong pairs / large memories (scaling tension)",
+   "value_or_rule": "stated: in a small grown net at realistic p, small memories need pairs with many synapses, while realistic pairs need large dense memories; both are compensations",
+   "group": "n/a",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md second example",
+    "date": "2026-12-06"
+   },
+   "reason": "Must be declared, not hidden in a cap.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "COMP-07",
+   "title": "forced-spike training",
+   "value_or_rule": "encoding by forced spikes of the chosen members (not an environmental stimulus), near-zero initial weights",
+   "group": "n/a",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "our protocol",
+    "ref": "stdp_enc/PREREG_encode.md",
+    "date": null
+   },
+   "reason": "No upstream (DG/EC) input modelled.",
+   "status": "provisional-assumed-by-us",
+   "note": "Initial weights (skewed random vs near zero) still an open question to Randal."
+  },
+  {
+   "id": "COMP-08",
+   "title": "reference adjustments for missing interneuron classes / out-of-patch input",
+   "value_or_rule": "allowed with stated reason; none declared yet",
+   "group": "n/a",
+   "role": "compensation",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (g)",
+    "date": "2026-12-06"
+   },
+   "reason": "Some real inhibitory contacts come from classes and cells not modelled.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "PROC-01",
+   "title": "tester role",
+   "value_or_rule": "tester only evaluates (structure and dynamics); targets live in this versioned file; tester reads it and each report names the file version; each row shows full-CA3 and scaled values, group, rule, role, species + fallback flag, compensation",
+   "group": "n/a",
+   "role": "process",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (j) and Open item in next steps",
+    "date": "2026-12-06"
+   },
+   "reason": "Separate setting from evaluating.",
+   "status": "decided-by-Randal",
+   "note": "Tester reading of this file not yet implemented; default profile already ca3_verified."
+  },
+  {
+   "id": "PROC-02",
+   "title": "five-step process",
+   "value_or_rule": "1 set (this file, versioned) -> 2 build (search steers only by objectives declared here) -> 3 run (protocols fixed in advance) -> 4 evaluate once (departures in a deviations file) -> 5 revise (new version, never edited in place). Each run records Netmorph/NES/tester commits, profile version, seeds.",
+   "group": "n/a",
+   "role": "process",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md A systematic, repeatable process",
+    "date": "2026-12-06"
+   },
+   "reason": "Describable, repeatable, reusable for other Atlas examples.",
+   "status": "decided-by-Randal",
+   "note": "Same-seed regrowth only ~70 % identical: repeatability problem in its own right (OPEN)."
+  },
+  {
+   "id": "PROC-03",
+   "title": "growth control of p",
+   "value_or_rule": "keep D_synmax calibration; no stop-on-connect; attraction_moderation_base may be examined for hubs after checking its biological basis",
+   "group": "n/a",
+   "role": "process",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (l)",
+    "date": "2026-12-06"
+   },
+   "reason": "Stop-on-connect would shorten arbors and lock in hubs.",
+   "status": "decided-by-Randal",
+   "value_status": "attraction_moderation_base check OPEN"
+  },
+  {
+   "id": "PROC-04",
+   "title": "other Atlas examples (Tiffany)",
+   "value_or_rule": "framework carries over; numbers and functional anchor do not; Randal takes questions to Tiffany",
+   "group": "n/a",
+   "role": "process",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "Randal decision",
+    "ref": "RANDAL_DOC_2026-12-06.md (k)",
+    "date": "2026-12-06"
+   },
+   "reason": "Generalizing the tester.",
+   "status": "decided-by-Randal"
+  },
+  {
+   "id": "Q-01",
+   "title": "burst cues acceptable?",
+   "value_or_rule": "OPEN",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "open question",
+    "ref": "RANDAL_DOC_2026-12-06.md Model and mechanisms",
+    "date": null
+   },
+   "reason": "",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-02",
+   "title": "boost individual weak members, or one rule for all?",
+   "value_or_rule": "OPEN",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "open question",
+    "ref": "RANDAL_DOC_2026-12-06.md Model and mechanisms",
+    "date": null
+   },
+   "reason": "",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-03",
+   "title": "initial weights: skewed random or near zero?",
+   "value_or_rule": "OPEN",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "open question",
+    "ref": "RANDAL_DOC_2026-12-06.md Model and mechanisms",
+    "date": null
+   },
+   "reason": "",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-04",
+   "title": "nanometre-scale D_synmax acceptable as a knob?",
+   "value_or_rule": "OPEN",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "open question",
+    "ref": "RANDAL_DOC_2026-12-06.md Realism tester",
+    "date": null
+   },
+   "reason": "",
+   "status": "OPEN"
+  },
+  {
+   "id": "Q-05",
+   "title": "NES conversion duplicates neurites / loses axon-dendrite labels",
+   "value_or_rule": "OPEN (to confirm and fix in the Netmorph-to-NES conversion)",
+   "group": "n/a",
+   "role": "declaration",
+   "species": "n/a",
+   "fallback": false,
+   "source": {
+    "type": "open question",
+    "ref": "RANDAL_DOC_2026-12-06.md Realism tester",
+    "date": null
+   },
+   "reason": "",
+   "status": "OPEN"
+  }
+ ],
+ "mixed_setting_and_evaluating": [
+  {
+   "item": "Reach bar moved 390 -> 380 um after growth could not reach it; ball <= 2 became a stretch target",
+   "change": "Bar dropped (C-02); arbors judged by functional reach measures (C-03); natural length and pile-up are gates (A-03, A-04) with tolerances fixed here before any build; any change is a new version of this file."
+  },
+  {
+   "item": "The AI set the answers to Q1-Q5 itself and then evaluated against them",
+   "change": "Undecided items are marked OPEN here (GEN-03, B-01 values, CAP-03 value, RUN-01, ...). Results that rest on an OPEN or provisional entry are labelled provisional in every report; we ask before building on them."
+  },
+  {
+   "item": "Lower edge of the d* band set from V2T140 own pass, then V2T140 judged against it",
+   "change": "No d* band (B-03). G_needed is measured on a preregistered calibration protocol and network that is not then judged against it (B-01 plan)."
+  },
+  {
+   "item": "The tester's measures became growth targets",
+   "change": "Tester only evaluates (PROC-01); a search may steer only by objectives declared here, kept disjoint from tester gates (PROC-02); the tester is run once per finalist."
+  }
+ ],
+ "provisional_earlier_work": [
+  {
+   "work": "Nov 28 overnight verdicts (V2T140 FALLBACK HIT, G300W_D013 MISS)",
+   "rests_on": "Q1 (N 300), Q2 p band 0.02-0.10 / fallback 0.15, Q3 reach 380, Q5 caps (6.86 nS, 49.5 nS), \">= 75 % of members\" completion, strict 25 %-silence rule",
+   "status": "provisional; superseded reporting in RESCORE.md"
+  },
+  {
+   "work": "scale_a K40 (0/6) and WEIGHTS_RESULTS (min in-degree 4-5)",
+   "rests_on": "pairs programmed at or near 6.86 nS (cap), 49.5 nS cell cap",
+   "status": "provisional; \"member needs ~6 cued inputs\" is a ~30 nS finding at ~5 nS pairs, not an in-degree law"
+  },
+  {
+   "work": "lp_weights headline (1.5 vs 71 memories)",
+   "rests_on": "pair <= min(G, 6.86 nS), also applied to GABA",
+   "status": "provisional; cap dropped"
+  },
+  {
+   "work": "scale_a LARGE/STEER/LEVER conclusions on N and K",
+   "rests_on": "6.86 nS pair bar, full-size p band",
+   "status": "provisional"
+  },
+  {
+   "work": "stdp_enc verdicts (V2T140 MISS, G300W MISS on item 4)",
+   "rests_on": "transfer trimmed to 6.86 nS pairs (V2T140: 26-30 pairs, max cut 12.2 nS) and 49.5 nS cells (6-26 cells scaled); item 4 (GABA-off sustained >= 80 %) and the 25 %-silence leg were our own preregistered targets",
+   "status": "provisional; recall re-reported in RESCORE.md"
+  },
+  {
+   "work": "SCALED_REFERENCE_PROPOSAL d* band 18-30 and per-row roles",
+   "rests_on": "our own anchors",
+   "status": "band withdrawn (B-03); A rows provisional"
+  },
+  {
+   "work": "Overnight growth acceptance (goal item 1: length 21-59k, reach >= 380, ball stretch)",
+   "rests_on": "Q3",
+   "status": "reach part withdrawn; length band OPEN (A-03)"
+  }
+ ]
+}

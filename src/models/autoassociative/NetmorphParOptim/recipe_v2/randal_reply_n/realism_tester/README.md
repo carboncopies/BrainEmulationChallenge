@@ -20,6 +20,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verif
 - `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files do not store them, so by default they are inferred from the outgoing receptor type.
 - `--no-one-axon-rule` turns off a rule for NES input only: by default, synapse-free neurite trees of a cell whose axon is already known count as dendrite.
 - `--volume-um3 V` sets the model volume directly.
+- `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
 Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 13 tests on a tiny synthetic model, and they also round-trip a synthetic NetMorph folder and a synthetic NES binary.
 

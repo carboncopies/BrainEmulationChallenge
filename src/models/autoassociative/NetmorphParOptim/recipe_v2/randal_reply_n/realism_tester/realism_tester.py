@@ -3,14 +3,16 @@
 
 usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
-                         [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V]
+                         [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
+  --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
+           writes step1.txt and a 'step1' block per model in results.json, both naming the file version.
   --model  a NetMorph output folder, a NES saved model file, or an id resolved through roots.json (alias, NetMorph uuid or NES model name).
            With an alias that has both forms, --format picks one (auto = netmorph).
 Outputs in --out: report.html (self-contained), results.json, summary.txt, grids/<name>/<grid>.npy + grids.json, radial.json.
 Reads model files only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, stats, grids as GR, compare as CP, report as RP
+from rt import io_netmorph, io_nes, stats, grids as GR, compare as CP, report as RP, step1 as S1
 
 def resolve(spec, fmt):
     if os.path.exists(spec): return os.path.abspath(spec)
@@ -62,7 +64,7 @@ def run_one(path, fmt, name, prof, args, outdir):
         m.region = io_netmorph.read_region(args.region_from); m.region['source'] = '--region-from ' + m.region.get('source', '')
     ct = cell_types_from(args.cell_types, m.meta.get('cell_labels', []))
     if ct is not None: m.cell_type = list(ct); m.meta['cell_type_source'] = 'supplied: %s' % args.cell_types
-    metrics, info = stats.compute(m, args.volume_um3)
+    raw = {}; metrics, info = stats.compute(m, args.volume_um3, raw=raw)
     G, gmeta, prof_r = GR.build(m, voxel=args.voxel)
     for k, v in prof_r['ball_index'].items():
         if v is None: continue
@@ -71,6 +73,9 @@ def run_one(path, fmt, name, prof, args, outdir):
         metrics['ball_index.%s' % k] = stats.single(v, note)
     pm, tmap = CP.rename_types(metrics, prof['type_map'], m.types)
     rows = CP.compare(pm, prof)
+    s1 = None
+    if getattr(args, 'step1_doc', None) is not None:
+        praw, _ = CP.rename_types(raw, prof['type_map'], m.types); s1 = S1.evaluate(args.step1_doc, pm, praw)
     def ren(k):   # rename type tokens in grid / radial keys
         return '.'.join(tmap.get(p, p) for p in k.split('.'))
     G = {ren(k): v for k, v in G.items()}; gmeta['units'] = {ren(k): v for k, v in gmeta['units'].items()}
@@ -83,7 +88,7 @@ def run_one(path, fmt, name, prof, args, outdir):
     notes = notes_for(m, pm, prof)
     meta = dict(m.meta); meta['seconds'] = round(time.time() - t0, 1)
     print('%s: %s, %d cells, %d segments, %d contacts, %.0fs' % (name, kind, m.n_cells, len(m.seg_cell), len(m.syn_pre), time.time() - t0), flush=True)
-    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, metrics=pm, comparisons=rows, comments=comments, notes=notes,
+    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1,
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):
@@ -103,7 +108,10 @@ def main(argv=None):
     ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3_verified', help='profile name or path (default ca3_verified; the old ca3 profile is entirely unverified)')
     ap.add_argument('--out', required=True); ap.add_argument('--format', default='auto', choices=['auto', 'netmorph', 'nes']); ap.add_argument('--voxel', type=float, default=20.0)
     ap.add_argument('--cell-types'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
+    ap.add_argument('--step1', help='versioned STEP1_ASSUMPTIONS_vN.json to evaluate against (targets read from the file)')
     args = ap.parse_args(argv)
+    args.step1_doc = S1.load(args.step1) if args.step1 else None
+    if args.step1_doc: print('step-1 file: %s' % S1.header(args.step1_doc))
     prof = CP.load_profile(args.profile); print('profile %s: %s (%s)' % (prof['name'], CP.verification_text(prof), prof['_path'])); os.makedirs(args.out, exist_ok=True); models = []
     for i, spec in enumerate(args.model):
         path = resolve(spec, args.format); name = (args.name[i] if args.name and i < len(args.name) else re.sub(r'[^A-Za-z0-9_.-]', '_', spec if not os.path.exists(spec) else os.path.basename(os.path.normpath(spec))))
@@ -111,7 +119,9 @@ def main(argv=None):
     gen = time.strftime('%Y-%m-%d %H:%M')
     RP.write(os.path.join(args.out, 'report.html'), models, prof, gen)
     res = [{k: v for k, v in M.items() if k not in ('grids', 'radial')} for M in models]
-    json.dump(dict(generated=gen, profile=prof['name'], profile_path=prof['_path'], profile_verification=CP.verification_counts(prof), models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
+    if args.step1_doc:
+        open(os.path.join(args.out, 'step1.txt'), 'w').write(''.join(S1.text(M['name'], args.step1_doc, M['step1']) + '\n' for M in models))
+    json.dump(dict(generated=gen, step1_file=S1.header(args.step1_doc) if args.step1_doc else None, profile=prof['name'], profile_path=prof['_path'], profile_verification=CP.verification_counts(prof), models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
     json.dump({M['name']: M['radial'] for M in models}, open(os.path.join(args.out, 'radial.json'), 'w'), indent=1)
     open(os.path.join(args.out, 'summary.txt'), 'w').write(summary_text(models, prof))
     print('wrote', os.path.join(args.out, 'report.html'))

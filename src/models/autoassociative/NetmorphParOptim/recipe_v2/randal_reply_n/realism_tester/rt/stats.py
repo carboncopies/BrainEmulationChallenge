@@ -55,8 +55,11 @@ def contact_matrix(m):
     N = m.n_cells; C = np.zeros((N, N), np.int64)
     np.add.at(C, (m.syn_pre, m.syn_post), 1); return C
 
-def compute(m, volume_override=None):
+def compute(m, volume_override=None, raw=None):
+    """raw (added 2026-12-07): optional dict; when given it is filled with the per-cell / per-pair / per-contact arrays behind the
+    distribution metrics that STEP1 entries may evaluate with a threshold (fraction of cells or pairs at or above a value)."""
     T = m.types; ct = np.array(m.cell_type); N = m.n_cells; res = {}; notes = {}
+    keep = (lambda k, v: raw.__setitem__(k, np.asarray(v, float))) if raw is not None else (lambda k, v: None)
     of = {t: np.where(ct == t)[0] for t in T}
     for t in T: res['proportion.%s' % t] = single(len(of[t]) / N)
     vol, vsrc = (volume_override, 'given on the command line') if volume_override else model_volume(m)
@@ -69,6 +72,7 @@ def compute(m, volume_override=None):
         for t in T:
             idx = of[t]
             res['length.%s.%s' % (kn, t)] = summ(a['length'][idx])           # cells with zero length of this kind count as 0
+            keep('length.%s.%s' % (kn, t), a['length'][idx])
             has = idx[a['has'][idx]]
             res['reach_max.%s.%s' % (kn, t)] = summ(a['reach_max'][has])
             res['reach_mean.%s.%s' % (kn, t)] = summ(a['reach_mean'][has])
@@ -82,9 +86,14 @@ def compute(m, volume_override=None):
             b = of[u]
             res['targets.%s.to.%s' % (t, u)] = summ(B[np.ix_(a, b)].sum(1)); res['sources.%s.from.%s' % (t, u)] = summ(B[np.ix_(b, a)].sum(0))
             res['syn_axon.%s.to.%s' % (t, u)] = summ(Cn[np.ix_(a, b)].sum(1)); res['syn_dendrite.%s.from.%s' % (t, u)] = summ(Cn[np.ix_(b, a)].sum(0))
+            keep('syn_dendrite.%s.from.%s' % (t, u), Cn[np.ix_(b, a)].sum(0)); keep('sources.%s.from.%s' % (t, u), B[np.ix_(b, a)].sum(0))
             sub = Cn[np.ix_(a, b)]; possible = len(a) * len(b) - (len(a) if t == u else 0)
             res['conn_prob.%s.to.%s' % (t, u)] = single(float((sub > 0).sum()) / possible if possible else 0.0)
-            res['syn_per_pair.%s.to.%s' % (t, u)] = summ(sub[sub > 0])
+            res['syn_per_pair.%s.to.%s' % (t, u)] = summ(sub[sub > 0]); keep('syn_per_pair.%s.to.%s' % (t, u), sub[sub > 0])
+            pp = getattr(m, 'syn_post_path', None)   # (added 2026-12-07) path distance of each t->u contact from the postsynaptic soma
+            if pp is not None:
+                sel = np.isin(m.syn_pre, a) & np.isin(m.syn_post, b) & (m.syn_pre != m.syn_post) & np.isfinite(pp)
+                res['syn_path_from_soma.%s.to.%s' % (t, u)] = summ(pp[sel]); keep('syn_path_from_soma.%s.to.%s' % (t, u), pp[sel])
     for k, v in notes.items(): res[k]['note'] = v
     info = dict(n_cells=N, types={t: int(len(of[t])) for t in T}, volume_um3=vol, volume_source=vsrc, n_segments=int(len(m.seg_cell)),
                 n_contacts=int(len(m.syn_pre)), n_autapse_contacts=int(auto.sum()), total_length_um={kn: float(a['length'].sum()) for kn, a in arb.items()})
