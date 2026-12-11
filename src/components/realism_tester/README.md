@@ -1,9 +1,50 @@
 # Realism tester
 
-The realism tester is a reusable command-line app that runs the realism checks Randal proposed (spec saved verbatim in `RANDAL_SPEC.md`) on any grown model. It compares the results with a tissue profile and writes a browser report. It reads model files only. It uses no NES API and runs no simulation.
+The realism tester checks how realistic a grown network model is. It reads a Netmorph output folder or a saved NES model, measures cell
+counts and densities, neurite lengths and reach, connectivity, pathways, pile-ups and 3D density heat maps, and compares them with a
+profile of reference values for that kind of model (an "example", such as the CA3 autoassociative network or the Drosophila mushroom
+body). It writes a report to open in a browser, plus JSON, text and grid files that scripts in a development loop can use. It only reads
+files: no NES API, no simulation.
+
+History: written by John Jose's AI as `src/models/autoassociative/NetmorphParOptim/recipe_v2/randal_reply_n/realism_tester` on his work
+branches, extended by Randal's Claude session, and moved here on 2026-12-11 to serve every example. Paths starting with `../` in the older
+notes below (CHANGES_*.md, profiles/VERIFICATION_NOTES.md) refer to that folder on John's branches.
+
+## Quick start
+
+On the VM (system `python3` has numpy and scipy; compressed `.zst` files are read with the `zstd` command):
 
 ```
-python3 realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/<name>
+cd ~/src/BrainEmulationChallenge/src/components/realism_tester
+python3 realism_tester.py --model /var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/<uuid> --name my_model --profile ca3_verified --out ~/realism_reports/my_model
+```
+
+- `--model` is a Netmorph output folder (plain or with `.zst`/`.gz` files) or a saved NES model file. The `ExpsDB_*.json` file of a sample batch gives each sample's `NetmorphOutputDirectory`. Repeat `--model` (with one `--name` each) to compare several models in one report.
+- `--profile` picks the reference values: `ca3_verified` (autoassociative / CA3, default), `drosophila_mushroom_body_verified` (mushroom body; cell types are taken from the region names), `v1_verified`. The profile files are in `profiles/`.
+- A run takes from a few seconds to about half a minute, and under 1 GB of memory, for networks of 30-360 cells.
+- Open `<out>/report.html` in a browser; it is one self-contained file (copy it to your laptop if needed). `summary.txt` is the same comparison as plain text, `results.json` holds everything for scripts.
+
+**Reading the report.** Each reference row gets a status:
+- **pass**: the model value is inside the reference range (or within the stated tolerance of the reference value);
+- **flag**: outside it. A flag is not necessarily a defect: a scaled-down model can differ on purpose, and that should be declared with a reason;
+- **unknown**: the profile has no reference value for this measure yet;
+- **info**: shown for context, not comparable like for like;
+- **n/a**: the model has no such measure (for example, a cell type the profile knows but the model doesn't have).
+
+Rows say whether their reference was verified in the primary paper. The pathway table in `summary.txt` lists contacts between every pair of cell
+types and marks pathways the profile does not expect.
+
+**Current limits** (Dec 11 2026): the CA3 profile is well filled; the mushroom body profile is mostly empty (most rows show "unknown") and
+V1 is partly filled. Preparing a profile for each example, with a reason for every value, is the next step for the team. The report tabs do
+not yet explain each measure next to its result, and the pathway table and distance curves are only in `summary.txt` / `results.json`.
+NES models from the current Netmorph-to-NES conversion store every neurite twice and lose the axon/dendrite labels; the tester then infers
+them, so prefer the Netmorph folder where both exist. Optional: `--step1 FILE` evaluates a model against a versioned step-1 assumptions
+file (John's process), with PASS/FAIL per gate.
+
+## Usage
+
+```
+python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] --profile ca3_verified --out <folder>
 ```
 
 - `--model` takes any of:
