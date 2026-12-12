@@ -1,0 +1,10 @@
+date,circuit,step,job_id,kind,n_growths,n_sims,n_cells,wall_h,core_h,agent_model,usage_5h_start_pct,usage_5h_end_pct,tokens_in,tokens_out,outcome,prereg,notes
+2026-12-12,02,0-4,x02_read_prereg,review,0,0,0,0.45,0,opus-5.5,n/a,n/a,,,PASS,PREREG.md,read PROTOCOL/SPEC/Atlas id 2/LEARNINGS + NES LIFC source (receptor merge per pair; median delay); found NES stack ambiguity; usage % not visible to the agent (status line only)
+2026-12-12,02,7,x02_offline_design,offline,0,0,37,0.55,0.15,opus-5.5,n/a,n/a,,,PASS,PREREG_design.md,stand-in LIF copying NES rules; scans of G/tau_m/Vreset/noise/G_N; deviations D1-D4 found before any sim
+2026-12-12,02,6,x02_instance,sim-infra,0,0,0,0.05,0.02,opus-5.5,n/a,n/a,,,PASS,,own NES+API instance from stock master; idle NES ~0.13 core
+2026-12-12,02,8,x02_smoke_s1,sim,0,1,37,0.01,0.013,opus-5.5,n/a,n/a,,,PASS,PREREG_design.md,50 trials; NES vs stand-in counts agree 296/300; 24 s wall for 6 s simulated at dt 0.1
+2026-12-12,02,8,jmxk4xgy8ut_s1,sim,0,1,37,0.187,0.346,opus-5.5,n/a,n/a,,,PASS,PREREG.md,seed 1 1350 trials 162 s simulated dt 0.1; wall 673 s; NES cpu 1246 s; NES vs stand-in counts 7984/8100
+2026-12-12,02,8,jmxk4xgy8ut_s2,sim,0,1,37,0.191,0.357,opus-5.5,n/a,n/a,,,PASS,PREREG.md,seed 2; wall 689 s; NES cpu 1285 s; agreement 7995/8100
+2026-12-12,02,8,jmxk4xgy8ut_s3,sim,0,1,37,0.184,0.346,opus-5.5,n/a,n/a,,,PASS,PREREG.md,seed 3; wall 662 s; NES cpu 1245 s; agreement 7980/8100
+2026-12-12,02,6,x02_instance_idle,sim-infra,0,0,0,6.32,6.06,opus-5.5,n/a,n/a,,,WASTE,,own NES left up after the job ended (08:44Z) until the agent was re-briefed (15:03Z): idle NES burned 21812 cpu-s (~0.96 core). Earlier smoke-time reading of ~0.13 core idle was wrong. run_all.sh should stop the instance itself
+2026-12-12,02,9,x02_score_write,analysis,0,0,0,0.6,0.01,opus-5.5,n/a,n/a,,,PASS,PREREG.md,pooled + per-seed scoring (fscore_curve); mult fit report; step3 files; RESULT/SCORECARD/PROTOCOL_FEEDBACK

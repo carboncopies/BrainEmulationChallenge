@@ -1,0 +1,260 @@
+{
+ "name": "STEP1_ASSUMPTIONS_c02",
+ "version": "v1",
+ "date": "2026-12-12",
+ "circuit": "Atlas #02 Reichardt detector (stamp)",
+ "status_values": [
+  "decided-by-reviewer",
+  "provisional-assumed-by-us",
+  "OPEN"
+ ],
+ "role_values": [
+  "gate",
+  "report",
+  "declaration",
+  "compensation"
+ ],
+ "note": "Draft by the c02 worker; no reviewer has seen it, so every entry is provisional or open. Values were fixed in PREREG.md / PREREG_design.md / DEVIATIONS.md before the first sim; this file collects them.",
+ "changelog": [
+  "v1 2026-12-12: first version, written after the runs from the pre-sim files; no value changed."
+ ],
+ "entries": [
+  {
+   "id": "RD-GEN-01",
+   "title": "model class",
+   "value_or_rule": "LIFC point neurons (NES master dee7ee406, ExpEulerCm, ResetMethod Onset, refractory 2 ms, AHP/ADP off); per-pair onset delay; threshold coincidence node",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 2 scoring model class 'Point with per-edge delay and multiplicative node'; NES source",
+   "reason": "Stamp build; the node is a threshold unit, not a multiplier (see RD-F-02 caveat).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-GEN-02",
+   "title": "build mode",
+   "value_or_rule": "stamp: OnsetDelay_ms per (arm, detector) pair via SetLIFCAbstractedFunctional; builds R, L, S, N, N2, R12 side by side in one network per seed",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 2 build.modeKind stamp; PROTOCOL step 4",
+   "reason": "Structure is not under test.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-GEN-03",
+   "title": "detector cell",
+   "value_or_rule": "Vrest -70, Vth -50, Vreset -55 mV, R 25 MOhm, C 100 pF (tau_m 2.5 ms)",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG_design.md; DEVIATIONS D1 (PREREG listed R 100 MOhm)",
+   "reason": "tau_m sets the coincidence window; 10 ms made it a knife edge in G.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-GEN-04",
+   "title": "receptor",
+   "value_or_rule": "AMPA E 0 mV, rise 0.5 ms, decay 3 ms; arm G 13.75 nS per pair (R, L, S, R12); G_N 28 nS (N, N2); noise 4 x 100 Hz Poisson x 2 nS, 3 ms dead time, per detector cell",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG_design.md (stand-in scans)",
+   "reason": "G just above the two-EPSP firing edge (13.25 nS) and well below one-arm firing (27 nS).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-GEN-05",
+   "title": "fatigue",
+   "value_or_rule": "FatigueThreshold 0 (off)",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG.md; LEARNINGS Dec 8 (300-spike cap)",
+   "reason": "1,350 trials per run would hit the cap.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-GEN-06",
+   "title": "NES receptor merge",
+   "value_or_rule": "receptors merged per (source, target) pair; median OnsetDelay per pair; summed g capped at g_peak per pair",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "NES Neuron.cpp:84-104, 150-157 (read 2026-12-12)",
+   "reason": "Each arm must be its own source neuron to keep its own delay.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-S-01",
+   "title": "delay asymmetry stamped",
+   "value_or_rule": "R: A 9 ms, B 1 ms (d = 8); R12: A 13 ms (d = 12, held out); L mirror; S both 1 ms",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 2 build.pathwayTarget 'delay difference must land in coincidence window'",
+   "reason": "The pathway target is a delay, not a synapse count.",
+   "tester": {
+    "metric": "NES GetConnectome / run_meta.json receptors",
+    "check": "per-pair delay equals stamped value"
+   },
+   "note": "Checked from run_meta.json (stamped list) and from the smoke sim first-spike times (NES vs stand-in within 0.1 ms). Not a realism-tester metric."
+  },
+  {
+   "id": "RD-F-01",
+   "title": "C1 signed-delay tuning",
+   "value_or_rule": "R peak in [6,10]; null side (dt<=0) < 10 % of peak; null <= max single arm + 2 SE; peak >= 0.5; (a),(b) on each seed",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 2 success criteria; PREREG C1",
+   "reason": "Atlas: tuning only alive on one side of 0.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C1a_peak",
+     "C1b_null_lt10pc",
+     "C1c_null_le_single",
+     "C1d_responsive"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-F-02",
+   "title": "C2 non-additivity (declared margin)",
+   "value_or_rule": "X(peak) >= 0.5 and r(peak) >= 2 P(peak); X(dt) <= 0.10 for dt <= -2; P = rA + rB - r0",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas proposal (excess over linear summation); PREREG C2",
+   "reason": "Count-based; trivially met when single arms are silent (stated).",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C2a_pref_excess",
+     "C2b_null_no_excess"
+    ]
+   },
+   "note": "Multiplicative fit reported, not gated: analysis/mult_fit.json."
+  },
+  {
+   "id": "RD-F-03",
+   "title": "C3(b) held-out delay",
+   "value_or_rule": "R12 peak in [10,14], null < 10 %, C2a",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas proposal; PREREG C3",
+   "reason": "d = 12 never used in design.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C3b_a_peak",
+     "C3b_b_null_lt10pc",
+     "C3b_excess"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-F-04",
+   "title": "C3(c-e) spatial separation, reverse-phi, filter ablation",
+   "value_or_rule": "NOT TESTED",
+   "role": "report",
+   "status": "OPEN",
+   "source": "PREREG C3",
+   "reason": "Not applicable at rung 1 (no positions, no ON/OFF, no filter stage).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-F-05",
+   "title": "C4(a) symmetric falsifier S",
+   "value_or_rule": "S responds on both sides (R_S(+-2) >= 0.5 peak) and fails C1b",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas falsifier 'symmetric coincidence'; PREREG C4a",
+   "reason": "",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C4a_S_both_sides",
+     "C4a_S_fails_C1b"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-F-06",
+   "title": "C4(b) linear-sum falsifier N (as preregistered)",
+   "value_or_rule": "one LIFC cell, each arm suprathreshold; |X_N| <= 0.25 for |dt| >= 4 and N fails C2a",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas falsifier 'simple sum'; PREREG C4b",
+   "reason": "Kept and scored literally although the stand-in showed it is not linear (DEVIATIONS D2).",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C4b_N_linear_holds",
+     "C4b_N_fails_C2a"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-F-07",
+   "title": "D2 linear-sum falsifier N2 (deviation)",
+   "value_or_rule": "two independent cells, one per arm, summed; |X| <= 0.25 all dt; fails C2a",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "DEVIATIONS D2 (before any sim)",
+   "reason": "A sum of two channels is linear by construction.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "D2_N2_linear_holds",
+     "D2_N2_fails_C2a"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-F-08",
+   "title": "C5 mirror + opponent (optional)",
+   "value_or_rule": "L peak in [-10,-6], dt >= 0 < 10 %; DSI(+8) >= 0.8, DSI(-8) <= -0.8",
+   "role": "report",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas item 5; PREREG C5",
+   "reason": "Optional.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py + c02_reichardt/criteria.json",
+    "criteria": [
+     "C5_L_peak",
+     "C5_L_null_lt10pc",
+     "C5_DSI_plus8",
+     "C5_DSI_minus8"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "RD-P-01",
+   "title": "trial protocol",
+   "value_or_rule": "dt -20..+20 ms x 30 reps, 30 A-only, 30 B-only, 60 blank per seed; 120 ms spacing; jitter sd 1 ms; window [15,105] ms; 3 seeds; dt 0.1 ms",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG.md; DEVIATIONS D3",
+   "reason": "Same window for paired, single and blank so the count-sum prediction is valid.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "RD-P-02",
+   "title": "baseline activity",
+   "value_or_rule": "PREREG asked for a small nonzero blank rate; design gives 0 / 180 blank trials",
+   "role": "report",
+   "status": "OPEN",
+   "source": "PREREG.md protocol; PREREG_design Q4",
+   "reason": "Noise kept weak because it broadens tuning; consequence: C2 is a weak test (RESULT.md).",
+   "tester": null,
+   "note": null
+  }
+ ]
+}

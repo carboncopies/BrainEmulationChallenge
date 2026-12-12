@@ -1,0 +1,80 @@
+{
+ "name": "barlow_levick_surrogate",
+ "description": "Atlas #03 Barlow-Levick detector, point-neuron surrogate (stamp build, no cable). Functional profile only: no tissue statistics are gated and the Atlas structural metric (branch Vm, latency/attenuation vs distance) cannot be computed on single-compartment cells. Functional gates are in STEP1_ASSUMPTIONS_c03_v1.json, scored by c00_shared/fscore_curve.py (on fscore.py) with c03_barlow_levick/criteria.json.",
+ "species": "n/a (designed circuit; analogy: rabbit retina DS ganglion cell)",
+ "tissue": "n/a",
+ "type_map": {
+  "excitatory": "output",
+  "inhibitory": "interneuron",
+  "input": "arm",
+  "noise": "noise_source"
+ },
+ "defaults": {
+  "tolerance_rel": 0.5,
+  "sd_k": 2.0
+ },
+ "comments": {
+  "regions": "per seed: 3 arms, 2 interneurons, 10 output cells (V, V12, Vh, E0, ARR U1/U2, Vc, V12c, ARRc U1/U2), 40 noise sources = 55 neurons, 61 receptors",
+  "atlas_metricType": "Structural (Vm, EM released) - not computable here; see RESULT.md cable-only list"
+ },
+ "literature": [
+  {
+   "ref": "Barlow & Levick 1965 J Physiol 178:477 doi:10.1113/jphysiol.1965.sp007638",
+   "used_for": "null-direction veto mechanism; interrupted/sequential stimulation design of C4",
+   "values": "slit separation 6-24 arcmin; ~5 deg/s vs 0.7 deg/s",
+   "verified": false,
+   "how": "copied from Atlas circuits.json id 3 paper card; paper not opened; no value used in any gate (ms values not mapped to retina)"
+  }
+ ],
+ "parameters": [
+  {
+   "name": "LIFC update and reset",
+   "value": "ExpEulerCm; ResetMethod Onset; refractory 2 ms; FatigueThreshold 0",
+   "source": "NES master dee7ee406 LIFCNeuron.cpp",
+   "verified": true,
+   "how": "read in source; NES vs stand-in counts agree 98.2-98.3 % per seed (12,000 cells each)"
+  },
+  {
+   "name": "receptor merge, delay and reversal",
+   "value": "merge per (src,dst,transmitter); median OnsetDelay; own E per receptor",
+   "source": "NES LIFCNeuron.cpp:396-403, Neuron.cpp:58",
+   "verified": true,
+   "how": "read in source; Vm sim IPSP latency shift exactly 4.00 ms; first-spike times NES vs stand-in within 0.1 ms"
+  },
+  {
+   "name": "AMPA kinetics",
+   "value": "rise 0.5 ms, decay 3 ms, E 0 mV",
+   "source": "NES LIFCReceptorPars / c02",
+   "verified": true,
+   "how": "read in source"
+  },
+  {
+   "name": "GABA_A kinetics and E",
+   "value": "rise 0.5 ms, decay 10 ms, E -75 mV",
+   "source": "design.json (Netmorph default kinetics; E design value)",
+   "verified": true,
+   "how": "set by us; NES Vm IPSP -2.236 mV, rise 2.1 ms equals stand-in prediction"
+  },
+  {
+   "name": "cell R/C",
+   "value": "R 25 MOhm, C 100 pF",
+   "source": "design value (c02 D1)",
+   "verified": true,
+   "how": "set by us; run_meta.json"
+  },
+  {
+   "name": "stamped delays",
+   "value": "dE 1, dIN 1, dI 6/10/3/7 ms",
+   "source": "design.json",
+   "verified": true,
+   "how": "run_meta.json receptors list; Vm latency 9.36/13.36/6.36/10.36 ms"
+  },
+  {
+   "name": "retinal Rm, Ri, Cm, branch geometry, E_GABA",
+   "value": "not used",
+   "source": "none",
+   "verified": false,
+   "how": "needed only for the strict cable build (RESULT.md cable-only list)"
+  }
+ ]
+}

@@ -1,0 +1,273 @@
+{
+ "name": "STEP1_ASSUMPTIONS_c03",
+ "version": "v1",
+ "date": "2026-12-12",
+ "circuit": "Atlas #03 Barlow-Levick detector, point-neuron surrogate (stamp)",
+ "status_values": [
+  "decided-by-reviewer",
+  "provisional-assumed-by-us",
+  "OPEN"
+ ],
+ "role_values": [
+  "gate",
+  "report",
+  "declaration",
+  "compensation"
+ ],
+ "note": "Draft by the c03 worker; no reviewer has seen it, so every entry is provisional or open. Values were fixed in PREREG.md / PREREG_design.md / design.json / DEVIATIONS.md before the first sim; this file collects them.",
+ "changelog": [
+  "v1 2026-12-12: first version, written after the runs from the pre-sim files; no value changed."
+ ],
+ "entries": [
+  {
+   "id": "BL-GEN-01",
+   "title": "model class",
+   "value_or_rule": "LIFC point neurons (NES master dee7ee406, ExpEulerCm, ResetMethod Onset, refractory 2 ms, AHP/ADP off); stamped per-pair onset delays; NO cable",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 3 build.mode 'stamp only - same as #2'; Atlas scoring.falsifier; John 2026-12-12 decision",
+   "reason": "This is the surrogate the Atlas names as the falsifier ('point neuron with inhibitory synapse + delay (hard coded)'). The strict modelClass 'Passive multicompartmental cable' is not available in NES.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-02",
+   "title": "build mode",
+   "value_or_rule": "stamp; builds V, V12, Vh, E0, ARR (U1+U2), Vc, V12c, ARRc side by side in one network per seed; shared arms A, B, C and interneurons IN_B, IN_C",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG.md builds; DEVIATIONS D1",
+   "reason": "Same inputs for every build (c02 F12).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-03",
+   "title": "output and interneuron cell",
+   "value_or_rule": "Vrest -70, Vth -50, Vreset -55 mV, R 25 MOhm, C 100 pF (tau_m 2.5 ms)",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "inherited from c02 (D1 there); design.json",
+   "reason": "Unchanged from #02 so the only new element is the inhibitory arm.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-04",
+   "title": "AMPA receptor",
+   "value_or_rule": "rise 0.5 ms, decay 3 ms, E 0 mV; G_E (A -> output) 28 nS; G_IN (arm -> IN) 30 nS; onset delays dE = dIN = 1 ms",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "design.json; offline/scan1.py, scan3.py",
+   "reason": "G_E fires the output on ~1.9 spikes/flash; G_IN fires IN once per flash (51/51 smoke, 1320/1320 full).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-05",
+   "title": "GABA_A receptor",
+   "value_or_rule": "rise 0.5 ms, decay 10 ms, E_GABA -75 mV; G_I 40 nS (V, V12, Vc, V12c, U1, U2); G_MOD 15 nS (Vh)",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "design.json; offline/scan2.py (G_I x E_GABA grid); PREREG 'E_GABA in [-80,-70]'",
+   "reason": "Smallest G_I with a full veto at the band centre; G_MOD by the PREREG rule (null-band rate ~0.5).",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-06",
+   "title": "stamped inhibitory delays",
+   "value_or_rule": "IN -> output GABA onset: dI8 6 ms (V, Vh, ARR), dI12 10 ms (V12), dIc 3 ms (Vc, ARRc), dI12c 7 ms (V12c); D_eff = IN latency 2.96 + dI - 1",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "design.json; DEVIATIONS D1 (dIc rule)",
+   "reason": "The delay is an edge parameter: exactly what the strict Atlas build forbids.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-07",
+   "title": "Dale's law",
+   "value_or_rule": "B and C are excitatory; inhibition reaches the output only through interneurons IN_B, IN_C",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG.md",
+   "reason": "No cell releases both transmitters.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-08",
+   "title": "NES receptor merge",
+   "value_or_rule": "merge per (source, target, neurotransmitter); median OnsetDelay per group; g = min(g_peak sum, w g_peak sum g_norm); per-receptor reversal potential",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "NES LIFCNeuron.cpp:396-403, Neuron.cpp:58 (read 2026-12-12)",
+   "reason": "One source per stamped delay.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-GEN-09",
+   "title": "fatigue",
+   "value_or_rule": "FatigueThreshold 0 (off)",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "c02; LEARNINGS Dec 8",
+   "reason": "1,500 trials per seed.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-F-01",
+   "title": "C1 directional veto (V)",
+   "value_or_rule": "(a) R_pref >= 0.5 and mean pref >= 0.8 rA; (b) r <= 0.10 R_pref on [-10,-7]; (c) rate <= 0.10 on [-10,-7]; (d) DSI(+-8) >= 0.8; (e) rB, blank <= 0.05; (f) b-d per seed",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas id 3 build.pathwayTarget 'veto not just modulate'; PREREG C1",
+   "reason": "",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py (131b086d6bc8) + c03_barlow_levick/criteria.json (cdcbb109353c)",
+    "criteria": [
+     "C1a_pref_responsive",
+     "C1a_pref_unvetoed",
+     "C1b_veto_band",
+     "C1c_veto_not_modulate",
+     "C1d_dsi8",
+     "C1e_B_silent"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-02",
+   "title": "C2 speed regimes",
+   "value_or_rule": "veto set, fast/slow edges, high- and low-speed failure",
+   "role": "report",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas proposal 'low/high-speed failure regimes'; PREREG C2",
+   "reason": "",
+   "tester": {
+    "script": "analysis/speed.py",
+    "output": "runs/speed.json"
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-03",
+   "title": "C3 held-out delay (V12)",
+   "value_or_rule": "r <= 0.10 R_pref and rate <= 0.10 on [-14,-11]; r(-8) >= 0.5 R_pref",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG C3",
+   "reason": "dI12 never used in design.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py (131b086d6bc8) + c03_barlow_levick/criteria.json (cdcbb109353c)",
+    "criteria": [
+     "C3_V12_veto_band",
+     "C3_V12_not_modulate",
+     "C3_V12_moved"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-04",
+   "title": "C4 interrupted null motion (ARR)",
+   "value_or_rule": "(a) arr_null <= 0.10 arr_pref; (b) arr_null_int >= 0.8 ARR(A)",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas proposal 'null-motion interruptions'; Barlow & Levick 1965 sequential stimulation; PREREG C4",
+   "reason": "",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py (131b086d6bc8) + c03_barlow_levick/criteria.json (cdcbb109353c)",
+    "criteria": [
+     "C4a_arr_null_vetoed",
+     "C4b_arr_veto_local"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-05",
+   "title": "C5 controls must fail",
+   "value_or_rule": "E0 fails C1b; Vh fails C1c; scorer discriminates",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG C5",
+   "reason": "",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py (131b086d6bc8) + c03_barlow_levick/criteria.json (cdcbb109353c)",
+    "criteria": [
+     "C5a_E0_fails_C1b",
+     "C5a_E0_null_ge_08rA",
+     "C5b_Vh_fails_C1c"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-06",
+   "title": "D1 veto-centred builds",
+   "value_or_rule": "C1, C3, C4 scored on Vc, V12c, ARRc",
+   "role": "gate",
+   "status": "provisional-assumed-by-us",
+   "source": "DEVIATIONS D1 (before any sim)",
+   "reason": "Preregistered band edge predicted to leak; builds V/V12/ARR kept and scored literally.",
+   "tester": {
+    "scorer": "c00_shared/fscore_curve.py (131b086d6bc8) + c03_barlow_levick/criteria.json (cdcbb109353c)",
+    "criteria": [
+     "D1_*"
+    ]
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-07",
+   "title": "C6 Vm point-neuron signature",
+   "value_or_rule": "IPSP latency shifts by the stamped delay; rise and amplitude unchanged (0.1 ms, 5 %)",
+   "role": "report",
+   "status": "provisional-assumed-by-us",
+   "source": "Atlas scoring.expected 'dendritic low pass'; PREREG C6",
+   "reason": "Documents that the build is the falsifier.",
+   "tester": {
+    "script": "analysis/vm_nes.py",
+    "output": "analysis/vm_nes.json"
+   },
+   "note": null
+  },
+  {
+   "id": "BL-F-08",
+   "title": "Criterion 2 (cable, strict)",
+   "value_or_rule": "7 items: latency vs distance, attenuation vs distance, branch low-pass, length/diameter interventions, joint Rm/Ri/Cm fit with no free delay, shunt location, multi-site dendritic Vm",
+   "role": "report",
+   "status": "OPEN",
+   "source": "Atlas id 3 identifying_data, falsifier, optimizer_plan; PREREG Criterion 2",
+   "reason": "NES LIFC is single-compartment.",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-P-01",
+   "title": "trial protocol",
+   "value_or_rule": "dt -20..+20 x 30; 30 A, B, C-only; 60 blank; 4 array conditions x 30; 120 ms trials; jitter sd 1 ms; window [15,105] ms; 3 seeds; dt 0.1 ms",
+   "role": "declaration",
+   "status": "provisional-assumed-by-us",
+   "source": "PREREG.md; protocol.py (607cabc9c523)",
+   "reason": "",
+   "tester": null,
+   "note": null
+  },
+  {
+   "id": "BL-P-02",
+   "title": "background noise",
+   "value_or_rule": "4 x 100 Hz Poisson x 2 nS AMPA, 3 ms dead time, per output cell; none on interneurons; off in the Vm sim",
+   "role": "declaration",
+   "status": "OPEN",
+   "source": "PREREG.md; c02",
+   "reason": "Blank rate is 0/180 (as c02; weak noise).",
+   "tester": null,
+   "note": null
+  }
+ ]
+}

@@ -1,0 +1,41 @@
+"""Writes criteria.json from PREREG.md (C1-C5) plus the deviation gates (D1, logged in DEVIATIONS.md before any sim)."""
+import json
+d = lambda lo, hi: ['dt=%+d' % x for x in range(lo, hi + 1)]
+ALL, PREF = d(-20, 20), d(2, 20)
+C = []
+def add(id, arm, stat, role='gate', **k): C.append(dict(id=id, arm=arm, stat=stat, role=role, **k))
+for arm, role in (('V', 'gate'),):
+    add('C1a_pref_responsive', 'V', 'count_min', conditions=PREF, agg='max', min=0.5)
+    add('C1a_pref_unvetoed', 'V', 'count_ratio', a=PREF, b=['A'], min=0.8)
+    add('C1b_veto_band', 'V', 'rel_to_peak', conditions=PREF, a=d(-10, -7), mode='all_le', max=0.10)
+    add('C1c_veto_not_modulate', 'V', 'rate_each_le', a=d(-10, -7), max=0.10)
+    add('C1d_dsi8', 'V', 'dsi_cond', a='dt=+8', b='dt=-8', min=0.8)
+    add('C1e_B_silent', 'V', 'count_each_le', a=['B', 'blank'], max=0.05)
+add('C3_V12_veto_band', 'V12', 'rel_to_peak', conditions=PREF, a=d(-14, -11), mode='all_le', max=0.10)
+add('C3_V12_not_modulate', 'V12', 'rate_each_le', a=d(-14, -11), max=0.10)
+add('C3_V12_moved', 'V12', 'rel_to_peak', conditions=PREF, a=['dt=-8'], mode='all_ge', min=0.5)
+add('C4a_arr_null_vetoed', 'ARR', 'ratio_le', a=['arr_null'], b=['arr_pref'], max=0.10)
+add('C4b_arr_veto_local', 'ARR', 'count_ratio', a=['arr_null_int'], b=['A'], min=0.8)
+add('C4c_arr_pref_over_A', 'ARR', 'count_ratio', role='report', a=['arr_pref'], b=['A'], min=1.5)
+add('C4c_arr_pref_int_over_A', 'ARR', 'count_ratio', role='report', a=['arr_pref_int'], b=['A'], min=0.8)
+add('C5a_E0_fails_C1b', 'E0', 'rel_to_peak', role='falsifier-must-FAIL', conditions=PREF, a=d(-10, -7), mode='all_le', max=0.10)
+add('C5a_E0_null_ge_08rA', 'E0', 'count_ratio', a=d(-10, -7), b=['A'], min=0.8)
+add('C5b_Vh_fails_C1c', 'Vh', 'rate_each_le', role='falsifier-must-FAIL', a=d(-10, -7), max=0.10)
+add('C5b_Vh_C1b_report', 'Vh', 'rel_to_peak', role='report', conditions=PREF, a=d(-10, -7), mode='all_le', max=0.10)
+add('C5_Vh_fails_C1d_report', 'Vh', 'dsi_cond', role='report', a='dt=+8', b='dt=-8', min=0.8)
+# Deviation D1 (DEVIATIONS.md, before any sim): the same C1/C3/C4/C5b criteria on the veto-centred builds Vc, V12c, ARRc
+add('D1_C1a_pref_unvetoed', 'Vc', 'count_ratio', role='deviation-gate', a=PREF, b=['A'], min=0.8)
+add('D1_C1b_veto_band', 'Vc', 'rel_to_peak', role='deviation-gate', conditions=PREF, a=d(-10, -7), mode='all_le', max=0.10)
+add('D1_C1c_not_modulate', 'Vc', 'rate_each_le', role='deviation-gate', a=d(-10, -7), max=0.10)
+add('D1_C1d_dsi8', 'Vc', 'dsi_cond', role='deviation-gate', a='dt=+8', b='dt=-8', min=0.8)
+add('D1_C1e_B_silent', 'Vc', 'count_each_le', role='deviation-gate', a=['B', 'blank'], max=0.05)
+add('D1_C3_V12c_veto_band', 'V12c', 'rel_to_peak', role='deviation-gate', conditions=PREF, a=d(-14, -11), mode='all_le', max=0.10)
+add('D1_C3_V12c_not_modulate', 'V12c', 'rate_each_le', role='deviation-gate', a=d(-14, -11), max=0.10)
+add('D1_C3_V12c_moved', 'V12c', 'rel_to_peak', role='deviation-gate', conditions=PREF, a=['dt=-8'], mode='all_ge', min=0.5)
+add('D1_C4a_arr_null_vetoed', 'ARRc', 'ratio_le', role='deviation-gate', a=['arr_null'], b=['arr_pref'], max=0.10)
+add('D1_C4b_arr_veto_local', 'ARRc', 'count_ratio', role='deviation-gate', a=['arr_null_int'], b=['A'], min=0.8)
+# C2 speed regimes: report curves (veto set computed in analysis/speed.py); per-dt rates reported here
+add('C2_V_rates_report', 'V', 'rate_each_le', role='report', a=d(-20, 0), max=0.10)
+add('C2_Vc_rates_report', 'Vc', 'rate_each_le', role='report', a=d(-20, 0), max=0.10)
+json.dump(dict(window_ms=[15, 105], respond_min_spikes=1, criteria=C), open('criteria.json', 'w'), indent=1)
+print(len(C), 'criteria')

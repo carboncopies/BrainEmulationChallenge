@@ -1,0 +1,78 @@
+{
+ "name": "reichardt",
+ "description": "Atlas #02 Reichardt detector (stamp build). No tissue statistics are gated: the circuit is a designed rung-1 abstraction, so the literature list carries the Atlas papers as analogy sources only and the tester has nothing structural to check. Functional gates are in STEP1_ASSUMPTIONS_c02_v1.json, scored by c00_shared/fscore_curve.py (on fscore.py) with c02_reichardt/criteria.json.",
+ "species": "n/a (designed circuit; analogy: Drosophila T4/T5)",
+ "tissue": "n/a",
+ "type_map": {
+  "excitatory": "detector",
+  "input": "arm",
+  "noise": "noise_source"
+ },
+ "defaults": {
+  "tolerance_rel": 0.5,
+  "sd_k": 2.0
+ },
+ "comments": {
+  "regions": "per seed: 2 arm inputs, 7 detector cells (R, L, S, N, N2a, N2b, R12), 28 noise sources = 37 neurons, 40 receptors"
+ },
+ "literature": [
+  {
+   "ref": "Haag, Arenz, Serbe, Gabbiani, Borst 2016 eLife 5:e17421 doi:10.7554/eLife.17421",
+   "used_for": "falsifier framing: preferred enhancement / null suppression relative to linear prediction",
+   "values": "model step 10 ms; high-pass 250 ms + 10 % DC; delayed-arm low-pass 250 ms; gains 5, 5, 10",
+   "verified": false,
+   "how": "copied from Atlas circuits.json id 2 paper card; paper not opened; no value used in any gate"
+  },
+  {
+   "ref": "Wienecke, Leong, Clandinin 2018 Neuron 99:680 doi:10.1016/j.neuron.2018.07.005",
+   "used_for": "linear-summation alternative (the N/N2 falsifier)",
+   "values": "DSI; linear-prediction mismatch; imaging ~15 Hz",
+   "verified": false,
+   "how": "copied from Atlas paper card; paper not opened; no value used in any gate"
+  }
+ ],
+ "parameters": [
+  {
+   "name": "LIFC update and reset",
+   "value": "ExpEulerCm; ResetMethod Onset; refractory 2 ms; FatigueThreshold set 0",
+   "source": "NES master dee7ee406 LIFCNeuron.cpp",
+   "verified": true,
+   "how": "read in source 2026-12-12; NES vs stand-in counts agree 98.5-98.7 % per seed"
+  },
+  {
+   "name": "receptor merge and delay",
+   "value": "merge per (src,dst) pair; median OnsetDelay; g = min(g_peak, w g_peak sum kernel)",
+   "source": "NES Neuron.cpp:84-104, 150-157; Receptor.cpp",
+   "verified": true,
+   "how": "read in source; first-spike times NES vs stand-in within 0.1 ms"
+  },
+  {
+   "name": "AMPA kinetics",
+   "value": "rise 0.5 ms, decay 3 ms, E 0 mV",
+   "source": "pong_handwired.py / NES LIFCReceptorPars",
+   "verified": true,
+   "how": "read in source"
+  },
+  {
+   "name": "detector cell R/C",
+   "value": "R 25 MOhm, C 100 pF",
+   "source": "design value (DEVIATIONS D1)",
+   "verified": true,
+   "how": "set by us; checked in run_meta.json"
+  },
+  {
+   "name": "stamped delays",
+   "value": "R 9/1, L 1/9, S 1/1, N 9/1, R12 13/1 ms",
+   "source": "design (SPEC_02, d = 8; held-out d = 12)",
+   "verified": true,
+   "how": "run_meta.json receptors list; arm input times exact in smoke sim"
+  },
+  {
+   "name": "fly T4/T5 delay and time constants",
+   "value": "not used",
+   "source": "Atlas paper cards",
+   "verified": false,
+   "how": "rung 1 does not map ms values to the fly; stated"
+  }
+ ]
+}

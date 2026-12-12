@@ -1,0 +1,9 @@
+date,circuit,step,job_id,kind,n_growths,n_sims,n_cells,wall_h,core_h,agent_model,usage_5h_start_pct,usage_5h_end_pct,tokens_in,tokens_out,outcome,prereg,notes
+2026-12-12,03,0-4,x03_read_prereg,review,0,0,0,0.25,0,opus-5.5,n/a,n/a,,,PASS,PREREG.md,read SPEC_03/Atlas id 3/c02 RESULT+feedback; NES source: receptor merge per (src,dst,transmitter); own E per receptor; LIFC records Vm (BSNeuron base)
+2026-12-12,03,7,x03_offline_design,offline,0,0,55,0.2,0.1,opus-5.5,n/a,n/a,,,PASS,PREREG_design.md,stand-in with GABA; scans 1-4; found band-edge infeasibility -> D1 veto-centred builds; fscore_curve stats added
+2026-12-12,03,8,x03_smoke_s1,sim,0,1,55,0.011,0.02,opus-5.5,n/a,n/a,,,PASS,PREREG_design.md,60 trials; NES vs stand-in 472/480; IN 1 spike per flash; instance auto-stopped by trap
+2026-12-12,03,8,x03_vm_s1,sim,0,1,55,0.002,0.003,opus-5.5,n/a,n/a,,,PASS,PREREG.md C6,25 trials noise off; Vm recorded 29995 samples; IPSP identical across delays (point-neuron signature)
+2026-12-12,03,8,x03_full_s1,sim,0,1,55,0.294,0.543,opus-5.5,n/a,n/a,,,PASS,PREREG.md,1500 trials; NES CPU 1955 s; NES vs stand-in 11783/12000; job jmxkkw1o53p
+2026-12-12,03,8,x03_full_s2,sim,0,1,55,0.280,0.519,opus-5.5,n/a,n/a,,,PASS,PREREG.md,1500 trials; NES CPU 1867 s; agreement 11795/12000
+2026-12-12,03,8,x03_full_s3,sim,0,1,55,0.293,0.545,opus-5.5,n/a,n/a,,,PASS,PREREG.md,1500 trials; NES CPU 1963 s; agreement 11792/12000; instance stopped by trap 16:30:15Z (no idle core-h)
+2026-12-12,03,9-10,x03_score_report,analysis,0,0,0,0.3,0.02,opus-5.5,n/a,n/a,,,FAIL (prereg) / FAIL (D1: C3 moved only),SCORECARD.md,30 criteria x 4 scorings all as predicted; P1-P12 12/12 hit; step3 files; RESULT; feedback

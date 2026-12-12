@@ -1,0 +1,642 @@
+{
+ "window_ms": [
+  15,
+  105
+ ],
+ "respond_min_spikes": 1,
+ "criteria": [
+  {
+   "id": "C1a_pref_responsive",
+   "arm": "V",
+   "stat": "count_min",
+   "role": "gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "agg": "max",
+   "min": 0.5
+  },
+  {
+   "id": "C1a_pref_unvetoed",
+   "arm": "V",
+   "stat": "count_ratio",
+   "role": "gate",
+   "a": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "C1b_veto_band",
+   "arm": "V",
+   "stat": "rel_to_peak",
+   "role": "gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "C1c_veto_not_modulate",
+   "arm": "V",
+   "stat": "rate_each_le",
+   "role": "gate",
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "C1d_dsi8",
+   "arm": "V",
+   "stat": "dsi_cond",
+   "role": "gate",
+   "a": "dt=+8",
+   "b": "dt=-8",
+   "min": 0.8
+  },
+  {
+   "id": "C1e_B_silent",
+   "arm": "V",
+   "stat": "count_each_le",
+   "role": "gate",
+   "a": [
+    "B",
+    "blank"
+   ],
+   "max": 0.05
+  },
+  {
+   "id": "C3_V12_veto_band",
+   "arm": "V12",
+   "stat": "rel_to_peak",
+   "role": "gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "C3_V12_not_modulate",
+   "arm": "V12",
+   "stat": "rate_each_le",
+   "role": "gate",
+   "a": [
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "C3_V12_moved",
+   "arm": "V12",
+   "stat": "rel_to_peak",
+   "role": "gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-8"
+   ],
+   "mode": "all_ge",
+   "min": 0.5
+  },
+  {
+   "id": "C4a_arr_null_vetoed",
+   "arm": "ARR",
+   "stat": "ratio_le",
+   "role": "gate",
+   "a": [
+    "arr_null"
+   ],
+   "b": [
+    "arr_pref"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "C4b_arr_veto_local",
+   "arm": "ARR",
+   "stat": "count_ratio",
+   "role": "gate",
+   "a": [
+    "arr_null_int"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "C4c_arr_pref_over_A",
+   "arm": "ARR",
+   "stat": "count_ratio",
+   "role": "report",
+   "a": [
+    "arr_pref"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 1.5
+  },
+  {
+   "id": "C4c_arr_pref_int_over_A",
+   "arm": "ARR",
+   "stat": "count_ratio",
+   "role": "report",
+   "a": [
+    "arr_pref_int"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "C5a_E0_fails_C1b",
+   "arm": "E0",
+   "stat": "rel_to_peak",
+   "role": "falsifier-must-FAIL",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "C5a_E0_null_ge_08rA",
+   "arm": "E0",
+   "stat": "count_ratio",
+   "role": "gate",
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "C5b_Vh_fails_C1c",
+   "arm": "Vh",
+   "stat": "rate_each_le",
+   "role": "falsifier-must-FAIL",
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "C5b_Vh_C1b_report",
+   "arm": "Vh",
+   "stat": "rel_to_peak",
+   "role": "report",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "C5_Vh_fails_C1d_report",
+   "arm": "Vh",
+   "stat": "dsi_cond",
+   "role": "report",
+   "a": "dt=+8",
+   "b": "dt=-8",
+   "min": 0.8
+  },
+  {
+   "id": "D1_C1a_pref_unvetoed",
+   "arm": "Vc",
+   "stat": "count_ratio",
+   "role": "deviation-gate",
+   "a": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "D1_C1b_veto_band",
+   "arm": "Vc",
+   "stat": "rel_to_peak",
+   "role": "deviation-gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "D1_C1c_not_modulate",
+   "arm": "Vc",
+   "stat": "rate_each_le",
+   "role": "deviation-gate",
+   "a": [
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "D1_C1d_dsi8",
+   "arm": "Vc",
+   "stat": "dsi_cond",
+   "role": "deviation-gate",
+   "a": "dt=+8",
+   "b": "dt=-8",
+   "min": 0.8
+  },
+  {
+   "id": "D1_C1e_B_silent",
+   "arm": "Vc",
+   "stat": "count_each_le",
+   "role": "deviation-gate",
+   "a": [
+    "B",
+    "blank"
+   ],
+   "max": 0.05
+  },
+  {
+   "id": "D1_C3_V12c_veto_band",
+   "arm": "V12c",
+   "stat": "rel_to_peak",
+   "role": "deviation-gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11"
+   ],
+   "mode": "all_le",
+   "max": 0.1
+  },
+  {
+   "id": "D1_C3_V12c_not_modulate",
+   "arm": "V12c",
+   "stat": "rate_each_le",
+   "role": "deviation-gate",
+   "a": [
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "D1_C3_V12c_moved",
+   "arm": "V12c",
+   "stat": "rel_to_peak",
+   "role": "deviation-gate",
+   "conditions": [
+    "dt=+2",
+    "dt=+3",
+    "dt=+4",
+    "dt=+5",
+    "dt=+6",
+    "dt=+7",
+    "dt=+8",
+    "dt=+9",
+    "dt=+10",
+    "dt=+11",
+    "dt=+12",
+    "dt=+13",
+    "dt=+14",
+    "dt=+15",
+    "dt=+16",
+    "dt=+17",
+    "dt=+18",
+    "dt=+19",
+    "dt=+20"
+   ],
+   "a": [
+    "dt=-8"
+   ],
+   "mode": "all_ge",
+   "min": 0.5
+  },
+  {
+   "id": "D1_C4a_arr_null_vetoed",
+   "arm": "ARRc",
+   "stat": "ratio_le",
+   "role": "deviation-gate",
+   "a": [
+    "arr_null"
+   ],
+   "b": [
+    "arr_pref"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "D1_C4b_arr_veto_local",
+   "arm": "ARRc",
+   "stat": "count_ratio",
+   "role": "deviation-gate",
+   "a": [
+    "arr_null_int"
+   ],
+   "b": [
+    "A"
+   ],
+   "min": 0.8
+  },
+  {
+   "id": "C2_V_rates_report",
+   "arm": "V",
+   "stat": "rate_each_le",
+   "role": "report",
+   "a": [
+    "dt=-20",
+    "dt=-19",
+    "dt=-18",
+    "dt=-17",
+    "dt=-16",
+    "dt=-15",
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11",
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7",
+    "dt=-6",
+    "dt=-5",
+    "dt=-4",
+    "dt=-3",
+    "dt=-2",
+    "dt=-1",
+    "dt=+0"
+   ],
+   "max": 0.1
+  },
+  {
+   "id": "C2_Vc_rates_report",
+   "arm": "Vc",
+   "stat": "rate_each_le",
+   "role": "report",
+   "a": [
+    "dt=-20",
+    "dt=-19",
+    "dt=-18",
+    "dt=-17",
+    "dt=-16",
+    "dt=-15",
+    "dt=-14",
+    "dt=-13",
+    "dt=-12",
+    "dt=-11",
+    "dt=-10",
+    "dt=-9",
+    "dt=-8",
+    "dt=-7",
+    "dt=-6",
+    "dt=-5",
+    "dt=-4",
+    "dt=-3",
+    "dt=-2",
+    "dt=-1",
+    "dt=+0"
+   ],
+   "max": 0.1
+  }
+ ]
+}

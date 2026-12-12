@@ -1,0 +1,19 @@
+{
+ "cell": {
+  "R_MOhm": 25.0,
+  "C_pF": 100.0
+ },
+ "GE": 28.0,
+ "GIN": 30.0,
+ "GI": 40.0,
+ "GMOD": 15.0,
+ "E_GABA": -75.0,
+ "dE": 1.0,
+ "dIN": 1.0,
+ "dI8": 6.0,
+ "dI12": 10.0,
+ "note": "dI = stamped IN->output GABA onset delay; IN spike latency after its arm is 2.96 ms in the stand-in (GIN 30, onset 1 ms), so D_eff = 2.96 + dI - 1 = 7.96 / 11.96 ms",
+ "dIc": 3.0,
+ "dI12c": 7.0,
+ "note_D1": "D1 veto-centred builds: dIc = largest stamped GABA delay (1 ms steps) with stand-in max rate <= 0.05 on [-10,-7] (scan4.py): 3 ms (D_eff 4.96); dI12c = dIc + 4 (held out)"
+}
