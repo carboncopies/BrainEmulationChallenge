@@ -6,7 +6,7 @@
 
 | scope | verdict | why |
 |---|---|---|
-| **Strict #03** (Atlas: delay embodied in dendritic morphology) | **NOT TESTED / BLOCKED** | NES LIFC cells are single-compartment, so none of the 7 criterion-2 items in §4 can be computed. |
+| **Strict #03** (Atlas: delay embodied in dendritic morphology) | **PASS (strict cable v2, 2026-12-12)**; no longer BLOCKED | Built outside NES as a passive cable plus LIF soma, with the delay from the cable only. All 19 preregistered gates pass, including the 7 cable-only items: `cable/RESULT_strict_v2.md`. v1 failed on held-out C3 (`cable/RESULT_strict.md`). Earlier status: BLOCKED in NES, because LIFC cells are single-compartment. |
 | **Surrogate, as preregistered** (V, V12, ARR) | **FAIL** | C1b, C1c (and so C1f, C5c) and the C3 band fail, all at the fast edge of each band. C1a, C1d, C1e, C3 "moved", C4a, C4b, C5a and C5b pass. |
 | **Surrogate, deviation D1** (veto-centred Vc, V12c, ARRc; fixed before any sim) | **FAIL, on C3 "moved" only** | Vc gives a full veto on the whole band (rate 0, DSI 1.00), and ARRc gives null 0 with interrupted motion restored. But V12c still vetoes Δt = −8 at 0.26 of peak. |
 
@@ -95,3 +95,18 @@
 - **Scorecard and assumptions:** SCORECARD.md; step3/STEP1_ASSUMPTIONS_c03_v1.{json,md}; step3/profile_c03.json.
 - **Cost:** COST_LOG.csv.
 - **Feedback:** PROTOCOL_FEEDBACK_c03.md.
+
+## 7. Follow-up (2026-12-12, task tmxknn6yv5k)
+A standalone passive cable prototype (NEURON 9.0.2 plus an independent numpy solver, validated against analytic cable solutions) now computes all 7 cable-only criteria of §4b, on a ball-and-stick cell and on a NetMorph-grown cell. See `cable/RESULT.md`. Its §5 replaces the Randal questions in §4b with updated ones.
+
+## 8. Strict #03 resolved (2026-12-12, tasks tmxknnyavx5 and tmxkv2c03cable)
+- **Status:** #03 is no longer BLOCKED. The strict build runs in the standalone cable model (`cable/strict_sim.py`): distal excitation, with a shunt on the path between it and the soma, and no stamped delay.
+- **v1 (`cable/RESULT_strict.md`): FAIL, 17 of 19.** The one-number held-out predictor missed one edge of the d 0.6 µm geometry.
+- **v2 (`cable/RESULT_strict_v2.md`): PASS, 19 of 19.** A two-edge cable predictor was applied to new held-out geometries with gE ≤ 50 nS: HD (d 0.65) and HL (L 825).
+  - HD: fast edge +1 vs predicted +1.0; slow edge +4 vs predicted +4.75.
+  - HL: fast edge +1 vs predicted +2.0; slow edge +2 vs predicted +3.75.
+- **Caveats:**
+  - HL passes at the margin and does not rule out a stamped delay; HD does.
+  - The Atlas-literal wiring (distal inhibition travelling inward) remains marginal (DSI 0.78).
+  - NES cannot yet host the cell; the hybrid route is in `cable/RESULT_strict.md` §5.
+

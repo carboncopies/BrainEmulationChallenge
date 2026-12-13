@@ -1,6 +1,8 @@
 # PROTOCOL: building an Atlas circuit by design, not by search
 
-Version 0.1, 2026-12-11. Written from what we did on CA3 (Nov–Dec 2026), Pong, the double pendulum and the NetMorph head-to-head. No new runs were made for this document. Paths are absolute, or relative to `~/cos/netmorph_work/recipe_v2/randal_reply_n/` (shortened `RN/`).
+**Version 2.0, 2026-12-13.** Folds in the protocol feedback from the Atlas pilots c02 (Reichardt, `c02_reichardt/PROTOCOL_FEEDBACK_c02.md`, F1–F16) and c03 (Barlow–Levick, `c03_barlow_levick/PROTOCOL_FEEDBACK_c03.md`, G1–G10), plus the c03 strict cable builds (`c03_barlow_levick/cable/RESULT_strict*.md`). c01 (XOR) had no feedback file on 2026-12-13; it goes into v2.1. v1 (0.1, 2026-12-11) is kept unchanged as `PROTOCOL_v1.md`. Each v2 rule cites its source item in brackets, e.g. [c02 F11]. The changelog is at the end.
+
+Version 0.1 was written from what we did on CA3 (Nov–Dec 2026), Pong, the double pendulum and the NetMorph head-to-head. No new runs were made for this document. Paths are absolute, or relative to `~/cos/netmorph_work/recipe_v2/randal_reply_n/` (shortened `RN/`).
 
 **The method in one sentence.** Write down what the circuit must do and what biology allows, before building. Then derive the configuration and the weights from a model of the mechanism, check them offline, and spend simulator time only to confirm.
 
@@ -32,12 +34,29 @@ Iterate between steps only with a new preregistration and a new version of the a
 
 ## Step 0. Cost log and preregistration (runs across all steps)
 
+- **First action: check for duplicate dispatch** [c02 F13]. Before writing anything, check the circuit folder and the job registry for another worker's PREREG or running job on the same task. If there is one, stop and report a duplicate.
 - **Inputs:** the step about to start.
 - **Outputs:**
   - Before any run: a preregistration with numeric predictions, pass rules, budget, stop rule and the analysis script. Examples: `RN/combo_h/PREREG.md`, `RN/design_i/PREREG.md`, `RN/calib_g/PREREG.md`.
   - After the run: hits and misses scored against the preregistration, and every deviation listed (`DEVIATIONS.md`).
   - One row per job in the cost log (format at the end).
 - **Pass:** the preregistration has a timestamp earlier than the first run. Any change after that is a logged deviation.
+
+### v2 rules for preregistration
+
+- **Two stages for designed circuits** [c02 F3], with feasibility moved into stage 1 [c03 G1]:
+  1. Draft `PREREG.md`: criteria, falsifiers, protocol, budget and stop rule.
+  2. **Feasibility check, offline, before freezing (G1).** Run the offline model once with provisional design values. Confirm that some design passes every gate *jointly*, and that each falsifier shows the property it stands for (step 1). Record the check in PREREG.md. Criteria that no design can pass jointly are fixed *before* freezing, never by a deviation. (c02 and c03 both ended in preregistered FAILs that the stand-in had predicted exactly: the criteria, not the builds, were infeasible.)
+  3. Freeze `PREREG.md`, timestamped and hashed.
+  4. Design (step 7) and write `PREREG_design.md`: the design values, and numeric predictions scored with the same scorer, before the first sim.
+- **Development seed** [c03 strict]. Seed 0, or a named dev seed, is used for every offline and dev check. Scoring seeds (default 1–3) are never used before the freeze.
+- **Held-out rule (G2)** [c03 G2; c03 strict v1/v2]:
+  - A held-out check either shifts the parameter by more than the tuning width (measured offline), or tests the shift of a *feature* (peak, edge, best value) within a stated tolerance. Never a fixed probe point.
+  - Choose held-out values from the model's prediction alone, without simulating them. State the selection rule before screening.
+  - Calibrate any shift predictor on *every* dev intervention, including the ones that look off-pattern. Predict each feature separately: a window has two edges that can move differently (strict #03 v1 failed with one number for two edges; v2 passed with a predictor per edge).
+  - The predicted shift must exceed the tolerance by enough that a no-shift null fails. If it cannot (for example, under a cap), say so before scoring, and report whether the null would pass.
+- **Scope of every gate (G3)** [c03 G3]: each gate states *pooled* or *per seed*. Default: pooled, with per-seed values reported. Core gates that must hold on each seed say so.
+- **Name and pin the scorer** [c02 F10, c03 G9]: `c00_shared/fscore.py`, or an extension that imports it unchanged (`fscore_curve.py`, …), plus `criteria.json`. PREREG pins the sha256 of each. Extend the shared scorer, never fork it. Add a dated line to `c00_shared/README.md`, and rerun the earlier circuits' scoring to show their verdicts are unchanged.
 - **Why:** this is what let Randal trust our numbers. It also caught our own errors:
   - the 75 %-cue triviality (Dec 5);
   - the withdrawn 40 nS calibration, which turned out to be the fatigue cap (Dec 8).
@@ -54,6 +73,8 @@ Iterate between steps only with a new preregistration and a new version of the a
   - a cost estimate.
 - **Tools:** `../atlas_tools/build.py` regenerates `circuits.json` from a new Atlas copy.
 - **Pass:** every success statement is measurable with a named statistic and threshold, or is marked "open, needs a decision".
+- **v2: the falsifier must be buildable and checked offline** [c02 F6]. Build each falsifier in the declared model class and run it in the offline model before freezing. Confirm it shows the property it stands for (for example, linearity for a "linear sum" null). If it cannot, write the null as a construction that has the property by definition (for example, independent channels summed), and say so.
+- **v2: a Feasibility section** [c03 G7]. Check the Atlas `modelClass` against the NES facts in step 5b. If NES cannot represent it (for example, "Vm along the dendrite" or a passive cable), mark the strict row BLOCKED in NES and name the alternative (step 5c).
 - **Status:** NEW for Atlas circuits. On CA3 the same information grew piece by piece through Randal's decisions (Dec 4–11), which cost several email rounds. Writing it first should save those rounds.
 
 ## Step 2. Biological reference values
@@ -70,6 +91,7 @@ Iterate between steps only with a new preregistration and a new version of the a
   - Measurement method often explains most of the spread in published values (CA3 p 0.5–9 %).
   - Parallel literature agents hit rate limits; resume them with SendMessage.
 - **Cost:** 0 sims. Five parallel agents for the CA3 gaps (`lit_gaps`, Nov 26) took about half a day. The Intro circuits need few values (see their specs).
+- **v2: designed rung-1 circuits** [c02 F16]. If a circuit's gates are functional only, step 2 may be "not applicable". List the Atlas paper cards as analogy sources with `verified: false`, and state that no value from them is gated.
 
 ## Step 3. Assumptions file and realism-tester profile
 
@@ -87,6 +109,11 @@ Iterate between steps only with a new preregistration and a new version of the a
 - **Pass:** no gate is left open; provisional entries are listed as such; the reviewer has accepted the version.
 - **Status:** PROVEN on CA3 for morphology and connectivity.
 - **Gap:** the tester has no functional or electrophysiology metrics yet. The Intro circuits are all functional (see step 8), so the tester needs a functional block or a separate scorer.
+- **v2: functional-only profile for stamp and designed circuits** [c02 F9, c03 G4]:
+  - `step3/profile_<id>.json` has an empty or analogy-only `literature[]` (each with `verified` and `used_for`), plus `parameters` with their verification status (source read, or simulator matched).
+  - Functional gates live in the assumptions file `tester` blocks, which point to the shared scorer and the criterion ids in `criteria.json`.
+  - The step 3 pass is then: every gate has a scorer criterion.
+  - Examples: `c01_xor/step3/`, `c02_reichardt/step3/`, `c03_barlow_levick/step3/`.
 - **Cost:** 0 sims, a few hours, plus one review round.
 
 ## Step 4. Choose the build mode
@@ -131,10 +158,29 @@ Iterate between steps only with a new preregistration and a new version of the a
 
 - **Inputs:** the spec, plus the neuron and receptor parameters from step 2.
 - **Procedure:** build neurons and receptors directly in NES through the Python client. Set signs, `OnsetDelay_ms`, conductances and weights. Read every value back.
+- **v2 NES facts to apply** (NES master dee7ee406, read in source and confirmed by sims) [c02 F4, c03 G7]:
+  - **Per-pair merge.** NES merges abstracted receptors per (source, target, neurotransmitter). The onset delay is the **median** of the merged receptors, and the summed conductance is capped at g_peak per pair (`Neuron.cpp:84-104, 150-157`; `LIFCNeuron.cpp:396-403`). Two delays on one pair become one, so give each delayed pathway its own source neuron.
+  - Each receptor keeps its own reversal potential (`Neuron.cpp:58`), so E_GABA is set per receptor.
+  - LIFC cells record `Vm_mV` per step through `GetRecording()`. It is cheap: a 25-trial Vm sim took 8 s.
+  - NES has no axial coupling between compartments, so cable or dendritic-Vm model classes are BLOCKED in NES (see 5c).
+- **Cell parameters can be design values** [c02 F5]. List which neuron parameters biology fixes (step 2) and which are design values. In timing circuits, τm (R·C) sets the coincidence window and is a design value.
+- **Read-back** [c02 F14]. "Read every value back" means GetConnectome after load, or an equivalent check named in PREREG, for example forced-input timing plus first-spike agreement with the offline model within 0.1 ms.
+- **Dale's law** [c03 G8]. When an Atlas arm changes sign, build it through an inhibitory relay neuron, and include the relay's latency in the delay budget.
 - **Status:** PROVEN.
   - Pong hand-wired controller.
   - The pendulum NES build: 222 LIFC neurons and 1,998 receptors from a formula.
   - BEC XOR examples.
+
+### 5c. When NES lacks the model class: a standalone validated model (new in v2)
+
+- **Source:** #03 strict cable (`c03_barlow_levick/cable/`), in tasks tmxknn6yv5k, tmxknnyavx5 and tmxkv2c03cable.
+- **Procedure:**
+  1. Write the solver.
+  2. Validate it against analytic solutions, as gates written before the runs.
+  3. Cross-check it against a reference simulator, for example NEURON (cable: 5 analytic gates, NEURON within 0.9 % of peak).
+  4. Then preregister and score exactly as for NES builds, with the same scorer conventions.
+- **Hybrid route to NES:** run the network in NES and only the cell NES cannot represent in the external model, coupled by spike events. Record what NES would need for the cell to move inside it.
+- **Status:** PROVEN once (#03 strict v2 PASS, 19/19 gates).
 
 ## Step 6. Grow or build, then check against the profile
 
@@ -148,6 +194,19 @@ Iterate between steps only with a new preregistration and a new version of the a
   2. Confirm each growth finished from its files (`.synapses`, `.neurons`, report), not from the return code. nesfarm reported "0 failed" while 6 batches were incomplete (Dec 8).
   3. Run the tester and record PASS, FAIL or REPORT for each entry.
 - **Pass:** every gate passes on every seed (or on the declared k of n), with the tester output archived.
+
+### v2 run infrastructure (all circuits)
+
+- **Own simulator stack** [c02 F2]. Start your own NES + API instance from a named build, on your own ports and pinned cores. Examples: `c03_barlow_levick/inst_c03.sh` and `c01_xor/inst_x.sh`. Never use or stop another user's instance or processes. Avoid the ports reserved by others (7999–8001 and 8790 on this machine). Record the build commit in PREREG.
+- **NES started and stopped by a trap** [c02 F11, c03 G5]. Every batch script that uses an instance starts it itself, and stops it as its last action with `trap '<inst> stop' EXIT`, unless the next job is already queued. An NES that has loaded a sim idles at about 1 core: c02 lost 6.06 core-h this way, and c03 lost none with the trap. Log any idle core-h as a cost row.
+- **Machine etiquette:** at most 8 cores per job unless the brief says otherwise; BLAS/OMP threads = 1; `nice`. Register any job longer than about 5 min with the orchestrator's job runner, and end the turn while it runs.
+- **Follow-ups: check for yourself that a job has ended.** A notification or exit code is not proof. Check:
+  - the log's end marker (for example `ALL DONE` or `end <timestamp>`);
+  - that the processes are gone;
+  - that every expected output file exists.
+
+  Then score. nesfarm once reported "0 failed" while 6 batches were incomplete (Dec 8).
+- **Only stop processes you started**, by their own pid or the instance's pid file. Check the pid's cwd before killing (`inst_c03.sh stop`).
 - **Cost:**
   - Growth time is about 0.106·N^2.14 s under load: 15–30 min for 116 cells contended, 7.7 h for 348 cells.
   - Tester 8–20 s per growth; capacity.py 1–127 s.
@@ -169,6 +228,11 @@ Iterate between steps only with a new preregistration and a new version of the a
   4. **Pre-filter with a reduced model only if it was calibrated against the simulator.**
      - `RN/faster_path/B_timing/rnt.py` matches 16 stored NES runs within 10–25 % once it includes NES's per-pair conductance cap.
      - Add a stress margin (recurrent excitation ×1.15), and verify 2–3 candidates in NES after every tuning round. Optimizers settle exactly where the surrogate is biased.
+- **v2: stand-in for stamp circuits** [c02 step-7 note, c03 G10]:
+  - Copy the simulator's update rules into a Python stand-in: neuron update, reset, refractory period, receptor kernel, per-pair merge and cap.
+  - Validate it with one smoke sim against a threshold stated in PREREG, for example ≥ 90 % per-trial count agreement.
+  - Then design entirely offline.
+  - **Score the stand-in's predicted outcome with the same scorer and criteria before the first sim.** After the runs, report verdict agreement per criterion. c02 agreed with NES on 98.6 % of trials, and c03 matched all 30 criterion verdicts.
 - **Outputs:** the weight file, its derivation, and the offline feasibility result.
 - **Pass:** offline feasibility at the target, on worst-case members or cases.
 - **Status:**
@@ -182,11 +246,16 @@ Iterate between steps only with a new preregistration and a new version of the a
   - all cases (the full truth table, both directions, every cue class), with held-out repetitions: at least 30 per class where it is cheap;
   - the matched null: the Atlas falsifier built and run under the same protocol;
   - controls (for example GABA off, a shuffled connectome).
+- **v2 test design:**
+  - **Build variants side by side** [c02 F12]. For stamp circuits, put the design, the mirror, every null and every held-out variant in one network per seed, driven by the same inputs. One sim then scores all of them under identical stimuli (c02: 4 sims instead of 18).
+  - **Non-additivity needs a nonzero baseline** [c02 F7]. If a criterion compares with a linear sum of spike counts, the single-arm responses must be above zero (background drive or weakly firing arms). Otherwise the linear prediction is 0 and the test is trivial.
 - **NES traps:**
   - **Fatigue cap:** LIFC `FatigueThreshold` (300 in our models) silences cells under sustained driving. Space trials or declare the value.
   - **Forced volleys:** NES updates neurons in index order, so STDP in a same-step volley learns only low→high index pairs.
   - **STDP:** NES STDP only potentiates.
   - **API timeout:** set `Timeout_ms` to 600000 in API.cfg for long loads.
+  - **dt** [c02 F8]: the integration step must be no coarser than the timing resolution being scored.
+  - **Forced inputs** [c02 F8]: SetSpecificAPTimes events are applied only outside the source's refractory period. Forced trains with intervals under 2 ms lose spikes; use a dead time of 3 ms or more, or several source cells.
 - **Outputs:** a results file scored against the preregistration.
 - **Pass:** the spec's criteria on the held-out set, and the falsifier fails where the spec says it must.
 - **Status:** PROVEN for Pong and the pendulum. PARTLY for CA3 (no complete recall within caps yet).
@@ -218,7 +287,7 @@ Iterate between steps only with a new preregistration and a new version of the a
 
 ## Cost log format
 
-One CSV per circuit, `COST_LOG_<id>.csv`, with one row per job. Append rows; never edit them.
+One CSV per circuit, `COST_LOG.csv` in the circuit folder [c02 F15; v1 said `COST_LOG_<id>.csv`], with one row per job. Append rows; never edit them. Notes contain no commas (18 fields per row).
 
 ```
 date,circuit,step,job_id,kind,n_growths,n_sims,n_cells,wall_h,core_h,agent_model,usage_5h_start_pct,usage_5h_end_pct,tokens_in,tokens_out,outcome,prereg,notes
@@ -229,6 +298,7 @@ date,circuit,step,job_id,kind,n_growths,n_sims,n_cells,wall_h,core_h,agent_model
 - **wall_h:** elapsed time of the job, excluding time spent waiting on a human.
 - **core_h:** from `/proc` or `ps` (NES and API CPU time). Idle instances count.
 - **usage_5h_*:** the 5-hour usage % from the status line. This is the number John budgets by. Tokens are optional, if the harness reports them.
+  - **v2** [c02 F1, c03 G6]: the usage % is not visible to workers. Write `n/a` unless the orchestrator supplies it in the brief. The orchestrator enforces the 90 % stop rule.
 - **outcome:** PASS, FAIL, PARTIAL, VOID (void runs stay in the log).
 
 Per-circuit totals for the comparison:
@@ -252,5 +322,24 @@ Per-circuit totals for the comparison:
   - Reaching morphology targets that growth cannot produce (reach, axon ball, B-05).
   - Complete memory recall within biological caps.
   - Any functional-metric support in the tester.
-  - Any Atlas circuit other than #17.
+  - Any Atlas circuit other than #17. (v2: superseded. #01–#03 have been piloted; #03 has a strict cable PASS.)
   - Any cost comparison with the optimization method on the same circuit.
+
+## Changelog
+
+- **v2.0 (2026-12-13).**
+  - **Added:**
+    - Step 0: duplicate check; two-stage preregistration with the offline feasibility check (G1) before freezing; dev seed; held-out rule (G2); pooled vs per-seed scope for every gate (G3); pinned scorer.
+    - Step 1: falsifier checked offline; Feasibility section.
+    - Step 2: rule for designed rung-1 circuits.
+    - Step 3: functional-only profile.
+    - Step 5b: NES facts; design-value cell parameters; read-back; Dale relay.
+    - New step 5c: standalone validated model when NES lacks the model class.
+    - Step 6: own stack; trap stop; machine etiquette; check for yourself that a job has ended; stop only your own processes.
+    - Step 7: stand-in plus predicted scorecard.
+    - Step 8: side-by-side variants; nonzero baseline; dt and forced-input traps.
+    - Cost log: file name `COST_LOG.csv`; usage % logged as n/a.
+  - **Sources:** c02 F1–F16 and c03 G1–G10; c03 strict cable v1 (FAIL on held-out C3) and v2 (PASS).
+  - **Not yet folded in:** c01 XOR feedback (no file yet). It goes into v2.1.
+- **v0.1 (2026-12-11).** First version. Kept as `PROTOCOL_v1.md`.
+
