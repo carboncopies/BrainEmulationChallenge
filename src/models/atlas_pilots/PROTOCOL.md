@@ -1,8 +1,8 @@
 # PROTOCOL: building an Atlas circuit by design, not by search
 
-**Version 2.0, 2026-12-13.** Folds in the protocol feedback from the Atlas pilots c02 (Reichardt, `c02_reichardt/PROTOCOL_FEEDBACK_c02.md`, F1–F16) and c03 (Barlow–Levick, `c03_barlow_levick/PROTOCOL_FEEDBACK_c03.md`, G1–G10), plus the c03 strict cable builds (`c03_barlow_levick/cable/RESULT_strict*.md`). c01 (XOR) had no feedback file on 2026-12-13; it goes into v2.1. v1 (0.1, 2026-12-11) is kept unchanged as `PROTOCOL_v1.md`. Each v2 rule cites its source item in brackets, e.g. [c02 F11]. The changelog is at the end.
+**Version 2.0.1, 2026-12-15** (2.0.1 changes only the realism-tester path in steps 2, 3 and 6; see the changelog). **v2.0, 2026-12-13,** folds in the protocol feedback from the Atlas pilots c02 (Reichardt, `c02_reichardt/PROTOCOL_FEEDBACK_c02.md`, F1–F16) and c03 (Barlow–Levick, `c03_barlow_levick/PROTOCOL_FEEDBACK_c03.md`, G1–G10), plus the c03 strict cable builds (`c03_barlow_levick/cable/RESULT_strict*.md`). c01 (XOR) had no feedback file on 2026-12-13; it goes into v2.1. v1 (0.1, 2026-12-11) is kept unchanged as `PROTOCOL_v1.md`. Each v2 rule cites its source item in brackets, e.g. [c02 F11]. The changelog is at the end.
 
-Version 0.1 was written from what we did on CA3 (Nov–Dec 2026), Pong, the double pendulum and the NetMorph head-to-head. No new runs were made for this document. Paths are absolute, or relative to `~/cos/netmorph_work/recipe_v2/randal_reply_n/` (shortened `RN/`).
+Version 0.1 was written from what we did on CA3 (Nov–Dec 2026), Pong, the double pendulum and the NetMorph head-to-head. No new runs were made for this document. Paths are absolute, or relative to `~/cos/netmorph_work/recipe_v2/randal_reply_n/` (shortened `RN/`). `RT/` is the realism tester on main of BrainEmulationChallenge, `src/components/realism_tester` (Randal, Dec 15: use the tester on main). Scripts find it through one setting: the environment variable `REALISM_TESTER_DIR`, else `RN/rt_dir.py` (default: the bec-netmorph worktree, which has origin/main merged). The old copy `RN/realism_tester/` holds only a pointer (`MOVED.md`).
 
 **The method in one sentence.** Write down what the circuit must do and what biology allows, before building. Then derive the configuration and the weights from a model of the mechanism, check them offline, and spend simulator time only to confirm.
 
@@ -81,7 +81,7 @@ Iterate between steps only with a new preregistration and a new version of the a
 
 - **Inputs:** the spec, the Atlas papers, and literature searches.
 - **Outputs:** a table of quantities. Each row has a value or range, species and preparation, source with page or figure, and `verified` true or false with the reason.
-  - Examples: `RN/realism_tester/profiles/VERIFICATION_NOTES.md` (33 CA3 entries checked: 21 verified after correction) and `RN/lit_gaps/`.
+  - Examples: `RT/profiles/VERIFICATION_NOTES.md` (33 CA3 entries checked: 21 verified after correction) and `RN/lit_gaps/`.
 - **Pass:**
   - Every gate value has a source.
   - Values read from a WebFetch paraphrase or an abstract only are `verified: false`.
@@ -104,8 +104,8 @@ Iterate between steps only with a new preregistration and a new version of the a
     - `source` and `reason`;
     - an optional `tester` block (metric, stat, threshold or band, tolerance, extra stats to report).
     - Example: `RN/randal_dec6/STEP1_ASSUMPTIONS_v2.json` (55 entries).
-  - **Profile.** A per-circuit tester profile JSON (`RN/realism_tester/profiles/*.json`: `type_map`, `defaults`, `literature`). The per-circuit profile protocol Randal wants is this pair of files. It does not depend on how the circuit is built.
-- **Tools:** `RN/realism_tester/realism_tester.py --model <NetMorph dir or NES model> --profile <profile> --step1 <assumptions.json> --out <dir>`. It is pushed to the BrainEmulationChallenge repo on branch `realism-tester-step1-2026-12-11`. The tester reads every target from the file and has no defaults of its own (Randal decision (j)).
+  - **Profile.** A per-circuit tester profile JSON (`RT/profiles/*.json`: `type_map`, `defaults`, `literature`). The per-circuit profile protocol Randal wants is this pair of files. It does not depend on how the circuit is built.
+- **Tools:** `RT/realism_tester.py --model <NetMorph dir or NES model> --profile <profile> --step1 <assumptions.json> --out <dir>`, on main of BrainEmulationChallenge (`src/components/realism_tester`; it includes `--step1`, compressed input, the conductance measures `g_in`/`g_inh`, the pathway table and the reach and pile-up measures). Propose tester changes as merge requests against main. The tester reads every target from the file and has no defaults of its own (Randal decision (j)).
 - **Pass:** no gate is left open; provisional entries are listed as such; the reviewer has accepted the version.
 - **Status:** PROVEN on CA3 for morphology and connectivity.
 - **Gap:** the tester has no functional or electrophysiology metrics yet. The Intro circuits are all functional (see step 8), so the tester needs a functional block or a separate scorer.
@@ -186,7 +186,7 @@ Iterate between steps only with a new preregistration and a new version of the a
 
 - **Tools:**
   - **Parallel runs:** nesfarm (`RN/multi_instance/nesfarm.py`; config `~/.config/nesfarm.json`). Pin each instance with `taskset`. Check machine load first, and stop idle instances, which burn about 1.4 cores each.
-  - **Morphology and connectivity:** `RN/realism_tester/realism_tester.py --step1`.
+  - **Morphology and connectivity:** `RT/realism_tester.py --step1` (the tester on main). Conductance gates such as B-05 (`g_in.pyramidal.from.interneuron`) need the saved NES model (`--format nes --cell-types <Netmorph folder>`); Netmorph-folder gates need the Netmorph folder.
   - **Labels:** `RN/bars.py`.
   - **Memory feasibility:** `RN/scale_a/capacity.py`.
 - **Procedure:**
@@ -327,6 +327,7 @@ Per-circuit totals for the comparison:
 
 ## Changelog
 
+- **v2.0.1 (2026-12-15).** Steps 2, 3 and 6 point to the realism tester on main (`RT/` = `src/components/realism_tester`), found through `REALISM_TESTER_DIR` or `RN/rt_dir.py`, per Randal's Dec 15 reply (A1). No method change.
 - **v2.0 (2026-12-13).**
   - **Added:**
     - Step 0: duplicate check; two-stage preregistration with the offline feasibility check (G1) before freezing; dev seed; held-out rule (G2); pooled vs per-seed scope for every gate (G3); pinned scorer.

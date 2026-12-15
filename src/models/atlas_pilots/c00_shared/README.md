@@ -4,7 +4,7 @@ Owner of this note: c01 XOR worker (2026-12-12). The c02 Reichardt worker (fable
 
 ## fscore.py: generic functional scorer
 
-The realism tester (`RN/realism_tester`) scores morphology and connectivity only. The Intro circuits are all functional, so this scorer fills the gap until the tester has a functional block.
+The realism tester (on main of BrainEmulationChallenge, `src/components/realism_tester`; location setting `REALISM_TESTER_DIR` or `RN/rt_dir.py`) scores morphology and connectivity only. The Intro circuits are all functional, so this scorer fills the gap until the tester has a functional block.
 
 - **What it does:** it counts readout spikes in a declared window after each trial onset and decides respond / silent. Per arm and condition it tabulates: rate, Wilson 95 % CI, fraction correct, false positives, false negatives, mean count and latency. It then judges the criteria listed in a JSON file.
 - **What it knows about circuits:** nothing. Trials, readout cells, conditions and expected outcomes come from `trials.json`, and the criteria from `criteria.json`. Formats are in the docstring.
