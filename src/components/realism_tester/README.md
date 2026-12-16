@@ -37,8 +37,9 @@ types and marks pathways the profile does not expect.
 **Current limits** (Dec 11 2026): the CA3 profile is well filled; the mushroom body profile is mostly empty (most rows show "unknown") and
 V1 is partly filled. Preparing a profile for each example, with a reason for every value, is the next step for the team. The report tabs do
 not yet explain each measure next to its result, and the pathway table and distance curves are only in `summary.txt` / `results.json`.
-NES models from the current Netmorph-to-NES conversion store every neurite twice and lose the axon/dendrite labels; the tester then infers
-them, so prefer the Netmorph folder where both exist. Optional: `--step1 FILE` evaluates a model against a versioned step-1 assumptions
+NES model files saved before 2026-12-16 (file version 0) store every neurite twice and lose the axon/dendrite labels; the tester then
+infers them, so prefer the Netmorph folder where both exist. Files from NES with format version 1 store each neurite once with its label,
+and the Netmorph label, type and region of every cell. Optional: `--step1 FILE` evaluates a model against a versioned step-1 assumptions
 file (John's process), with PASS/FAIL per gate.
 
 ## Usage
@@ -58,7 +59,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--name LABEL` (one per `--model`) labels each model in the report.
 - `--voxel 20` sets the heat-map voxel size in µm.
 - `--region disc:cx,cy,cz,R,T` or `--region-from <NetMorph folder>` sets the model volume and centre. NES files carry no region geometry, so without this option the convex hull of the somata is used.
-- `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files do not store them, so by default they are inferred from the outgoing receptor type.
+- `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files of version 1 store the Netmorph type of each cell, which is then the default; for older NES files they are inferred from the outgoing receptor type.
 - `--types-from netmorph|region` (added 2026-12-11): in Netmorph input, take each cell's type from the neuron file's type column (default) or from its region label. A profile can set this with `"type_source": "region"`; the mushroom body profile does, because there every cell grows from the pyramidal or interneuron template and the real type (PN, KC, MBON, APL) is the region.
 - `--no-one-axon-rule` turns off a rule for NES input only: by default, synapse-free neurite trees of a cell whose axon is already known count as dendrite.
 - `--volume-um3 V` sets the model volume directly.
@@ -149,9 +150,9 @@ What the demos show (CA3 profile; s66666 and s77777 give the same pattern; 10 pa
 
 ## Limits
 - **NES input:**
-  - The converted model files store every neurite cylinder twice, and the dendrite and axon compartment lists are identical copies that both mix axon and dendrite. The tester uses one copy and infers axon or dendrite per neurite tree from synapse roles, plus the one-axon-per-cell rule. It agreed exactly with NetMorph on s66666/s77777, but a tree with no synapses on a cell without an identified axon stays "unclassified".
-  - Cell type names are not stored and are inferred from the receptor type, or supplied with `--cell-types`.
-  - The struct sizes are those of this x86-64 NES build. `_check_layout` asserts them and will stop with a message if a future build changes them.
+  - Model files saved before 2026-12-16 (version 0) store every neurite cylinder twice, and the dendrite and axon compartment lists are identical copies that both mix axon and dendrite. The tester uses one copy and infers axon or dendrite per neurite tree from synapse roles, plus the one-axon-per-cell rule. It agreed exactly with Netmorph on s66666/s77777, but a tree with no synapses on a cell without an identified axon stays "unclassified".
+  - Version 0 files store no cell type names: they are inferred from the receptor type, or supplied with `--cell-types`. Version 1 files store the Netmorph type, label and region of each cell, and the parent of each segment (`seg_parent`).
+  - The byte layout is in NES `Docs/SaveModel.md`. The struct sizes are those of the x86-64 NES build. `_check_layout` asserts them and will stop with a message if a future build changes them; a file with a newer format version than `io_nes.py` knows is refused.
 - **NetMorph input has no radii,** so no volume fraction is available, only length density.
 - **Volume:** without a declared region, cells per volume uses the convex hull of the somata, which underestimates the tissue volume.
 - **Literature:** every number is unverified and many come from CA1 or from models. Several CA3 rows are whole-cell quantities that a local patch cannot match (status info). The Drosophila and V1 profiles are empty stubs.
