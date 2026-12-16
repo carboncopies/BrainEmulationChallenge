@@ -1,0 +1,268 @@
+{
+ "stamp": "20261215-115554",
+ "port": 8720,
+ "prereg": "PREREG_R0.md",
+ "checks": {
+  "v": {
+   "connectome_after_growth": {
+    "AMPA": {
+     "n_groups": 276,
+     "min": 0.20000000298023224,
+     "max": 0.20000013709068298,
+     "values": {
+      "0.2": 276
+     }
+    },
+    "GABA": {
+     "n_groups": 104,
+     "min": 0.19999954104423523,
+     "max": 0.20000004768371582,
+     "values": {
+      "0.2": 104
+     }
+    },
+    "NMDA": {
+     "n_groups": 199,
+     "min": 0.19999989867210388,
+     "max": 0.20000001788139343,
+     "values": {
+      "0.2": 199
+     }
+    }
+   },
+   "file_W_values": {
+    "0.2": 4556
+   },
+   "source": "NetmorphManagerThread.cpp:510 R.Weight = 0.2; (NES master ba758ff6a); no modelfile parameter reaches it",
+   "verdict": "CHANGED: [0.20000000298023224]",
+   "file_STDP_by_type": {
+    "AMPA": {
+     "1": 1399
+    },
+    "GABA": {
+     "0": 2139
+    },
+    "NMDA": {
+     "0": 1018
+    }
+   }
+  },
+  "iv": {
+   "n": 4556,
+   "min": 1.100000023841858,
+   "max": 1.100000023841858,
+   "by_type": {
+    "AMPA": {
+     "n": 1399,
+     "min": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "GABA": {
+     "n": 2139,
+     "min": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "NMDA": {
+     "n": 1018,
+     "min": 1.100000023841858,
+     "max": 1.100000023841858
+    }
+   },
+   "verdict": "PASS"
+  },
+  "i": {
+   "route": "Simulation/BatchSetPrePostStrength with Neurotransmitter=\"GABA\" (also SetPrePostStrength / SetAllStrength take it); Conductance_nS = g_peak_sum gives weight 1",
+   "n_gaba_pairs": 104,
+   "response": "{'ReqID': 292, 'StatusCode': 0}",
+   "all_gaba_w1": true,
+   "ampa_nmda_unchanged": true,
+   "gaba_after": {
+    "n_groups": 104,
+    "min": 1.0,
+    "max": 1.0,
+    "values": {
+     "1.0": 104
+    }
+   },
+   "per_type_ampa_pair": {
+    "pair": [
+     0,
+     3
+    ],
+    "ampa_w": [
+     0.4000000059604645
+    ],
+    "nmda_w_before": [
+     0.19999997317790985
+    ],
+    "nmda_w_after": [
+     0.19999997317790985
+    ]
+   },
+   "legacy_no_nt_pair": {
+    "pair": [
+     0,
+     1
+    ],
+    "ampa_w": [
+     0.20000000298023224
+    ],
+    "nmda_w_before": [
+     0.19999998807907104
+    ],
+    "nmda_w_after": [
+     0.0
+    ]
+   },
+   "verdict": "PASS"
+  },
+  "iii": {
+   "file_W_by_type": {
+    "AMPA": {
+     "0.2": 1399
+    },
+    "GABA": {
+     "0.2": 2139
+    },
+    "NMDA": {
+     "0.2": 1018
+    }
+   },
+   "after_reload": {
+    "AMPA": {
+     "n_groups": 276,
+     "min": 0.20000000298023224,
+     "max": 0.20000013709068298,
+     "values": {
+      "0.2": 276
+     }
+    },
+    "GABA": {
+     "n_groups": 104,
+     "min": 0.19999954104423523,
+     "max": 0.20000004768371582,
+     "values": {
+      "0.2": 104
+     }
+    },
+    "NMDA": {
+     "n_groups": 199,
+     "min": 0.19999989867210388,
+     "max": 0.20000001788139343,
+     "values": {
+      "0.2": 199
+     }
+    }
+   },
+   "verdict": "FAIL",
+   "workaround_reapply": {
+    "seconds": 0.01,
+    "all_gaba_w1": true
+   }
+  },
+  "ii": {
+   "per_pair_stdp_route": "none: Simulation/SetSTDP is global; per-receptor STDP_Method is set at build (conversion) and no route edits it",
+   "prune_route": "SetPrePostStrength(pre, post, 0, Neurotransmitter=type) sets that group weight to 0",
+   "pair_pruned": [
+    5,
+    7
+   ],
+   "pair_control": [
+    8,
+    7
+   ],
+   "pairings": "10 x (pre at t, post at t+5 ms), 50 ms apart, STDP on",
+   "pruned_w_before": [
+    0.0
+   ],
+   "pruned_w_after_stdp": [
+    0.09596870094537735
+   ],
+   "control_w_before": [
+    0.20000000298023224
+   ],
+   "control_w_after_stdp": [
+    0.29596877098083496
+   ],
+   "prune_survives_stdp": false,
+   "stdp_active_on_control": true,
+   "verdict": "FAIL (no per-pair STDP block; pruned pair revives under STDP)"
+  }
+ },
+ "timing": {
+  "grow_s": 227.0,
+  "getconnectome_s": [
+   0.02,
+   0.02,
+   0.02,
+   0.02,
+   0.04,
+   0.02,
+   0.02,
+   0.02,
+   0.02
+  ],
+  "modelsave_s": [
+   0.37,
+   0.36
+  ],
+  "batch_gaba_w1_s": 0.01,
+  "modelload_s": [
+   1.04,
+   1.0
+  ]
+ },
+ "models": {
+  "r0-grown-20261215-115554": "/var/lib/BrainGenix/NES/Admonishing/Models/r0-grown-20261215-115554",
+  "r0-w1-20261215-115554": "/var/lib/BrainGenix/NES/Admonishing/Models/r0-w1-20261215-115554",
+  "r0-patched-20261215-115554": "/var/lib/BrainGenix/NES/Admonishing/Models/r0-patched-20261215-115554"
+ },
+ "netmorph": {
+  "Success": true,
+  "NetmorphStatus": "Done",
+  "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/90f23f3c-9137-43f7-bcaa-bcc4ae837106/"
+ },
+ "mapping_check_grown": {
+  "equal": true,
+  "n_keys_file": 579,
+  "n_keys_conn": 579,
+  "unmapped": 0
+ },
+ "mapping_check_patch": {
+  "equal": true,
+  "n_keys_file": 579,
+  "n_keys_conn": 579,
+  "unmapped": 0
+ },
+ "workaround_patch": {
+  "seconds_patch": 0.52,
+  "patched": {
+   "gaba": 2139,
+   "pruned": 1
+  },
+  "gaba_after_load": {
+   "n_groups": 104,
+   "min": 1.0,
+   "max": 1.0,
+   "values": {
+    "1.0": 104
+   }
+  },
+  "ampa_nmda_other_unchanged": true,
+  "pruned_w_after_load": [
+   0.0
+  ],
+  "pruned_w_after_stdp": [
+   0.0
+  ],
+  "control_w_after_load": [
+   0.20000000298023224
+  ],
+  "control_w_after_stdp": [
+   0.29596877098083496
+  ],
+  "gaba_w1_ok": true,
+  "prune_survives_stdp": true
+ },
+ "done": true
+}
