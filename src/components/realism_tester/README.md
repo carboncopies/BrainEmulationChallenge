@@ -64,14 +64,14 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--volume-um3 V` sets the model volume directly.
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 14 tests on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## Outputs (in `--out`)
 | file | content |
 |---|---|
 | `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Tabs: checks vs literature (status, evidence, reference, tissue, comments); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
 | `results.json` | Every metric with all statistics, every literature comparison with its status, and the model metadata. |
-| `summary.txt` | Plain-text table of the literature comparisons. |
+| `summary.txt` | Plain-text table of the literature comparisons, preceded by the profile's declared parameters if it has any. |
 | `grids/<model>/*.npy`, `grids.json` | Full-precision float32 grids (nx, ny, nz) with their origin, voxel size and units. There are length densities per kind × type, soma and synapse densities, and, for NES input, volume fractions. |
 | `radial.json` | Radial profiles (column and slab) and ball indices. |
 
@@ -122,6 +122,19 @@ A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mus
   - **flag**: outside.
   - **unknown**: no literature number.
   - **n/a**: the model has no such metric.
+
+### Profile parameters (added 2026-12-15)
+A profile may also declare the model parameters it relies on, with their provenance. They are **reported, never gated**: `summary.txt` lists them after the header line, `results.json` has `profile_parameters` (normalised list) and `profile_parameter_counts`, and the report's checks tab shows a table. A profile without `parameters` gives the same `summary.txt` as before.
+```json
+ "parameters": [
+  {"name": "GABA_A conductance per contact", "value": 0.8, "unit": "nS", "range": [0.2, 2.0], "source": "platform paper Table 2", "verified": true, "how": "read in the paper"},
+  {"name": "GABA weight after conversion", "value": 1.0, "range": [0, 1], "source": "STEP1 COMP-09", "verified": false,
+   "declared_compensation": true, "reason": "why this value is set to reach the function"}]
+```
+- Fields: `name`, `value` (number or text), `unit`, `range`, `source`, `verified`, `how`, `reason`, `declared_compensation`. Other keys are kept as given.
+- A dict `{"name": value}` is accepted too. Its entries have no source and are listed as **NO SOURCE**.
+- Status: **in range** / **outside** for a number with a `range`, **declared** otherwise.
+- `declared_compensation: true` marks a value set to reach a function (Randal, Dec 15: a parameter given a new range in the profile, with the reason). These entries are listed again under "declared compensations" with their `reason`; one without a reason shows **NO REASON GIVEN**.
 
 The old `ca3` profile (no longer the default) holds 33 entries copied from `../CA3_MORPH_COMPARE.md` and `../../CA3_NATURAL_RANGES.md`, with their own evidence tags. **All are `verified: false`**, because those notes say the numbers were seen through snippets or summarising fetches, not the papers. The ball-index range (0.5–2) is my own expectation for uniform neuropil, not literature.
 

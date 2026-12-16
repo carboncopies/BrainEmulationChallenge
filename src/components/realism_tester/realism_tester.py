@@ -4,6 +4,7 @@
 usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
                          [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
+  profile 'parameters' (added 2026-12-15) are listed in summary.txt, results.json and the report (reported, never gated); a profile without them gives the same output as before.
   --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
            writes step1.txt and a 'step1' block per model in results.json, both naming the file version.
   --model  a Netmorph output folder (plain, or files compressed one by one to <name>.zst or .gz), a NES saved model file (plain, .zst or .gz), or an id resolved through roots.json (alias, Netmorph uuid or NES model name).
@@ -99,7 +100,7 @@ def run_one(path, fmt, name, prof, args, outdir):
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):
-    out = ['Realism tester summary (profile %s; %s)' % (prof['name'], CP.verification_text(prof))]
+    out = ['Realism tester summary (profile %s; %s)' % (prof['name'], CP.verification_text(prof))] + CP.parameter_lines(prof)
     for M in models:
         out += ['', '== %s (%s) %s' % (M['name'], M['meta']['input_format'], M['meta']['path']), 'cells %s; volume %s um^3 (%s); contacts %d' % (M['info']['types'], M['info']['volume_um3'], M['info']['volume_source'], M['info']['n_contacts'])]
         for n in M['notes']: out.append('NOTE ' + n)
@@ -133,7 +134,7 @@ def main(argv=None):
     res = [{k: v for k, v in M.items() if k not in ('grids', 'radial')} for M in models]
     if args.step1_doc:
         open(os.path.join(args.out, 'step1.txt'), 'w').write(''.join(S1.text(M['name'], args.step1_doc, M['step1']) + '\n' for M in models))
-    json.dump(dict(generated=gen, step1_file=S1.header(args.step1_doc) if args.step1_doc else None, profile=prof['name'], profile_path=prof['_path'], profile_verification=CP.verification_counts(prof), models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
+    json.dump(dict(generated=gen, step1_file=S1.header(args.step1_doc) if args.step1_doc else None, profile=prof['name'], profile_path=prof['_path'], profile_verification=CP.verification_counts(prof), profile_parameter_counts=CP.parameter_counts(prof), profile_parameters=prof['parameters'], models=res), open(os.path.join(args.out, 'results.json'), 'w'), indent=1, default=lambda o: None)
     json.dump({M['name']: M['radial'] for M in models}, open(os.path.join(args.out, 'radial.json'), 'w'), indent=1)
     open(os.path.join(args.out, 'summary.txt'), 'w').write(summary_text(models, prof))
     print('wrote', os.path.join(args.out, 'report.html'))
