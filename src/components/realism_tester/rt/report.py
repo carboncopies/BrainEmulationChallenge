@@ -19,7 +19,7 @@ def dequantise(d, shape):
 from .compare import verification_counts, verification_text
 
 def write(path, models, profile, generated):
-    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), verification=verification_counts(profile), verification_text=verification_text(profile), species=profile.get('species'), tissue=profile.get('tissue')), models=models)
+    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), verification=verification_counts(profile), verification_text=verification_text(profile), species=profile.get('species'), tissue=profile.get('tissue'), parameters=profile.get('parameters') or []), models=models)
     data = json.dumps(payload, separators=(',', ':'), default=lambda o: None).replace('</', '<\\/')
     open(path, 'w').write(PAGE.replace('/*DATA*/null', data))
 
@@ -68,6 +68,11 @@ function checks(){
  const C=M.comparisons, cnt={};C.forEach(r=>cnt[r.status]=(cnt[r.status]||0)+1);
  let h=`<div class="card sum"><b>Profile ${esc(DATA.profile.name)}</b> <span class="mut">${esc(DATA.profile.description)}</span><div class="row">`+['pass','flag','unknown','info','n/a'].map(s=>`<span class="badge ${s=='n/a'?'na':s}">${s} ${cnt[s]||0}</span>`).join(' ')+`</div>
  <div class="small mut">pass = inside the literature range (or within ${M.defaults.sd_k} SD, or within ±${M.defaults.tolerance_rel*100}% of a single value); flag = outside; unknown = no literature number yet (TODO); info = not like-for-like (e.g. whole-cell axon vs a local patch); n/a = the model has no such metric. Verification status of this profile: ${esc(DATA.profile.verification_text)}. Check the evidence column per row.</div></div>`;
+ const PP=DATA.profile.parameters||[];   // (added 2026-12-15) the profile's declared parameters: reported, never gated
+ if(PP.length){h+=`<h2>Profile parameters</h2><p class="mut small">Declared in the profile; reported, not gated. Status: in range / outside (a number with a range), declared (anything else). Rows marked compensation are values set to reach a function, with the reason given in the profile.</p><div class="tw"><table><tr><th>parameter</th><th>value</th><th>range</th><th>status</th><th>verified</th><th>source</th><th>note</th></tr>`;
+  for(const e of PP){const rg=e.range?((e.range[0]==null?'':fmt(e.range[0]))+' – '+(e.range[1]==null?'':fmt(e.range[1]))):'–';
+   h+=`<tr><td>${esc(e.name)}${e.declared_compensation?' <span class="badge info">compensation</span>':''}</td><td>${esc(typeof e.value==='number'?fmt(e.value):String(e.value??'–'))}${e.unit?' '+esc(e.unit):''}</td><td>${rg}</td><td>${esc(e.status)}</td><td>${e.verified===true?'verified':(e.verified===false?'unverified':'–')}</td><td class="small">${e.source?esc(e.source):'<span class="badge flag">no source</span>'}</td><td class="small mut">${esc(e.reason||e.how||'')}</td></tr>`}
+  h+='</table></div>'}
  for(const[title,pre] of GROUPS){
   const keys=Object.keys(M.metrics).filter(k=>k===pre||k.startsWith(pre+'.')).filter(k=>!(pre==='targets'||pre==='sources'||pre==='syn_axon'||pre==='syn_dendrite')||true);
   if(!keys.length&&!C.some(r=>r.metric.startsWith(pre)))continue;
