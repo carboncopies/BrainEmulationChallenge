@@ -86,6 +86,13 @@ Details and troubleshooting: `PythonClient/Docs/LoggingIn.md`. Admins manage
 accounts and roles with `Tools/ManageUsers.py` in BrainGenix-API; see its
 `Docs/API.md`, section "Users, roles and passwords".
 
+## Working with stored data
+
+Netmorph outputs, saves, models, renders and Neuroglancer datasets are stored on
+the server, each with metadata: who made it, from what, how it ended, and your
+own fields such as batch, sample and results. How to add to it, find and fetch
+stored data, and mark results to keep: [doc/Working-with-stored-data.md](doc/Working-with-stored-data.md).
+
 ## Local server integration
 
 For local development, run BrainGenix-API and BrainGenix-NES first, then run challenge scripts against the local API endpoint. The Python dependencies are listed in `requirements.txt`.
