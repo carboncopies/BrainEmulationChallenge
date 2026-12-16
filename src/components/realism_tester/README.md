@@ -64,7 +64,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--volume-um3 V` sets the model volume directly.
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 14 tests on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## Outputs (in `--out`)
 | file | content |
@@ -100,6 +100,11 @@ Definitions are in the docstring of `rt/extra.py`. In short:
 - reach (decision h / C-03): `targets_frac.<T>.to.<U>`, `conn_dist_ratio.<T>.to.<U>` with the full curve in `tables.conn_vs_distance`, `tip_path`, `tortuosity`, `half_length_radius`, and the per-cell radial profile in `tables.own_radial`.
 - pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Report-only until the even-spread reference is computed.
 - conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, from NES model files only.
+
+## Dynamic block (`spike_analysis/`)
+Report and scoring tools that work on spike data, not structure. See `spike_analysis/README.md`.
+- `engram_check.py` and `dyn_measures.py` (Dec 6): recall dynamics of the autoassociative example.
+- `fscore.py` (added 2026-12-15): the generic functional scorer from the Atlas pilots. It works from trials, spikes and criteria files and gives PASS/FAIL per criterion.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:

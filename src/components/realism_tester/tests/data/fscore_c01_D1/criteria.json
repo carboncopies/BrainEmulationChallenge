@@ -1,0 +1,6 @@
+{"window_ms": [5, 40], "respond_min_spikes": 1,
+ "criteria": [
+  {"id": "TT", "role": "gate", "arm": "design", "conditions": ["00","01","10","11"], "stat": "frac_correct", "min": 0.95, "each": true},
+  {"id": "NULL", "role": "gate", "arm": "null", "conditions": ["00","01","10","11"], "stat": "any_condition_below", "max": 0.95},
+  {"id": "SEL", "role": "report", "arm": "design", "stat": "rate_diff", "a": ["01","10"], "b": ["00","11"], "min": 0.9}
+ ]}
