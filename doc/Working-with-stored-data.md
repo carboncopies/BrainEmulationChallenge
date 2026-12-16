@@ -9,10 +9,10 @@ the results.
 
 This guide shows how to use that from a script. You need:
 
-- PythonClient 1.5.0 or later (BrainEmulationChallenge 1.7.0 or later pins it).
+- PythonClient 1.5.1 or later, as pinned by an up-to-date BrainEmulationChallenge.
   Update with `git pull` and `git submodule update --init PythonClient`.
-- A server running NES 1.9.0 or later. PythonClient 1.5.0 refuses to work with
-  an older NES.
+- A server running NES 1.9.1 or later. PythonClient 1.5 refuses to work with
+  an NES older than 1.9.
 
 The full reference, with every field and route, is
 [`Docs/Metadata.md` in BrainGenix-NES](https://gitlab.braingenix.org/carboncopies/BrainGenix-NES/-/blob/master/Docs/Metadata.md).
@@ -42,12 +42,25 @@ itself.
 | `NetmorphOutput` | the folder of files from one Netmorph run | a UUID | `MySim.NetmorphOutputID` after `Netmorph_Start` or `Netmorph_RunAndWait` |
 | `SavedSimulation` | a saved simulation (`.NES` file) | its save name, with timestamp | the return value of `SaveSimulation` / `BGNES_save` |
 | `Model` | a neuronal circuit model from `ModelSave` | the name you gave it | your own name |
-| `Renders` | the EM or calcium images of one simulation | the simulation's UUID | `MySim.SimulationUUID` |
+| `Renders` | the EM or calcium images of one simulation | the simulation's UUID | `MySim.SimulationUUID`, known from the moment the simulation is created |
 | `NeuroglancerDataset` | a dataset made for Neuroglancer | a UUID | `EM.GetDatasetHandle()` |
 
 **Every simulation has a permanent ID, its `SimulationUUID`.** The old
 `SimulationID` numbers start again at 0 whenever NES restarts, so don't use
 them to find data later. A simulation loaded from a save gets a new UUID.
+
+**Models or saves?** Both keep a network for later use, in different ways:
+
+- **A model** (`MySim.ModelSave(name)`, later `MySim.ModelLoad(name)` into a
+  new simulation) stores the network itself: neurons, compartments, receptors
+  and their strengths. Loading it is quick. **Use models for networks grown
+  with Netmorph,** and for SC and LIFC networks in general.
+- **A save** (`SaveSimulation`, `bg_api.BGNES_save()`) stores the list of
+  requests that built the simulation, and loading it runs all of them again.
+  For a Netmorph network that means growing it again, which takes long and
+  makes a new Netmorph output. **Use saves for ball-and-stick (BS) networks,**
+  which a script builds with a modest number of requests and which a model
+  cannot store.
 
 ## 4. What NES records by itself
 
@@ -84,8 +97,10 @@ output_id = MySim.NetmorphOutputID          # keep this to find the output later
 sim_uuid = MySim.SimulationUUID
 
 MySim.ModelSave(Args.modelname, metadata=info)
-save_name = ClientInstance.SaveSimulation(MySim, metadata=info)   # or bg_api.BGNES_save(metadata=info)
 ```
+
+A save takes the same argument: `ClientInstance.SaveSimulation(MySim, metadata=info)`,
+or `bg_api.BGNES_save(metadata=info)` in a ball-and-stick script.
 
 Results you compute later can be added afterwards, to an item you own:
 
@@ -155,8 +170,8 @@ In BG_API scripts the same calls are `bg_api.BGNES_list_stored(...)`,
 
   Large files of finished runs may be compressed (`<name>.zst`); read them
   with `zstd -dc`. On the VM you can also read the folder directly, at
-  `/var/lib/BrainGenix/NES/<owner>/NetmorphOutput/<output_id>/`, but please
-  don't change anything there.
+  `/var/lib/BrainGenix/NES/<owner>/NetmorphOutput/<output_id>/`, **but please
+  don't change anything there.**
 - **A save or a model,** yours or a colleague's: load it by name, as before
   (`Simulation/Load`, `bg_api.BGNES_load(save_name)`, `MySim.ModelLoad(name)`).
   NES looks in your own folder first, then in everyone's.
@@ -191,7 +206,92 @@ ClientInstance.Storage_SetDoNotDelete("NetmorphOutput", output_id, False)   # cl
 - A good habit: at the end of a batch, mark the outputs your results
   spreadsheet refers to.
 
-## 9. ExpsDB files and metadata
+## 9. An example: from a batch to a shared result
+
+This made-up example shows where in a script each of these calls is useful.
+Two scripts: one grows and scores a batch of networks, the other, run later,
+perhaps by someone else, makes EM data from the best one. `model_text()` and
+`count_usable_connections()` stand for your own code.
+
+**The batch script.** Connect, then for each sample: grow, score, save.
+
+```python
+import BrainGenix.NES as NES
+
+ClientCfg = NES.Client.Configuration()
+ClientCfg.Mode = NES.Client.Modes.Remote
+ClientCfg.Host, ClientCfg.Port, ClientCfg.UseHTTPS = "localhost", 8000, False
+ClientCfg.AuthenticationMethod = NES.Client.Authentication.Password   # uses your saved login
+Client = NES.Client.Client(ClientCfg)
+
+BATCH = "mb-radius-scan"
+for sample, radius in enumerate([400, 500, 600]):
+    SimCfg = NES.Simulation.Configuration()
+    SimCfg.Name, SimCfg.Seed = f"{BATCH}-{sample}", sample
+    MySim = Client.CreateSimulation(SimCfg)
+
+    # 1. Grow the network, and say what this run is. The batch, sample, tags and
+    #    parameters go into the metadata of the Netmorph output; the region
+    #    names (PN, KC, MBON, ...) become its cell types.
+    info = {"batch": BATCH, "sample": sample, "tags": ["radius-scan"],
+            "parameters": {"KC.shape.radius": radius}}
+    result = MySim.Netmorph_RunAndWait(model_text(radius), _NeuronClass="LIFC",
+                                       metadata=info, cell_types_from_regions=True)
+    if not result["Success"]:
+        continue        # NES has already recorded that this run failed, and when
+
+    # 2. Score it, and add the score to the same Netmorph output.
+    score = count_usable_connections(MySim)
+    Client.Storage_SetMetadata("NetmorphOutput", MySim.NetmorphOutputID, usable_PNKC=score)
+
+    # 3. Keep the grown network as a model, so that it never has to be grown
+    #    again. NES links the model to its Netmorph output, and the model keeps
+    #    the cell types.
+    MySim.ModelSave(f"{BATCH}-{sample}", metadata=dict(info, usable_PNKC=score))
+```
+
+**At the end of the batch:** find the best model, and mark it and the
+Netmorph output it came from, so that clean-ups keep them.
+
+```python
+models = Client.Storage_List("Model", tag="radius-scan")
+best = max(models, key=lambda m: Client.Storage_GetMetadata("Model", m["ID"])["user"]["usable_PNKC"])
+Client.Storage_SetDoNotDelete("Model", best["ID"], True, reason="best of the radius scan")
+Client.Storage_SetDoNotDelete("NetmorphOutput", best["Links"]["netmorph_output"], True,
+                              reason="grown network of the best radius-scan model")
+```
+
+**The acquisition script,** another day. It loads the model into a new
+simulation instead of growing the network again.
+
+```python
+MySim = Client.CreateSimulation(SimCfg)        # a new simulation, with its own SimulationUUID
+MySim.ModelLoad("mb-radius-scan-2")            # NES records that it came from this model
+
+EM = MySim.AddVSDAEM(EMConfig)                 # set up and render as usual
+EM.DefineScanRegion(...)
+EM.QueueRenderOperation(); EM.WaitForRender()
+EM.PrepareNeuroglancerDataset(); EM.WaitForConversion()
+
+# 4. Describe the dataset, and print a link to it.
+dataset = EM.GetDatasetHandle()
+Client.Storage_SetMetadata("NeuroglancerDataset", dataset, tags=["radius-scan"],
+                           description="EM of the best radius-scan model")
+print(Client.Storage_GetNeuroglancerURL(dataset))
+```
+
+**Later, anyone** can see what the batch made, follow the links, and open the
+data, without the scripts' local files:
+
+```python
+for item in Client.Storage_List(tag="radius-scan"):
+    print(item["Kind"], item["ID"], item["Owner"], item["DoNotDelete"], item["Links"])
+
+everything = Client.Storage_List(simulation=MySim.SimulationUUID)    # all one simulation made
+url = Client.Storage_GetNeuroglancerURL(dataset)                     # also after NES restarts
+```
+
+## 10. ExpsDB files and metadata
 
 Our batch scripts keep ExpsDB JSON files of what they ran. They can go on
 doing that, but the metadata is the better place for what came from what,
@@ -200,7 +300,7 @@ the batch, sample, parameters and results with `metadata=`, and both stay in
 step. The BrainGenix Manager will use the metadata to show stored experiments
 as a tree of what was made from what.
 
-## 10. Quick reference
+## 11. Quick reference
 
 | To | PythonClient (`ClientInstance` = `NES.Client.Client`) | BG_API |
 | --- | --- | --- |
