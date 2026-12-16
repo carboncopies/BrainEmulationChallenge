@@ -4,6 +4,8 @@
 usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
                          [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
+  Cell types: --cell-types, then --types-from, then the cell_types NES stores with the input (metadata.json, NES 1.9.0+;
+           --no-metadata ignores it), then the profile's type_source, then what the input file gives.
   --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
            writes step1.txt and a 'step1' block per model in results.json, both naming the file version.
   --model  a Netmorph output folder (plain, or files compressed one by one to <name>.zst or .gz), a NES saved model file (plain, .zst or .gz), or an id resolved through roots.json (alias, Netmorph uuid or NES model name).
@@ -12,7 +14,7 @@ Outputs in --out: report.html (self-contained), results.json, summary.txt, grids
 Reads model files only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1
+from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM
 
 def resolve(spec, fmt):
     if textio.existing(spec): return os.path.abspath(textio.existing(spec))
@@ -64,7 +66,9 @@ def run_one(path, fmt, name, prof, args, outdir):
     elif args.region_from:
         m.region = io_netmorph.read_region(args.region_from); m.region['source'] = '--region-from ' + m.region.get('source', '')
     ct = cell_types_from(args.cell_types, m.meta.get('cell_labels', []))
+    mt, mwhy = (None, None) if (ct is not None or args.types_from or args.no_metadata) else NM.cell_types(path, m.meta.get('cell_labels', []), m.meta.get('cell_regions'))
     if ct is not None: m.cell_type = list(ct); m.meta['cell_type_source'] = 'supplied: %s' % args.cell_types
+    elif mt is not None: m.cell_type = list(mt); m.meta['cell_type_source'] = mwhy   # (added 2026-12-16) the experimenter's types stored with the data
     elif (args.types_from or prof.get('type_source')) == 'region':   # (added 2026-12-11) e.g. mushroom body: PN, KC, MBON, APL are region names
         cr = m.meta.get('cell_regions')
         if cr and all(cr): m.cell_type = list(cr); m.meta['cell_type_source'] = 'region label of each cell in the Netmorph neuron file (%s)' % ('--types-from region' if args.types_from else 'profile type_source')
@@ -120,6 +124,7 @@ def main(argv=None):
     ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3_verified', help='profile name or path (default ca3_verified; the old ca3 profile is entirely unverified)')
     ap.add_argument('--out', required=True); ap.add_argument('--format', default='auto', choices=['auto', 'netmorph', 'nes']); ap.add_argument('--voxel', type=float, default=20.0)
     ap.add_argument('--cell-types'); ap.add_argument('--types-from', choices=['netmorph', 'region'], help='where cell types come from in Netmorph input: the type column (default) or the region label (default taken from the profile\'s type_source)'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
+    ap.add_argument('--no-metadata', action='store_true', help='ignore cell_types in the NES metadata stored with the input (NES 1.9.0+)')
     ap.add_argument('--step1', help='versioned STEP1_ASSUMPTIONS_vN.json to evaluate against (targets read from the file)')
     args = ap.parse_args(argv)
     args.step1_doc = S1.load(args.step1) if args.step1 else None
