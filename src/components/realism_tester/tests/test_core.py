@@ -184,4 +184,74 @@ class TestAdapters(unittest.TestCase):
             self.assertEqual(json.dumps(rz, sort_keys=True, default=str), json.dumps(r, sort_keys=True, default=str)); os.remove(q)
         os.remove(p)
 
+def write_nes_labelled(path, version=1, cut=0):
+    """synthetic LIFC model file as NES writes it from 2026-12-16 (Docs/SaveModel.md): each neurite segment once, in its cell's dendrite or
+    axon list; two regions (PN: cells 0, 1; IN: cell 2) with their circuits; version 1 adds Netmorph index, label, type and parents."""
+    N = 3; sg = []; sph = []; cyl = []; box = []; comp = []; lists = []; parents = []; seg_comp = {}
+    def add_geo(t, lst, rec): sg.append((t, 0, len(lst))); lst.append(rec); return len(sg) - 1
+    for c in range(N):
+        comp.append(add_geo(1, sph, (0, len(sg), 1, SOMA[c], 5.0, c + 1))); parents.append(-1); soma = len(comp) - 1; d = []; a = []
+        for i, (cc, k, p0, p1) in enumerate(SEGS):
+            if cc != c: continue
+            comp.append(add_geo(2, cyl, (0, len(sg), 2, [0, 0, 0], 1.0, p0, 1.0, p1, 0))); seg_comp[i] = len(comp) - 1
+            prev = [j for j, s in enumerate(SEGS[:i]) if s[0] == c and s[1] == k and s[3] == p0]   # the segment it grows from
+            parents.append(seg_comp[prev[0]] if prev else soma); (a if k == AXON else d).append(len(comp) - 1)
+        lists.append(([soma], d, a))
+    recs = []
+    for (pre, post, sgn) in SYN:
+        ax = lists[pre][2][0]; de = lists[post][1][0]; bx = add_geo(3, box, (0, len(sg), 3, [1, 1, 1], [0.01] * 3, [0, 0, 0], 0))
+        recs.append((len(recs), bx, ax, de, 0, 1, 3, 2.0, 0.5, 1, 0, (0, 0, 0), 0, 0, 0, 0, 0, 0, 0 if sgn > 0 else 1))
+    flats = []
+    for k, (s_, d, a) in enumerate(lists):
+        name = ('PN-%d' % k if k < 2 else 'IN-0').encode() + b'\0'; off_s = 36 + 152 + len(name); off_d = off_s + 4 * len(s_); off_a = off_d + 4 * len(d)
+        buf = bytearray(off_a + 4 * len(a)); struct.pack_into('<9I', buf, 0, len(buf), len(name), 188, len(s_), off_s, len(d), off_d, len(a), off_a)
+        buf[188:188 + len(name)] = name
+        for o, ids in ((off_s, s_), (off_d, d), (off_a, a)): buf[o:o + 4 * len(ids)] = np.array(ids, '<i4').tobytes()
+        flats.append(bytes(buf))
+    circs = []
+    for cid, (rid, members) in enumerate(((0, [0, 1]), (1, [2]))):
+        circs.append(struct.pack('<IIIii', 20 + 4 * len(members), len(members), 20, cid, rid) + np.array(members, '<i4').tobytes())
+    regs = np.array([(0, 0, b'PN'), (1, 1, b'IN')], io_nes.REG)
+    out = bytearray()
+    out += struct.pack('<4sIIiII', b'NESM', version, 24, 2, 1, 0) if version >= 1 else struct.pack('<i', 2)
+    out += struct.pack('<9Q', len(sg), len(sph), len(cyl), len(box), len(comp), len(recs), N, len(regs), len(circs))
+    out += np.array(sg, io_nes.SG).tobytes() + np.array(sph, io_nes.SPH).tobytes() + np.array(cyl, io_nes.CYL).tobytes() + np.array(box, io_nes.BOX).tobytes()
+    out += np.array([(i, g, (0,) * 6) for i, g in enumerate(comp)], io_nes.COMP).tobytes() + np.array(recs, io_nes.REC).tobytes() + regs.tobytes()
+    out += np.array([len(x) for x in flats] + [len(x) for x in circs], '<u4').tobytes() + b''.join(flats) + b''.join(circs)
+    if version >= 1:
+        strings = b''; info = []
+        for k in range(N):
+            lab = ('L%d' % k).encode(); typ = (b'pyramidal' if k < 2 else b'interneuron')
+            info.append((k, 0 if k < 2 else 1, len(strings), len(lab), len(strings) + len(lab), len(typ))); strings += lab + typ
+        out += np.array(info, io_nes.INFO).tobytes() + np.array(parents, '<i4').tobytes() + struct.pack('<Q', len(strings)) + strings
+    with open(path, 'wb') as f: f.write(bytes(out[:len(out) - cut]))
+    return parents, seg_comp
+
+class TestNesVersions(unittest.TestCase):
+    def setUp(self): self.p = tempfile.mktemp()
+    def tearDown(self):
+        if os.path.exists(self.p): os.remove(self.p)
+    def test_version1_types_labels_regions_parents(self):
+        parents, seg_comp = write_nes_labelled(self.p)
+        self.assertTrue(io_nes.is_nes_model(self.p)); m = io_nes.load(self.p); M = m.meta
+        self.assertEqual((M['file_version'], M['geometry_mode'], M['receptors_grouped_when_saved']), (1, 'labelled', True))
+        self.assertEqual(m.cell_type, ['pyramidal', 'pyramidal', 'interneuron']); self.assertIn('version 1', M['cell_type_source'])
+        self.assertEqual(M['cell_labels'], ['L0', 'L1', 'L2']); self.assertEqual(M['nes_names'], ['PN-0', 'PN-1', 'IN-0'])
+        self.assertEqual(M['cell_regions'], ['PN', 'PN', 'IN']); self.assertEqual([(r['label'], r['n_cells']) for r in M['regions']], [('PN', 2), ('IN', 1)])
+        r, _ = stats.compute(m); self.assertAlmostEqual(r['length.axon.pyramidal']['mean'], 45); self.assertAlmostEqual(r['length.dendrite.pyramidal']['mean'], 20)
+        # parents: back to segment indices of the model, -1 for a segment that starts at the soma
+        pos = {c: i for i, c in enumerate(io_nes.np.concatenate([[seg_comp[j] for j, s in enumerate(SEGS) if s[0] == k and s[1] == kd] for k in range(3) for kd in (DEND, AXON)]))}
+        want = [pos.get(parents[c], -1) for c in sorted(pos, key=pos.get)]
+        self.assertEqual(list(m.seg_parent), want); self.assertEqual(int((m.seg_parent < 0).sum()), 6)   # one tree per kind per cell
+    def test_version0_same_model_regions_but_no_types(self):
+        write_nes_labelled(self.p, version=0); m = io_nes.load(self.p)
+        self.assertEqual(m.meta['file_version'], 0); self.assertEqual(m.meta['cell_regions'], ['PN', 'PN', 'IN'])
+        self.assertEqual(m.cell_type, ['excitatory', 'excitatory', 'inhibitory']); self.assertEqual(m.meta['cell_labels'], ['PN-0', 'PN-1', 'IN-0'])
+        self.assertFalse(hasattr(m, 'seg_parent'))
+    def test_newer_version_and_truncated_file_are_refused(self):
+        write_nes_labelled(self.p, version=2)
+        with self.assertRaises(ValueError): io_nes.load(self.p)
+        write_nes_labelled(self.p, cut=3)
+        with self.assertRaises(AssertionError): io_nes.load(self.p)
+
 if __name__ == '__main__': unittest.main()
