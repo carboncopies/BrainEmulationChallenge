@@ -1,0 +1,64 @@
+Realism tester summary (profile ca3_verified; 46 entries: 32 verified, 14 unverified (partly verified); notes: profiles/VERIFICATION_NOTES.md)
+
+== Hp3_draw2 (nes_model) /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/O1/tmp/Hp3_draw2_pruned
+cells {'interneuron': 18, 'pyramidal': 128}; volume 4822278.173448129 um^3 (convex hull of soma centres (no region geometry in the input; underestimates the tissue volume)); contacts 20147
+NOTE NES model file stores every neurite cylinder twice (dendrite and axon compartment lists are identical copies holding both dendrites and axons); the tester used one copy and inferred axon/dendrite per neurite tree from synapse roles (1168 trees; 96 set to dendrite by the one-axon-per-cell rule; 0 trees with both pre- and postsynaptic sites; unclassified length 0.0%).
+NOTE ball_index.axon.interneuron = 4.4: the neurite is 4.4x denser near the centre than near the rim (axon/dendrite ball).
+NOTE ball_index.axon.pyramidal = 154.8: the neurite is 154.8x denser near the centre than near the rim (axon/dendrite ball).
+NOTE ball_index.axon.all = 26.1: the neurite is 26.1x denser near the centre than near the rim (axon/dendrite ball).
+NOTE tip path length and tortuosity need the neurite trees, which only Netmorph output carries
+NOTE g_in / g_exc / g_inh: conductance x weight of each contact as stored in the NES model file (units as NES stores them)
+metric                                               mean     median  literature             status   evidence
+proportion.interneuron                             0.1233     0.1233  0.07-0.125             pass     verified, derived estimate
+proportion.pyramidal                               0.8767     0.8767  0.875-0.93             pass     verified, derived estimate
+proportion.interneuron                             0.1233     0.1233  0.115                  pass     verified, derived estimate
+cells_per_volume                                3.028e+04  3.028e+04  165200-172400          flag     verified
+cells_per_volume                                3.028e+04  3.028e+04  140000+/-27000         flag     unverified
+cells_total.pyramidal                                   -          -  210000                 n/a      verified
+length.axon.interneuron                          5.04e+04  4.933e+04  21148-59018            pass     unverified
+length.axon.interneuron                          5.04e+04  4.933e+04  21535+/-12042          flag     verified
+length.axon.interneuron                          5.04e+04  4.933e+04  25081+/-10938          flag     verified
+length.axon.interneuron                          5.04e+04  4.933e+04  46180                  pass     unverified
+length.dendrite.interneuron                          8692       8725  9032+/-992             pass     verified
+length.dendrite.interneuron                          8692       8725  5021+/-1306            flag     unverified
+length.dendrite.interneuron                          8692       8725  4347+/-1125            flag     unverified
+length.dendrite.interneuron                          8692       8725  4300                   flag     verified
+length.dendrite.interneuron                          8692       8725  2910+/-1387            flag     verified
+reach_max.axon.interneuron                          407.2        411  390-870                pass     unverified, derived estimate
+reach_max.axon.interneuron                          407.2        411  680+/-207              pass     verified
+reach_max.axon.interneuron                          407.2        411  460-660                flag     verified, derived estimate
+reach_max.dendrite.interneuron                      281.7      291.2  392+/-89               pass     verified
+length.dendrite.pyramidal                       1.244e+04  1.136e+04  9300-15800             pass     verified
+length.dendrite.pyramidal                       1.244e+04  1.136e+04  12481+/-2999           pass     unverified
+length.dendrite.pyramidal                       1.244e+04  1.136e+04  11394                  pass     verified, derived estimate
+reach_max.dendrite.pyramidal                        549.7      565.5  None                   unknown  unverified
+length.axon.pyramidal                           1.547e+04  1.516e+04  150000-300000          info     verified
+length.axon.pyramidal                           1.547e+04  1.516e+04  500000-None            info     verified
+reach_max.axon.pyramidal                              191      189.1  1000-None              info     unverified, derived estimate
+syn_axon.pyramidal                                  31.66         32  15000-40000            info     verified
+conn_prob.pyramidal.to.pyramidal                    0.116      0.116  0.0092                 flag     verified
+conn_prob.pyramidal.to.pyramidal                    0.116      0.116  0.089                  pass     verified
+conn_prob.pyramidal.to.pyramidal                    0.116      0.116  0.1                    pass     verified
+conn_prob.pyramidal.to.interneuron                 0.1554     0.1554  0.1                    flag     verified
+conn_prob.interneuron.to.pyramidal                 0.9401     0.9401  0.25                   flag     verified
+conn_prob.interneuron.to.interneuron               0.3693     0.3693  0.25                   pass     verified
+syn_per_pair.pyramidal.to.pyramidal                  1.61          1  1-2                    pass     verified
+syn_per_pair.pyramidal.to.interneuron               2.846          2  1-3                    pass     verified, derived estimate
+syn_per_pair.interneuron.to.pyramidal               7.346          6  11                     pass     verified, derived estimate
+syn_per_pair.interneuron.to.interneuron             1.611          1  1                      flag     verified, derived estimate
+syn_dendrite.pyramidal.from.interneuron             124.3      110.5  140-None               flag     verified, derived estimate
+syn_dendrite.interneuron                            66.72         12  16294                  info     verified
+syn_dendrite.interneuron                            66.72         12  34810+/-2576           flag     verified
+targets.interneuron.to.pyramidal                    120.3        120  1500-None              info     verified
+ball_index.axon.interneuron                         4.421      4.421  0.5-2.0                flag     unverified, derived estimate
+ball_index.axon.pyramidal                           154.8      154.8  0.5-2.0                flag     unverified, derived estimate
+ball_index.dendrite.interneuron                    0.5825     0.5825  0.5-2.0                pass     unverified, derived estimate
+ball_index.dendrite.pyramidal                       1.385      1.385  0.5-2.0                pass     unverified, derived estimate
+syn_dendrite.pyramidal.from.pyramidal                23.7          6  12000                  info     unverified
+
+pathways (contacts by presynaptic -> postsynaptic type; expected = listed in the profile)
+pathway                                   contacts   share conn_prob  syn/pair expected
+interneuron -> pyramidal                     15912   0.790     0.940         6 yes
+pyramidal -> pyramidal                        3034   0.151     0.116         1 yes
+pyramidal -> interneuron                      1019   0.051     0.155         2 yes
+interneuron -> interneuron                     182   0.009     0.369         1 yes

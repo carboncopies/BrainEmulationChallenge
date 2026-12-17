@@ -1,0 +1,5466 @@
+{
+ "ratio": 2.45,
+ "ndraw": 3,
+ "source_run": "R1/runs/r1_20261215-161104_fixed.json",
+ "nets": {
+  "Hp1": {
+   "seed": 63121,
+   "model_w1": "/var/lib/BrainGenix/NES/Admonishing/Models/Hp1_w1-20261215-161104",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/750b036e-16fa-44ef-88be-2930f30baa63/",
+   "n_pyr": 128,
+   "B05_mean_nS": 99.249994084239,
+   "Emax_nS": 243.162,
+   "E_stats": {
+    "median": 4.899999797344208,
+    "mean": 25.26562395505607,
+    "p95": 140.13999420404417,
+    "p99": 250.48798964023598,
+    "max": 360.6399850845337,
+    "total": 3233.999866247177
+   },
+   "E_over_I": {
+    "median": 0.05817516884671768,
+    "p90": 0.4621409998417065,
+    "max": 1.538566580974203,
+    "n_gt_2p45": 0
+   },
+   "cells_over_Emax": [
+    56,
+    61
+   ],
+   "excess_over_Emax_nS": 130.09500349313015,
+   "excess_share": 0.040227275471132286,
+   "per_cell_alternative": {
+    "rule": "E_max,i = 2.45 x I_i (report column, not the rule)",
+    "n_cells_over": 0,
+    "excess_nS": 0.0,
+    "excess_share": 0.0
+   },
+   "table": [
+    {
+     "cell": 18,
+     "label": "140069219536368",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 80.8,
+     "E_over_I": 0.0606,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 197.96
+    },
+    {
+     "cell": 19,
+     "label": "140069219535904",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 20,
+     "label": "140069219535440",
+     "E_ampa_nS": 16.66,
+     "E_nmda_nS": 8.25,
+     "I_gaba_nS": 140.8,
+     "E_over_I": 0.1183,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 344.96
+    },
+    {
+     "cell": 21,
+     "label": "140069219534976",
+     "E_ampa_nS": 55.86,
+     "E_nmda_nS": 29.15,
+     "I_gaba_nS": 117.6,
+     "E_over_I": 0.475,
+     "n_exc_pairs": 41,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 288.12
+    },
+    {
+     "cell": 22,
+     "label": "140069219534512",
+     "E_ampa_nS": 29.4,
+     "E_nmda_nS": 14.85,
+     "I_gaba_nS": 155.2,
+     "E_over_I": 0.1894,
+     "n_exc_pairs": 21,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 380.24
+    },
+    {
+     "cell": 23,
+     "label": "140069219534048",
+     "E_ampa_nS": 24.5,
+     "E_nmda_nS": 12.1,
+     "I_gaba_nS": 145.6,
+     "E_over_I": 0.1683,
+     "n_exc_pairs": 24,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 356.72
+    },
+    {
+     "cell": 24,
+     "label": "140069219533584",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.0318,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 25,
+     "label": "140069219533120",
+     "E_ampa_nS": 25.48,
+     "E_nmda_nS": 13.2,
+     "I_gaba_nS": 102.4,
+     "E_over_I": 0.2488,
+     "n_exc_pairs": 22,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 250.88
+    },
+    {
+     "cell": 26,
+     "label": "140069219532656",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.1432,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 27,
+     "label": "140069219532192",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 93.6,
+     "E_over_I": 0.0524,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 229.32
+    },
+    {
+     "cell": 28,
+     "label": "140069219531728",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 24.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 58.8
+    },
+    {
+     "cell": 29,
+     "label": "140069219531264",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 60.8,
+     "E_over_I": 0.0484,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 148.96
+    },
+    {
+     "cell": 30,
+     "label": "140069219530800",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 76.0,
+     "E_over_I": 0.0387,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 186.2
+    },
+    {
+     "cell": 31,
+     "label": "140069219530336",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 136.8,
+     "E_over_I": 0.0358,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 335.16
+    },
+    {
+     "cell": 32,
+     "label": "140069218359424",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 76.0,
+     "E_over_I": 0.1032,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 186.2
+    },
+    {
+     "cell": 33,
+     "label": "140069218358960",
+     "E_ampa_nS": 95.06,
+     "E_nmda_nS": 47.85,
+     "I_gaba_nS": 147.2,
+     "E_over_I": 0.6458,
+     "n_exc_pairs": 61,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 360.64
+    },
+    {
+     "cell": 34,
+     "label": "140069218358496",
+     "E_ampa_nS": 37.24,
+     "E_nmda_nS": 19.8,
+     "I_gaba_nS": 117.6,
+     "E_over_I": 0.3167,
+     "n_exc_pairs": 32,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 288.12
+    },
+    {
+     "cell": 35,
+     "label": "140069218358032",
+     "E_ampa_nS": 236.18,
+     "E_nmda_nS": 119.9,
+     "I_gaba_nS": 198.4,
+     "E_over_I": 1.1904,
+     "n_exc_pairs": 88,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 486.08
+    },
+    {
+     "cell": 36,
+     "label": "140069218357568",
+     "E_ampa_nS": 151.9,
+     "E_nmda_nS": 80.85,
+     "I_gaba_nS": 175.2,
+     "E_over_I": 0.867,
+     "n_exc_pairs": 59,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 429.24
+    },
+    {
+     "cell": 37,
+     "label": "140069218357104",
+     "E_ampa_nS": 65.66,
+     "E_nmda_nS": 31.9,
+     "I_gaba_nS": 141.6,
+     "E_over_I": 0.4637,
+     "n_exc_pairs": 54,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 346.92
+    },
+    {
+     "cell": 38,
+     "label": "140069218356640",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 124.8,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 305.76
+    },
+    {
+     "cell": 39,
+     "label": "140069218356176",
+     "E_ampa_nS": 56.84,
+     "E_nmda_nS": 28.6,
+     "I_gaba_nS": 115.2,
+     "E_over_I": 0.4934,
+     "n_exc_pairs": 42,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 282.24
+    },
+    {
+     "cell": 40,
+     "label": "140069218355712",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 111.2,
+     "E_over_I": 0.0529,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 272.44
+    },
+    {
+     "cell": 41,
+     "label": "140069218355248",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 7.15,
+     "I_gaba_nS": 116.0,
+     "E_over_I": 0.1352,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 284.2
+    },
+    {
+     "cell": 42,
+     "label": "140069218354784",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 173.6,
+     "E_over_I": 0.0056,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 425.32
+    },
+    {
+     "cell": 43,
+     "label": "140069218354320",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 66.4,
+     "E_over_I": 0.0148,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 162.68
+    },
+    {
+     "cell": 44,
+     "label": "140069218353856",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 82.4,
+     "E_over_I": 0.0833,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 201.88
+    },
+    {
+     "cell": 45,
+     "label": "140069218353392",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 46,
+     "label": "140069218352928",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 13.75,
+     "I_gaba_nS": 100.8,
+     "E_over_I": 0.2722,
+     "n_exc_pairs": 24,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 246.96
+    },
+    {
+     "cell": 47,
+     "label": "140069218352464",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 48.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 119.56
+    },
+    {
+     "cell": 48,
+     "label": "140069218352000",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 76.8,
+     "E_over_I": 0.0893,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 188.16
+    },
+    {
+     "cell": 49,
+     "label": "140069218351536",
+     "E_ampa_nS": 66.64,
+     "E_nmda_nS": 33.0,
+     "I_gaba_nS": 212.0,
+     "E_over_I": 0.3143,
+     "n_exc_pairs": 50,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 519.4
+    },
+    {
+     "cell": 50,
+     "label": "140069218351072",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 56.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 137.2
+    },
+    {
+     "cell": 51,
+     "label": "140069218350608",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 32.0,
+     "E_over_I": 0.0306,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 78.4
+    },
+    {
+     "cell": 52,
+     "label": "140069218350144",
+     "E_ampa_nS": 68.6,
+     "E_nmda_nS": 34.65,
+     "I_gaba_nS": 75.2,
+     "E_over_I": 0.9122,
+     "n_exc_pairs": 51,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 184.24
+    },
+    {
+     "cell": 53,
+     "label": "140069218349680",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 77.6,
+     "E_over_I": 0.0379,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 190.12
+    },
+    {
+     "cell": 54,
+     "label": "140069218349216",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 45.6,
+     "E_over_I": 0.0645,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 111.72
+    },
+    {
+     "cell": 55,
+     "label": "140069218348752",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 56.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 137.2
+    },
+    {
+     "cell": 56,
+     "label": "140069218348288",
+     "E_ampa_nS": 360.64,
+     "E_nmda_nS": 182.6,
+     "I_gaba_nS": 234.4,
+     "E_over_I": 1.5386,
+     "n_exc_pairs": 97,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 574.28
+    },
+    {
+     "cell": 57,
+     "label": "140069218347824",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 26.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 64.68
+    },
+    {
+     "cell": 58,
+     "label": "140069218347360",
+     "E_ampa_nS": 198.94,
+     "E_nmda_nS": 99.55,
+     "I_gaba_nS": 192.0,
+     "E_over_I": 1.0361,
+     "n_exc_pairs": 95,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 470.4
+    },
+    {
+     "cell": 59,
+     "label": "140069218346896",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 60,
+     "label": "140069218346432",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 128.8,
+     "E_over_I": 0.0152,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 315.56
+    },
+    {
+     "cell": 61,
+     "label": "140069218345968",
+     "E_ampa_nS": 255.78,
+     "E_nmda_nS": 128.7,
+     "I_gaba_nS": 266.4,
+     "E_over_I": 0.9601,
+     "n_exc_pairs": 93,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 652.68
+    },
+    {
+     "cell": 62,
+     "label": "140069218345504",
+     "E_ampa_nS": 57.82,
+     "E_nmda_nS": 29.15,
+     "I_gaba_nS": 180.8,
+     "E_over_I": 0.3198,
+     "n_exc_pairs": 38,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 442.96
+    },
+    {
+     "cell": 63,
+     "label": "140069218345040",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 8.8,
+     "I_gaba_nS": 150.4,
+     "E_over_I": 0.1173,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 368.48
+    },
+    {
+     "cell": 64,
+     "label": "140069218344576",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 8.25,
+     "I_gaba_nS": 185.6,
+     "E_over_I": 0.0845,
+     "n_exc_pairs": 10,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 454.72
+    },
+    {
+     "cell": 65,
+     "label": "140069218344112",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 76.0,
+     "E_over_I": 0.1032,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 186.2
+    },
+    {
+     "cell": 66,
+     "label": "140069218343648",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 67,
+     "label": "140069218324992",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 83.2,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 203.84
+    },
+    {
+     "cell": 68,
+     "label": "140069218324528",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 82.4,
+     "E_over_I": 0.107,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 201.88
+    },
+    {
+     "cell": 69,
+     "label": "140069218324064",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 119.2,
+     "E_over_I": 0.0576,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 292.04
+    },
+    {
+     "cell": 70,
+     "label": "140069218323600",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 116.0,
+     "E_over_I": 0.0253,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 284.2
+    },
+    {
+     "cell": 71,
+     "label": "140069218323136",
+     "E_ampa_nS": 47.04,
+     "E_nmda_nS": 22.55,
+     "I_gaba_nS": 168.0,
+     "E_over_I": 0.28,
+     "n_exc_pairs": 38,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 411.6
+    },
+    {
+     "cell": 72,
+     "label": "140069218322672",
+     "E_ampa_nS": 36.26,
+     "E_nmda_nS": 18.7,
+     "I_gaba_nS": 135.2,
+     "E_over_I": 0.2682,
+     "n_exc_pairs": 29,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 331.24
+    },
+    {
+     "cell": 73,
+     "label": "140069218322208",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 42.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 103.88
+    },
+    {
+     "cell": 74,
+     "label": "140069218321744",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 123.2,
+     "E_over_I": 0.0159,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 301.84
+    },
+    {
+     "cell": 75,
+     "label": "140069218321280",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 178.4,
+     "E_over_I": 0.0494,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 437.08
+    },
+    {
+     "cell": 76,
+     "label": "140069218320816",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 96.8,
+     "E_over_I": 0.0405,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 237.16
+    },
+    {
+     "cell": 77,
+     "label": "140069218320352",
+     "E_ampa_nS": 28.42,
+     "E_nmda_nS": 14.3,
+     "I_gaba_nS": 140.8,
+     "E_over_I": 0.2018,
+     "n_exc_pairs": 24,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 344.96
+    },
+    {
+     "cell": 78,
+     "label": "140069218319888",
+     "E_ampa_nS": 61.74,
+     "E_nmda_nS": 32.45,
+     "I_gaba_nS": 136.8,
+     "E_over_I": 0.4513,
+     "n_exc_pairs": 47,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 335.16
+    },
+    {
+     "cell": 79,
+     "label": "140069218319424",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 80,
+     "label": "140069218318960",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 72.0,
+     "E_over_I": 0.0544,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 176.4
+    },
+    {
+     "cell": 81,
+     "label": "140069218318496",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 115.2,
+     "E_over_I": 0.0425,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 282.24
+    },
+    {
+     "cell": 82,
+     "label": "140069218318032",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 91.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 223.44
+    },
+    {
+     "cell": 83,
+     "label": "140069218317568",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 172.0,
+     "E_over_I": 0.0456,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 421.4
+    },
+    {
+     "cell": 84,
+     "label": "140069218317104",
+     "E_ampa_nS": 35.28,
+     "E_nmda_nS": 17.6,
+     "I_gaba_nS": 87.2,
+     "E_over_I": 0.4046,
+     "n_exc_pairs": 31,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 213.64
+    },
+    {
+     "cell": 85,
+     "label": "140069218316640",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 100.0,
+     "E_over_I": 0.0588,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 245.0
+    },
+    {
+     "cell": 86,
+     "label": "140069218316176",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 32.8,
+     "E_over_I": 0.0299,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 80.36
+    },
+    {
+     "cell": 87,
+     "label": "140069218315712",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 74.4,
+     "E_over_I": 0.0263,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 182.28
+    },
+    {
+     "cell": 88,
+     "label": "140069218315248",
+     "E_ampa_nS": 49.0,
+     "E_nmda_nS": 24.75,
+     "I_gaba_nS": 160.8,
+     "E_over_I": 0.3047,
+     "n_exc_pairs": 40,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 393.96
+    },
+    {
+     "cell": 89,
+     "label": "140069218314784",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 42.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 103.88
+    },
+    {
+     "cell": 90,
+     "label": "140069218314320",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 34.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 84.28
+    },
+    {
+     "cell": 91,
+     "label": "140069218313856",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 160.0,
+     "E_over_I": 0.0858,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 392.0
+    },
+    {
+     "cell": 92,
+     "label": "140069218313392",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 84.8,
+     "E_over_I": 0.104,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 207.76
+    },
+    {
+     "cell": 93,
+     "label": "140069218312928",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 138.4,
+     "E_over_I": 0.0637,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 339.08
+    },
+    {
+     "cell": 94,
+     "label": "140069218312464",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 38.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 94.08
+    },
+    {
+     "cell": 95,
+     "label": "140069218312000",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 55.2,
+     "E_over_I": 0.0178,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 135.24
+    },
+    {
+     "cell": 96,
+     "label": "140069218311536",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 14.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 35.28
+    },
+    {
+     "cell": 97,
+     "label": "140069218311072",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 13.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 33.32
+    },
+    {
+     "cell": 98,
+     "label": "140069218310608",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 77.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 190.12
+    },
+    {
+     "cell": 99,
+     "label": "140069218310144",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 26.4,
+     "E_over_I": 0.0742,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 64.68
+    },
+    {
+     "cell": 100,
+     "label": "140069218309680",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 83.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 203.84
+    },
+    {
+     "cell": 101,
+     "label": "140069218309216",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 87.2,
+     "E_over_I": 0.0337,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 213.64
+    },
+    {
+     "cell": 102,
+     "label": "140069219521200",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 6.05,
+     "I_gaba_nS": 68.8,
+     "E_over_I": 0.1994,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 168.56
+    },
+    {
+     "cell": 103,
+     "label": "140069219520736",
+     "E_ampa_nS": 196.98,
+     "E_nmda_nS": 95.7,
+     "I_gaba_nS": 255.2,
+     "E_over_I": 0.7719,
+     "n_exc_pairs": 92,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 625.24
+    },
+    {
+     "cell": 104,
+     "label": "140069219520272",
+     "E_ampa_nS": 18.62,
+     "E_nmda_nS": 9.9,
+     "I_gaba_nS": 84.8,
+     "E_over_I": 0.2196,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 207.76
+    },
+    {
+     "cell": 105,
+     "label": "140069219519808",
+     "E_ampa_nS": 9.8,
+     "E_nmda_nS": 5.5,
+     "I_gaba_nS": 40.0,
+     "E_over_I": 0.245,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 98.0
+    },
+    {
+     "cell": 106,
+     "label": "140069219519344",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 28.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 70.56
+    },
+    {
+     "cell": 107,
+     "label": "140069219518880",
+     "E_ampa_nS": 18.62,
+     "E_nmda_nS": 9.9,
+     "I_gaba_nS": 134.4,
+     "E_over_I": 0.1385,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 329.28
+    },
+    {
+     "cell": 108,
+     "label": "140069219518416",
+     "E_ampa_nS": 29.4,
+     "E_nmda_nS": 15.4,
+     "I_gaba_nS": 147.2,
+     "E_over_I": 0.1997,
+     "n_exc_pairs": 28,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 360.64
+    },
+    {
+     "cell": 109,
+     "label": "140069219517952",
+     "E_ampa_nS": 35.28,
+     "E_nmda_nS": 18.7,
+     "I_gaba_nS": 103.2,
+     "E_over_I": 0.3419,
+     "n_exc_pairs": 29,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 252.84
+    },
+    {
+     "cell": 110,
+     "label": "140069219517488",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 60.8,
+     "E_over_I": 0.0322,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 148.96
+    },
+    {
+     "cell": 111,
+     "label": "140069219517024",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 92.0,
+     "E_over_I": 0.0107,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 225.4
+    },
+    {
+     "cell": 112,
+     "label": "140069219516560",
+     "E_ampa_nS": 16.66,
+     "E_nmda_nS": 8.8,
+     "I_gaba_nS": 113.6,
+     "E_over_I": 0.1467,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 278.32
+    },
+    {
+     "cell": 113,
+     "label": "140069219516096",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 76.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 188.16
+    },
+    {
+     "cell": 114,
+     "label": "140069219515632",
+     "E_ampa_nS": 34.3,
+     "E_nmda_nS": 18.7,
+     "I_gaba_nS": 182.4,
+     "E_over_I": 0.188,
+     "n_exc_pairs": 29,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 446.88
+    },
+    {
+     "cell": 115,
+     "label": "140069219515168",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 40.8,
+     "E_over_I": 0.1201,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 99.96
+    },
+    {
+     "cell": 116,
+     "label": "140069219514704",
+     "E_ampa_nS": 14.7,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 56.0,
+     "E_over_I": 0.2625,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 137.2
+    },
+    {
+     "cell": 117,
+     "label": "140069219514240",
+     "E_ampa_nS": 147.0,
+     "E_nmda_nS": 74.8,
+     "I_gaba_nS": 172.0,
+     "E_over_I": 0.8547,
+     "n_exc_pairs": 72,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 421.4
+    },
+    {
+     "cell": 118,
+     "label": "140069219513776",
+     "E_ampa_nS": 127.4,
+     "E_nmda_nS": 65.45,
+     "I_gaba_nS": 183.2,
+     "E_over_I": 0.6954,
+     "n_exc_pairs": 57,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 448.84
+    },
+    {
+     "cell": 119,
+     "label": "140069219513312",
+     "E_ampa_nS": 18.62,
+     "E_nmda_nS": 9.35,
+     "I_gaba_nS": 160.8,
+     "E_over_I": 0.1158,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 393.96
+    },
+    {
+     "cell": 120,
+     "label": "140069219525568",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 75.2,
+     "E_over_I": 0.013,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 184.24
+    },
+    {
+     "cell": 121,
+     "label": "140069219525104",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 122,
+     "label": "140069219524640",
+     "E_ampa_nS": 22.54,
+     "E_nmda_nS": 12.1,
+     "I_gaba_nS": 99.2,
+     "E_over_I": 0.2272,
+     "n_exc_pairs": 18,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 243.04
+    },
+    {
+     "cell": 123,
+     "label": "140069219524176",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 29.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 72.52
+    },
+    {
+     "cell": 124,
+     "label": "140069219523712",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 15.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 37.24
+    },
+    {
+     "cell": 125,
+     "label": "140069219523248",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 19.2,
+     "E_over_I": 0.1021,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 47.04
+    },
+    {
+     "cell": 126,
+     "label": "140069219522784",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 76.0,
+     "E_over_I": 0.0516,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 186.2
+    },
+    {
+     "cell": 127,
+     "label": "140069219522320",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 111.2,
+     "E_over_I": 0.0705,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 272.44
+    },
+    {
+     "cell": 128,
+     "label": "140069219521856",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 76.8,
+     "E_over_I": 0.0128,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 188.16
+    },
+    {
+     "cell": 129,
+     "label": "140069219512784",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 56.8,
+     "E_over_I": 0.0173,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 139.16
+    },
+    {
+     "cell": 130,
+     "label": "140069219512320",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 114.4,
+     "E_over_I": 0.0171,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 280.28
+    },
+    {
+     "cell": 131,
+     "label": "140069219511856",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 118.4,
+     "E_over_I": 0.0414,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 290.08
+    },
+    {
+     "cell": 132,
+     "label": "140069219511392",
+     "E_ampa_nS": 53.9,
+     "E_nmda_nS": 25.85,
+     "I_gaba_nS": 116.8,
+     "E_over_I": 0.4615,
+     "n_exc_pairs": 31,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 286.16
+    },
+    {
+     "cell": 133,
+     "label": "140069219510928",
+     "E_ampa_nS": 19.6,
+     "E_nmda_nS": 8.8,
+     "I_gaba_nS": 220.8,
+     "E_over_I": 0.0888,
+     "n_exc_pairs": 17,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 540.96
+    },
+    {
+     "cell": 134,
+     "label": "140069219510464",
+     "E_ampa_nS": 10.78,
+     "E_nmda_nS": 6.05,
+     "I_gaba_nS": 120.8,
+     "E_over_I": 0.0892,
+     "n_exc_pairs": 11,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 295.96
+    },
+    {
+     "cell": 135,
+     "label": "140069219510000",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 55.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 135.24
+    },
+    {
+     "cell": 136,
+     "label": "140069219509536",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 113.6,
+     "E_over_I": 0.0604,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 278.32
+    },
+    {
+     "cell": 137,
+     "label": "140069219509072",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 56.8,
+     "E_over_I": 0.0173,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 139.16
+    },
+    {
+     "cell": 138,
+     "label": "140069219529392",
+     "E_ampa_nS": 52.92,
+     "E_nmda_nS": 26.4,
+     "I_gaba_nS": 233.6,
+     "E_over_I": 0.2265,
+     "n_exc_pairs": 43,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 572.32
+    },
+    {
+     "cell": 139,
+     "label": "140069219528928",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 50.4,
+     "E_over_I": 0.0194,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 123.48
+    },
+    {
+     "cell": 140,
+     "label": "140069219528464",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 70.4,
+     "E_over_I": 0.0278,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 172.48
+    },
+    {
+     "cell": 141,
+     "label": "140069219528000",
+     "E_ampa_nS": 10.78,
+     "E_nmda_nS": 5.5,
+     "I_gaba_nS": 103.2,
+     "E_over_I": 0.1045,
+     "n_exc_pairs": 11,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 252.84
+    },
+    {
+     "cell": 142,
+     "label": "140069219527536",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 31.2,
+     "E_over_I": 0.0314,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 76.44
+    },
+    {
+     "cell": 143,
+     "label": "140069219527072",
+     "E_ampa_nS": 18.62,
+     "E_nmda_nS": 9.35,
+     "I_gaba_nS": 62.4,
+     "E_over_I": 0.2984,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 152.88
+    },
+    {
+     "cell": 144,
+     "label": "140069219526608",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 72.0,
+     "E_over_I": 0.0272,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 176.4
+    },
+    {
+     "cell": 145,
+     "label": "140069219507584",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 26.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 64.68
+    }
+   ],
+   "draws": {
+    "1": {
+     "n_pairs": 36,
+     "n_syn_ampa": 137,
+     "ampa_removed_nS": 134.26,
+     "share_of_total_E": 0.04151515323214871,
+     "receptors_pruned_tester_copy": 262,
+     "check_max_E_after_tester_copy": 241.07999369502068,
+     "E_after_max": 241.08,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 54260.32176774889
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 11596.89097768748
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8589.491797135917
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.52332759039393
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.6824468085106383
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 1.964346349745331
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.33826247689464
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.7414965986394557
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.1156496062992126
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.6875
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.249994084239
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.0625
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 32.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9392361111111112
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.4803921568627451
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30500.525726576972
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 414.8343889916853
+       }
+      },
+      "pp_p": 0.1156496062992126,
+      "pp_spp": 1.6824468085106383,
+      "pi_p": 0.2556423611111111,
+      "ip_p": 0.9392361111111112
+     }
+    },
+    "2": {
+     "n_pairs": 40,
+     "n_syn_ampa": 135,
+     "ampa_removed_nS": 132.3,
+     "share_of_total_E": 0.04090909260102245,
+     "receptors_pruned_tester_copy": 259,
+     "check_max_E_after_tester_copy": 243.03999364376068,
+     "E_after_max": 243.04,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 54260.32176774889
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 11596.89097768748
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8589.491797135917
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.52332759039393
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.6871002132196162
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 1.964346349745331
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.33826247689464
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.7414965986394557
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.11540354330708662
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.65625
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.249994084239
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.0625
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 32.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9392361111111112
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.4803921568627451
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30500.525726576972
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 414.8343889916853
+       }
+      },
+      "pp_p": 0.11540354330708662,
+      "pp_spp": 1.6871002132196162,
+      "pi_p": 0.2556423611111111,
+      "ip_p": 0.9392361111111112
+     }
+    },
+    "3": {
+     "n_pairs": 30,
+     "n_syn_ampa": 135,
+     "ampa_removed_nS": 132.3,
+     "share_of_total_E": 0.04090909260102245,
+     "receptors_pruned_tester_copy": 256,
+     "check_max_E_after_tester_copy": 243.03999364376068,
+     "E_after_max": 243.04,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 54260.32176774889
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 11596.89097768748
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8589.491797135917
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.52332759039393
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.678154825026511
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 1.964346349745331
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.33826247689464
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.7414965986394557
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.11601870078740158
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.734375
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.249994084239
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.0625
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 32.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9392361111111112
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.4803921568627451
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30500.525726576972
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 414.8343889916853
+       }
+      },
+      "pp_p": 0.11601870078740158,
+      "pp_spp": 1.678154825026511,
+      "pi_p": 0.2556423611111111,
+      "ip_p": 0.9392361111111112
+     }
+    }
+   },
+   "tester_grown": {
+    "rc": 0,
+    "gates": {
+     "A-01:proportion.interneuron": {
+      "status": "PASS",
+      "value": 0.1232876712328767
+     },
+     "A-03:length.axon.interneuron": {
+      "status": "PASS",
+      "value": 54260.32176774889
+     },
+     "A-05:length.dendrite.pyramidal": {
+      "status": "PASS",
+      "value": 11596.89097768748
+     },
+     "A-06:length.dendrite.interneuron": {
+      "status": "PASS",
+      "value": 8589.491797135917
+     },
+     "A-07:reach_max.dendrite.interneuron": {
+      "status": "REPORT",
+      "value": 281.52332759039393
+     },
+     "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+      "status": "PASS",
+      "value": 1.7223382045929019
+     },
+     "A-08:syn_per_pair.pyramidal.to.interneuron": {
+      "status": "PASS",
+      "value": 1.964346349745331
+     },
+     "A-09:syn_per_pair.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 7.33826247689464
+     },
+     "A-10:syn_per_pair.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 1.7414965986394557
+     },
+     "B-02:conn_prob.pyramidal.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.11786417322834646
+     },
+     "B-03:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 14.96875
+     },
+     "B-04:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 5.0
+     },
+     "B-05:g_in.pyramidal.from.interneuron": {
+      "status": "PASS",
+      "value": 99.249994084239
+     },
+     "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+      "status": "REPORT",
+      "value": 124.0625
+     },
+     "B-06:sources.interneuron.from.pyramidal": {
+      "status": "REPORT",
+      "value": 32.72222222222222
+     },
+     "B-07:conn_prob.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.9392361111111112
+     },
+     "B-07:conn_prob.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 0.4803921568627451
+     },
+     "C-01:cells_per_volume": {
+      "status": "REPORT",
+      "value": 30500.525726576972
+     },
+     "C-02:reach_max.axon.interneuron": {
+      "status": "REPORT",
+      "value": 414.8343889916853
+     }
+    },
+    "pp_p": 0.11786417322834646,
+    "pp_spp": 1.7223382045929019,
+    "pi_p": 0.2556423611111111,
+    "ip_p": 0.9392361111111112
+   },
+   "nes_patch_check": {
+    "receptors_patched": 262,
+    "all_W0": true,
+    "all_STDP0": true,
+    "others_unchanged": true
+   }
+  },
+  "Hp2": {
+   "seed": 63122,
+   "model_w1": "/var/lib/BrainGenix/NES/Admonishing/Models/Hp2_w1-20261215-161104",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/653306c6-2156-4595-8355-6fb72f829829/",
+   "n_pyr": 128,
+   "B05_mean_nS": 98.19999414682388,
+   "Emax_nS": 240.59,
+   "E_stats": {
+    "median": 5.3899997770786285,
+    "mean": 31.084373714402318,
+    "p95": 135.1419944107532,
+    "p99": 317.51998686790466,
+    "max": 449.8199813961983,
+    "total": 3978.7998354434967
+   },
+   "E_over_I": {
+    "median": 0.06087191469093538,
+    "p90": 0.6370800432365901,
+    "max": 2.162596193305577,
+    "n_gt_2p45": 0
+   },
+   "cells_over_Emax": [
+    56,
+    107,
+    121,
+    127
+   ],
+   "excess_over_Emax_nS": 390.0400014281272,
+   "excess_share": 0.0980295610635189,
+   "per_cell_alternative": {
+    "rule": "E_max,i = 2.45 x I_i (report column, not the rule)",
+    "n_cells_over": 0,
+    "excess_nS": 0.0,
+    "excess_share": 0.0
+   },
+   "table": [
+    {
+     "cell": 18,
+     "label": "140068548447728",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 52.8,
+     "E_over_I": 0.0186,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 129.36
+    },
+    {
+     "cell": 19,
+     "label": "140068548447264",
+     "E_ampa_nS": 21.56,
+     "E_nmda_nS": 11.0,
+     "I_gaba_nS": 138.4,
+     "E_over_I": 0.1558,
+     "n_exc_pairs": 21,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 339.08
+    },
+    {
+     "cell": 20,
+     "label": "140068548446800",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 34.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 84.28
+    },
+    {
+     "cell": 21,
+     "label": "140068548446336",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 63.2,
+     "E_over_I": 0.1241,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 154.84
+    },
+    {
+     "cell": 22,
+     "label": "140068548445872",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 43.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 105.84
+    },
+    {
+     "cell": 23,
+     "label": "140068548445408",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.95,
+     "I_gaba_nS": 74.4,
+     "E_over_I": 0.1185,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 182.28
+    },
+    {
+     "cell": 24,
+     "label": "140068548444944",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 89.6,
+     "E_over_I": 0.0109,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 219.52
+    },
+    {
+     "cell": 25,
+     "label": "140068548444480",
+     "E_ampa_nS": 20.58,
+     "E_nmda_nS": 10.45,
+     "I_gaba_nS": 70.4,
+     "E_over_I": 0.2923,
+     "n_exc_pairs": 21,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 172.48
+    },
+    {
+     "cell": 26,
+     "label": "140068548444016",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 18.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 45.08
+    },
+    {
+     "cell": 27,
+     "label": "140068548443552",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 100.0,
+     "E_over_I": 0.0784,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 245.0
+    },
+    {
+     "cell": 28,
+     "label": "140068548443088",
+     "E_ampa_nS": 37.24,
+     "E_nmda_nS": 20.35,
+     "I_gaba_nS": 84.8,
+     "E_over_I": 0.4392,
+     "n_exc_pairs": 31,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 207.76
+    },
+    {
+     "cell": 29,
+     "label": "140068548442624",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 25.6,
+     "E_over_I": 0.0766,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 62.72
+    },
+    {
+     "cell": 30,
+     "label": "140068548442160",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 154.4,
+     "E_over_I": 0.019,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 378.28
+    },
+    {
+     "cell": 31,
+     "label": "140068548441696",
+     "E_ampa_nS": 75.46,
+     "E_nmda_nS": 38.5,
+     "I_gaba_nS": 106.4,
+     "E_over_I": 0.7092,
+     "n_exc_pairs": 51,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 260.68
+    },
+    {
+     "cell": 32,
+     "label": "140068547270784",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 73.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 180.32
+    },
+    {
+     "cell": 33,
+     "label": "140068547270320",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 45.6,
+     "E_over_I": 0.043,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 111.72
+    },
+    {
+     "cell": 34,
+     "label": "140068547269856",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 67.2,
+     "E_over_I": 0.0292,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 164.64
+    },
+    {
+     "cell": 35,
+     "label": "140068547269392",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 48.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 117.6
+    },
+    {
+     "cell": 36,
+     "label": "140068547268928",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 36.0,
+     "E_over_I": 0.0544,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 88.2
+    },
+    {
+     "cell": 37,
+     "label": "140068547268464",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 67.2,
+     "E_over_I": 0.0146,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 164.64
+    },
+    {
+     "cell": 38,
+     "label": "140068547268000",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 43.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 105.84
+    },
+    {
+     "cell": 39,
+     "label": "140068547267536",
+     "E_ampa_nS": 37.24,
+     "E_nmda_nS": 18.15,
+     "I_gaba_nS": 180.0,
+     "E_over_I": 0.2069,
+     "n_exc_pairs": 32,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 441.0
+    },
+    {
+     "cell": 40,
+     "label": "140068547267072",
+     "E_ampa_nS": 18.62,
+     "E_nmda_nS": 9.35,
+     "I_gaba_nS": 90.4,
+     "E_over_I": 0.206,
+     "n_exc_pairs": 17,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 221.48
+    },
+    {
+     "cell": 41,
+     "label": "140068547266608",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 69.6,
+     "E_over_I": 0.0282,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 170.52
+    },
+    {
+     "cell": 42,
+     "label": "140068547266144",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 98.4,
+     "E_over_I": 0.01,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 241.08
+    },
+    {
+     "cell": 43,
+     "label": "140068547265680",
+     "E_ampa_nS": 72.52,
+     "E_nmda_nS": 37.95,
+     "I_gaba_nS": 92.8,
+     "E_over_I": 0.7815,
+     "n_exc_pairs": 49,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 227.36
+    },
+    {
+     "cell": 44,
+     "label": "140068547265216",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 13.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 33.32
+    },
+    {
+     "cell": 45,
+     "label": "140068547264752",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 96.8,
+     "E_over_I": 0.0405,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 237.16
+    },
+    {
+     "cell": 46,
+     "label": "140068547264288",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 140.0,
+     "E_over_I": 0.028,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 343.0
+    },
+    {
+     "cell": 47,
+     "label": "140068547263824",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 120.0,
+     "E_over_I": 0.049,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 294.0
+    },
+    {
+     "cell": 48,
+     "label": "140068547263360",
+     "E_ampa_nS": 20.58,
+     "E_nmda_nS": 11.55,
+     "I_gaba_nS": 46.4,
+     "E_over_I": 0.4435,
+     "n_exc_pairs": 19,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 113.68
+    },
+    {
+     "cell": 49,
+     "label": "140068547262896",
+     "E_ampa_nS": 53.9,
+     "E_nmda_nS": 28.05,
+     "I_gaba_nS": 136.8,
+     "E_over_I": 0.394,
+     "n_exc_pairs": 45,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 335.16
+    },
+    {
+     "cell": 50,
+     "label": "140068547262432",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 28.0,
+     "E_over_I": 0.035,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 68.6
+    },
+    {
+     "cell": 51,
+     "label": "140068547261968",
+     "E_ampa_nS": 51.94,
+     "E_nmda_nS": 26.4,
+     "I_gaba_nS": 141.6,
+     "E_over_I": 0.3668,
+     "n_exc_pairs": 39,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 346.92
+    },
+    {
+     "cell": 52,
+     "label": "140068547261504",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 162.4,
+     "E_over_I": 0.0845,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 397.88
+    },
+    {
+     "cell": 53,
+     "label": "140068547261040",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 78.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 192.08
+    },
+    {
+     "cell": 54,
+     "label": "140068547260576",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 137.6,
+     "E_over_I": 0.0214,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 337.12
+    },
+    {
+     "cell": 55,
+     "label": "140068547260112",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 118.4,
+     "E_over_I": 0.0331,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 290.08
+    },
+    {
+     "cell": 56,
+     "label": "140068547259648",
+     "E_ampa_nS": 317.52,
+     "E_nmda_nS": 162.25,
+     "I_gaba_nS": 234.4,
+     "E_over_I": 1.3546,
+     "n_exc_pairs": 100,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 574.28
+    },
+    {
+     "cell": 57,
+     "label": "140068547259184",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 85.6,
+     "E_over_I": 0.0687,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 209.72
+    },
+    {
+     "cell": 58,
+     "label": "140068547258720",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 51.2,
+     "E_over_I": 0.0191,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 125.44
+    },
+    {
+     "cell": 59,
+     "label": "140068547258256",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 95.2,
+     "E_over_I": 0.0206,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 233.24
+    },
+    {
+     "cell": 60,
+     "label": "140068547257792",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 129.6,
+     "E_over_I": 0.0529,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 317.52
+    },
+    {
+     "cell": 61,
+     "label": "140068547257328",
+     "E_ampa_nS": 116.62,
+     "E_nmda_nS": 58.85,
+     "I_gaba_nS": 202.4,
+     "E_over_I": 0.5762,
+     "n_exc_pairs": 55,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 495.88
+    },
+    {
+     "cell": 62,
+     "label": "140068547256864",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 20.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 49.0
+    },
+    {
+     "cell": 63,
+     "label": "140068547256400",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 34.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 84.28
+    },
+    {
+     "cell": 64,
+     "label": "140068547255936",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 69.6,
+     "E_over_I": 0.0141,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 170.52
+    },
+    {
+     "cell": 65,
+     "label": "140068547255472",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 60.0,
+     "E_over_I": 0.0163,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 147.0
+    },
+    {
+     "cell": 66,
+     "label": "140068547255008",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 54.4,
+     "E_over_I": 0.018,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 133.28
+    },
+    {
+     "cell": 67,
+     "label": "140068547236352",
+     "E_ampa_nS": 69.58,
+     "E_nmda_nS": 35.75,
+     "I_gaba_nS": 48.8,
+     "E_over_I": 1.4258,
+     "n_exc_pairs": 49,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 119.56
+    },
+    {
+     "cell": 68,
+     "label": "140068547235888",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 16.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 41.16
+    },
+    {
+     "cell": 69,
+     "label": "140068547235424",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 113.6,
+     "E_over_I": 0.0259,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 278.32
+    },
+    {
+     "cell": 70,
+     "label": "140068547234960",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 11.55,
+     "I_gaba_nS": 160.0,
+     "E_over_I": 0.1715,
+     "n_exc_pairs": 22,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 392.0
+    },
+    {
+     "cell": 71,
+     "label": "140068547234496",
+     "E_ampa_nS": 12.74,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 46.4,
+     "E_over_I": 0.2746,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 113.68
+    },
+    {
+     "cell": 72,
+     "label": "140068547234032",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 128.8,
+     "E_over_I": 0.1217,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 315.56
+    },
+    {
+     "cell": 73,
+     "label": "140068547233568",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 83.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 203.84
+    },
+    {
+     "cell": 74,
+     "label": "140068547233104",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 125.6,
+     "E_over_I": 0.039,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 307.72
+    },
+    {
+     "cell": 75,
+     "label": "140068547232640",
+     "E_ampa_nS": 92.12,
+     "E_nmda_nS": 48.4,
+     "I_gaba_nS": 129.6,
+     "E_over_I": 0.7108,
+     "n_exc_pairs": 57,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 317.52
+    },
+    {
+     "cell": 76,
+     "label": "140068547232176",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 40.8,
+     "E_over_I": 0.0961,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 99.96
+    },
+    {
+     "cell": 77,
+     "label": "140068547231712",
+     "E_ampa_nS": 131.32,
+     "E_nmda_nS": 72.05,
+     "I_gaba_nS": 102.4,
+     "E_over_I": 1.2824,
+     "n_exc_pairs": 74,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 250.88
+    },
+    {
+     "cell": 78,
+     "label": "140068547231248",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 14.3,
+     "I_gaba_nS": 55.2,
+     "E_over_I": 0.4971,
+     "n_exc_pairs": 23,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 135.24
+    },
+    {
+     "cell": 79,
+     "label": "140068547230784",
+     "E_ampa_nS": 16.66,
+     "E_nmda_nS": 7.15,
+     "I_gaba_nS": 96.8,
+     "E_over_I": 0.1721,
+     "n_exc_pairs": 17,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 237.16
+    },
+    {
+     "cell": 80,
+     "label": "140068547230320",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 12.65,
+     "I_gaba_nS": 100.8,
+     "E_over_I": 0.2722,
+     "n_exc_pairs": 24,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 246.96
+    },
+    {
+     "cell": 81,
+     "label": "140068547229856",
+     "E_ampa_nS": 24.5,
+     "E_nmda_nS": 12.1,
+     "I_gaba_nS": 155.2,
+     "E_over_I": 0.1579,
+     "n_exc_pairs": 20,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 380.24
+    },
+    {
+     "cell": 82,
+     "label": "140068547229392",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 71.2,
+     "E_over_I": 0.0138,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 174.44
+    },
+    {
+     "cell": 83,
+     "label": "140068547228928",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 30.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 74.48
+    },
+    {
+     "cell": 84,
+     "label": "140068547228464",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 82.4,
+     "E_over_I": 0.0951,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 201.88
+    },
+    {
+     "cell": 85,
+     "label": "140068547228000",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 81.6,
+     "E_over_I": 0.0961,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 199.92
+    },
+    {
+     "cell": 86,
+     "label": "140068547227536",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 71.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 174.44
+    },
+    {
+     "cell": 87,
+     "label": "140068547227072",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 120.0,
+     "E_over_I": 0.0408,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 294.0
+    },
+    {
+     "cell": 88,
+     "label": "140068547226608",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 50.4,
+     "E_over_I": 0.0194,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 123.48
+    },
+    {
+     "cell": 89,
+     "label": "140068547226144",
+     "E_ampa_nS": 72.52,
+     "E_nmda_nS": 37.95,
+     "I_gaba_nS": 144.0,
+     "E_over_I": 0.5036,
+     "n_exc_pairs": 54,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 352.8
+    },
+    {
+     "cell": 90,
+     "label": "140068547225680",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 100.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 245.0
+    },
+    {
+     "cell": 91,
+     "label": "140068547225216",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 100.0,
+     "E_over_I": 0.0882,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 245.0
+    },
+    {
+     "cell": 92,
+     "label": "140068547224752",
+     "E_ampa_nS": 14.7,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 117.6,
+     "E_over_I": 0.125,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 288.12
+    },
+    {
+     "cell": 93,
+     "label": "140068547224288",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 54.4,
+     "E_over_I": 0.036,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 133.28
+    },
+    {
+     "cell": 94,
+     "label": "140068547223824",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 64.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 158.76
+    },
+    {
+     "cell": 95,
+     "label": "140068547223360",
+     "E_ampa_nS": 177.38,
+     "E_nmda_nS": 90.2,
+     "I_gaba_nS": 248.8,
+     "E_over_I": 0.7129,
+     "n_exc_pairs": 85,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 609.56
+    },
+    {
+     "cell": 96,
+     "label": "140068547222896",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 122.4,
+     "E_over_I": 0.024,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 299.88
+    },
+    {
+     "cell": 97,
+     "label": "140068547222432",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 16.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 41.16
+    },
+    {
+     "cell": 98,
+     "label": "140068547221968",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.2227,
+     "n_exc_pairs": 14,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 99,
+     "label": "140068547221504",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 64.8,
+     "E_over_I": 0.0605,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 158.76
+    },
+    {
+     "cell": 100,
+     "label": "140068547221040",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 131.2,
+     "E_over_I": 0.0075,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 321.44
+    },
+    {
+     "cell": 101,
+     "label": "140068547220576",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 92.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 227.36
+    },
+    {
+     "cell": 102,
+     "label": "140068548432560",
+     "E_ampa_nS": 30.38,
+     "E_nmda_nS": 14.85,
+     "I_gaba_nS": 132.8,
+     "E_over_I": 0.2288,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 325.36
+    },
+    {
+     "cell": 103,
+     "label": "140068548432096",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 141.6,
+     "E_over_I": 0.0069,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 346.92
+    },
+    {
+     "cell": 104,
+     "label": "140068548431632",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 8.8,
+     "I_gaba_nS": 72.8,
+     "E_over_I": 0.2423,
+     "n_exc_pairs": 15,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 178.36
+    },
+    {
+     "cell": 105,
+     "label": "140068548431168",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 14.3,
+     "I_gaba_nS": 136.0,
+     "E_over_I": 0.2018,
+     "n_exc_pairs": 21,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 333.2
+    },
+    {
+     "cell": 106,
+     "label": "140068548430704",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 82.4,
+     "E_over_I": 0.107,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 201.88
+    },
+    {
+     "cell": 107,
+     "label": "140068548430240",
+     "E_ampa_nS": 449.82,
+     "E_nmda_nS": 232.1,
+     "I_gaba_nS": 208.0,
+     "E_over_I": 2.1626,
+     "n_exc_pairs": 110,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 509.6
+    },
+    {
+     "cell": 108,
+     "label": "140068548429776",
+     "E_ampa_nS": 102.9,
+     "E_nmda_nS": 51.7,
+     "I_gaba_nS": 217.6,
+     "E_over_I": 0.4729,
+     "n_exc_pairs": 31,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 533.12
+    },
+    {
+     "cell": 109,
+     "label": "140068548429312",
+     "E_ampa_nS": 61.74,
+     "E_nmda_nS": 28.6,
+     "I_gaba_nS": 112.8,
+     "E_over_I": 0.5473,
+     "n_exc_pairs": 52,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 276.36
+    },
+    {
+     "cell": 110,
+     "label": "140068548428848",
+     "E_ampa_nS": 137.2,
+     "E_nmda_nS": 69.85,
+     "I_gaba_nS": 112.8,
+     "E_over_I": 1.2163,
+     "n_exc_pairs": 71,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 276.36
+    },
+    {
+     "cell": 111,
+     "label": "140068548428384",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 124.0,
+     "E_over_I": 0.0316,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 303.8
+    },
+    {
+     "cell": 112,
+     "label": "140068548427920",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.95,
+     "I_gaba_nS": 64.0,
+     "E_over_I": 0.1378,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 156.8
+    },
+    {
+     "cell": 113,
+     "label": "140068548427456",
+     "E_ampa_nS": 23.52,
+     "E_nmda_nS": 11.55,
+     "I_gaba_nS": 148.8,
+     "E_over_I": 0.1581,
+     "n_exc_pairs": 22,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 364.56
+    },
+    {
+     "cell": 114,
+     "label": "140068548426992",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 29.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 72.52
+    },
+    {
+     "cell": 115,
+     "label": "140068548426528",
+     "E_ampa_nS": 115.64,
+     "E_nmda_nS": 59.4,
+     "I_gaba_nS": 193.6,
+     "E_over_I": 0.5973,
+     "n_exc_pairs": 77,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 474.32
+    },
+    {
+     "cell": 116,
+     "label": "140068548426064",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 52.8,
+     "E_over_I": 0.0557,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 129.36
+    },
+    {
+     "cell": 117,
+     "label": "140068548425600",
+     "E_ampa_nS": 56.84,
+     "E_nmda_nS": 28.05,
+     "I_gaba_nS": 120.0,
+     "E_over_I": 0.4737,
+     "n_exc_pairs": 43,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 294.0
+    },
+    {
+     "cell": 118,
+     "label": "140068548425136",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 119,
+     "label": "140068548424672",
+     "E_ampa_nS": 34.3,
+     "E_nmda_nS": 17.05,
+     "I_gaba_nS": 95.2,
+     "E_over_I": 0.3603,
+     "n_exc_pairs": 28,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 233.24
+    },
+    {
+     "cell": 120,
+     "label": "140068548436928",
+     "E_ampa_nS": 42.14,
+     "E_nmda_nS": 21.45,
+     "I_gaba_nS": 188.8,
+     "E_over_I": 0.2232,
+     "n_exc_pairs": 35,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 462.56
+    },
+    {
+     "cell": 121,
+     "label": "140068548436464",
+     "E_ampa_nS": 267.54,
+     "E_nmda_nS": 135.85,
+     "I_gaba_nS": 130.4,
+     "E_over_I": 2.0517,
+     "n_exc_pairs": 107,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 319.48
+    },
+    {
+     "cell": 122,
+     "label": "140068548436000",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 145.6,
+     "E_over_I": 0.0135,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 356.72
+    },
+    {
+     "cell": 123,
+     "label": "140068548435536",
+     "E_ampa_nS": 9.8,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 87.2,
+     "E_over_I": 0.1124,
+     "n_exc_pairs": 10,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 213.64
+    },
+    {
+     "cell": 124,
+     "label": "140068548435072",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 45.6,
+     "E_over_I": 0.043,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 111.72
+    },
+    {
+     "cell": 125,
+     "label": "140068548434608",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 52.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 127.4
+    },
+    {
+     "cell": 126,
+     "label": "140068548434144",
+     "E_ampa_nS": 120.54,
+     "E_nmda_nS": 57.75,
+     "I_gaba_nS": 257.6,
+     "E_over_I": 0.4679,
+     "n_exc_pairs": 74,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 631.12
+    },
+    {
+     "cell": 127,
+     "label": "140068548433680",
+     "E_ampa_nS": 317.52,
+     "E_nmda_nS": 160.05,
+     "I_gaba_nS": 219.2,
+     "E_over_I": 1.4485,
+     "n_exc_pairs": 110,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 537.04
+    },
+    {
+     "cell": 128,
+     "label": "140068548433216",
+     "E_ampa_nS": 164.64,
+     "E_nmda_nS": 78.65,
+     "I_gaba_nS": 260.0,
+     "E_over_I": 0.6332,
+     "n_exc_pairs": 83,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 637.0
+    },
+    {
+     "cell": 129,
+     "label": "140068548424144",
+     "E_ampa_nS": 75.46,
+     "E_nmda_nS": 38.5,
+     "I_gaba_nS": 116.8,
+     "E_over_I": 0.6461,
+     "n_exc_pairs": 48,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 286.16
+    },
+    {
+     "cell": 130,
+     "label": "140068548423680",
+     "E_ampa_nS": 19.6,
+     "E_nmda_nS": 9.9,
+     "I_gaba_nS": 195.2,
+     "E_over_I": 0.1004,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 478.24
+    },
+    {
+     "cell": 131,
+     "label": "140068548423216",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 49.6,
+     "E_over_I": 0.0395,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 121.52
+    },
+    {
+     "cell": 132,
+     "label": "140068548422752",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 13.75,
+     "I_gaba_nS": 153.6,
+     "E_over_I": 0.1786,
+     "n_exc_pairs": 24,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 376.32
+    },
+    {
+     "cell": 133,
+     "label": "140068548422288",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 69.6,
+     "E_over_I": 0.0563,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 170.52
+    },
+    {
+     "cell": 134,
+     "label": "140068548421824",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 66.4,
+     "E_over_I": 0.0886,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 162.68
+    },
+    {
+     "cell": 135,
+     "label": "140068548421360",
+     "E_ampa_nS": 12.74,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 164.0,
+     "E_over_I": 0.0777,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 401.8
+    },
+    {
+     "cell": 136,
+     "label": "140068548420896",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 86.4,
+     "E_over_I": 0.0227,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 211.68
+    },
+    {
+     "cell": 137,
+     "label": "140068548420432",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 102.4,
+     "E_over_I": 0.0383,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 250.88
+    },
+    {
+     "cell": 138,
+     "label": "140068548440752",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 88.0,
+     "E_over_I": 0.1002,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 215.6
+    },
+    {
+     "cell": 139,
+     "label": "140068548440288",
+     "E_ampa_nS": 12.74,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 126.4,
+     "E_over_I": 0.1008,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 309.68
+    },
+    {
+     "cell": 140,
+     "label": "140068548439824",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 30.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 74.48
+    },
+    {
+     "cell": 141,
+     "label": "140068548439360",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 112.0,
+     "E_over_I": 0.0088,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 274.4
+    },
+    {
+     "cell": 142,
+     "label": "140068548438896",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 56.8,
+     "E_over_I": 0.0173,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 139.16
+    },
+    {
+     "cell": 143,
+     "label": "140068548438432",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 36.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 90.16
+    },
+    {
+     "cell": 144,
+     "label": "140068548437968",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 128.0,
+     "E_over_I": 0.0613,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 313.6
+    },
+    {
+     "cell": 145,
+     "label": "140068548419104",
+     "E_ampa_nS": 70.56,
+     "E_nmda_nS": 36.85,
+     "I_gaba_nS": 59.2,
+     "E_over_I": 1.1919,
+     "n_exc_pairs": 47,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 145.04
+    }
+   ],
+   "draws": {
+    "1": {
+     "n_pairs": 120,
+     "n_syn_ampa": 405,
+     "ampa_removed_nS": 396.9,
+     "share_of_total_E": 0.09975369870692666,
+     "receptors_pruned_tester_copy": 768,
+     "check_max_E_after_tester_copy": 240.09999372065067,
+     "E_after_max": 240.1,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 52153.22169937563
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12059.00183884934
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8987.530639310973
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 280.2692939725231
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.7371673003802282
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.7730337078651686
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.274074074074074
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.4690265486725664
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.1294291338582677
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 16.4375
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 98.19999414682388
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 122.75
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 24.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9375
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 31108.62390619529
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 394.8430158229739
+       }
+      },
+      "pp_p": 0.1294291338582677,
+      "pp_spp": 1.7371673003802282,
+      "pi_p": 0.1931423611111111,
+      "ip_p": 0.9375
+     }
+    },
+    "2": {
+     "n_pairs": 105,
+     "n_syn_ampa": 405,
+     "ampa_removed_nS": 396.9,
+     "share_of_total_E": 0.09975369870692667,
+     "receptors_pruned_tester_copy": 784,
+     "check_max_E_after_tester_copy": 240.09999372065067,
+     "E_after_max": 240.1,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 52153.22169937563
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12059.00183884934
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8987.530639310973
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 280.2692939725231
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.7248702218027372
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.7730337078651686
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.274074074074074
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.4690265486725664
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.13035187007874016
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 16.5546875
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 98.19999414682388
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 122.75
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 24.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9375
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 31108.62390619529
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 394.8430158229739
+       }
+      },
+      "pp_p": 0.13035187007874016,
+      "pp_spp": 1.7248702218027372,
+      "pi_p": 0.1931423611111111,
+      "ip_p": 0.9375
+     }
+    },
+    "3": {
+     "n_pairs": 109,
+     "n_syn_ampa": 408,
+     "ampa_removed_nS": 399.84,
+     "share_of_total_E": 0.10049261499364462,
+     "receptors_pruned_tester_copy": 776,
+     "check_max_E_after_tester_copy": 240.09999372065067,
+     "E_after_max": 240.1,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 52153.22169937563
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12059.00183884934
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8987.530639310973
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 280.2692939725231
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.7267139479905438
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.7730337078651686
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.274074074074074
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.4690265486725664
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.13010580708661418
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 16.5234375
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 5.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 98.19999414682388
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 122.75
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 24.72222222222222
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9375
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 31108.62390619529
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 394.8430158229739
+       }
+      },
+      "pp_p": 0.13010580708661418,
+      "pp_spp": 1.7267139479905438,
+      "pi_p": 0.1931423611111111,
+      "ip_p": 0.9375
+     }
+    }
+   },
+   "tester_grown": {
+    "rc": 0,
+    "gates": {
+     "A-01:proportion.interneuron": {
+      "status": "PASS",
+      "value": 0.1232876712328767
+     },
+     "A-03:length.axon.interneuron": {
+      "status": "PASS",
+      "value": 52153.22169937563
+     },
+     "A-05:length.dendrite.pyramidal": {
+      "status": "PASS",
+      "value": 12059.00183884934
+     },
+     "A-06:length.dendrite.interneuron": {
+      "status": "PASS",
+      "value": 8987.530639310973
+     },
+     "A-07:reach_max.dendrite.interneuron": {
+      "status": "REPORT",
+      "value": 280.2692939725231
+     },
+     "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+      "status": "PASS",
+      "value": 1.8255395683453237
+     },
+     "A-08:syn_per_pair.pyramidal.to.interneuron": {
+      "status": "PASS",
+      "value": 2.7730337078651686
+     },
+     "A-09:syn_per_pair.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 7.274074074074074
+     },
+     "A-10:syn_per_pair.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 1.4690265486725664
+     },
+     "B-02:conn_prob.pyramidal.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.13681102362204725
+     },
+     "B-03:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 17.375
+     },
+     "B-04:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 5.0
+     },
+     "B-05:g_in.pyramidal.from.interneuron": {
+      "status": "PASS",
+      "value": 98.19999414682388
+     },
+     "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+      "status": "REPORT",
+      "value": 122.75
+     },
+     "B-06:sources.interneuron.from.pyramidal": {
+      "status": "REPORT",
+      "value": 24.72222222222222
+     },
+     "B-07:conn_prob.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.9375
+     },
+     "B-07:conn_prob.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 0.369281045751634
+     },
+     "C-01:cells_per_volume": {
+      "status": "REPORT",
+      "value": 31108.62390619529
+     },
+     "C-02:reach_max.axon.interneuron": {
+      "status": "REPORT",
+      "value": 394.8430158229739
+     }
+    },
+    "pp_p": 0.13681102362204725,
+    "pp_spp": 1.8255395683453237,
+    "pi_p": 0.1931423611111111,
+    "ip_p": 0.9375
+   },
+   "nes_patch_check": {
+    "receptors_patched": 768,
+    "all_W0": true,
+    "all_STDP0": true,
+    "others_unchanged": true
+   }
+  },
+  "Hp3": {
+   "seed": 63123,
+   "model_w1": "/var/lib/BrainGenix/NES/Admonishing/Models/Hp3_w1-20261215-161104",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/Admonishing/NetmorphOutput/6699edaf-e9f6-489e-97a8-4eadd77b9b54/",
+   "n_pyr": 128,
+   "B05_mean_nS": 99.44999407231808,
+   "Emax_nS": 243.652,
+   "E_stats": {
+    "median": 5.879999756813049,
+    "mean": 26.88874888792634,
+    "p95": 128.67399467825888,
+    "p99": 352.0551854395874,
+    "max": 551.7399771809578,
+    "total": 3441.7598576545715
+   },
+   "E_over_I": {
+    "median": 0.06959229517661336,
+    "p90": 0.448940826775589,
+    "max": 3.16364684671574,
+    "n_gt_2p45": 1
+   },
+   "cells_over_Emax": [
+    101,
+    105
+   ],
+   "excess_over_Emax_nS": 466.2349896088242,
+   "excess_share": 0.13546412559025708,
+   "per_cell_alternative": {
+    "rule": "E_max,i = 2.45 x I_i (report column, not the rule)",
+    "n_cells_over": 1,
+    "excess_nS": 124.46000264883037,
+    "excess_share": 0.03616173347249309
+   },
+   "table": [
+    {
+     "cell": 18,
+     "label": "140068347121136",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 111.2,
+     "E_over_I": 0.0441,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 272.44
+    },
+    {
+     "cell": 19,
+     "label": "140068347120672",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 93.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 229.32
+    },
+    {
+     "cell": 20,
+     "label": "140068347120208",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 121.6,
+     "E_over_I": 0.0564,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 297.92
+    },
+    {
+     "cell": 21,
+     "label": "140068347119744",
+     "E_ampa_nS": 64.68,
+     "E_nmda_nS": 31.9,
+     "I_gaba_nS": 181.6,
+     "E_over_I": 0.3562,
+     "n_exc_pairs": 51,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 444.92
+    },
+    {
+     "cell": 22,
+     "label": "140068347119280",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 181.6,
+     "E_over_I": 0.0863,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 444.92
+    },
+    {
+     "cell": 23,
+     "label": "140068347118816",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 24,
+     "label": "140068347118352",
+     "E_ampa_nS": 66.64,
+     "E_nmda_nS": 33.55,
+     "I_gaba_nS": 168.8,
+     "E_over_I": 0.3948,
+     "n_exc_pairs": 47,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 413.56
+    },
+    {
+     "cell": 25,
+     "label": "140068347117888",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 89.6,
+     "E_over_I": 0.0438,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 219.52
+    },
+    {
+     "cell": 26,
+     "label": "140068347117424",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 36.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 88.2
+    },
+    {
+     "cell": 27,
+     "label": "140068347116960",
+     "E_ampa_nS": 47.04,
+     "E_nmda_nS": 23.1,
+     "I_gaba_nS": 230.4,
+     "E_over_I": 0.2042,
+     "n_exc_pairs": 27,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 564.48
+    },
+    {
+     "cell": 28,
+     "label": "140068347116496",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 48.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 119.56
+    },
+    {
+     "cell": 29,
+     "label": "140068347116032",
+     "E_ampa_nS": 14.7,
+     "E_nmda_nS": 7.15,
+     "I_gaba_nS": 71.2,
+     "E_over_I": 0.2065,
+     "n_exc_pairs": 14,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 174.44
+    },
+    {
+     "cell": 30,
+     "label": "140068347115568",
+     "E_ampa_nS": 11.76,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 99.2,
+     "E_over_I": 0.1185,
+     "n_exc_pairs": 11,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 243.04
+    },
+    {
+     "cell": 31,
+     "label": "140068347115104",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 28.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 68.6
+    },
+    {
+     "cell": 32,
+     "label": "140068345944192",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 39.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 96.04
+    },
+    {
+     "cell": 33,
+     "label": "140068345943728",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 48.0,
+     "E_over_I": 0.1021,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 117.6
+    },
+    {
+     "cell": 34,
+     "label": "140068345943264",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 36.0,
+     "E_over_I": 0.0272,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 88.2
+    },
+    {
+     "cell": 35,
+     "label": "140068345942800",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 68.0,
+     "E_over_I": 0.0721,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 166.6
+    },
+    {
+     "cell": 36,
+     "label": "140068345942336",
+     "E_ampa_nS": 56.84,
+     "E_nmda_nS": 29.15,
+     "I_gaba_nS": 148.0,
+     "E_over_I": 0.3841,
+     "n_exc_pairs": 48,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 362.6
+    },
+    {
+     "cell": 37,
+     "label": "140068345941872",
+     "E_ampa_nS": 127.4,
+     "E_nmda_nS": 63.25,
+     "I_gaba_nS": 148.8,
+     "E_over_I": 0.8562,
+     "n_exc_pairs": 68,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 364.56
+    },
+    {
+     "cell": 38,
+     "label": "140068345941408",
+     "E_ampa_nS": 68.6,
+     "E_nmda_nS": 36.3,
+     "I_gaba_nS": 129.6,
+     "E_over_I": 0.5293,
+     "n_exc_pairs": 48,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 317.52
+    },
+    {
+     "cell": 39,
+     "label": "140068345940944",
+     "E_ampa_nS": 49.98,
+     "E_nmda_nS": 26.95,
+     "I_gaba_nS": 133.6,
+     "E_over_I": 0.3741,
+     "n_exc_pairs": 37,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 327.32
+    },
+    {
+     "cell": 40,
+     "label": "140068345940480",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 46.4,
+     "E_over_I": 0.0422,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 113.68
+    },
+    {
+     "cell": 41,
+     "label": "140068345940016",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 72.0,
+     "E_over_I": 0.0681,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 176.4
+    },
+    {
+     "cell": 42,
+     "label": "140068345939552",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 80.8,
+     "E_over_I": 0.0243,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 197.96
+    },
+    {
+     "cell": 43,
+     "label": "140068345939088",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 68.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 168.56
+    },
+    {
+     "cell": 44,
+     "label": "140068345938624",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 64.0,
+     "E_over_I": 0.0766,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 156.8
+    },
+    {
+     "cell": 45,
+     "label": "140068345938160",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 91.2,
+     "E_over_I": 0.0215,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 223.44
+    },
+    {
+     "cell": 46,
+     "label": "140068345937696",
+     "E_ampa_nS": 20.58,
+     "E_nmda_nS": 11.0,
+     "I_gaba_nS": 125.6,
+     "E_over_I": 0.1639,
+     "n_exc_pairs": 14,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 307.72
+    },
+    {
+     "cell": 47,
+     "label": "140068345937232",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 43.2,
+     "E_over_I": 0.0454,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 105.84
+    },
+    {
+     "cell": 48,
+     "label": "140068345936768",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 96.0,
+     "E_over_I": 0.0817,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 235.2
+    },
+    {
+     "cell": 49,
+     "label": "140068345936304",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 51.2,
+     "E_over_I": 0.0383,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 125.44
+    },
+    {
+     "cell": 50,
+     "label": "140068345935840",
+     "E_ampa_nS": 10.78,
+     "E_nmda_nS": 5.5,
+     "I_gaba_nS": 127.2,
+     "E_over_I": 0.0847,
+     "n_exc_pairs": 11,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 311.64
+    },
+    {
+     "cell": 51,
+     "label": "140068345935376",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 54.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 133.28
+    },
+    {
+     "cell": 52,
+     "label": "140068345934912",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 133.6,
+     "E_over_I": 0.0513,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 327.32
+    },
+    {
+     "cell": 53,
+     "label": "140068345934448",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 42.4,
+     "E_over_I": 0.0231,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 103.88
+    },
+    {
+     "cell": 54,
+     "label": "140068345933984",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 59.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 145.04
+    },
+    {
+     "cell": 55,
+     "label": "140068345933520",
+     "E_ampa_nS": 204.82,
+     "E_nmda_nS": 103.4,
+     "I_gaba_nS": 267.2,
+     "E_over_I": 0.7665,
+     "n_exc_pairs": 94,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 654.64
+    },
+    {
+     "cell": 56,
+     "label": "140068345933056",
+     "E_ampa_nS": 143.08,
+     "E_nmda_nS": 71.5,
+     "I_gaba_nS": 222.4,
+     "E_over_I": 0.6433,
+     "n_exc_pairs": 78,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 544.88
+    },
+    {
+     "cell": 57,
+     "label": "140068345932592",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.2227,
+     "n_exc_pairs": 14,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 58,
+     "label": "140068345932128",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 24.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 60.76
+    },
+    {
+     "cell": 59,
+     "label": "140068345931664",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.95,
+     "I_gaba_nS": 124.0,
+     "E_over_I": 0.0711,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 303.8
+    },
+    {
+     "cell": 60,
+     "label": "140068345931200",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 44.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 109.76
+    },
+    {
+     "cell": 61,
+     "label": "140068345930736",
+     "E_ampa_nS": 129.36,
+     "E_nmda_nS": 66.55,
+     "I_gaba_nS": 281.6,
+     "E_over_I": 0.4594,
+     "n_exc_pairs": 84,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 689.92
+    },
+    {
+     "cell": 62,
+     "label": "140068345930272",
+     "E_ampa_nS": 16.66,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 110.4,
+     "E_over_I": 0.1509,
+     "n_exc_pairs": 17,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 270.48
+    },
+    {
+     "cell": 63,
+     "label": "140068345929808",
+     "E_ampa_nS": 28.42,
+     "E_nmda_nS": 13.2,
+     "I_gaba_nS": 106.4,
+     "E_over_I": 0.2671,
+     "n_exc_pairs": 26,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 260.68
+    },
+    {
+     "cell": 64,
+     "label": "140068345929344",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 60.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 147.0
+    },
+    {
+     "cell": 65,
+     "label": "140068345928880",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 72.8,
+     "E_over_I": 0.0808,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 178.36
+    },
+    {
+     "cell": 66,
+     "label": "140068345928416",
+     "E_ampa_nS": 36.26,
+     "E_nmda_nS": 18.7,
+     "I_gaba_nS": 159.2,
+     "E_over_I": 0.2278,
+     "n_exc_pairs": 33,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 390.04
+    },
+    {
+     "cell": 67,
+     "label": "140068345909760",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 132.8,
+     "E_over_I": 0.0369,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 325.36
+    },
+    {
+     "cell": 68,
+     "label": "140068345909296",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 43.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 105.84
+    },
+    {
+     "cell": 69,
+     "label": "140068345908832",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 40.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 99.96
+    },
+    {
+     "cell": 70,
+     "label": "140068345908368",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 48.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 117.6
+    },
+    {
+     "cell": 71,
+     "label": "140068345907904",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 84.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 207.76
+    },
+    {
+     "cell": 72,
+     "label": "140068345907440",
+     "E_ampa_nS": 50.96,
+     "E_nmda_nS": 24.75,
+     "I_gaba_nS": 224.0,
+     "E_over_I": 0.2275,
+     "n_exc_pairs": 37,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 548.8
+    },
+    {
+     "cell": 73,
+     "label": "140068345906976",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 20.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 49.0
+    },
+    {
+     "cell": 74,
+     "label": "140068345906512",
+     "E_ampa_nS": 10.78,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 53.6,
+     "E_over_I": 0.2011,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 131.32
+    },
+    {
+     "cell": 75,
+     "label": "140068345906048",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 75.2,
+     "E_over_I": 0.013,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 184.24
+    },
+    {
+     "cell": 76,
+     "label": "140068345905584",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 28.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 68.6
+    },
+    {
+     "cell": 77,
+     "label": "140068345905120",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 115.2,
+     "E_over_I": 0.0595,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 282.24
+    },
+    {
+     "cell": 78,
+     "label": "140068345904656",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 76.8,
+     "E_over_I": 0.0766,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 188.16
+    },
+    {
+     "cell": 79,
+     "label": "140068345904192",
+     "E_ampa_nS": 1.96,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 88.8,
+     "E_over_I": 0.0221,
+     "n_exc_pairs": 2,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 217.56
+    },
+    {
+     "cell": 80,
+     "label": "140068345903728",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 121.6,
+     "E_over_I": 0.0725,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 297.92
+    },
+    {
+     "cell": 81,
+     "label": "140068345903264",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 40.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 98.0
+    },
+    {
+     "cell": 82,
+     "label": "140068345902800",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 0.0477,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 83,
+     "label": "140068345902336",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 69.6,
+     "E_over_I": 0.0422,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 170.52
+    },
+    {
+     "cell": 84,
+     "label": "140068345901872",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 71.2,
+     "E_over_I": 0.1101,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 174.44
+    },
+    {
+     "cell": 85,
+     "label": "140068345901408",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 35.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 86.24
+    },
+    {
+     "cell": 86,
+     "label": "140068345900944",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 68.0,
+     "E_over_I": 0.0865,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 166.6
+    },
+    {
+     "cell": 87,
+     "label": "140068345900480",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.1,
+     "I_gaba_nS": 89.6,
+     "E_over_I": 0.0328,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 219.52
+    },
+    {
+     "cell": 88,
+     "label": "140068345900016",
+     "E_ampa_nS": 11.76,
+     "E_nmda_nS": 4.95,
+     "I_gaba_nS": 110.4,
+     "E_over_I": 0.1065,
+     "n_exc_pairs": 9,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 270.48
+    },
+    {
+     "cell": 89,
+     "label": "140068345899552",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 99.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 243.04
+    },
+    {
+     "cell": 90,
+     "label": "140068345899088",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 104.8,
+     "E_over_I": 0.0655,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 256.76
+    },
+    {
+     "cell": 91,
+     "label": "140068345898624",
+     "E_ampa_nS": 217.56,
+     "E_nmda_nS": 110.0,
+     "I_gaba_nS": 196.8,
+     "E_over_I": 1.1055,
+     "n_exc_pairs": 97,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 482.16
+    },
+    {
+     "cell": 92,
+     "label": "140068345898160",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 68.8,
+     "E_over_I": 0.0712,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 168.56
+    },
+    {
+     "cell": 93,
+     "label": "140068345897696",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 9.9,
+     "I_gaba_nS": 200.8,
+     "E_over_I": 0.0878,
+     "n_exc_pairs": 17,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 491.96
+    },
+    {
+     "cell": 94,
+     "label": "140068345897232",
+     "E_ampa_nS": 22.54,
+     "E_nmda_nS": 10.45,
+     "I_gaba_nS": 83.2,
+     "E_over_I": 0.2709,
+     "n_exc_pairs": 23,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 203.84
+    },
+    {
+     "cell": 95,
+     "label": "140068345896768",
+     "E_ampa_nS": 145.04,
+     "E_nmda_nS": 72.05,
+     "I_gaba_nS": 150.4,
+     "E_over_I": 0.9644,
+     "n_exc_pairs": 80,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 368.48
+    },
+    {
+     "cell": 96,
+     "label": "140068345896304",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 107.2,
+     "E_over_I": 0.0091,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 262.64
+    },
+    {
+     "cell": 97,
+     "label": "140068345895840",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 58.4,
+     "E_over_I": 0.0503,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 143.08
+    },
+    {
+     "cell": 98,
+     "label": "140068345895376",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 40.8,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 99.96
+    },
+    {
+     "cell": 99,
+     "label": "140068345894912",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 51.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 125.44
+    },
+    {
+     "cell": 100,
+     "label": "140068345894448",
+     "E_ampa_nS": 9.8,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 192.8,
+     "E_over_I": 0.0508,
+     "n_exc_pairs": 10,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 472.36
+    },
+    {
+     "cell": 101,
+     "label": "140068345893984",
+     "E_ampa_nS": 551.74,
+     "E_nmda_nS": 279.4,
+     "I_gaba_nS": 174.4,
+     "E_over_I": 3.1636,
+     "n_exc_pairs": 117,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 427.28
+    },
+    {
+     "cell": 102,
+     "label": "140068347105968",
+     "E_ampa_nS": 49.0,
+     "E_nmda_nS": 24.2,
+     "I_gaba_nS": 32.8,
+     "E_over_I": 1.4939,
+     "n_exc_pairs": 40,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 80.36
+    },
+    {
+     "cell": 103,
+     "label": "140068347105504",
+     "E_ampa_nS": 4.9,
+     "E_nmda_nS": 2.75,
+     "I_gaba_nS": 146.4,
+     "E_over_I": 0.0335,
+     "n_exc_pairs": 5,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 358.68
+    },
+    {
+     "cell": 104,
+     "label": "140068347105040",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 9.35,
+     "I_gaba_nS": 187.2,
+     "E_over_I": 0.0942,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 458.64
+    },
+    {
+     "cell": 105,
+     "label": "140068347104576",
+     "E_ampa_nS": 401.8,
+     "E_nmda_nS": 202.4,
+     "I_gaba_nS": 220.8,
+     "E_over_I": 1.8197,
+     "n_exc_pairs": 108,
+     "over_Emax": 1.0,
+     "Emax_i_nS": 540.96
+    },
+    {
+     "cell": 106,
+     "label": "140068347104112",
+     "E_ampa_nS": 14.7,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 168.8,
+     "E_over_I": 0.0871,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 413.56
+    },
+    {
+     "cell": 107,
+     "label": "140068347103648",
+     "E_ampa_nS": 27.44,
+     "E_nmda_nS": 13.2,
+     "I_gaba_nS": 112.8,
+     "E_over_I": 0.2433,
+     "n_exc_pairs": 26,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 276.36
+    },
+    {
+     "cell": 108,
+     "label": "140068347103184",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 8.8,
+     "I_gaba_nS": 140.0,
+     "E_over_I": 0.126,
+     "n_exc_pairs": 18,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 343.0
+    },
+    {
+     "cell": 109,
+     "label": "140068347102720",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 117.6,
+     "E_over_I": 0.0583,
+     "n_exc_pairs": 7,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 288.12
+    },
+    {
+     "cell": 110,
+     "label": "140068347102256",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 70.4,
+     "E_over_I": 0.0418,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 172.48
+    },
+    {
+     "cell": 111,
+     "label": "140068347101792",
+     "E_ampa_nS": 66.64,
+     "E_nmda_nS": 33.55,
+     "I_gaba_nS": 61.6,
+     "E_over_I": 1.0818,
+     "n_exc_pairs": 49,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 150.92
+    },
+    {
+     "cell": 112,
+     "label": "140068347101328",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 52.8,
+     "E_over_I": 0.0742,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 129.36
+    },
+    {
+     "cell": 113,
+     "label": "140068347100864",
+     "E_ampa_nS": 49.0,
+     "E_nmda_nS": 25.85,
+     "I_gaba_nS": 143.2,
+     "E_over_I": 0.3422,
+     "n_exc_pairs": 42,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 350.84
+    },
+    {
+     "cell": 114,
+     "label": "140068347100400",
+     "E_ampa_nS": 2.94,
+     "E_nmda_nS": 1.65,
+     "I_gaba_nS": 84.0,
+     "E_over_I": 0.035,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 205.8
+    },
+    {
+     "cell": 115,
+     "label": "140068347099936",
+     "E_ampa_nS": 12.74,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 72.0,
+     "E_over_I": 0.1769,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 176.4
+    },
+    {
+     "cell": 116,
+     "label": "140068347099472",
+     "E_ampa_nS": 36.26,
+     "E_nmda_nS": 18.7,
+     "I_gaba_nS": 234.4,
+     "E_over_I": 0.1547,
+     "n_exc_pairs": 30,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 574.28
+    },
+    {
+     "cell": 117,
+     "label": "140068347099008",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 36.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 88.2
+    },
+    {
+     "cell": 118,
+     "label": "140068347098544",
+     "E_ampa_nS": 46.06,
+     "E_nmda_nS": 22.55,
+     "I_gaba_nS": 190.4,
+     "E_over_I": 0.2419,
+     "n_exc_pairs": 38,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 466.48
+    },
+    {
+     "cell": 119,
+     "label": "140068347098080",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 38.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 94.08
+    },
+    {
+     "cell": 120,
+     "label": "140068347110336",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 88.0,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 215.6
+    },
+    {
+     "cell": 121,
+     "label": "140068347109872",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 83.2,
+     "E_over_I": 0.0118,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 203.84
+    },
+    {
+     "cell": 122,
+     "label": "140068347109408",
+     "E_ampa_nS": 14.7,
+     "E_nmda_nS": 6.6,
+     "I_gaba_nS": 109.6,
+     "E_over_I": 0.1341,
+     "n_exc_pairs": 14,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 268.52
+    },
+    {
+     "cell": 123,
+     "label": "140068347108944",
+     "E_ampa_nS": 13.72,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 103.2,
+     "E_over_I": 0.1329,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 252.84
+    },
+    {
+     "cell": 124,
+     "label": "140068347108480",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 26.4,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 64.68
+    },
+    {
+     "cell": 125,
+     "label": "140068347108016",
+     "E_ampa_nS": 8.82,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 112.8,
+     "E_over_I": 0.0782,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 276.36
+    },
+    {
+     "cell": 126,
+     "label": "140068347107552",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 59.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 145.04
+    },
+    {
+     "cell": 127,
+     "label": "140068347107088",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 75.2,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 184.24
+    },
+    {
+     "cell": 128,
+     "label": "140068347106624",
+     "E_ampa_nS": 80.36,
+     "E_nmda_nS": 38.5,
+     "I_gaba_nS": 180.8,
+     "E_over_I": 0.4445,
+     "n_exc_pairs": 46,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 442.96
+    },
+    {
+     "cell": 129,
+     "label": "140068347097552",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 8.25,
+     "I_gaba_nS": 135.2,
+     "E_over_I": 0.116,
+     "n_exc_pairs": 16,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 331.24
+    },
+    {
+     "cell": 130,
+     "label": "140068347097088",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 63.2,
+     "E_over_I": 0.0155,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 154.84
+    },
+    {
+     "cell": 131,
+     "label": "140068347096624",
+     "E_ampa_nS": 21.56,
+     "E_nmda_nS": 9.35,
+     "I_gaba_nS": 124.0,
+     "E_over_I": 0.1739,
+     "n_exc_pairs": 21,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 303.8
+    },
+    {
+     "cell": 132,
+     "label": "140068347096160",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 64.8,
+     "E_over_I": 0.0605,
+     "n_exc_pairs": 3,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 158.76
+    },
+    {
+     "cell": 133,
+     "label": "140068347095696",
+     "E_ampa_nS": 15.68,
+     "E_nmda_nS": 7.7,
+     "I_gaba_nS": 138.4,
+     "E_over_I": 0.1133,
+     "n_exc_pairs": 13,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 339.08
+    },
+    {
+     "cell": 134,
+     "label": "140068347095232",
+     "E_ampa_nS": 31.36,
+     "E_nmda_nS": 17.05,
+     "I_gaba_nS": 119.2,
+     "E_over_I": 0.2631,
+     "n_exc_pairs": 28,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 292.04
+    },
+    {
+     "cell": 135,
+     "label": "140068347094768",
+     "E_ampa_nS": 3.92,
+     "E_nmda_nS": 2.2,
+     "I_gaba_nS": 131.2,
+     "E_over_I": 0.0299,
+     "n_exc_pairs": 4,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 321.44
+    },
+    {
+     "cell": 136,
+     "label": "140068347094304",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 41.6,
+     "E_over_I": 0.0236,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 101.92
+    },
+    {
+     "cell": 137,
+     "label": "140068347093840",
+     "E_ampa_nS": 17.64,
+     "E_nmda_nS": 8.25,
+     "I_gaba_nS": 108.0,
+     "E_over_I": 0.1633,
+     "n_exc_pairs": 12,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 264.6
+    },
+    {
+     "cell": 138,
+     "label": "140068347114160",
+     "E_ampa_nS": 5.88,
+     "E_nmda_nS": 3.3,
+     "I_gaba_nS": 80.0,
+     "E_over_I": 0.0735,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 196.0
+    },
+    {
+     "cell": 139,
+     "label": "140068347113696",
+     "E_ampa_nS": 35.28,
+     "E_nmda_nS": 18.15,
+     "I_gaba_nS": 64.8,
+     "E_over_I": 0.5444,
+     "n_exc_pairs": 33,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 158.76
+    },
+    {
+     "cell": 140,
+     "label": "140068347113232",
+     "E_ampa_nS": 58.8,
+     "E_nmda_nS": 26.4,
+     "I_gaba_nS": 67.2,
+     "E_over_I": 0.875,
+     "n_exc_pairs": 48,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 164.64
+    },
+    {
+     "cell": 141,
+     "label": "140068347112768",
+     "E_ampa_nS": 7.84,
+     "E_nmda_nS": 4.4,
+     "I_gaba_nS": 90.4,
+     "E_over_I": 0.0867,
+     "n_exc_pairs": 8,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 221.48
+    },
+    {
+     "cell": 142,
+     "label": "140068347112304",
+     "E_ampa_nS": 6.86,
+     "E_nmda_nS": 3.85,
+     "I_gaba_nS": 118.4,
+     "E_over_I": 0.0579,
+     "n_exc_pairs": 6,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 290.08
+    },
+    {
+     "cell": 143,
+     "label": "140068347111840",
+     "E_ampa_nS": 0.0,
+     "E_nmda_nS": 0.0,
+     "I_gaba_nS": 33.6,
+     "E_over_I": 0.0,
+     "n_exc_pairs": 0,
+     "over_Emax": false,
+     "Emax_i_nS": 82.32
+    },
+    {
+     "cell": 144,
+     "label": "140068347111376",
+     "E_ampa_nS": 26.46,
+     "E_nmda_nS": 13.2,
+     "I_gaba_nS": 96.0,
+     "E_over_I": 0.2756,
+     "n_exc_pairs": 22,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 235.2
+    },
+    {
+     "cell": 145,
+     "label": "140068347092352",
+     "E_ampa_nS": 0.98,
+     "E_nmda_nS": 0.55,
+     "I_gaba_nS": 132.8,
+     "E_over_I": 0.0074,
+     "n_exc_pairs": 1,
+     "over_Emax": 0.0,
+     "Emax_i_nS": 325.36
+    }
+   ],
+   "draws": {
+    "1": {
+     "n_pairs": 114,
+     "n_syn_ampa": 486,
+     "ampa_removed_nS": 476.28,
+     "share_of_total_E": 0.1383826936503834,
+     "receptors_pruned_tester_copy": 923,
+     "check_max_E_after_tester_copy": 240.09999372065067,
+     "E_after_max": 240.1,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 50398.23300393377
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12440.805238741283
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8691.822171826756
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.71494349964473
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.6130063965884862
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.846368715083799
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.346260387811634
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.6106194690265487
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.11540354330708662
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.65625
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 6.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.44999407231808
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.3125
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 19.88888888888889
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9401041666666666
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30276.14640812061
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 407.2175495758334
+       }
+      },
+      "pp_p": 0.11540354330708662,
+      "pp_spp": 1.6130063965884862,
+      "pi_p": 0.15538194444444445,
+      "ip_p": 0.9401041666666666
+     }
+    },
+    "2": {
+     "n_pairs": 105,
+     "n_syn_ampa": 478,
+     "ampa_removed_nS": 468.44,
+     "share_of_total_E": 0.13610478922815486,
+     "receptors_pruned_tester_copy": 914,
+     "check_max_E_after_tester_copy": 243.03999364376068,
+     "E_after_max": 243.04,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 50398.23300393377
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12440.805238741283
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8691.822171826756
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.71494349964473
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.6095490716180372
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.846368715083799
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.346260387811634
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.6106194690265487
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.11595718503937008
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.7265625
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 6.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.44999407231808
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.3125
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 19.88888888888889
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9401041666666666
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30276.14640812061
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 407.2175495758334
+       }
+      },
+      "pp_p": 0.11595718503937008,
+      "pp_spp": 1.6095490716180372,
+      "pi_p": 0.15538194444444445,
+      "ip_p": 0.9401041666666666
+     }
+    },
+    "3": {
+     "n_pairs": 100,
+     "n_syn_ampa": 484,
+     "ampa_removed_nS": 474.32,
+     "share_of_total_E": 0.13781321754482628,
+     "receptors_pruned_tester_copy": 918,
+     "check_max_E_after_tester_copy": 241.07999369502068,
+     "E_after_max": 241.08,
+     "tester": {
+      "rc": 0,
+      "gates": {
+       "A-01:proportion.interneuron": {
+        "status": "PASS",
+        "value": 0.1232876712328767
+       },
+       "A-03:length.axon.interneuron": {
+        "status": "PASS",
+        "value": 50398.23300393377
+       },
+       "A-05:length.dendrite.pyramidal": {
+        "status": "PASS",
+        "value": 12440.805238741283
+       },
+       "A-06:length.dendrite.interneuron": {
+        "status": "PASS",
+        "value": 8691.822171826756
+       },
+       "A-07:reach_max.dendrite.interneuron": {
+        "status": "REPORT",
+        "value": 281.71494349964473
+       },
+       "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+        "status": "PASS",
+        "value": 1.602116402116402
+       },
+       "A-08:syn_per_pair.pyramidal.to.interneuron": {
+        "status": "PASS",
+        "value": 2.846368715083799
+       },
+       "A-09:syn_per_pair.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 7.346260387811634
+       },
+       "A-10:syn_per_pair.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 1.6106194690265487
+       },
+       "B-02:conn_prob.pyramidal.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.11626476377952756
+       },
+       "B-03:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 14.765625
+       },
+       "B-04:sources.pyramidal.from.pyramidal": {
+        "status": "REPORT",
+        "value": 6.0
+       },
+       "B-05:g_in.pyramidal.from.interneuron": {
+        "status": "PASS",
+        "value": 99.44999407231808
+       },
+       "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+        "status": "REPORT",
+        "value": 124.3125
+       },
+       "B-06:sources.interneuron.from.pyramidal": {
+        "status": "REPORT",
+        "value": 19.88888888888889
+       },
+       "B-07:conn_prob.interneuron.to.pyramidal": {
+        "status": "REPORT",
+        "value": 0.9401041666666666
+       },
+       "B-07:conn_prob.interneuron.to.interneuron": {
+        "status": "REPORT",
+        "value": 0.369281045751634
+       },
+       "C-01:cells_per_volume": {
+        "status": "REPORT",
+        "value": 30276.14640812061
+       },
+       "C-02:reach_max.axon.interneuron": {
+        "status": "REPORT",
+        "value": 407.2175495758334
+       }
+      },
+      "pp_p": 0.11626476377952756,
+      "pp_spp": 1.602116402116402,
+      "pi_p": 0.15538194444444445,
+      "ip_p": 0.9401041666666666
+     }
+    }
+   },
+   "tester_grown": {
+    "rc": 0,
+    "gates": {
+     "A-01:proportion.interneuron": {
+      "status": "PASS",
+      "value": 0.1232876712328767
+     },
+     "A-03:length.axon.interneuron": {
+      "status": "PASS",
+      "value": 50398.23300393377
+     },
+     "A-05:length.dendrite.pyramidal": {
+      "status": "PASS",
+      "value": 12440.805238741283
+     },
+     "A-06:length.dendrite.interneuron": {
+      "status": "PASS",
+      "value": 8691.822171826756
+     },
+     "A-07:reach_max.dendrite.interneuron": {
+      "status": "REPORT",
+      "value": 281.71494349964473
+     },
+     "A-08:syn_per_pair.pyramidal.to.pyramidal": {
+      "status": "PASS",
+      "value": 1.764824120603015
+     },
+     "A-08:syn_per_pair.pyramidal.to.interneuron": {
+      "status": "PASS",
+      "value": 2.846368715083799
+     },
+     "A-09:syn_per_pair.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 7.346260387811634
+     },
+     "A-10:syn_per_pair.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 1.6106194690265487
+     },
+     "B-02:conn_prob.pyramidal.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.12241633858267717
+     },
+     "B-03:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 15.546875
+     },
+     "B-04:sources.pyramidal.from.pyramidal": {
+      "status": "REPORT",
+      "value": 6.0
+     },
+     "B-05:g_in.pyramidal.from.interneuron": {
+      "status": "PASS",
+      "value": 99.44999407231808
+     },
+     "B-05b:syn_dendrite.pyramidal.from.interneuron": {
+      "status": "REPORT",
+      "value": 124.3125
+     },
+     "B-06:sources.interneuron.from.pyramidal": {
+      "status": "REPORT",
+      "value": 19.88888888888889
+     },
+     "B-07:conn_prob.interneuron.to.pyramidal": {
+      "status": "REPORT",
+      "value": 0.9401041666666666
+     },
+     "B-07:conn_prob.interneuron.to.interneuron": {
+      "status": "REPORT",
+      "value": 0.369281045751634
+     },
+     "C-01:cells_per_volume": {
+      "status": "REPORT",
+      "value": 30276.14640812061
+     },
+     "C-02:reach_max.axon.interneuron": {
+      "status": "REPORT",
+      "value": 407.2175495758334
+     }
+    },
+    "pp_p": 0.12241633858267717,
+    "pp_spp": 1.764824120603015,
+    "pi_p": 0.15538194444444445,
+    "ip_p": 0.9401041666666666
+   },
+   "nes_patch_check": {
+    "receptors_patched": 923,
+    "all_W0": true,
+    "all_STDP0": true,
+    "others_unchanged": true
+   }
+  }
+ }
+}

@@ -53,3 +53,29 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 - On seed 63123 it differs (A-03 50398 vs 49840 µm; A-05 12441 vs 12087 µm).
 - So Pyr→Pyr p (−13 %) and spp (+9 %) shift away from H3 on that seed. A D_IP change cannot alter arbors, and it leaves PP p within 1 % on the other two seeds.
 - This is recorded as a miss of prediction 6 (±5 %). R1-1 had already named this as a possible stack effect.
+
+## O1-1 (2026-12-17, w3:p8): O-1 implementation choices (plan §1.4, §2, §5)
+- **CAP-03 per network.** E_max = 2.45 × that network's B-05 mean from the R1 tester: Hp1 243.2, Hp2 240.6, Hp3 243.7 nS. The plan's "about 240 nS" is the rounded value. [John's proposal, not approved]
+- **E_i.** Summed AMPA g_peak × weight 1 over Pyr→Pyr input pairs, self-pairs excluded. NMDA is reported.
+- **I_i.** Summed GABA g_peak × saved weight (1) from interneurons. Its mean equals the tester's B-05 (checked).
+- **CAP-03b removes whole pairs.** Removing a pair removes all its AMPA and NMDA receptors.
+  - Lists are in `O1/cap03b/<net>_draw<d>.json`.
+  - Seed rule: `RandomState(crc32('cap03b-<net>-draw<d>-cell<i>'))`.
+- **Balanced tester copies are tester-only.** The removed pairs' receptors are deleted from a temporary file copy, because io_nes counts W = 0 receptors as contacts. The copies were removed after scoring.
+- **Balanced NES copies** (R0 route: W 0 and STDP 0 on every AMPA/NMDA receptor of a removed pair) are made from the lists before each load (`o1.nes_balanced_copy`). They are not stored. One copy per network was written, checked (all W 0, all STDP 0, every other receptor unchanged) and removed.
+
+## R2-1 (2026-12-17, w3:p8): R2 implementation choices that PREREG_R2 leaves open; no change to levels, definitions or predictions
+- **Part A pilot (DYN-04 s_max):** the first 20 trials at ≥ 30 nS in H′1's random trial order, GABA off (the larger events), 3 s apart.
+- **Part B pilot:** the first 3 of the 20 cues, 20 s apart, GABA off and on. s_max is the larger of the two.
+- **Stop guard:** the pipeline stops for review if either spacing comes out above 30 s.
+- **H′2 and H′3** use H′1's part A spacing.
+- **Part B cue size:** ceil(0.75 × 30) = 23 cells. Subsets come from `RandomState(crc32('r2b-cue-<k>'))`.
+- **Part B weights:** NMDA stays as built (0.2). The prereg sets only the AMPA weights.
+- **Part A "every other Pyr→Pyr pair at weight 0"** is applied network-wide, as written. calib_g zeroed only the pairs into targets. Pyr→Int AMPA stays as converted (0.2), so the cue recruits interneurons only through those pairs.
+- **Parallel simulations.** The ≤ 60-trial simulations run up to 7 at a time on one instance (cores 40–47) instead of one after another.
+  - Each simulation reloads the saved model, as the prereg states, so the results do not depend on order.
+  - The fatigue replay still runs over each protocol in chunk order. Each simulation's own maximum is also reported.
+- **Fatigue replay:** counter +1 per spike, forced cue spikes included (recorded or not), −1 per 1000 ms linearly, floor 0. Invalid if the counter reaches 300 at any spike.
+- **Login:** John's saved login (`~/.config/braingenix/credentials.json`, default entry). The R1 weight-1 models are loaded by name from the Admonishing folder (NES `FindExisting`).
+- **R2-1a (2026-12-17, w3:p8): restart after an import failure.** The first launch (job jmxraafubgy) stopped after the pilots: `python -I` drops the script folder from `sys.path`, so `r2_plan.py` could not import `r2lib`. Fix: the two scripts that use `r2lib` (`r2_plan.py`, `r2_analyze.py`) now add their own folder to `sys.path`. The three pilot outputs were complete and are reused, not rerun. The planner is deterministic (plan hash checked), so specs, spacing and results are unaffected. The first log is kept as `R2/logs/run_r2_try1_importfail.log`.
+- **R2-1b (2026-12-17, w3:p8): part B analysis bug, fixed by reanalysis.** `r2_analyze.part_B` built its spike list with cell ids taken straight from the run JSON's keys, which are strings. It then tested membership against integer lists (members, pyramids, interneurons), so nothing matched: event end 0 ms, 0 uncued firing, 0 interneuron spikes. Fix: cast the ids to int (also in `load_runs`, where only counts were used, so part A was unaffected). `r2_analyze.py` was rerun on the same raw outputs; no simulation was rerun. The bugged first output is kept as `R2/results_r2_try1_keybug.json`. Part A was not affected: `part_A` already uses integer keys. Its GABA on = off result was checked against the raw spikes (identical first-spike latencies in all 352 paired fired trials; no interneuron spike before any target spike).
