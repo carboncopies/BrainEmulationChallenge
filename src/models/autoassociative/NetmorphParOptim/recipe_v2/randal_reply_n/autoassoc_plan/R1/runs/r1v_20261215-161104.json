@@ -1,0 +1,269 @@
+{
+ "source": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1/runs/r1_20261215-161104.json",
+ "port": 8730,
+ "user": "Admonishing",
+ "seeds": {
+  "Hp1": {
+   "grown_load": {
+    "resp": "{'ReqID': 553, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 3.0,
+    "weights": {
+     "AMPA": {
+      "n_groups": 2505,
+      "values": {
+       "0.2": 2505
+      }
+     },
+     "GABA": {
+      "n_groups": 2311,
+      "values": {
+       "0.2": 2311
+      }
+     },
+     "NMDA": {
+      "n_groups": 1784,
+      "values": {
+       "0.2": 1784
+      }
+     }
+    },
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6600,
+     "n_keys_conn": 6600,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 4457
+      },
+      "GABA": {
+       "0.2": 16136
+      },
+      "NMDA": {
+       "0.2": 2974
+      }
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA pairs, g_peak_sum, Neurotransmitter=GABA) on the reloaded grown model [R0 check i]",
+    "n_pairs": 2311,
+    "response": "{'ReqID': 556, 'StatusCode': 0}",
+    "gaba_after": {
+     "n_groups": 2311,
+     "values": {
+      "1.0": 2311
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "ok": true
+   },
+   "w1_readback": {
+    "resp": "{'ReqID': 1146, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 3.3,
+    "gaba": {
+     "n_groups": 2311,
+     "values": {
+      "1.0": 2311
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "same_keys": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6600,
+     "n_keys_conn": 6600,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 4457
+      },
+      "GABA": {
+       "1.0": 16136
+      },
+      "NMDA": {
+       "0.2": 2974
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "Hp2": {
+   "grown_load": {
+    "resp": "{'ReqID': 1768, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 3.5,
+    "weights": {
+     "AMPA": {
+      "n_groups": 2669,
+      "values": {
+       "0.2": 2669
+      }
+     },
+     "GABA": {
+      "n_groups": 2273,
+      "values": {
+       "0.2": 2273
+      }
+     },
+     "NMDA": {
+      "n_groups": 2084,
+      "values": {
+       "0.2": 2084
+      }
+     }
+    },
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 7026,
+     "n_keys_conn": 7026,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 5294
+      },
+      "GABA": {
+       "0.2": 15878
+      },
+      "NMDA": {
+       "0.2": 3670
+      }
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA pairs, g_peak_sum, Neurotransmitter=GABA) on the reloaded grown model [R0 check i]",
+    "n_pairs": 2273,
+    "response": "{'ReqID': 1771, 'StatusCode': 0}",
+    "gaba_after": {
+     "n_groups": 2273,
+     "values": {
+      "1.0": 2273
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "ok": true
+   },
+   "w1_readback": {
+    "resp": "{'ReqID': 2527, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 4.7,
+    "gaba": {
+     "n_groups": 2273,
+     "values": {
+      "1.0": 2273
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "same_keys": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 7026,
+     "n_keys_conn": 7026,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 5294
+      },
+      "GABA": {
+       "1.0": 15878
+      },
+      "NMDA": {
+       "0.2": 3670
+      }
+     }
+    },
+    "ok": true
+   }
+  },
+  "Hp3": {
+   "grown_load": {
+    "resp": "{'ReqID': 3224, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 4.2,
+    "weights": {
+     "AMPA": {
+      "n_groups": 2348,
+      "values": {
+       "0.2": 2348
+      }
+     },
+     "GABA": {
+      "n_groups": 2279,
+      "values": {
+       "0.2": 2279
+      }
+     },
+     "NMDA": {
+      "n_groups": 1849,
+      "values": {
+       "0.2": 1849
+      }
+     }
+    },
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6476,
+     "n_keys_conn": 6476,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 4531
+      },
+      "GABA": {
+       "0.2": 16094
+      },
+      "NMDA": {
+       "0.2": 3142
+      }
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA pairs, g_peak_sum, Neurotransmitter=GABA) on the reloaded grown model [R0 check i]",
+    "n_pairs": 2279,
+    "response": "{'ReqID': 3228, 'StatusCode': 0}",
+    "gaba_after": {
+     "n_groups": 2279,
+     "values": {
+      "1.0": 2279
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "ok": true
+   },
+   "w1_readback": {
+    "resp": "{'ReqID': 3869, 'StatusCode': 0, 'TaskStatus': 0}",
+    "s": 3.9,
+    "gaba": {
+     "n_groups": 2279,
+     "values": {
+      "1.0": 2279
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "same_keys": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6476,
+     "n_keys_conn": 6476,
+     "file_W_by_type": {
+      "AMPA": {
+       "0.2": 4531
+      },
+      "GABA": {
+       "1.0": 16094
+      },
+      "NMDA": {
+       "0.2": 3142
+      }
+     }
+    },
+    "ok": true
+   }
+  }
+ },
+ "at": "2026-12-15 23:29:55"
+}
