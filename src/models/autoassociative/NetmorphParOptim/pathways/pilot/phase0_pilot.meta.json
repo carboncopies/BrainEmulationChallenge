@@ -1,0 +1,19 @@
+{
+ "script": "interneuron_pilot.py",
+ "version": "0.1.0",
+ "args": {
+  "expsdb": "ExpsDB_phase0_nm2026.11.0.json",
+  "labeled": "NetmorphParOptim/Phase0_700_samples_nm2026.11.0-labeled-20261207-RS20240628-recall.xlsx",
+  "patterns": "NetmorphParOptim/Phase0_700_samples_nm2026.11.0-labeled-20261207-RS20240628-recall.json",
+  "output": "NetmorphParOptim/pathways/pilot/phase0_pilot.csv",
+  "workers": 24,
+  "weight": 1.0,
+  "threshold_nS": 14.0,
+  "suppress_nS": 36.0
+ },
+ "synapses_needed": {
+  "recruit_syn": 15,
+  "suppress_syn": 45
+ },
+ "errors": 0
+}
