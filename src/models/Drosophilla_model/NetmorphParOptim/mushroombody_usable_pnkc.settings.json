@@ -1,0 +1,76 @@
+{
+  "name": "mushroombody_usable_pnkc",
+  "description": "Drosophila mushroom body, PN to KC pathway. Label usable_PNKC: PN-KC pairs whose summed synaptic conductance is usable (the labeler's definition). Netmorph v2026.11.0, the 700 Phase 0 samples (seed 20240628). Shared paroptim process; Tiffany's own Drosophila_phase1.py is separate and unchanged. Requirement thresholds are placeholders until the pathway's requirement is decided.",
+  "parameters": [
+    "days",
+    "KC.shape.radius",
+    "KC.shape.thickness",
+    "KC.minneuronseparation",
+    "dm.weight",
+    "KC.pyramidal"
+  ],
+  "target": "usable_PNKC",
+  "labeled": [
+    "MushroomBody_ParSpace_700_samples_nm2026.11.0-labeled-RS20240628.xlsx"
+  ],
+  "parspace": "MushroomBody_ParSpace_700_samples_parspace.json",
+  "requirement": {
+    "thresholds": [
+      250,
+      500,
+      1000,
+      2000
+    ],
+    "cost": [
+      "KC.pyramidal",
+      "days"
+    ],
+    "reliability": 0.9,
+    "why": "Placeholder thresholds to try the scripts; set them from what the PN-KC pathway must do."
+  },
+  "replicates_band": "KC.pyramidal",
+  "confirm_spread": [
+    "KC.pyramidal",
+    "KC.shape.radius"
+  ],
+  "labeler": "../gen_autonm_labels.py",
+  "modelfile": "../nesvbp-mushroombody",
+  "explorer": {
+    "title": "Mushroom body PN→KC: usable pairs",
+    "subtitle": "Say how many usable PN-KC pairs the network must have; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+    "unit": [
+      "usable PN-KC pair",
+      "usable PN-KC pairs"
+    ],
+    "k_label": "Usable PN-KC pairs the network must have (K)",
+    "k_axis": "usable PN-KC pairs the network must have (K)",
+    "goal": "a grown network has {k} {unit}",
+    "label_name": "usable PN-KC pair count",
+    "names": {
+      "KC.pyramidal": "KCs",
+      "days": "Days",
+      "KC.shape.radius": "Radius (µm)",
+      "KC.shape.thickness": "Thickness (µm)",
+      "KC.minneuronseparation": "Min. separation (µm)",
+      "dm.weight": "dm.weight"
+    },
+    "phrases": {
+      "KC.pyramidal": "{v} Kenyon cells",
+      "days": "{v} days of growth"
+    },
+    "axis_names": {
+      "KC.pyramidal": "Kenyon cells",
+      "days": "days"
+    },
+    "cost_options": [
+      [
+        "KC.pyramidal",
+        "days"
+      ],
+      [
+        "days",
+        "KC.pyramidal"
+      ]
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+{
+ "name": "mushroombody_usable_pnkc",
+ "description": "Drosophila mushroom body, PN to KC pathway. Label usable_PNKC: PN-KC pairs whose summed synaptic conductance is usable (the labeler's definition). Netmorph v2026.11.0, the 700 Phase 0 samples (seed 20240628). Shared paroptim process; Tiffany's own Drosophila_phase1.py is separate and unchanged. Requirement thresholds are placeholders until the pathway's requirement is decided.",
+ "target": "usable_PNKC",
+ "parameters": [
+  "days",
+  "KC.shape.radius",
+  "KC.shape.thickness",
+  "KC.minneuronseparation",
+  "dm.weight",
+  "KC.pyramidal"
+ ],
+ "levels": {
+  "days": [
+   19.0,
+   20.0,
+   21.0,
+   22.0,
+   23.0
+  ],
+  "KC.shape.radius": [
+   200.0,
+   250.0,
+   300.0,
+   350.0,
+   400.0,
+   450.0,
+   500.0,
+   550.0,
+   600.0,
+   650.0,
+   700.0,
+   750.0,
+   800.0
+  ],
+  "KC.shape.thickness": [
+   100.0,
+   150.0,
+   200.0,
+   250.0,
+   300.0,
+   350.0,
+   400.0,
+   450.0,
+   500.0
+  ],
+  "KC.minneuronseparation": [
+   10.0,
+   15.0,
+   20.0,
+   25.0,
+   30.0
+  ],
+  "dm.weight": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ],
+  "KC.pyramidal": [
+   16.0,
+   24.0,
+   32.0,
+   40.0,
+   48.0,
+   56.0,
+   64.0,
+   72.0,
+   80.0,
+   88.0,
+   96.0,
+   104.0,
+   112.0,
+   120.0,
+   128.0
+  ]
+ },
+ "grid_points": 438750,
+ "feasible_points": 438750,
+ "feasibility": null,
+ "trees": 100,
+ "pred_step": 18.480748031496063,
+ "sd_step": 3.597541378756227,
+ "infeasible": 255,
+ "explorer": {
+  "title": "Mushroom body PN\u2192KC: usable pairs",
+  "subtitle": "Say how many usable PN-KC pairs the network must have; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+  "unit": [
+   "usable PN-KC pair",
+   "usable PN-KC pairs"
+  ],
+  "k_label": "Usable PN-KC pairs the network must have (K)",
+  "k_axis": "usable PN-KC pairs the network must have (K)",
+  "goal": "a grown network has {k} {unit}",
+  "label_name": "usable PN-KC pair count",
+  "names": {
+   "KC.pyramidal": "KCs",
+   "days": "Days",
+   "KC.shape.radius": "Radius (\u00b5m)",
+   "KC.shape.thickness": "Thickness (\u00b5m)",
+   "KC.minneuronseparation": "Min. separation (\u00b5m)",
+   "dm.weight": "dm.weight"
+  },
+  "phrases": {
+   "KC.pyramidal": "{v} Kenyon cells",
+   "days": "{v} days of growth"
+  },
+  "axis_names": {
+   "KC.pyramidal": "Kenyon cells",
+   "days": "days"
+  },
+  "cost_options": [
+   [
+    "KC.pyramidal",
+    "days"
+   ],
+   [
+    "days",
+    "KC.pyramidal"
+   ]
+  ],
+  "k_step": 200,
+  "k_max": 5400.0,
+  "k_default": 1000,
+  "axes": [],
+  "default_definition": {},
+  "fixed_text": "",
+  "offset_hint": "For a Netmorph or NES build that grows differently from the one the samples came from.",
+  "search": "Say how many usable PN-KC pairs the network must have; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+  "reliability_default": "0.9",
+  "integer": true
+ },
+ "requirement": {
+  "thresholds": [
+   250,
+   500,
+   1000,
+   2000
+  ],
+  "cost": [
+   "KC.pyramidal",
+   "days"
+  ],
+  "reliability": 0.9,
+  "why": "Placeholder thresholds to try the scripts; set them from what the PN-KC pathway must do."
+ },
+ "definitions": [
+  {
+   "tag": "default",
+   "definition": {},
+   "text": "The label is usable_PNKC, as the labeler wrote it.",
+   "command": "gen_autonm_labels.py ... ",
+   "samples": 700,
+   "failed": 0,
+   "label": {
+    "median": 951.0,
+    "min": 91.0,
+    "max": 4836.0
+   },
+   "oob_r2": 0.9626100545350009,
+   "oob_rmse": 177.98898851759805,
+   "test_coverage": 0.9357142857142857,
+   "replicates": null,
+   "grid_max_pred": 4694.11
+  }
+ ],
+ "phase2": [],
+ "settings_file": "src/models/Drosophilla_model/NetmorphParOptim/mushroombody_usable_pnkc.settings.json"
+}

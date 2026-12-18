@@ -1,0 +1,84 @@
+{
+  "name": "mushroombody_drivable",
+  "description": "Drosophila mushroom body, PN to KC pathway. Label frac_drivable = drivable_PNKC / n_KC, the share of Kenyon cells that PN input can drive (the target of Tiffany's Drosophila_phase1.py). Netmorph v2026.11.0, the 700 Phase 0 samples (seed 20240628). Shared paroptim process with its defaults (100 trees, random_state 42); Drosophila_phase1.py uses 1000 trees, random_state 27, and is unchanged. Requirement thresholds are placeholders until the pathway's requirement is decided.",
+  "parameters": [
+    "days",
+    "KC.shape.radius",
+    "KC.shape.thickness",
+    "KC.minneuronseparation",
+    "dm.weight",
+    "KC.pyramidal"
+  ],
+  "derived": {
+    "frac_drivable": "drivable_PNKC / n_KC"
+  },
+  "target": "frac_drivable",
+  "labeled": [
+    "MushroomBody_ParSpace_700_samples_nm2026.11.0-labeled-RS20240628.xlsx"
+  ],
+  "parspace": "MushroomBody_ParSpace_700_samples_parspace.json",
+  "requirement": {
+    "thresholds": [
+      0.5,
+      0.6,
+      0.7,
+      0.8,
+      0.9
+    ],
+    "cost": [
+      "KC.pyramidal",
+      "days"
+    ],
+    "reliability": 0.9,
+    "why": "Placeholder thresholds to try the scripts; set them from what the PN-KC pathway must do."
+  },
+  "replicates_band": "KC.pyramidal",
+  "confirm_spread": [
+    "KC.pyramidal",
+    "KC.shape.radius"
+  ],
+  "labeler": "../gen_autonm_labels.py",
+  "modelfile": "../nesvbp-mushroombody",
+  "explorer": {
+    "title": "Mushroom body PN→KC: drivable Kenyon cells",
+    "subtitle": "Say what share of Kenyon cells PN input must be able to drive; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+    "unit": [
+      "of its Kenyon cells",
+      "of its Kenyon cells"
+    ],
+    "k_label": "Share of Kenyon cells PN input must drive (K)",
+    "k_axis": "share of Kenyon cells PN input must drive (K)",
+    "goal": "a grown network drives {k} {unit}",
+    "label_name": "share of drivable Kenyon cells",
+    "names": {
+      "KC.pyramidal": "KCs",
+      "days": "Days",
+      "KC.shape.radius": "Radius (µm)",
+      "KC.shape.thickness": "Thickness (µm)",
+      "KC.minneuronseparation": "Min. separation (µm)",
+      "dm.weight": "dm.weight"
+    },
+    "phrases": {
+      "KC.pyramidal": "{v} Kenyon cells",
+      "days": "{v} days of growth"
+    },
+    "axis_names": {
+      "KC.pyramidal": "Kenyon cells",
+      "days": "days"
+    },
+    "cost_options": [
+      [
+        "KC.pyramidal",
+        "days"
+      ],
+      [
+        "days",
+        "KC.pyramidal"
+      ]
+    ],
+    "k_step": 0.05,
+    "k_max": 1,
+    "k_default": 0.7,
+    "integer": false
+  }
+}
