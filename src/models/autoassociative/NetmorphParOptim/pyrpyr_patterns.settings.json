@@ -100,5 +100,7 @@
     "why": "K patterns of at least 8 cells; among parameter sets that give K with margin, prefer the smallest network."
   },
   "replicates_tag": "{target}_reponly",
-  "replicates_why": "Scatter among the three replicate runs of 2026-12-18 (seeds 20261201, 20261202 and 20240628 again), without the Phase 0 values: those came from an earlier NES/Netmorph build and differ from today's runs by more than seed alone."
+  "replicates_why": "Scatter among the three replicate runs of 2026-12-18 (seeds 20261201, 20261202 and 20240628 again), without the Phase 0 values: those came from an earlier NES/Netmorph build and differ from today's runs by more than seed alone.",
+  "labeler": "../gen_autonm_labels.py",
+  "modelfile": "../nesvbp-autoassociative"
 }

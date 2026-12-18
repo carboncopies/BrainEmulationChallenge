@@ -18,9 +18,11 @@ file as its only argument.
 | 2 | `select_samples.py` | if the checks fail: draws new samples across bins of the predicted label |
 | 3 | `explain.py` | SHAP values and partial dependence: how each parameter drives the label |
 | 4 | `recommend.py` | the cheapest parameter sets that reach each required label value, with margin |
+| 5 | `confirm.py` | Phase 2: grows the cheapest sets for a required value K with several seeds, and reports how many runs reach K |
 
-Repeat label → 1 → 2 until the checks in `analyze.py` pass. Then run 3 and 4,
-and grow the recommended parameter sets to confirm them.
+Repeat label → 1 → 2 until the checks in `analyze.py` pass (or until the model's
+error is near the seed-replicate scatter: then more samples will not help). Then
+run 3 and 4, and confirm with 5 on the build that will be used.
 
 ## Running
 
@@ -54,6 +56,8 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
 | `sampling` | sample | bounds, increments, number of samples, seed, output sheet |
 | `selection` | select_samples | `bins` (lower edges of the predicted label), `per_bin`, `seed`, `exclude` (sheets already simulated), `output` |
 | `requirement` | analyze, recommend | `thresholds` (label values to reach), `cost` (column or columns to minimise), `top` |
+| `labeler`, `modelfile`, `labeler_args` | confirm | the example's `gen_autonm_labels.py`, its Netmorph model file, and extra labeler arguments (e.g. the label's definition) |
+| `confirm_dir` | confirm | where Phase 2 runs and results go (default: `outdir`); keep them, they are data |
 | `outdir` | all | where results go |
 
 ## Changes from the notebooks

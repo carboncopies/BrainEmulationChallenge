@@ -19,6 +19,23 @@ network can recall from ANY `cue_size` of their cells.
   combinatorial problem, so the label is a lower bound; the counts per search
   seed are returned too, to show how far the search varies.
 
+A looser, more general label (pattern_count, VERSION 0.2.0), for requirements
+such as "K patterns, each recalled from half of its cues":
+- A pattern has min_size to max_size cells.
+- A cue is any cue_size of its cells. The cue recalls the pattern when the
+  cascade (as above, within the pattern) activates recall_size or more of its
+  cells, cue included (default: min_size, so a larger pattern counts as
+  recalled once that many of its cells fire).
+- The pattern counts if at least cue_fraction of its cues recall it.
+- Every pattern keeps at least min_size cells that belong to no other pattern;
+  only its cells beyond those may be shared. Two patterns of min_size cells are
+  disjoint; a pattern of 11 cells may share 3 with others. So there are at most
+  N / min_size patterns, as with disjoint ones. Sparsity between overlapping
+  patterns can be enforced later by setting weights to 0. (Allowing any two
+  patterns to share max(|P|, |Q|) - min_size cells instead lets patterns be made
+  mostly of shared cells: 38 patterns of up to 12 cells in a network of 72.)
+The strict label above is the case min_size = max_size, cue_fraction = 1.
+
 Used by gen_autonm_labels.py (from the NES connectome, while the model is on
 the server) and by relabel_patterns.py (from stored Netmorph output files).
 Needs only numpy.
@@ -32,7 +49,7 @@ from collections import Counter
 
 import numpy as np
 
-VERSION = '0.1.0'
+VERSION = '0.2.0'
 DEFAULT_SEARCH_SEEDS = tuple(range(1, 21))
 DEFAULT_TRIES = 300  # failed growth attempts before the search gives up on another pattern
 
@@ -64,6 +81,122 @@ def recalled_from_every_cue(S: np.ndarray, cue_size: int) -> bool:
         if np.array_equal(new, act):
             return bool(act.all())
         act = new
+
+
+def recall_fraction(S: np.ndarray, cue_size: int, recall_size: int) -> float:
+    """Fraction of the cues of cue_size cells (of the m cells of S) from which the
+    cascade within S activates recall_size or more cells, cue included."""
+    m = len(S)
+    if m <= cue_size or m < recall_size:
+        return 0.0
+    Si = S.astype(np.int16)
+    np.fill_diagonal(Si, 0)
+    act = _cues(m, cue_size).copy()
+    while True:
+        new = act | ((act.astype(np.int16) @ Si) >= cue_size)
+        if np.array_equal(new, act):
+            return float((act.sum(axis=1) >= recall_size).mean())
+        act = new
+
+
+def _own_counts(member_of, npat):
+    """Per pattern: how many of its cells belong to no other pattern."""
+    own = [0] * npat
+    for m in member_of:
+        if len(m) == 1:
+            own[m[0]] += 1
+    return own
+
+
+def _grow_seq(A, start, max_size, min_own, rng, member_of, own):
+    """Greedy order of up to max_size cells from start: next is the cell with the
+    most usable connections to and from those chosen so far (ties at random),
+    among cells that leave every existing pattern min_own cells of its own."""
+    n = len(A)
+    chosen = np.zeros(n, bool)
+    chosen[start] = True
+    seq = [start]
+    taken = Counter(member_of[start][0] for _ in [0] if len(member_of[start]) == 1)
+    score = A[start, :].astype(np.int32) + A[:, start]
+    while len(seq) < max_size:
+        ok = ~chosen
+        for v in np.flatnonzero(ok):
+            m = member_of[v]
+            if len(m) == 1 and own[m[0]] - taken[m[0]] - 1 < min_own:
+                ok[v] = False
+        if not ok.any():
+            break
+        v = int(np.where(ok, score + rng.random(n), -1.0).argmax())
+        chosen[v] = True
+        seq.append(v)
+        if len(member_of[v]) == 1:
+            taken[member_of[v][0]] += 1
+        score += A[v, :].astype(np.int32) + A[:, v]
+    return seq
+
+
+def find_patterns(A: np.ndarray, min_size: int = 8, max_size: int = 12, cue_size: int = 4,
+                  cue_fraction: float = 0.5, recall_size: int = None, seed: int = 1,
+                  tries: int = DEFAULT_TRIES) -> list:
+    """One seeded greedy search for patterns by the general definition (module
+    docstring). Each try grows a greedy sequence from a cell in no pattern yet and
+    takes its shortest prefix (min_size .. max_size cells) that has min_size cells
+    of its own and meets the recall rule. Returns a list of patterns (sorted cell
+    indices)."""
+    A = np.asarray(A, bool).copy()
+    np.fill_diagonal(A, False)
+    n = len(A)
+    recall_size = min_size if recall_size is None else recall_size
+    rng = np.random.default_rng(seed)
+    patterns = []
+    member_of = [[] for _ in range(n)]
+    while True:
+        free = np.flatnonzero([not m for m in member_of])
+        if len(free) < min_size:
+            break
+        own = _own_counts(member_of, len(patterns))
+        found = None
+        for _ in range(tries):
+            seq = _grow_seq(A, int(rng.choice(free)), max_size, min_size, rng, member_of, own)
+            for size in range(min_size, len(seq) + 1):
+                Q = seq[:size]
+                if sum(1 for v in Q if not member_of[v]) < min_size:
+                    continue
+                if recall_fraction(A[np.ix_(Q, Q)], cue_size, recall_size) >= cue_fraction:
+                    found = Q
+                    break
+            if found is not None:
+                break
+        if found is None:
+            break
+        for v in found:
+            member_of[v].append(len(patterns))
+        patterns.append(sorted(found))
+    return patterns
+
+
+def pattern_count(A: np.ndarray, min_size: int = 8, max_size: int = 12, cue_size: int = 4,
+                  cue_fraction: float = 0.5, recall_size: int = None,
+                  seeds=DEFAULT_SEARCH_SEEDS, tries: int = DEFAULT_TRIES) -> dict:
+    """The general label: best count over the search seeds, the count per seed, and
+    the patterns of the best search."""
+    per_seed, best = [], []
+    for s in seeds:
+        P = find_patterns(A, min_size, max_size, cue_size, cue_fraction, recall_size, seed=s, tries=tries)
+        per_seed.append(len(P))
+        if len(P) > len(best):
+            best = P
+    return {'count': len(best), 'per_seed': per_seed, 'patterns': best}
+
+
+def general_definition(min_size: int = 8, max_size: int = 12, cue_size: int = 4, cue_fraction: float = 0.5,
+                       recall_size: int = None, seeds=DEFAULT_SEARCH_SEEDS, tries: int = DEFAULT_TRIES) -> dict:
+    """What to record with the general label, so it can be reproduced."""
+    return {'pattern_capacity_version': VERSION, 'min_size': min_size, 'max_size': max_size,
+            'cue_size': cue_size, 'cue_fraction': cue_fraction,
+            'recall_size': min_size if recall_size is None else recall_size,
+            'overlap': 'every pattern keeps min_size cells that are in no other pattern',
+            'search_seeds': list(seeds), 'tries': tries}
 
 
 def _grow(A: np.ndarray, available: np.ndarray, start: int, m: int, rng: np.random.Generator):
