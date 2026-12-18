@@ -179,12 +179,8 @@ def main():
          lc_drop < C['learning_curve_flat']),
     ]
     rep = st.get('replicates')
-    rep_stats = None
-    tag = st.get('replicates_tag', '{target}').format(target=T)
-    for f in ([f'replicate_stats_{tag}.csv', 'replicate_stats.csv'] if rep else []):
-        if os.path.exists(st.file(os.path.join(rep, f))):
-            rep_stats = st.file(os.path.join(rep, f))
-            break
+    rs = paroptim.replicate_stats(st)
+    rep_stats = rs.attrs['file'] if rs is not None else None
     if rep_stats:
         r = pd.read_csv(rep_stats)
         allrow = r[r.band == 'all'].iloc[0] if (r.band == 'all').any() else r.iloc[-1]

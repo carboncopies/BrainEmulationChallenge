@@ -165,3 +165,71 @@ def write_new(df, path):
     """Write a spreadsheet, refusing to overwrite."""
     with open(path, 'xb') as f:
         df.to_excel(f, index=False)
+
+
+# --- Noise allowance: will a grown run reach the required value? ---
+
+def replicate_stats(st: Settings):
+    """The seed-replicate scatter table (seed_replicates.py analyze) named by the
+    settings' "replicates" and "replicates_tag", or None. Columns: band, pooled_sd, ..."""
+    rep = st.get('replicates')
+    if not rep:
+        return None
+    tag = st.get('replicates_tag', '{target}').format(target=st.target)
+    for f in (f'replicate_stats_{tag}.csv', 'replicate_stats.csv'):
+        p = st.file(os.path.join(rep, f))
+        if os.path.exists(p):
+            s = pd.read_csv(p)
+            s.attrs['file'] = p
+            return s
+    return None
+
+
+def _band_edges(label):
+    """'[16.0, 48.0)' -> (16.0, 48.0); anything else -> None."""
+    import re
+    m = re.match(r'^\[\s*([-\d.eE+]+)\s*,\s*([-\d.eE+]+)\s*\)$', str(label))
+    return (float(m.group(1)), float(m.group(2))) if m else None
+
+
+def noise_sd(st: Settings, df):
+    """Seed-replicate scatter (SD) for each row of df: that of the row's band of the
+    "replicates_band" column (default pyramidal) when the table has bands, else
+    that of all replicates; 0 when there are no replicates."""
+    s = replicate_stats(st)
+    if s is None:
+        return pd.Series(0.0, index=df.index)
+    all_sd = float(s.loc[s.band == 'all', 'pooled_sd'].iloc[0]) if (s.band == 'all').any() else float(s.pooled_sd.max())
+    out = pd.Series(all_sd, index=df.index)
+    col = st.get('replicates_band', 'pyramidal')
+    if col in df.columns:
+        for _, r in s.iterrows():
+            e = _band_edges(r.band)
+            if e:
+                out[(df[col] >= e[0]) & (df[col] < e[1])] = float(r.pooled_sd)
+    return out
+
+
+def is_integer_label(values):
+    v = np.asarray(values, float)
+    return bool(np.all(np.isclose(v, np.round(v))))
+
+
+def reach_probability(pred, lo, hi, noise, k, integer=True, offset=0.0):
+    """Probability that one grown run reaches k: normal with the prediction (+ offset)
+    as mean and, as SD, the trees' spread ((hi - lo) / 3.92, the 95% interval) and the
+    seed scatter combined. An integer label reaches k when it lands above k - 0.5."""
+    from scipy.stats import norm
+    pred, lo, hi, noise = (np.asarray(x, float) for x in (pred, lo, hi, noise))
+    sd = np.sqrt(((hi - lo) / 3.92) ** 2 + noise ** 2)
+    thr = k - 0.5 if integer else k
+    with np.errstate(divide='ignore', invalid='ignore'):
+        p = norm.cdf((pred + offset - thr) / sd)
+    return np.where(sd > 0, p, (pred + offset >= thr).astype(float))
+
+
+def reliability(st: Settings):
+    """Required probability that a run reaches the value (requirement.reliability, default 0.9)
+    and the build offset added to predictions (requirement.build_offset, default 0)."""
+    req = st.get('requirement', {})
+    return float(req.get('reliability', 0.9)), float(req.get('build_offset', 0.0))

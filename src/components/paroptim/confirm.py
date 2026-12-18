@@ -2,8 +2,8 @@
 """Phase 2: grow recommended parameter sets and check that they meet the requirement.
 
   confirm.py select SETTINGS.json K [--n 8] [--seeds S1 S2 S3]
-      Picks the n cheapest feasible parameter sets whose model lower bound (2.5th
-      percentile of the trees) reaches K, at most one per combination of the
+      Picks the n cheapest feasible parameter sets whose probability of reaching
+      K in one run is at least the requirement's reliability (see recommend.py), at most one per combination of the
       'spread' columns (default: pyramidal and shape.radius) so that the sets
       differ. Writes <outdir>/confirm_K<K>/confirm.xlsx and run_confirm.sh, which
       grows each set with each seed through the example's labeler, one
@@ -12,7 +12,8 @@
   confirm.py analyze SETTINGS.json K
       Reads the labeled sheets the runs wrote (confirm-labeled-*RS<seed>.xlsx)
       and reports, per parameter set: the label of each run, how many runs reach
-      K, and the model's prediction. Writes confirm_results.csv and a figure.
+      K, the model's prediction, and the probability it gave (with the current
+      settings), so that the noise allowance can be checked against the runs. Writes confirm_results.csv and a figure.
 
 The settings need "labeler" and "modelfile" (paths relative to the settings
 file), and a "requirement" with "cost" (see README.md). The labeler is run with
@@ -57,16 +58,19 @@ def cmd_select(st, a):
     g = paroptim.grid(st, ok)
     g = g[g.feasible].reset_index(drop=True)
     g['pred'], g['lo'], g['hi'] = paroptim.interval(rf, g[P])
-    meet = g[g.lo >= a.k].sort_values(cost + ['lo'], ascending=[True] * len(cost) + [False])
+    g['noise_sd'] = paroptim.noise_sd(st, g)
+    rel, offset = paroptim.reliability(st)
+    g['p_reach'] = paroptim.reach_probability(g.pred, g.lo, g.hi, g.noise_sd, a.k, paroptim.is_integer_label(ok[T]), offset)
+    meet = g[g.p_reach >= rel].sort_values(cost + ['p_reach'], ascending=[True] * len(cost) + [False])
     if meet.empty:
-        sys.exit(f'No feasible grid point has a lower bound of {a.k} or more.')
+        sys.exit(f'No feasible grid point reaches {a.k} with probability {rel} or more.')
     pick = meet.drop_duplicates(subset=spread).head(a.n).reset_index(drop=True)
     d = confirm_dir(st, a.k)
     path = os.path.join(d, SHEET)
     if os.path.exists(path):
         sys.exit(f'{path} exists: not overwriting it.')
     pick[P].to_excel(path, index=False)
-    pick[P + ['pred', 'lo', 'hi']].to_csv(os.path.join(d, 'confirm_predictions.csv'), index=False)
+    pick[P + ['pred', 'lo', 'hi', 'noise_sd', 'p_reach']].to_csv(os.path.join(d, 'confirm_predictions.csv'), index=False)
 
     seeddir = os.path.join(d, 'seed')
     labeler = os.path.relpath(st.file(st.s['labeler']), seeddir)
@@ -88,8 +92,9 @@ def cmd_select(st, a):
     os.chmod(sh, 0o755)
     with open(os.path.join(d, 'confirm.json'), 'w') as f:
         json.dump({'settings': os.path.basename(st.path), 'target': T, 'K': a.k, 'seeds': a.seeds,
-                   'cost': cost, 'spread': spread, 'grid_points_meeting_K': len(meet)}, f, indent=2)
-    print(pick[P + ['pred', 'lo', 'hi']].round(2).to_string())
+                   'cost': cost, 'spread': spread, 'reliability': rel, 'build_offset': offset,
+                   'grid_points_meeting_K': len(meet)}, f, indent=2)
+    print(pick[P + ['pred', 'lo', 'hi', 'noise_sd', 'p_reach']].round(2).to_string())
     print(f'{len(pick)} parameter sets x {len(a.seeds)} seeds = {len(pick) * len(a.seeds)} runs. '
           f'Wrote {path} and {sh}.')
 
@@ -115,11 +120,20 @@ def cmd_analyze(st, a):
     out['values'] = per.apply(lambda v: ','.join(str(int(x)) for x in v))
     out['mean'] = per.apply(lambda v: float(v[v >= 0].mean()) if (v >= 0).any() else np.nan)
     out['reach_K'] = per.apply(lambda v: int((v >= a.k).sum()))
+    # The probability of reaching K under the current settings (also for sets picked
+    # before the noise allowance existed), and how many runs it expected to reach K.
+    ok, _ = paroptim.load_labeled(st)
+    rel, offset = paroptim.reliability(st)
+    out['noise_sd'] = paroptim.noise_sd(st, out)
+    out['p_reach'] = paroptim.reach_probability(out.pred, out.lo, out.hi, out.noise_sd, a.k,
+                                                paroptim.is_integer_label(ok[T]), offset)
     out.to_csv(os.path.join(d, 'confirm_results.csv'), index=False)
     print(out.drop(columns=['hi']).round(2).to_string())
     n, m = int(out.runs.sum() - out.failed.sum()), int(out.reach_K.sum())
     print(f'\n{m} of {n} completed runs reach {T} >= {a.k:g} '
-          f'({int((out.reach_K == out.runs).sum())} of {len(out)} parameter sets in every run).')
+          f'({int((out.reach_K == out.runs).sum())} of {len(out)} parameter sets in every run); '
+          f'the noise allowance expected {float((out.p_reach * (out.runs - out.failed)).sum()):.1f}. '
+          f'Sets that meet reliability {rel:g}: {int((out.p_reach >= rel).sum())} of {len(out)}.')
 
     import matplotlib
     matplotlib.use('Agg')

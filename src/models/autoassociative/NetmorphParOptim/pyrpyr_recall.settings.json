@@ -58,7 +58,7 @@
   },
   "feasibility": {
     "expression": "(pyramidal + 16) / (3.141592653589793 * `shape.radius`**2 * `shape.thickness`) * 1e6 < 178.5",
-    "why": "Cell density (pyramidal cells plus the 16 interneurons per cubic millimetre of the disc, x1e6 per um^3). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
+    "why": "Cell density: pyramidal cells plus the 16 interneurons per 10^6 um^3 of the disc (radius and thickness in um, hence x1e6). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
   },
   "model": {
     "n_estimators": 100,
@@ -98,7 +98,10 @@
       "days"
     ],
     "K": 4,
-    "why": "Phase 2 test (2026-12-18): K = 4 patterns of at least 8 cells, each recalled from at least 50% of its 4-cell cues. Among parameter sets that reach K with margin, prefer the smallest network."
+    "why": "Phase 2 test (2026-12-18): K = 4 patterns of at least 8 cells, each recalled from at least 50% of its 4-cell cues. Among parameter sets that reach K with margin, prefer the smallest network.",
+    "reliability": 0.9,
+    "build_offset": 0,
+    "reliability_why": "Probability that one grown run reaches K (trees' spread and seed scatter by pyramidal band, normal approximation, integer label reaches K above K - 0.5). Checked on Phase 2 (2026-12-18): expected 22.8 of 24 runs to reach 4, 23 did. build_offset 0: the Phase 0 to replicate offset (-0.5) did not show in Phase 2 (mean residual -0.2)."
   },
   "labeler": "../gen_autonm_labels.py",
   "modelfile": "../nesvbp-autoassociative",
@@ -114,5 +117,6 @@
   ],
   "replicates_tag": "{target}_reponly",
   "replicates_why": "recall_patterns of the 36 replicate runs of 2026-12-18, computed from their Netmorph files with relabel_patterns.py -recall; scatter among those runs only.",
-  "confirm_dir": "phase2_nm2026.11.0"
+  "confirm_dir": "phase2_nm2026.11.0",
+  "replicates_band": "pyramidal"
 }

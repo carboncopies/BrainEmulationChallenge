@@ -58,7 +58,7 @@
   },
   "feasibility": {
     "expression": "(pyramidal + 16) / (3.141592653589793 * `shape.radius`**2 * `shape.thickness`) * 1e6 < 178.5",
-    "why": "Cell density (pyramidal cells plus the 16 interneurons per cubic millimetre of the disc, x1e6 per um^3). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
+    "why": "Cell density: pyramidal cells plus the 16 interneurons per 10^6 um^3 of the disc (radius and thickness in um, hence x1e6). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
   },
   "model": {
     "n_estimators": 100,

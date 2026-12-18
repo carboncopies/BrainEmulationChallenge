@@ -1,6 +1,13 @@
 #!/usr/bin/env python3
 """Recommend parameter sets: the cheapest that meet the requirement with margin.
 
+A parameter set "meets" threshold K when the probability that one grown run
+reaches K is at least the requirement's reliability (default 0.9). That
+probability (paroptim.reach_probability) combines the trees' spread with the
+seed-replicate scatter for that network size, so it allows for simulation
+noise, which the trees' interval alone leaves out (Phase 2, 2026-12-18: the one
+set that missed K had a lower bound at K but a prediction of only 4.2).
+
 Replaces the DiCE step of Marianna Gabrielyan's Phase2_Optim and
 Generate_DiCE_Counterfactuals notebooks. Her ConservativeModel asked DiCE for
 parameter sets whose lower bound (the 2.5th percentile of the trees'
@@ -15,7 +22,10 @@ Reads the "requirement" block of the settings file:
   "requirement": {
     "thresholds": [2, 3, 4, 5, 6, 8, 10],   label values to reach
     "cost": "pyramidal",                    column, or list of columns, to minimise in that order
-    "top": 10                               parameter sets listed per threshold (default 10)
+    "top": 10,                              parameter sets listed per threshold (default 10)
+    "reliability": 0.9,                     required probability that a run reaches K
+    "build_offset": 0                       added to predictions, e.g. when the model's
+                                            samples came from another build
   }
 
 The model is fitted to all labeled samples. Writes to <outdir>/recommend/:
@@ -94,25 +104,32 @@ def main():
     g = paroptim.grid(st, ok)
     g = g[g.feasible].reset_index(drop=True)
     g['pred'], g['lo'], g['hi'] = paroptim.interval(rf, g[P])
+    g['noise_sd'] = paroptim.noise_sd(st, g)
+    rel, offset = paroptim.reliability(st)
+    integer = paroptim.is_integer_label(ok[T])
+    print(f'Reliability {rel:g}, build offset {offset:g}, '
+          f'seed scatter {"by band" if g.noise_sd.nunique() > 1 else "%.3g" % g.noise_sd.iloc[0]}, '
+          f'{"integer" if integer else "continuous"} label')
 
     cheapest, rec = [], []
     for k in req['thresholds']:
-        meet = g[g.lo >= k]
+        g['p_reach'] = paroptim.reach_probability(g.pred, g.lo, g.hi, g.noise_sd, k, integer, offset)
+        meet = g[g.p_reach >= rel]
         if meet.empty:
             cheapest.append({'threshold': k, 'grid_points_meeting': 0})
             continue
-        best = meet.sort_values(cost + ['lo'], ascending=[True] * len(cost) + [False])
+        best = meet.sort_values(cost + ['p_reach'], ascending=[True] * len(cost) + [False])
         c0 = best.iloc[0]
         at_cost = meet[(meet[cost] == c0[cost]).all(axis=1)]
         cheapest.append({'threshold': k, 'grid_points_meeting': len(meet),
                          **{f'min_{c}': c0[c] for c in cost}, 'points_at_min_cost': len(at_cost),
-                         'best_lower_bound_at_min_cost': float(at_cost.lo.max())})
+                         'best_p_reach_at_min_cost': float(at_cost.p_reach.max())})
         rec.append(best.head(top).assign(threshold=k))
     cheapest = pd.DataFrame(cheapest)
     cheapest.to_csv(out('cheapest.csv'), index=False)
     print(cheapest.to_string(index=False))
     if rec:
-        rec = pd.concat(rec, ignore_index=True)[['threshold'] + P + ['pred', 'lo', 'hi']]
+        rec = pd.concat(rec, ignore_index=True)[['threshold'] + P + ['pred', 'lo', 'hi', 'noise_sd', 'p_reach']]
         rec.to_csv(out('recommended.csv'), index=False)
         sim = rec.drop_duplicates(subset=P)[P]
         path = out('for_simulation.xlsx')

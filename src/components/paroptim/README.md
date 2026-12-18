@@ -19,6 +19,7 @@ file as its only argument.
 | 3 | `explain.py` | SHAP values and partial dependence: how each parameter drives the label |
 | 4 | `recommend.py` | the cheapest parameter sets that reach each required label value, with margin |
 | 5 | `confirm.py` | Phase 2: grows the cheapest sets for a required value K with several seeds, and reports how many runs reach K |
+| – | `explorer/` | a page to choose a requirement (K, cue share, overlap, chance) and see the cheapest parameter sets; see explorer/README.md |
 
 Repeat label → 1 → 2 until the checks in `analyze.py` pass (or until the model's
 error is near the seed-replicate scatter: then more samples will not help). Then
@@ -55,7 +56,8 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
 | `replicates`, `replicates_tag` | analyze | the directory of `seed_replicates.py` and the `--tag` its analysis used (`{target}` = the label), for the noise check |
 | `sampling` | sample | bounds, increments, number of samples, seed, output sheet |
 | `selection` | select_samples | `bins` (lower edges of the predicted label), `per_bin`, `seed`, `exclude` (sheets already simulated), `output` |
-| `requirement` | analyze, recommend | `thresholds` (label values to reach), `cost` (column or columns to minimise), `top` |
+| `requirement` | analyze, recommend, confirm | `thresholds` (label values to reach), `cost` (column or columns to minimise), `top`, `reliability` (probability that one grown run reaches the value; default 0.9), `build_offset` (added to predictions; default 0) |
+| `replicates_band` | recommend, confirm | the column whose bands the seed-replicate scatter was measured by (default `pyramidal`) |
 | `labeler`, `modelfile`, `labeler_args` | confirm | the example's `gen_autonm_labels.py`, its Netmorph model file, and extra labeler arguments (e.g. the label's definition) |
 | `confirm_dir` | confirm | where Phase 2 runs and results go (default: `outdir`); keep them, they are data |
 | `outdir` | all | where results go |
@@ -71,4 +73,7 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
   curve, seed-replicate scatter) are computed and written to `checks.md`.
 - Recommendation checks every feasible grid point instead of asking DiCE, and
   ranks them by cost. DiCE is still available (`recommend.py --dice N`).
+- A set qualifies by the probability that a grown run reaches the value, which
+  allows for simulation noise (seed-replicate scatter), not by the trees'
+  lower bound alone, which leaves it out.
 - Bin edges, thresholds and costs live in the settings file, not in the code.
