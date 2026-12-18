@@ -1,0 +1,88 @@
+{
+  "name": "pyrpyr_usable_conns2",
+  "description": "Autoassociative CA3, Pyr-Pyr pathway, label usable_conns2 (Marianna Gabrielyan's target): pyramidal-to-pyramidal pairs with at least the summed AMPA g_peak that lets 4 cue cells fire a cell. Netmorph v2026.11.0. Up to gen_autonm_labels.py 0.2.0 this label also counted pyramidal-to-interneuron pairs; the sheet below has the Pyr-Pyr count (gen_autonm_labels.py 0.3.0).",
+  "parameters": [
+    "days",
+    "pyramidal",
+    "minneuronseparation",
+    "shape.radius",
+    "shape.thickness",
+    "dm.weight"
+  ],
+  "target": "usable_conns2",
+  "labeled": [
+    "Phase0_700_samples_nm2026.11.0-labeled-20261207-RS20240628-patterns.xlsx"
+  ],
+  "parspace": "ParameterSpace_700_samples_parspace.json",
+  "sampling": {
+    "columns": [
+      "days",
+      "pyramidal",
+      "interneuron",
+      "minneuronseparation",
+      "shape.radius",
+      "shape.thickness",
+      "dm.weight"
+    ],
+    "l_bounds": [
+      20,
+      16,
+      16,
+      10,
+      100,
+      20,
+      0.1
+    ],
+    "u_bounds": [
+      26,
+      136,
+      136,
+      16,
+      210,
+      60,
+      1.1
+    ],
+    "increments": [
+      1,
+      8,
+      8,
+      1,
+      10,
+      10,
+      0.1
+    ],
+    "n": 700,
+    "seed": 2727,
+    "output": "ParameterSpace_700_samples.xlsx",
+    "note": "Reproduces the original ParameterSpace_700_samples.xlsx, interneuron included. The samples that were grown (Phase0_700_samples_nm2026.11.0.xlsx) leave interneuron out on purpose, so gen_autonm_labels.py used its default, PATTERNSIZE x Patterns = 16, for every sample: this optimizes the Pyr-Pyr pathway, where connections with interneurons hardly matter. The interneuron count may still affect where pyramidal cells are placed; revisit it with the pathways that involve interneurons."
+  },
+  "feasibility": {
+    "expression": "(pyramidal + 16) / (3.141592653589793 * `shape.radius`**2 * `shape.thickness`) * 1e6 < 178.5",
+    "why": "Cell density (pyramidal cells plus the 16 interneurons per cubic millimetre of the disc, x1e6 per um^3). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
+  },
+  "model": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "test_size": 0.2,
+    "split_seed": 27
+  },
+  "replicates": "seed_replicates_nm2026.11.0",
+  "selection": {
+    "bins": [
+      0,
+      2500,
+      5000,
+      7500,
+      10000
+    ],
+    "per_bin": 60,
+    "seed": 2024,
+    "exclude": [
+      "Phase0_700_samples_nm2026.11.0.xlsx"
+    ],
+    "output": "Phase1_usable_conns2_nm2026.11.0.xlsx"
+  },
+  "outdir": "results_pyrpyr_usable_conns2",
+  "replicates_tag": "{target}_reponly",
+  "replicates_why": "Scatter among the three replicate runs of 2026-12-18 (seeds 20261201, 20261202 and 20240628 again), without the Phase 0 values: those came from an earlier NES/Netmorph build and differ from today's runs by more than seed alone."
+}
