@@ -1,0 +1,2918 @@
+{
+ "script": "inhibition_requirements.py",
+ "version": "0.1.0",
+ "run": "20261218-135919",
+ "args": {
+  "Host": "localhost",
+  "Port": 8000,
+  "UseHTTPS": false,
+  "ExpsDB": "/tmp/rk-probe-ExpsDB.json",
+  "user": "",
+  "exp": "threshold",
+  "out": "NetmorphParOptim/pathways/requirements",
+  "Dt": 0.1,
+  "T": 80.0,
+  "t0": 20.0,
+  "gmax": 40.0,
+  "gstep": 0.25,
+  "gthr": 0.0,
+  "Emult": "1.0,1.5,2.0,3.0",
+  "dts": "-4,-2,0,1,2,3,5",
+  "gImax": 100.0,
+  "gIstep": 4.0
+ },
+ "bec_commit": "dd5b917",
+ "nes_commit": "8d24c16a3",
+ "constants": {
+  "AMPA_nS_per_receptor": 0.02,
+  "GABA_nS_per_receptor": 0.08,
+  "hillock_um": 100.0,
+  "velocity_mps": 1.0,
+  "syn_delay_ms": 1.0,
+  "neuron_pars": {
+   "principal": {
+    "Vrest": -70,
+    "Vreset": -55,
+    "Vth": -50,
+    "R_m": 100,
+    "C_m": 100,
+    "refractory": 2,
+    "spikedep": 30,
+    "E_AHP": -90,
+    "fAHP": [
+     2.5,
+     30,
+     3.0,
+     5.0,
+     1.5
+    ],
+    "sAHP": [
+     30,
+     300,
+     1.0,
+     2.0,
+     0.3
+    ],
+    "fatigue": [
+     300,
+     1000
+    ],
+    "ADP": [
+     -20,
+     20,
+     200,
+     0.3,
+     2,
+     300,
+     0.3
+    ]
+   },
+   "interneuron": {
+    "Vrest": -70,
+    "Vreset": -55,
+    "Vth": -50,
+    "R_m": 100,
+    "C_m": 100,
+    "refractory": 2,
+    "spikedep": 30,
+    "E_AHP": -90,
+    "fAHP": [
+     2.5,
+     30,
+     3.0,
+     5.0,
+     1.5
+    ],
+    "sAHP": [
+     30,
+     300,
+     0.0,
+     0.0,
+     0.3
+    ],
+    "fatigue": [
+     300,
+     1000
+    ],
+    "ADP": [
+     -20,
+     20,
+     200,
+     0.0,
+     2,
+     300,
+     0.3
+    ]
+   }
+  }
+ },
+ "source_spikes": {
+  "0": [
+   20.0
+  ]
+ },
+ "summary": {
+  "interneuron": {
+   "threshold_nS": 14.0,
+   "nonmonotonic_nS": [],
+   "latency_ms_at_threshold": 5.80006217956543,
+   "latency_ms_at_2x": 2.7000503540039062
+  },
+  "principal": {
+   "threshold_nS": 14.0,
+   "nonmonotonic_nS": [],
+   "latency_ms_at_threshold": 5.80006217956543,
+   "latency_ms_at_2x": 2.7000503540039062
+  }
+ },
+ "units": [
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 0.24,
+   "id": 1,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 0.5,
+   "id": 2,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 0.76,
+   "id": 3,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 1.0,
+   "id": 4,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 1.24,
+   "id": 5,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 1.5,
+   "id": 6,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 1.76,
+   "id": 7,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 2.0,
+   "id": 8,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 2.24,
+   "id": 9,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 2.5,
+   "id": 10,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 2.7600000000000002,
+   "id": 11,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 3.0,
+   "id": 12,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 3.24,
+   "id": 13,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 3.5,
+   "id": 14,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 3.7600000000000002,
+   "id": 15,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 4.0,
+   "id": 16,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 4.24,
+   "id": 17,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 4.5,
+   "id": 18,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 4.76,
+   "id": 19,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 5.0,
+   "id": 20,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 5.24,
+   "id": 21,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 5.5,
+   "id": 22,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 5.76,
+   "id": 23,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 6.0,
+   "id": 24,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 6.24,
+   "id": 25,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 6.5,
+   "id": 26,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 6.76,
+   "id": 27,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 7.0,
+   "id": 28,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 7.24,
+   "id": 29,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 7.5,
+   "id": 30,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 7.76,
+   "id": 31,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 8.0,
+   "id": 32,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 8.24,
+   "id": 33,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 8.5,
+   "id": 34,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 8.76,
+   "id": 35,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 9.0,
+   "id": 36,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 9.24,
+   "id": 37,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 9.5,
+   "id": 38,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 9.76,
+   "id": 39,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 10.0,
+   "id": 40,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 10.24,
+   "id": 41,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 10.5,
+   "id": 42,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 10.76,
+   "id": 43,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 11.0,
+   "id": 44,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 11.24,
+   "id": 45,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 11.5,
+   "id": 46,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 11.76,
+   "id": 47,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 12.0,
+   "id": 48,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 12.24,
+   "id": 49,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 12.5,
+   "id": 50,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 12.76,
+   "id": 51,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 13.0,
+   "id": 52,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 13.24,
+   "id": 53,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 13.5,
+   "id": 54,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 13.76,
+   "id": 55,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 14.0,
+   "id": 56,
+   "spikes_ms": [
+    25.80006217956543
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 14.24,
+   "id": 57,
+   "spikes_ms": [
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 14.5,
+   "id": 58,
+   "spikes_ms": [
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 14.76,
+   "id": 59,
+   "spikes_ms": [
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 15.0,
+   "id": 60,
+   "spikes_ms": [
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 15.24,
+   "id": 61,
+   "spikes_ms": [
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 15.5,
+   "id": 62,
+   "spikes_ms": [
+    24.500057220458984
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 15.76,
+   "id": 63,
+   "spikes_ms": [
+    24.400056838989258
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 16.0,
+   "id": 64,
+   "spikes_ms": [
+    24.30005645751953
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 16.240000000000002,
+   "id": 65,
+   "spikes_ms": [
+    24.200056076049805
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 16.5,
+   "id": 66,
+   "spikes_ms": [
+    24.100055694580078
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 16.76,
+   "id": 67,
+   "spikes_ms": [
+    24.00005531311035
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 17.0,
+   "id": 68,
+   "spikes_ms": [
+    24.00005531311035
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 17.240000000000002,
+   "id": 69,
+   "spikes_ms": [
+    23.900054931640625
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 17.5,
+   "id": 70,
+   "spikes_ms": [
+    23.8000545501709
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 17.76,
+   "id": 71,
+   "spikes_ms": [
+    23.8000545501709
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 18.0,
+   "id": 72,
+   "spikes_ms": [
+    23.700054168701172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 18.240000000000002,
+   "id": 73,
+   "spikes_ms": [
+    23.700054168701172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 18.5,
+   "id": 74,
+   "spikes_ms": [
+    23.600053787231445
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 18.76,
+   "id": 75,
+   "spikes_ms": [
+    23.600053787231445
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 19.0,
+   "id": 76,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 19.240000000000002,
+   "id": 77,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 19.5,
+   "id": 78,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 19.76,
+   "id": 79,
+   "spikes_ms": [
+    23.400053024291992
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 20.0,
+   "id": 80,
+   "spikes_ms": [
+    23.400053024291992
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 20.240000000000002,
+   "id": 81,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 20.5,
+   "id": 82,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 20.76,
+   "id": 83,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 21.0,
+   "id": 84,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 21.240000000000002,
+   "id": 85,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 21.5,
+   "id": 86,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 21.76,
+   "id": 87,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 22.0,
+   "id": 88,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 22.240000000000002,
+   "id": 89,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 22.5,
+   "id": 90,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 22.76,
+   "id": 91,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 23.0,
+   "id": 92,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 23.240000000000002,
+   "id": 93,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 23.5,
+   "id": 94,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 23.76,
+   "id": 95,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 24.0,
+   "id": 96,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 24.240000000000002,
+   "id": 97,
+   "spikes_ms": [
+    22.90005111694336,
+    26.10006332397461
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 24.5,
+   "id": 98,
+   "spikes_ms": [
+    22.90005111694336,
+    26.10006332397461
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 24.76,
+   "id": 99,
+   "spikes_ms": [
+    22.90005111694336,
+    26.000062942504883
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 25.0,
+   "id": 100,
+   "spikes_ms": [
+    22.90005111694336,
+    25.900062561035156
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 25.240000000000002,
+   "id": 101,
+   "spikes_ms": [
+    22.90005111694336,
+    25.900062561035156
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 25.5,
+   "id": 102,
+   "spikes_ms": [
+    22.800050735473633,
+    25.700061798095703
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 25.76,
+   "id": 103,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 26.0,
+   "id": 104,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 26.240000000000002,
+   "id": 105,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 26.5,
+   "id": 106,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 26.76,
+   "id": 107,
+   "spikes_ms": [
+    22.800050735473633,
+    25.50006103515625
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 27.0,
+   "id": 108,
+   "spikes_ms": [
+    22.700050354003906,
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 27.240000000000002,
+   "id": 109,
+   "spikes_ms": [
+    22.700050354003906,
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 27.5,
+   "id": 110,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 27.76,
+   "id": 111,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 28.0,
+   "id": 112,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 28.240000000000002,
+   "id": 113,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 28.5,
+   "id": 114,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 28.76,
+   "id": 115,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 29.0,
+   "id": 116,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 29.240000000000002,
+   "id": 117,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 29.5,
+   "id": 118,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 29.76,
+   "id": 119,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 30.0,
+   "id": 120,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 30.240000000000002,
+   "id": 121,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 30.5,
+   "id": 122,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 30.76,
+   "id": 123,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 31.0,
+   "id": 124,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 31.240000000000002,
+   "id": 125,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 31.5,
+   "id": 126,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 31.76,
+   "id": 127,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 32.0,
+   "id": 128,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 32.24,
+   "id": 129,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 32.5,
+   "id": 130,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 32.76,
+   "id": 131,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 33.0,
+   "id": 132,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 33.24,
+   "id": 133,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 33.5,
+   "id": 134,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 33.76,
+   "id": 135,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 34.0,
+   "id": 136,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 34.24,
+   "id": 137,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 34.5,
+   "id": 138,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 34.76,
+   "id": 139,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 35.0,
+   "id": 140,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 35.24,
+   "id": 141,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 35.5,
+   "id": 142,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 35.76,
+   "id": 143,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 36.0,
+   "id": 144,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 36.24,
+   "id": 145,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 36.5,
+   "id": 146,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 36.76,
+   "id": 147,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 37.0,
+   "id": 148,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 37.24,
+   "id": 149,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 37.5,
+   "id": 150,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 37.76,
+   "id": 151,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 38.0,
+   "id": 152,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 38.24,
+   "id": 153,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 38.5,
+   "id": 154,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 38.76,
+   "id": 155,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 39.0,
+   "id": 156,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 39.24,
+   "id": 157,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 39.5,
+   "id": 158,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 39.76,
+   "id": 159,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "interneuron",
+   "g_E_nS": 40.0,
+   "id": 160,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 0.24,
+   "id": 161,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 0.5,
+   "id": 162,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 0.76,
+   "id": 163,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 1.0,
+   "id": 164,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 1.24,
+   "id": 165,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 1.5,
+   "id": 166,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 1.76,
+   "id": 167,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 2.0,
+   "id": 168,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 2.24,
+   "id": 169,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 2.5,
+   "id": 170,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 2.7600000000000002,
+   "id": 171,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 3.0,
+   "id": 172,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 3.24,
+   "id": 173,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 3.5,
+   "id": 174,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 3.7600000000000002,
+   "id": 175,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 4.0,
+   "id": 176,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 4.24,
+   "id": 177,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 4.5,
+   "id": 178,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 4.76,
+   "id": 179,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 5.0,
+   "id": 180,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 5.24,
+   "id": 181,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 5.5,
+   "id": 182,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 5.76,
+   "id": 183,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 6.0,
+   "id": 184,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 6.24,
+   "id": 185,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 6.5,
+   "id": 186,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 6.76,
+   "id": 187,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 7.0,
+   "id": 188,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 7.24,
+   "id": 189,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 7.5,
+   "id": 190,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 7.76,
+   "id": 191,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 8.0,
+   "id": 192,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 8.24,
+   "id": 193,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 8.5,
+   "id": 194,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 8.76,
+   "id": 195,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 9.0,
+   "id": 196,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 9.24,
+   "id": 197,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 9.5,
+   "id": 198,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 9.76,
+   "id": 199,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 10.0,
+   "id": 200,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 10.24,
+   "id": 201,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 10.5,
+   "id": 202,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 10.76,
+   "id": 203,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 11.0,
+   "id": 204,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 11.24,
+   "id": 205,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 11.5,
+   "id": 206,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 11.76,
+   "id": 207,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 12.0,
+   "id": 208,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 12.24,
+   "id": 209,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 12.5,
+   "id": 210,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 12.76,
+   "id": 211,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 13.0,
+   "id": 212,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 13.24,
+   "id": 213,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 13.5,
+   "id": 214,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 13.76,
+   "id": 215,
+   "spikes_ms": [],
+   "spiked": false
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 14.0,
+   "id": 216,
+   "spikes_ms": [
+    25.80006217956543
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 14.24,
+   "id": 217,
+   "spikes_ms": [
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 14.5,
+   "id": 218,
+   "spikes_ms": [
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 14.76,
+   "id": 219,
+   "spikes_ms": [
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 15.0,
+   "id": 220,
+   "spikes_ms": [
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 15.24,
+   "id": 221,
+   "spikes_ms": [
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 15.5,
+   "id": 222,
+   "spikes_ms": [
+    24.500057220458984
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 15.76,
+   "id": 223,
+   "spikes_ms": [
+    24.400056838989258
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 16.0,
+   "id": 224,
+   "spikes_ms": [
+    24.30005645751953
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 16.240000000000002,
+   "id": 225,
+   "spikes_ms": [
+    24.200056076049805
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 16.5,
+   "id": 226,
+   "spikes_ms": [
+    24.100055694580078
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 16.76,
+   "id": 227,
+   "spikes_ms": [
+    24.00005531311035
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 17.0,
+   "id": 228,
+   "spikes_ms": [
+    24.00005531311035
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 17.240000000000002,
+   "id": 229,
+   "spikes_ms": [
+    23.900054931640625
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 17.5,
+   "id": 230,
+   "spikes_ms": [
+    23.8000545501709
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 17.76,
+   "id": 231,
+   "spikes_ms": [
+    23.8000545501709
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 18.0,
+   "id": 232,
+   "spikes_ms": [
+    23.700054168701172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 18.240000000000002,
+   "id": 233,
+   "spikes_ms": [
+    23.700054168701172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 18.5,
+   "id": 234,
+   "spikes_ms": [
+    23.600053787231445
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 18.76,
+   "id": 235,
+   "spikes_ms": [
+    23.600053787231445
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 19.0,
+   "id": 236,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 19.240000000000002,
+   "id": 237,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 19.5,
+   "id": 238,
+   "spikes_ms": [
+    23.50005340576172
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 19.76,
+   "id": 239,
+   "spikes_ms": [
+    23.400053024291992
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 20.0,
+   "id": 240,
+   "spikes_ms": [
+    23.400053024291992
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 20.240000000000002,
+   "id": 241,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 20.5,
+   "id": 242,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 20.76,
+   "id": 243,
+   "spikes_ms": [
+    23.300052642822266
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 21.0,
+   "id": 244,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 21.240000000000002,
+   "id": 245,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 21.5,
+   "id": 246,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 21.76,
+   "id": 247,
+   "spikes_ms": [
+    23.20005226135254
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 22.0,
+   "id": 248,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 22.240000000000002,
+   "id": 249,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 22.5,
+   "id": 250,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 22.76,
+   "id": 251,
+   "spikes_ms": [
+    23.100051879882812
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 23.0,
+   "id": 252,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 23.240000000000002,
+   "id": 253,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 23.5,
+   "id": 254,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 23.76,
+   "id": 255,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 24.0,
+   "id": 256,
+   "spikes_ms": [
+    23.000051498413086
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 24.240000000000002,
+   "id": 257,
+   "spikes_ms": [
+    22.90005111694336,
+    26.200063705444336
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 24.5,
+   "id": 258,
+   "spikes_ms": [
+    22.90005111694336,
+    26.10006332397461
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 24.76,
+   "id": 259,
+   "spikes_ms": [
+    22.90005111694336,
+    26.000062942504883
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 25.0,
+   "id": 260,
+   "spikes_ms": [
+    22.90005111694336,
+    26.000062942504883
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 25.240000000000002,
+   "id": 261,
+   "spikes_ms": [
+    22.90005111694336,
+    25.900062561035156
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 25.5,
+   "id": 262,
+   "spikes_ms": [
+    22.800050735473633,
+    25.700061798095703
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 25.76,
+   "id": 263,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 26.0,
+   "id": 264,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 26.240000000000002,
+   "id": 265,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 26.5,
+   "id": 266,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 26.76,
+   "id": 267,
+   "spikes_ms": [
+    22.800050735473633,
+    25.600061416625977
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 27.0,
+   "id": 268,
+   "spikes_ms": [
+    22.700050354003906,
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 27.240000000000002,
+   "id": 269,
+   "spikes_ms": [
+    22.700050354003906,
+    25.400060653686523
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 27.5,
+   "id": 270,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 27.76,
+   "id": 271,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 28.0,
+   "id": 272,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 28.240000000000002,
+   "id": 273,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 28.5,
+   "id": 274,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 28.76,
+   "id": 275,
+   "spikes_ms": [
+    22.700050354003906,
+    25.300060272216797
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 29.0,
+   "id": 276,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 29.240000000000002,
+   "id": 277,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 29.5,
+   "id": 278,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 29.76,
+   "id": 279,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 30.0,
+   "id": 280,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 30.240000000000002,
+   "id": 281,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 30.5,
+   "id": 282,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 30.76,
+   "id": 283,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 31.0,
+   "id": 284,
+   "spikes_ms": [
+    22.60004997253418,
+    25.100059509277344
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 31.240000000000002,
+   "id": 285,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 31.5,
+   "id": 286,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 31.76,
+   "id": 287,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 32.0,
+   "id": 288,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 32.24,
+   "id": 289,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 32.5,
+   "id": 290,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 32.76,
+   "id": 291,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 33.0,
+   "id": 292,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 33.24,
+   "id": 293,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 33.5,
+   "id": 294,
+   "spikes_ms": [
+    22.500049591064453,
+    24.90005874633789
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 33.76,
+   "id": 295,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 34.0,
+   "id": 296,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 34.24,
+   "id": 297,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 34.5,
+   "id": 298,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 34.76,
+   "id": 299,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 35.0,
+   "id": 300,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 35.24,
+   "id": 301,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 35.5,
+   "id": 302,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 35.76,
+   "id": 303,
+   "spikes_ms": [
+    22.400049209594727,
+    24.800058364868164
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 36.0,
+   "id": 304,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 36.24,
+   "id": 305,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 36.5,
+   "id": 306,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 36.76,
+   "id": 307,
+   "spikes_ms": [
+    22.400049209594727,
+    24.700057983398438
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 37.0,
+   "id": 308,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 37.24,
+   "id": 309,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 37.5,
+   "id": 310,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 37.76,
+   "id": 311,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 38.0,
+   "id": 312,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 38.24,
+   "id": 313,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 38.5,
+   "id": 314,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 38.76,
+   "id": 315,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 39.0,
+   "id": 316,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 39.24,
+   "id": 317,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 39.5,
+   "id": 318,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 39.76,
+   "id": 319,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  },
+  {
+   "celltype": "principal",
+   "g_E_nS": 40.0,
+   "id": 320,
+   "spikes_ms": [
+    22.300048828125,
+    24.60005760192871
+   ],
+   "spiked": true
+  }
+ ]
+}
