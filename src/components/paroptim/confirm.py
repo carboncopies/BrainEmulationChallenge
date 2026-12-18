@@ -52,7 +52,11 @@ def cmd_select(st, a):
     P, T = st.parameters, st.target
     req = st.get('requirement', {})
     cost = [req['cost']] if isinstance(req.get('cost'), str) else list(req.get('cost', ['pyramidal']))
-    spread = a.spread or [c for c in ('pyramidal', 'shape.radius') if c in P]
+    # one pick per combination of these columns, so the sets differ (default: Pyr-Pyr's
+    # pyramidal and shape.radius, else the replicates_band column, else the first cost column)
+    spread = (a.spread or st.get('confirm_spread')
+              or [c for c in ('pyramidal', 'shape.radius') if c in P]
+              or [c for c in [st.get('replicates_band'), cost[0]] if c in P][:1])
     ok, _ = paroptim.load_labeled(st)
     rf = paroptim.fit(st, ok[P], ok[T], oob=False)
     g = paroptim.grid(st, ok)
@@ -64,7 +68,7 @@ def cmd_select(st, a):
     meet = g[g.p_reach >= rel].sort_values(cost + ['p_reach'], ascending=[True] * len(cost) + [False])
     if meet.empty:
         sys.exit(f'No feasible grid point reaches {a.k} with probability {rel} or more.')
-    pick = meet.drop_duplicates(subset=spread).head(a.n).reset_index(drop=True)
+    pick = (meet.drop_duplicates(subset=spread) if spread else meet).head(a.n).reset_index(drop=True)
     d = confirm_dir(st, a.k)
     path = os.path.join(d, SHEET)
     if os.path.exists(path):
@@ -83,11 +87,11 @@ def cmd_select(st, a):
              'PYTHON=${PYTHON:-python3}']
     for s in a.seeds:
         args = ['"$PYTHON"', shlex.quote(labeler), '-excel', '../' + SHEET, '-modelfile', shlex.quote(modelfile),
-                '-ExpsDB', './ExpsDB.json', '-randomseed', str(s), '-deleteresident',
-                # NES metadata of each output (gen_autonm_labels.py >= 0.4.1, NES Docs/Metadata.md)
-                '-batch', shlex.quote(f'{st.name}/phase2_confirm_K{a.k:g}'), '-tags', shlex.quote(f'paroptim,phase2,{st.name}'),
-                '-keep', shlex.quote(f'Phase 2 test of {st.name}, K = {a.k:g}: evidence for the recommended parameters')
-                ] + [shlex.quote(x) for x in extra]
+                '-ExpsDB', './ExpsDB.json', '-randomseed', str(s), '-deleteresident'
+                ] + paroptim.metadata_args(st.file(st.s['labeler']), f'{st.name}/phase2_confirm_K{a.k:g}',
+                                           f'paroptim,phase2,{st.name}',
+                                           f'Phase 2 test of {st.name}, K = {a.k:g}: evidence for the recommended parameters'
+                ) + [shlex.quote(x) for x in extra]
         lines.append(f'mkdir -p seed{s} && (cd seed{s} && {" ".join(args)} > run.log 2>&1) &')
     lines += ['wait', 'ls -l confirm-labeled-*RS*.xlsx']
     sh = os.path.join(d, 'run_confirm.sh')

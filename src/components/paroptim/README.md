@@ -63,6 +63,7 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
 | `replicates_band_edges` | explorer | band edges of that column, for the scatter per band (e.g. `[16, 48, 88, 129]`) |
 | `explorer` | explorer | the page's words and controls; see explorer/README.md |
 | `labeler`, `modelfile`, `labeler_args` | confirm, select_samples | the example's `gen_autonm_labels.py`, its Netmorph model file, and extra labeler arguments (e.g. the label's definition) |
+| `confirm_spread` | confirm | columns of which Phase 2 takes one set per combination, so the sets differ (default `pyramidal`, `shape.radius`) |
 | `confirm_dir` | confirm | where Phase 2 runs and results go (default: `outdir`); keep them, they are data |
 | `outdir` | all | where results go |
 

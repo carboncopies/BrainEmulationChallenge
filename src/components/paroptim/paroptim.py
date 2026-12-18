@@ -67,6 +67,21 @@ class Settings:
         return d
 
 
+def metadata_args(labeler, batch, tags, keep):
+    """Labeler arguments that record NES metadata for each output (-batch, -tags,
+    -keep; gen_autonm_labels.py >= 0.4.1, NES Docs/Metadata.md), already quoted for
+    a shell line. Empty when the labeler does not take them (an older copy, such as
+    the mushroom body's), so the batch script still runs."""
+    import shlex
+    try:
+        with open(labeler) as f:
+            if '"-batch"' not in f.read():
+                return []
+    except OSError:
+        return []
+    return ['-batch', shlex.quote(batch), '-tags', shlex.quote(tags), '-keep', shlex.quote(keep)]
+
+
 def read_sheet(path):
     df = pd.read_excel(path)
     df.columns = [str(c).strip() for c in df.columns]  # 'dm.weight ' must not become a new column

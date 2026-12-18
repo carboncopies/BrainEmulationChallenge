@@ -123,9 +123,9 @@ def write_runner(st, sel, path):
     modelfile = os.path.relpath(st.file(st.s['modelfile']), run)
     args = ['"$PYTHON"', shlex.quote(labeler), '-excel', shlex.quote('../' + os.path.basename(path)),
             '-modelfile', shlex.quote(modelfile), '-ExpsDB', './ExpsDB.json', '-randomseed', str(seed),
-            '-deleteresident', '-batch', shlex.quote(f'{st.name}/{stem}'),
-            '-tags', shlex.quote(f'paroptim,phase1,{st.name}'),
-            '-keep', shlex.quote(f'Phase 1 samples of {st.name}: training data of the parameter model')]
+            '-deleteresident']
+    args += paroptim.metadata_args(st.file(st.s['labeler']), f'{st.name}/{stem}', f'paroptim,phase1,{st.name}',
+                                   f'Phase 1 samples of {st.name}: training data of the parameter model')
     args += [shlex.quote(x) for x in st.get('labeler_args', [])]
     sh = os.path.join(d, f'run_{stem}.sh')
     lines = ['#!/bin/bash',
