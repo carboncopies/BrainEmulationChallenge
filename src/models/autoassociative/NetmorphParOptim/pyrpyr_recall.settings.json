@@ -1,0 +1,226 @@
+{
+  "name": "pyrpyr_recall",
+  "description": "Autoassociative CA3, Pyr-Pyr pathway, label recall_patterns (pattern_capacity.pattern_count, gen_autonm_labels.py 0.4.0): patterns of 8 to 12 pyramidal cells, each recalled (8 of its cells firing) from at least 50% of its 4-cell cues through usable Pyr-Pyr pairs, each keeping 8 cells that belong to no other pattern. Netmorph v2026.11.0.",
+  "parameters": [
+    "days",
+    "pyramidal",
+    "minneuronseparation",
+    "shape.radius",
+    "shape.thickness",
+    "dm.weight"
+  ],
+  "target": "recall_patterns",
+  "labeled": [
+    "Phase0_700_samples_nm2026.11.0-labeled-20261207-RS20240628-recall.xlsx"
+  ],
+  "parspace": "ParameterSpace_700_samples_parspace.json",
+  "sampling": {
+    "columns": [
+      "days",
+      "pyramidal",
+      "interneuron",
+      "minneuronseparation",
+      "shape.radius",
+      "shape.thickness",
+      "dm.weight"
+    ],
+    "l_bounds": [
+      20,
+      16,
+      16,
+      10,
+      100,
+      20,
+      0.1
+    ],
+    "u_bounds": [
+      26,
+      136,
+      136,
+      16,
+      210,
+      60,
+      1.1
+    ],
+    "increments": [
+      1,
+      8,
+      8,
+      1,
+      10,
+      10,
+      0.1
+    ],
+    "n": 700,
+    "seed": 2727,
+    "output": "ParameterSpace_700_samples.xlsx",
+    "note": "Reproduces the original ParameterSpace_700_samples.xlsx, interneuron included. The samples that were grown (Phase0_700_samples_nm2026.11.0.xlsx) leave interneuron out on purpose, so gen_autonm_labels.py used its default, PATTERNSIZE x Patterns = 16, for every sample: this optimizes the Pyr-Pyr pathway, where connections with interneurons hardly matter. The interneuron count may still affect where pyramidal cells are placed; revisit it with the pathways that involve interneurons."
+  },
+  "feasibility": {
+    "expression": "(pyramidal + 16) / (3.141592653589793 * `shape.radius`**2 * `shape.thickness`) * 1e6 < 178.5",
+    "why": "Cell density: pyramidal cells plus the 16 interneurons per 10^6 um^3 of the disc (radius and thickness in um, hence x1e6). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
+  },
+  "model": {
+    "n_estimators": 100,
+    "random_state": 42,
+    "test_size": 0.2,
+    "split_seed": 27
+  },
+  "replicates": "seed_replicates_nm2026.11.0/recall",
+  "selection": {
+    "strategy": "frontier",
+    "bins": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "per_bin": 60,
+    "thresholds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "per_threshold": 20,
+    "p_range": [
+      0.05,
+      0.97
+    ],
+    "window": 2,
+    "seed": 2024,
+    "exclude": [
+      "Phase0_700_samples_nm2026.11.0.xlsx"
+    ],
+    "output": "phase1_nm2026.11.0/Phase1_recall_frontier.xlsx",
+    "randomseed": 20240628,
+    "why": "Not run: the model error is near the seed scatter (ratio 1.29), so Phase 1 was skipped (2026-12-18). If a later pathway or requirement needs it, frontier samples the undecided grid points near the cheapest sets for each K; bins (Marianna's) covers the whole label range."
+  },
+  "outdir": "results_pyrpyr_recall",
+  "requirement": {
+    "thresholds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "cost": [
+      "pyramidal",
+      "days"
+    ],
+    "K": 4,
+    "why": "Phase 2 test (2026-12-18): K = 4 patterns of at least 8 cells, each recalled from at least 50% of its 4-cell cues. Among parameter sets that reach K with margin, prefer the smallest network.",
+    "reliability": 0.9,
+    "build_offset": 0,
+    "reliability_why": "Probability that one grown run reaches K (trees' spread and seed scatter by pyramidal band, normal approximation, integer label reaches K above K - 0.5). Checked on Phase 2 (2026-12-18): expected 22.8 of 24 runs to reach 4, 23 did. build_offset 0: the Phase 0 to replicate offset (-0.5) did not show in Phase 2 (mean residual -0.2)."
+  },
+  "labeler": "../gen_autonm_labels.py",
+  "modelfile": "../nesvbp-autoassociative",
+  "labeler_args": [
+    "-PATTERNSIZE",
+    "8",
+    "-CUESIZE",
+    "4",
+    "-PATTERNMAXSIZE",
+    "12",
+    "-CUEFRACTION",
+    "0.5"
+  ],
+  "replicates_tag": "{target}_reponly",
+  "replicates_why": "recall_patterns of the 36 replicate runs of 2026-12-18, computed from their Netmorph files with relabel_patterns.py -recall; scatter among those runs only.",
+  "confirm_dir": "phase2_nm2026.11.0",
+  "replicates_band": "pyramidal",
+  "replicates_band_edges": [
+    16,
+    48,
+    88,
+    129
+  ],
+  "explorer": {
+    "title": "Pyr-Pyr requirement explorer",
+    "subtitle": "Say what the CA3 pyramidal network must hold; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+    "search": "An explorer for network requirements of a simulated hippocampal CA3 network grown with Netmorph. Choose how many memory patterns it must hold, what share of cues must recall each pattern, how much patterns may overlap and how reliable a grown network must be, and it lists the cheapest growth parameters that meet it.",
+    "unit": [
+      "pattern",
+      "patterns"
+    ],
+    "k_label": "Patterns the network must hold (K)",
+    "goal": "a grown network holds {k} {unit}",
+    "k_step": 1,
+    "k_max": 16,
+    "k_default": 4,
+    "names": {
+      "days": "Days",
+      "pyramidal": "Pyramidal",
+      "minneuronseparation": "Min. separation (µm)",
+      "shape.radius": "Radius (µm)",
+      "shape.thickness": "Thickness (µm)",
+      "dm.weight": "dm.weight"
+    },
+    "phrases": {
+      "pyramidal": "{v} pyramidal cells",
+      "days": "{v} days of growth"
+    },
+    "axis_names": {
+      "pyramidal": "pyramidal cells",
+      "days": "days"
+    },
+    "cost_options": [
+      [
+        "pyramidal",
+        "days"
+      ],
+      [
+        "days",
+        "pyramidal"
+      ]
+    ],
+    "axes": [
+      {
+        "key": "cue_fraction",
+        "legend": "Share of 4-cell cues that must recall a pattern",
+        "percent": true,
+        "line": "{v} of cues",
+        "short": "{v} of cues"
+      },
+      {
+        "key": "max_size",
+        "legend": "Largest pattern",
+        "option": "up to {v}",
+        "options": {
+          "8": "8 cells, disjoint"
+        },
+        "hints": {
+          "8": "Every pattern is exactly 8 cells; no cell is in two patterns.",
+          "12": "A pattern may grow to 12 cells and share up to 4 of them with other patterns; each keeps 8 of its own. Shared cells can be silenced in a pattern by setting weights to 0."
+        },
+        "short": "patterns of 8 to {v} cells",
+        "shorts": {
+          "8": "disjoint 8-cell patterns"
+        }
+      }
+    ],
+    "default_definition": {
+      "max_size": 12,
+      "cue_fraction": 0.5
+    },
+    "describer": "recall_patterns",
+    "labeler_flags": {
+      "-PATTERNSIZE": "min_size",
+      "-CUESIZE": "cue_size",
+      "-PATTERNMAXSIZE": "max_size",
+      "-CUEFRACTION": "cue_fraction"
+    },
+    "fixed_text": "Fixed in every definition here: patterns of at least 8 cells, cues of 4 cells, a pattern recalled when 8 of its cells fire, a pair usable with 8 or more AMPA synapses. Changing those needs a new relabel (NetmorphParOptim/relabel_definitions.sh).",
+    "offset_hint": "For a Netmorph or NES build that grows differently from the one the samples came from. Phase 2 on 2026-12-18 needed none.",
+    "label_name": "pattern count",
+    "k_axis": "patterns the network must hold (K)"
+  }
+}
