@@ -11,7 +11,7 @@
 #
 # E.g. Run this as: ./gen_autonm_labels.py -fitcpus -deleteresident
 
-scriptversion='0.2.0'
+scriptversion='0.4.1'
 
 import numpy as np
 from datetime import datetime
@@ -31,6 +31,7 @@ import subprocess
 import glob
 
 import vbpcommon as vbp
+import pattern_capacity
 from BrainGenix.BG_API import NES
 from BrainGenix.Tools.BatchRun import BatchRun, LoadNetmorphConfiguration, ConnectClient
 
@@ -57,6 +58,8 @@ def get_Args():
     Parser.add_argument("-Patterns", default=2, type=int, help="Number of patterns to encode and retrieve (def: 2)")
     Parser.add_argument("-PATTERNSIZE", default=8, type=int, help="Median number of neurons in each pattern (def: 8)")
     Parser.add_argument("-CUESIZE", default=4, type=int, help="Intended minimum cue size to retrieve patterns (def: 4)")
+    Parser.add_argument("-PATTERNMAXSIZE", default=12, type=int, help="recall_patterns: largest pattern tried (def: 12)")
+    Parser.add_argument("-CUEFRACTION", default=0.5, type=float, help="recall_patterns: fraction of a pattern's cues that must recall it (def: 0.5)")
     Parser.add_argument("-EMBEDMULTIPLE", default=2, type=int, help="Multiplier to embed engram neurons in larger population (def: 2)")
     Parser.add_argument("-Dt", default=1.0, type=float, help="Simulation step size in ms")
     Parser.add_argument("-STDP", action="store_true", help="Enable STDP")
@@ -71,6 +74,13 @@ def get_Args():
     Parser.add_argument("-randomseed", default=20240628, type=int, help="Specify a random seed (def: 20240628, 0: auto-pick)")
     Parser.add_argument("-NESsrc", default=os.path.expanduser("~/src/BrainGenix-NES"), type=str, help="NES source checkout the running NES server was built from, used to record versions (def: ~/src/BrainGenix-NES)")
     Parser.add_argument("-netmorphversion", default="", type=str, help="NetmorphCMake version to record (def: detect from NESsrc)")
+    # Metadata of the stored Netmorph outputs (NES Docs/Metadata.md), so that anyone
+    # who finds an output in NES storage can tell what it was for and what it scored.
+    Parser.add_argument("-batch", default="", type=str, help="Batch name in each output's metadata (def: <excel stem>-RS<randomseed>)")
+    Parser.add_argument("-tags", default="", type=str, help="Comma-separated tags in each output's metadata, e.g. paroptim,phase1 (Storage/List can filter on one)")
+    Parser.add_argument("-description", default="", type=str, help="What the batch is for, in each output's metadata")
+    Parser.add_argument("-keep", default="", type=str, help="Mark each labeled output do_not_delete, with this reason (def: no mark)")
+    Parser.add_argument("-nometadata", action="store_true", help="Write no user metadata (NES still writes its own)")
     return Parser.parse_args()
 
 # Load samples parameter values from Excel file, return data frame and column identifiers
@@ -78,7 +88,8 @@ def get_Args():
 # Any other column is an error, so that a misspelled header (e.g. 'dm.weight '
 # with a trailing space) cannot silently fall back to a default value.
 PARAMETER_COLUMNS = ['days', 'pyramidal', 'interneuron', 'minneuronseparation', 'shape.radius', 'shape.thickness', 'dm.weight']
-LABEL_COLUMNS = ['usable_conns1', 'usable_conns2']
+LABEL_COLUMNS = ['usable_conns1', 'usable_conns2', 'usable_conns2_pyrint', 'robust_patterns', 'robust_patterns_seeds',
+                 'recall_patterns', 'recall_patterns_seeds']
 
 def get_sample_data(Args)->tuple:
     df = pds.read_excel(open(Args.excel,'rb'))
@@ -254,7 +265,12 @@ def usable_connections_method1(MySim)->int:
     return NumActive()
 
 # --- Based on the version at the end of autoassociative_reservoir.py
-def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
+# Returns the number of usable pyramidal-to-pyramidal connections, the number of
+# usable pyramidal-to-interneuron connections, and the usable pyramidal-to-pyramidal
+# matrix for pattern_capacity (-1, -1, None if the connectome could not be retrieved).
+# Up to version 0.2.0 of this script, usable_conns2 counted both (pyramidal to any
+# neuron); that sum is usable_conns2 + usable_conns2_pyrint.
+def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->tuple:
     global batchrun
     connections_before_dict = 'not returned'
     try:
@@ -264,7 +280,7 @@ def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
         #vbp.ErrorExit(DBdata, 'NES error: failed to receive model connectome')
         print('NES error: failed to receive model connectome')
         batchrun.RTfailed('getconn_failed', 'Response: %s, Exception: %s' % (str(connections_before_dict), str(e)) )
-        return -1
+        return -1, -1, None
 
     def get_prepost_pyramidal_AMPA(connections_dict:dict)->tuple:
         numneurons = len(connections_dict["ConnectionGPeakSum"])
@@ -290,9 +306,36 @@ def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
     pyramidal, gpeaksummatrix = get_prepost_pyramidal_AMPA(connections_before_dict)
     proportiontargetgpeaksum = gpeaksummatrix / PREPOSTGPEAKSUMTARGET
     attargetgpeaksum = (gpeaksummatrix >= PREPOSTGPEAKSUMTARGET)
-    print('Number of pre-post pyramidal connections at target g_sum_peak: %d' % int(attargetgpeaksum.sum()))
+    usable_pyr = pattern_capacity.usable_from_gpeaksum(gpeaksummatrix, pyramidal, PREPOSTGPEAKSUMTARGET)
+    pyrpyr = int(usable_pyr.sum())
+    pyrint = int(attargetgpeaksum.sum()) - pyrpyr
+    print('Number of pre-post pyramidal-pyramidal connections at target g_sum_peak: %d (and pyramidal-interneuron: %d)' % (pyrpyr, pyrint))
 
-    return int(attargetgpeaksum.sum())
+    return pyrpyr, pyrint, usable_pyr
+
+# Pattern capacity: disjoint patterns of PATTERNSIZE pyramidal cells that are
+# recalled from every cue of CUESIZE of their cells (see pattern_capacity.py).
+# Computed here, while the connectome is at hand on the server.
+def usable_connections_method3(usable_pyr, evalcriteriadata:dict)->tuple:
+    if usable_pyr is None:
+        return -1, ''
+    r = pattern_capacity.robust_pattern_count(usable_pyr, evalcriteriadata['PATTERNSIZE'], evalcriteriadata['CUESIZE'])
+    print('Disjoint robust patterns of %d cells (cue %d): %d (per search seed: %s)' % (
+        evalcriteriadata['PATTERNSIZE'], evalcriteriadata['CUESIZE'], r['count'], r['per_seed']))
+    return r['count'], ','.join(map(str, r['per_seed']))
+
+# General pattern label (pattern_capacity.pattern_count): patterns of PATTERNSIZE
+# to PATTERNMAXSIZE cells, each recalled (PATTERNSIZE of its cells firing) from
+# CUEFRACTION of its cues of CUESIZE cells, each keeping PATTERNSIZE cells of its own.
+def usable_connections_method4(usable_pyr, evalcriteriadata:dict)->tuple:
+    if usable_pyr is None:
+        return -1, ''
+    r = pattern_capacity.pattern_count(usable_pyr, evalcriteriadata['PATTERNSIZE'], evalcriteriadata['PATTERNMAXSIZE'],
+                                       evalcriteriadata['CUESIZE'], evalcriteriadata['CUEFRACTION'])
+    print('Patterns of %d-%d cells recalled from %.0f%% of cues of %d: %d (per search seed: %s)' % (
+        evalcriteriadata['PATTERNSIZE'], evalcriteriadata['PATTERNMAXSIZE'], 100 * evalcriteriadata['CUEFRACTION'],
+        evalcriteriadata['CUESIZE'], r['count'], r['per_seed']))
+    return r['count'], ','.join(map(str, r['per_seed']))
 
 # Return 'failed', 'completed' or 'running', percent done, check succeeded
 def evaluate_state_and_check_connectome(netmorphrun:dict, evalcriteriadata:dict)->tuple:
@@ -330,11 +373,20 @@ def evaluate_state_and_check_connectome(netmorphrun:dict, evalcriteriadata:dict)
 
         print('...checking connectome for run %d' % netmorphrun['runID'])
         result1 = int(usable_connections_method1(MySim))
-        result2 = int(usable_connections_method2(MySim, evalcriteriadata['PREPOSTGPEAKSUMTARGET']))
+        result2, result2_pyrint, usable_pyr = usable_connections_method2(MySim, evalcriteriadata['PREPOSTGPEAKSUMTARGET'])
+        result3, result3_seeds = usable_connections_method3(usable_pyr, evalcriteriadata)
+        result4, result4_seeds = usable_connections_method4(usable_pyr, evalcriteriadata)
         if result1 == -1 or result2 == -1:
             check_succeeded = False
         netmorphrun['usable_conns1'] = result1
-        netmorphrun['usable_conns2'] = result2
+        netmorphrun['usable_conns2'] = int(result2)
+        netmorphrun['usable_conns2_pyrint'] = int(result2_pyrint)
+        netmorphrun['robust_patterns'] = int(result3)
+        netmorphrun['robust_patterns_seeds'] = result3_seeds
+        netmorphrun['recall_patterns'] = int(result4)
+        netmorphrun['recall_patterns_seeds'] = result4_seeds
+        if check_succeeded:
+            record_results_metadata(netmorphrun)
         return 'completed', 100.0, check_succeeded
 
     return 'running', Percent, True
@@ -446,6 +498,39 @@ def get_sample_modelcontent(launchdata:dict, pars:list)->str:
     return sample_modelcontent
 
 
+# NES stored-item metadata (NES Docs/Metadata.md). NES and PythonClient record how an
+# output was made; this script adds what it is for (batch, sample, parameters) when the
+# run starts, and its labels when they are known.
+METADATA = {'user': {}, 'keep': '', 'write': True}
+
+def start_metadata(netmorphrun:dict, launchdata:dict)->dict:
+    if not METADATA['write']:
+        return None
+    md = dict(METADATA['user'])
+    md['sample'] = netmorphrun['runID']
+    md['parameters'] = dict(zip(PARAMETER_COLUMNS, netmorphrun['pars']))
+    md['randomseed'] = launchdata['randomseed']
+    md['labeler'] = 'gen_autonm_labels.py ' + scriptversion
+    return md
+
+def record_results_metadata(netmorphrun:dict):
+    """Labels of a finished run into its output's metadata, and the do_not_delete mark if asked."""
+    oid = netmorphrun.get('NetmorphOutputID')
+    if not METADATA['write'] or not oid:
+        return
+    results = {k: netmorphrun[k] for k in ('usable_conns1', 'usable_conns2', 'usable_conns2_pyrint',
+                                           'robust_patterns', 'recall_patterns') if k in netmorphrun}
+    try:
+        batchrun.ClientInstance.Storage_SetMetadata('NetmorphOutput', oid, results=results,
+            label_definitions={'robust_patterns': PATTERN_DEFINITION, 'recall_patterns': RECALL_DEFINITION},
+            labeled=datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+        if METADATA['keep']:
+            batchrun.ClientInstance.Storage_SetDoNotDelete('NetmorphOutput', oid, True, METADATA['keep'])
+        batchrun.RTsuccess('metadata')
+    except Exception as e:
+        print('...could not write the metadata of run %d (output %s): %s' % (netmorphrun['runID'], oid, str(e)))
+        batchrun.RTfailed('metadata_failed', 'Output %s, Exception: %s' % (oid, str(e)))
+
 def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
     global batchrun
     sample_modelcontent = get_sample_modelcontent(launchdata, netmorphrun['pars'])
@@ -465,7 +550,7 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
     # Start a Netmorph neural morphogenesis simulation
     response = 'not returned'
     try:
-        response = MySim.Netmorph_Start(sample_modelcontent, _NeuronClass='LIFC')
+        response = MySim.Netmorph_Start(sample_modelcontent, _NeuronClass='LIFC', metadata=start_metadata(netmorphrun, launchdata))
         NetmorphOutputDirectory, NetmorphErrCode = response
         if NetmorphErrCode != 0:
             vbp.ErrorToDB(netmorphrun['DBdata'], 'Netmorph error: %s\nNetmorph output dir: %s' % (str(NetmorphErrCode), str(NetmorphOutputDirectory)))
@@ -481,6 +566,9 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
         return False
 
     vbp.AddOutputToDB(netmorphrun['DBdata'], 'NetmorphOutputDirectory', str(NetmorphOutputDirectory))
+    netmorphrun['NetmorphOutputID'] = getattr(MySim, 'NetmorphOutputID', '')
+    if netmorphrun['NetmorphOutputID']:
+        vbp.AddOutputToDB(netmorphrun['DBdata'], 'NetmorphOutputID', netmorphrun['NetmorphOutputID'])
     print('...launched Nemorph run with data sample ID %d' % netmorphrun['runID'])
     return True
 
@@ -488,9 +576,14 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
 def update_experiments_database(batchinfo:dict):
     for netmorphrun in batchinfo.values():
         if 'DBdata' in netmorphrun and netmorphrun['status'] != 'prepped': # only ones that were just run and completed or failed
-            for k in ['usable_conns1', 'usable_conns2']:
+            for k in ['usable_conns1', 'usable_conns2', 'usable_conns2_pyrint', 'robust_patterns', 'robust_patterns_seeds',
+                      'recall_patterns', 'recall_patterns_seeds']:
                 if k in netmorphrun:
                     vbp.AddOutputToDB(netmorphrun['DBdata'], k, netmorphrun[k])
+            if 'robust_patterns' in netmorphrun:
+                vbp.AddOutputToDB(netmorphrun['DBdata'], 'robust_patterns_definition', PATTERN_DEFINITION)
+            if 'recall_patterns' in netmorphrun:
+                vbp.AddOutputToDB(netmorphrun['DBdata'], 'recall_patterns_definition', RECALL_DEFINITION)
             outputdir = netmorphrun['DBdata']['entry']['OUT'].get('NetmorphOutputDirectory')
             if outputdir:
                 for k, v in read_netmorph_report(outputdir).items():
@@ -503,14 +596,29 @@ def update_experiments_database(batchinfo:dict):
 def write_excel_with_results(batchrun, df, Args):
     df['usable_conns1']=0 # add column
     df['usable_conns2']=0 # add column
+    df['usable_conns2_pyrint']=0 # add column
+    df['robust_patterns']=0 # add column
+    df['robust_patterns_seeds']='' # add column
+    df['recall_patterns']=0 # add column
+    df['recall_patterns_seeds']='' # add column
     completed_batchinfo = batchrun.get_previously_completed()
     for netmorphrun in completed_batchinfo.values():
         if netmorphrun['status'] == 'completed':
             df.loc[netmorphrun['runID'], 'usable_conns1'] = netmorphrun['usable_conns1']
             df.loc[netmorphrun['runID'], 'usable_conns2'] = netmorphrun['usable_conns2']
+            # Runs completed by version 0.2.0 or earlier have no pattern count or Pyr-Int
+            # count (-1), and their usable_conns2 includes the Pyr-Int connections.
+            df.loc[netmorphrun['runID'], 'usable_conns2_pyrint'] = netmorphrun.get('usable_conns2_pyrint', -1)
+            df.loc[netmorphrun['runID'], 'robust_patterns'] = netmorphrun.get('robust_patterns', -1)
+            df.loc[netmorphrun['runID'], 'robust_patterns_seeds'] = netmorphrun.get('robust_patterns_seeds', '')
+            df.loc[netmorphrun['runID'], 'recall_patterns'] = netmorphrun.get('recall_patterns', -1)
+            df.loc[netmorphrun['runID'], 'recall_patterns_seeds'] = netmorphrun.get('recall_patterns_seeds', '')
         else:
             df.loc[netmorphrun['runID'], 'usable_conns1'] = -1
             df.loc[netmorphrun['runID'], 'usable_conns2'] = -1
+            df.loc[netmorphrun['runID'], 'usable_conns2_pyrint'] = -1
+            df.loc[netmorphrun['runID'], 'robust_patterns'] = -1
+            df.loc[netmorphrun['runID'], 'recall_patterns'] = -1
 
     path = Path(Args.excel)
     labeldate = datetime.now().strftime('%Y%m%d')
@@ -599,6 +707,11 @@ if __name__ == '__main__':
         "pars",
         "usable_conns1",
         "usable_conns2",
+        "usable_conns2_pyrint",
+        "robust_patterns",
+        "robust_patterns_seeds",
+        "recall_patterns",
+        "recall_patterns_seeds",
     ]
 
     RESOURCESLOWBYTES = 2*1024*1024*1024 # 2GB
@@ -629,9 +742,19 @@ if __name__ == '__main__':
     # a cue of at least Args.CUESIZE active neurons.
     PREPOSTGPEAKSUMTARGET = RETRIEVALPEAKCONDUCTANCEATMAXWEIGHT / Args.CUESIZE
 
+    # How the robust_patterns label is defined, recorded with every result.
+    PATTERN_DEFINITION = pattern_capacity.definition(Args.PATTERNSIZE, Args.CUESIZE) | {
+        'usable_gpeaksum_nS': PREPOSTGPEAKSUMTARGET}
+    RECALL_DEFINITION = pattern_capacity.general_definition(Args.PATTERNSIZE, Args.PATTERNMAXSIZE, Args.CUESIZE,
+        Args.CUEFRACTION) | {'usable_gpeaksum_nS': PREPOSTGPEAKSUMTARGET}
+
     EVALCRITERIADATA = {
         "PREPOSTGPEAKSUMTARGET": PREPOSTGPEAKSUMTARGET,
         "savemodels": Args.savemodels,
+        "PATTERNSIZE": Args.PATTERNSIZE,
+        "CUESIZE": Args.CUESIZE,
+        "PATTERNMAXSIZE": Args.PATTERNMAXSIZE,
+        "CUEFRACTION": Args.CUEFRACTION,
     }
 
     modelcontent = LoadNetmorphConfiguration(Args.modelfile)
@@ -646,6 +769,14 @@ if __name__ == '__main__':
         'randomseed': Args.randomseed,
     }
     EXTRAPREPDATA['launchdata'] = LAUNCHDATA
+
+    METADATA['write'] = not Args.nometadata
+    METADATA['keep'] = Args.keep
+    METADATA['user'] = {'batch': Args.batch or '%s-RS%d' % (Path(Args.excel).stem, Args.randomseed)}
+    if Args.tags:
+        METADATA['user']['tags'] = [t.strip() for t in Args.tags.split(',') if t.strip()]
+    if Args.description:
+        METADATA['user']['description'] = Args.description
 
     # Determine total and batch sizes
     logicalCPUs = os.cpu_count()
@@ -684,6 +815,8 @@ if __name__ == '__main__':
     batchrun.resource_tests['launch_failed'] = 0
     batchrun.resource_tests['netmorphstatus'] = 0
     batchrun.resource_tests['netmorphstatus_failed'] = 0
+    batchrun.resource_tests['metadata'] = 0
+    batchrun.resource_tests['metadata_failed'] = 0
 
     if Args.RCIncludeHeap:
         try:

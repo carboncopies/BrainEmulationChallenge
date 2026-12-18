@@ -1,0 +1,808 @@
+{
+  "reservoir": [
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "22",
+        "sample": "0",
+        "pars": {
+          "days": 22,
+          "pyramidal": 72,
+          "interneuron": 16,
+          "minneuronseparation": 13,
+          "shape.radius": 130,
+          "shape.thickness": 40,
+          "dm.weight": 0.6
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0000",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/49aa7955-9129-428f-9352-5236edcf9702/",
+        "usable_conns1": 5484,
+        "usable_conns2": 3041,
+        "usable_conns2_pyrint": 1,
+        "robust_patterns": 5,
+        "robust_patterns_seeds": "4,4,4,5,4,5,4,4,5,4,4,5,4,4,4,5,5,4,4,4",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "1",
+        "pars": {
+          "days": 25,
+          "pyramidal": 40,
+          "interneuron": 16,
+          "minneuronseparation": 10,
+          "shape.radius": 190,
+          "shape.thickness": 20,
+          "dm.weight": 0.9
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0001",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/86aac10f-135b-4577-a83a-cf211fa1f3f1/",
+        "usable_conns1": 1607,
+        "usable_conns2": 793,
+        "usable_conns2_pyrint": 22,
+        "robust_patterns": 2,
+        "robust_patterns_seeds": "2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "2",
+        "pars": {
+          "days": 25,
+          "pyramidal": 24,
+          "interneuron": 16,
+          "minneuronseparation": 15,
+          "shape.radius": 190,
+          "shape.thickness": 20,
+          "dm.weight": 0.2
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0002",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/ef3d81ad-ca8e-4528-842f-544ba0d21b7b/",
+        "usable_conns1": 854,
+        "usable_conns2": 335,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 1,
+        "robust_patterns_seeds": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "20",
+        "sample": "3",
+        "pars": {
+          "days": 20,
+          "pyramidal": 128,
+          "interneuron": 16,
+          "minneuronseparation": 10,
+          "shape.radius": 190,
+          "shape.thickness": 20,
+          "dm.weight": 0.9
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0003",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/fc4b98e2-a18f-495b-b13d-a73035a73156/",
+        "usable_conns1": 10381,
+        "usable_conns2": 4112,
+        "usable_conns2_pyrint": 9,
+        "robust_patterns": 3,
+        "robust_patterns_seeds": "3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "4",
+        "pars": {
+          "days": 25,
+          "pyramidal": 96,
+          "interneuron": 16,
+          "minneuronseparation": 10,
+          "shape.radius": 100,
+          "shape.thickness": 20,
+          "dm.weight": 0.1
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0004",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/7aed3209-299a-43e1-aac8-9cc19c2e4567/",
+        "usable_conns1": 10616,
+        "usable_conns2": 6766,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 9,
+        "robust_patterns_seeds": "8,9,9,8,9,9,9,8,9,9,9,9,9,9,9,8,9,8,8,9",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "20",
+        "sample": "5",
+        "pars": {
+          "days": 20,
+          "pyramidal": 104,
+          "interneuron": 16,
+          "minneuronseparation": 14,
+          "shape.radius": 190,
+          "shape.thickness": 20,
+          "dm.weight": 0.1
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0005",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/edfa78c3-c967-4811-aac7-983054dd41ec/",
+        "usable_conns1": 10204,
+        "usable_conns2": 2718,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 3,
+        "robust_patterns_seeds": "2,3,2,3,1,2,2,2,2,3,3,2,1,1,2,2,3,2,3,2",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "6",
+        "pars": {
+          "days": 25,
+          "pyramidal": 48,
+          "interneuron": 16,
+          "minneuronseparation": 12,
+          "shape.radius": 200,
+          "shape.thickness": 50,
+          "dm.weight": 0.1
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0006",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/205cc530-b31a-4dec-8224-34d38b419340/",
+        "usable_conns1": 2653,
+        "usable_conns2": 1105,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 2,
+        "robust_patterns_seeds": "2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2,2",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "20",
+        "sample": "7",
+        "pars": {
+          "days": 20,
+          "pyramidal": 16,
+          "interneuron": 16,
+          "minneuronseparation": 14,
+          "shape.radius": 100,
+          "shape.thickness": 20,
+          "dm.weight": 0.1
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0007",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/5591747f-328a-435d-8d11-443f870ac80b/",
+        "usable_conns1": 493,
+        "usable_conns2": 112,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 0,
+        "robust_patterns_seeds": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "21",
+        "sample": "8",
+        "pars": {
+          "days": 21,
+          "pyramidal": 24,
+          "interneuron": 16,
+          "minneuronseparation": 10,
+          "shape.radius": 200,
+          "shape.thickness": 50,
+          "dm.weight": 0.8
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0008",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/b8fd2332-0ddc-4eea-b992-eb15f2a3653d/",
+        "usable_conns1": 652,
+        "usable_conns2": 205,
+        "usable_conns2_pyrint": 5,
+        "robust_patterns": 1,
+        "robust_patterns_seeds": "1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "9",
+        "pars": {
+          "days": 25,
+          "pyramidal": 128,
+          "interneuron": 16,
+          "minneuronseparation": 10,
+          "shape.radius": 160,
+          "shape.thickness": 40,
+          "dm.weight": 1.0
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0009",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/4122f203-6add-4465-b703-fceebaec2b5f/",
+        "usable_conns1": 13171,
+        "usable_conns2": 7472,
+        "usable_conns2_pyrint": 95,
+        "robust_patterns": 7,
+        "robust_patterns_seeds": "6,6,7,7,7,7,7,7,7,7,7,6,6,7,7,7,6,6,7,7",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "25",
+        "sample": "10",
+        "pars": {
+          "days": 25,
+          "pyramidal": 80,
+          "interneuron": 16,
+          "minneuronseparation": 15,
+          "shape.radius": 190,
+          "shape.thickness": 30,
+          "dm.weight": 1.0
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0010",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/262bf5d4-fb49-462c-ba9d-27548e94eb03/",
+        "usable_conns1": 4985,
+        "usable_conns2": 2319,
+        "usable_conns2_pyrint": 47,
+        "robust_patterns": 4,
+        "robust_patterns_seeds": "3,3,3,4,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    },
+    {
+      "IN": {
+        "modelfile": "../../../nesvbp-autoassociative",
+        "growdays_override": "20",
+        "sample": "11",
+        "pars": {
+          "days": 20,
+          "pyramidal": 16,
+          "interneuron": 16,
+          "minneuronseparation": 14,
+          "shape.radius": 190,
+          "shape.thickness": 50,
+          "dm.weight": 0.2
+        },
+        "randomseed": 20261202,
+        "nes_commit": "8d24c16a3",
+        "netmorph_version": "v2026.11.0-1-g4797b7b",
+        "scriptversion": [
+          "reservoir-0.3.0"
+        ],
+        "datetime": [
+          "20261218034547"
+        ]
+      },
+      "OUT": {
+        "modelname": "autoassociative0011",
+        "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/rkoene/NetmorphOutput/cf6cf274-55fe-4375-b997-0f16805ed9a4/",
+        "usable_conns1": 369,
+        "usable_conns2": 76,
+        "usable_conns2_pyrint": 0,
+        "robust_patterns": 0,
+        "robust_patterns_seeds": "0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0",
+        "robust_patterns_definition": {
+          "pattern_capacity_version": "0.1.0",
+          "pattern_size": 8,
+          "cue_size": 4,
+          "search_seeds": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "tries": 300,
+          "patterns": "disjoint",
+          "recall": "from every cue of cue_size pattern cells",
+          "usable_gpeaksum_nS": 6.86
+        },
+        "synapse_contact_fraction": "corrected (tx/PQ)",
+        "report_randomseed": "20261202"
+      }
+    }
+  ]
+}

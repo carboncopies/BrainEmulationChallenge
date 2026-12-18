@@ -1,86 +1,90 @@
 # Netmorph parameter optimization (autoassociative example)
 
-This directory holds the machine-learning search for Netmorph growth parameters
-that give the autoassociative network enough usable connections. It was written
-by Marianna Gabrielyan. The process is described in the document
+The search for Netmorph growth parameters that give the autoassociative CA3
+network enough connectivity on its pyramidal-to-pyramidal (Pyr-Pyr) pathway.
+Marianna Gabrielyan developed the process; it is described in
 [ML Optimization of Netmorph Parameters](https://docs.google.com/document/d/1PwlASyIFh-ld6Q0WCnykHpS_0Q_-IjWqB7zmC1DxJJ0/edit).
+Her notebooks are in `legacy/`. The scripts that replace them are in
+[src/components/paroptim](../../../components/paroptim/README.md), shared by all
+examples.
 
-In short: sample the parameter space, simulate the samples, train a random
-forest on the results, predict the target on the full parameter grid, and pick
-the next samples from the predictions.
+## Settings
 
-## Files, in running order
+Three labels of the same samples, one settings file each:
 
-1. `Phase0_Netmorph_ParSpace.py` / `.ipynb`: Latin hypercube samples of the
-   parameter space. Writes the samples (`.xlsx`) and the parameter-space
-   definition (`<samples>_parspace.json`) to the current directory.
-2. Labeling: `../gen_autonm_labels.py -excel <samples>.xlsx` grows and simulates
-   each sample on NES and writes `<samples>-labeled-RS<seed>.xlsx` with the
-   target columns (`usable_conns1`, `usable_conns2`).
-3. `Phase1_Optim.ipynb`: random forest on the labeled Phase 0 samples, checks of
-   the fit, prediction on the full grid, selection of the Phase 1 samples.
-4. `Phase2_Optim.ipynb`: the same on the labeled Phase 1 samples, selection of
-   the Phase 2 samples.
-5. `Generate_DiCE_Counterfactuals.ipynb` and `app/` (a small Flask web app):
-   counterfactuals (DiCE), that is, parameter changes that move a sample into a
-   wanted target range.
+- `pyrpyr_usable_conns2.settings.json`: `usable_conns2`, Marianna's label. The
+  number of Pyr-Pyr pairs whose summed AMPA g_peak is at least 27.44 nS / 4
+  (enough for 4 cue cells to fire a cell; in NES that is 8 or more AMPA synapses).
+- `pyrpyr_patterns.settings.json`: `robust_patterns`, the number of disjoint
+  8-cell patterns that every 4-cell cue recalls through usable Pyr-Pyr pairs
+  (`../pattern_capacity.py`). It says directly how many patterns the network
+  can store, so its requirement is a number of patterns.
+- `pyrpyr_recall.settings.json`: `recall_patterns`, the general pattern label
+  used for Phase 2: patterns of 8 to 12 cells, each recalled (8 of its cells
+  firing) from at least 50% of its 4-cell cues; each pattern keeps 8 cells of
+  its own. `robust_patterns` is its strict case (8 cells, every cue). This file
+  also holds the requirement (K = 4, reliability 0.9) and the Phase 2 folder.
 
-`parspace.py` holds the helpers that build the prediction grid from the
-parameter-space definition and check its range.
+```
+python ../../../components/paroptim/analyze.py pyrpyr_patterns.settings.json
+```
 
-`seed_replicates.py` measures the scatter between repeated simulations of the
-same parameters with different random seeds, the noise floor no model can beat,
-and compares it with the model's out-of-bag error. `select` picks about 12
-labeled samples spread over the parameter space and writes a script that reruns
-them with new seeds (run it where NES runs); `analyze` reports the pooled scatter
-and the model error, by band if asked. See `seed_replicates.py --help`. It works
-for any example that has a `gen_autonm_labels.py`.
+## Labeling
+
+`../gen_autonm_labels.py -excel <samples>.xlsx` grows and simulates each sample
+on NES and writes `<samples>-labeled-RS<seed>.xlsx` with the label columns.
+
+- From version 0.3.0, `usable_conns2` counts Pyr-Pyr pairs only, as intended.
+  Up to 0.2.0 it also counted usable pyramidal-to-interneuron pairs (0 to 308 per
+  sample in Phase 0); that count is now `usable_conns2_pyrint`.
+- 0.3.0 also writes `robust_patterns` and `robust_patterns_seeds`; 0.4.0 adds
+  `recall_patterns` (`-PATTERNMAXSIZE`, `-CUEFRACTION`). 0.4.1 writes each
+  output's NES metadata (`-batch`, `-tags`, `-description`, `-keep`): see
+  "NES metadata of the outputs" in src/components/paroptim/README.md.
+- `../relabel_patterns.py` adds the pattern columns (`-recall` for `recall_patterns`) to a batch labeled by an older
+  version, from the Netmorph output it left on the server.
+
+Name the parameter columns exactly as the labeler expects them. A column it
+does not recognize (for example `'dm.weight '` with a trailing space) is replaced
+by a default value, with only a printed warning. Since the Phase 0
+rerun the sheets leave out `interneuron` on purpose, so the labeler uses its
+default of 16: this is the Pyr-Pyr pathway, where connections with interneurons
+hardly matter. The interneuron count may still affect where pyramidal cells are
+placed; that comes back with the pathways that involve interneurons.
 
 ## Data files
 
-- `ParameterSpace_700_samples.xlsx`: Phase 0 samples (700).
-- `ParameterSpace_700_samples_parspace.json`: their parameter-space definition.
-- `ParameterSpace_700_samples-labeled.xlsx`, `Phase0_700_samples-labeled-RS20240628.xlsx`:
-  labeled Phase 0 samples.
-- `Phase1_1500_samples.xlsx`, `Phase1_1500_samples-labeled-RS20240628.xlsx`: Phase 1
-  samples, unlabeled and labeled.
-- `Phase1_1500_700_combined_labeled-RS20240628.xlsx`: Phase 0 and Phase 1 combined.
+- `ParameterSpace_700_samples.xlsx`, `..._parspace.json`: Phase 0 samples (with
+  `interneuron`) and the parameter-space definition. `sample.py` reproduces them.
+- `Phase0_700_samples_nm2026.11.0.xlsx`: the same samples without `interneuron`,
+  as grown with Netmorph v2026.11.0 (December 2026).
+- `Phase0_700_samples_nm2026.11.0-labeled-20261207-RS20240628.xlsx`: their
+  labels (labeler 0.2.0: `usable_conns2` includes Pyr-Int pairs).
+- `...-patterns.xlsx` / `.json`: the same with the 0.3.0 labels, and the patterns found.
+- `...-recall.xlsx` / `.json`: with `recall_patterns` (12 cells, 50% of cues).
+- `seed_replicates_nm2026.11.0/`: 12 samples rerun with three seeds (`recall/`:
+  the same runs with `recall_patterns`).
+- `phase2_nm2026.11.0/confirm_K4/`: Phase 2, the 8 cheapest sets for K = 4
+  grown with 3 seeds each (`confirm.py`).
+- `definitions/<maxM-cfC>/`: Phase 0 and the replicates labeled with
+  `recall_patterns` for largest pattern M and cue share C%, written by
+  `relabel_definitions.sh`; the data of the requirement explorer.
+- June 2026 (older Netmorph, before the fix): `Phase0_700_samples-labeled-RS20240628.xlsx`,
+  `Phase1_1500_samples*.xlsx`, `Phase1_1500_700_combined_labeled-RS20240628.xlsx`.
 - `test_sample.xlsx`, `test_sample_labeled_1.xlsx`: small test set.
+- `results_*/`: outputs of the scripts (not committed).
+- `docs/`: the study's write-ups as Markdown: the results (`pyrpyr_results.md`)
+  and the hand-off for the next pathway (`pyrpyr_handoff.md`).
 
-## legacy/
+## app/
 
-`legacy/Phase1_Netmorph_ParOptim.ipynb` is an older Phase 1 notebook. It is
-superseded by `Phase1_Optim.ipynb`. Do not use it as a template.
-
-## Reusing this for another example
-
-- Define the parameter space once, in Phase 0 (bounds and increments). Build the
-  prediction grid from the `_parspace.json` that Phase 0 writes. Do not type the
-  grid ranges into the notebooks. A random forest cannot extrapolate: grid points
-  outside the sampled range get meaningless predictions.
-- Keep the range check (`parspace.check_in_range`) before predicting on the grid.
-  Compare the histogram of grid predictions with the histogram of the target.
-- Use the random forest on all parameters, as in `Phase1_Optim.ipynb`. Use PCA only
-  if the inputs are correlated. Latin hypercube inputs are not, so PCA reduces
-  nothing there.
-- Judge the fit on the training set with out-of-bag (OOB) predictions, not
-  in-sample predictions.
-- Before asking for more samples, look at the learning curve and at the scatter
-  between seed replicates (`seed_replicates.py`). If the curve has leveled off, or the error is close to
-  the replicate scatter, more samples of the same kind will not help.
-- Set your own bin edges and sample counts for sample selection (`BIN_EDGES`,
-  `SAMPLES_PER_BIN`). The values in these notebooks are for `usable_conns2` of
-  this example. The same goes for the
-  `desired_range` and `permitted_range` in the DiCE cells, which are typed in.
-- Name the parameter columns exactly as `../gen_autonm_labels.py` expects. A
-  column it does not recognize (for example `'dm.weight '` with a trailing space)
-  is replaced by a default value, with only a printed warning.
-
-## Requirements
-
-The Python packages used are listed in `../paroptim_installed_pkgs.txt`.
+Marianna's Flask web app for DiCE counterfactuals, on the June labels. It is
+replaced by the requirement explorer,
+[src/components/paroptim/explorer](../../../components/paroptim/explorer/README.md),
+which works from `definitions/`.
 
 ## Other examples
 
-The mushroom body adaptation of this process is in
+The mushroom body version of this process is in
 `src/models/Drosophilla_model/NetmorphParOptim` on the branch `Drosophilla_example`.
+It imports `parspace.py` from this directory, which now forwards to the component.
