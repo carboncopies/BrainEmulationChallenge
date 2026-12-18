@@ -110,7 +110,7 @@ def cmd_analyze(st, a):
     runs = []
     for f in sorted(glob.glob(os.path.join(d, 'confirm-labeled-*RS*.xlsx'))):
         seed = int(re.search(r'-RS(\d+)\.xlsx$', f).group(1))
-        r = paroptim.read_sheet(f)
+        r = paroptim.add_derived(st, paroptim.read_sheet(f))
         if len(r) != len(pred) or not np.allclose(r[st.parameters].values, pred[st.parameters].values):
             sys.exit(f'{f} does not hold the parameter sets of {SHEET} in order.')
         runs.append(pd.DataFrame({'set': range(len(r)), 'seed': seed, 'value': r[T].values}))

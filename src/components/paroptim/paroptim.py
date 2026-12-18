@@ -15,6 +15,7 @@ to the settings file. See README.md for the keys.
 
 import json
 import os
+import re
 
 import numpy as np
 import pandas as pd
@@ -72,13 +73,28 @@ def read_sheet(path):
     return df
 
 
+def add_derived(st: Settings, df):
+    """Adds the settings' 'derived' columns, e.g. {"frac_drivable": "drivable_PNKC / n_KC"}
+    (pandas eval syntax), so a label can be computed from the labeler's columns.
+    A row where a column the expression uses marks a failed sample (below
+    'failed_below') gets -1, as the labeler writes for a failed sample."""
+    below = st.get('failed_below', 0)
+    for name, expr in st.get('derived', {}).items():
+        used = [c for c in df.columns if re.search(r'(?<![\w.`])' + re.escape(c) + r'(?![\w`])', expr)
+                or '`' + c + '`' in expr]
+        value = df.eval(expr)
+        bad = (df[used] < below).any(axis=1) if used else False
+        df[name] = np.where(bad, -1, value)
+    return df
+
+
 def load_labeled(st: Settings):
     """All labeled sheets of the settings, concatenated, with a 'source' column.
     Returns (completed, failed): failed samples have a label below 'failed_below'
     (default 0: the labeler writes -1 for a sample that failed)."""
     frames = []
     for rel in st.s['labeled']:
-        df = read_sheet(st.file(rel))
+        df = add_derived(st, read_sheet(st.file(rel)))
         missing = [c for c in st.parameters + [st.target] if c not in df.columns]
         if missing:
             raise KeyError(f'{rel}: no column(s) {missing}')

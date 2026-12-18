@@ -96,8 +96,9 @@ Nothing in the page is specific to a pathway: it takes its words from the
 `explorer` block of the settings file, and plain defaults work without one.
 Tested on 2026-12-18 with three datasets: Pyr-Pyr `recall_patterns` (8
 definitions), Pyr-Pyr `usable_conns2` (one definition, counts in the
-thousands) and the mushroom body's `usable_PNKC` (another model, 438,750 grid
-points, no replicates yet).
+thousands) and the mushroom body's `usable_PNKC` and `frac_drivable` (another model,
+438,750 grid points, no replicates yet; `frac_drivable` is a share, not a
+count). The mushroom body's settings are on the `Drosophilla_example` branch.
 
 1. Write the paroptim settings file of the pathway (`../README.md`): parameters,
    `target`, `labeled`, `parspace`, `feasibility`, `requirement.cost`,

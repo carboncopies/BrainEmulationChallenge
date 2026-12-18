@@ -89,7 +89,7 @@ def scatter_from_runs(st, phase0, repdir, target, edges):
     rows = pd.read_csv(rows_csv)['orig_row'].values
     runs = []
     for f in files:
-        r = paroptim.read_sheet(f)
+        r = paroptim.add_derived(st, paroptim.read_sheet(f))
         if len(r) != len(rows) or not np.allclose(r[st.parameters].values, phase0.loc[rows, st.parameters].values):
             sys.exit(f'{f} does not hold the replicate samples in order')
         runs.append(pd.DataFrame({'row': rows, 'value': r[target].values}))
@@ -254,7 +254,7 @@ def main():
             d = os.path.dirname(f)
             with open(os.path.join(d, 'phase0.json')) as fh:
                 D = json.load(fh).get('definition', {})
-            sources.append((os.path.basename(d), D, paroptim.read_sheet(f), os.path.join(d, 'replicates')))
+            sources.append((os.path.basename(d), D, paroptim.add_derived(st, paroptim.read_sheet(f)), os.path.join(d, 'replicates')))
         if not sources:
             sys.exit(f'{a.definitions}: no */phase0.xlsx')
     else:

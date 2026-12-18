@@ -47,6 +47,7 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
 | `name`, `description` | all | what this run is about: example, pathway, label |
 | `parameters` | all | the model's input columns, named as the labeler expects them |
 | `target` | all | the label column |
+| `derived` | all | optional labels computed from the labeler's columns, `{"name": "pandas expression"}`, e.g. `{"frac_drivable": "drivable_PNKC / n_KC"}`; name one as `target`. A row whose input columns mark a failed sample gets −1 |
 | `labeled` | all | list of labeled sheets; they are concatenated |
 | `parspace` | all | the `_parspace.json` from `sample.py`: the grid's levels |
 | `failed_below` | all | label values below this mark failed samples (default 0; the labeler writes -1) |
