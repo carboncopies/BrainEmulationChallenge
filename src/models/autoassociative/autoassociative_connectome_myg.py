@@ -75,7 +75,7 @@ def net_connectome(nport:int, nmod:str):
         ClientCfg.Port = Args.Port
 
     ClientCfg.UseHTTPS = Args.UseHTTPS
-    vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see python -m BrainGenix.Tools.Login
+    vbp.SetLogin(ClientCfg, Args)  # your BrainGenix login, see PythonClient/setup-credentials.sh
 
 
     # Create Client Instance

@@ -38,18 +38,60 @@ This project is built on the BrainGenix platform for WBE research. We specifical
  - [NES](https://gitlab.braingenix.org/carboncopies/BrainGenix-NES)
  - [API](https://gitlab.braingenix.org/carboncopies/BrainGenix-API)
  - [PythonClient](https://gitlab.braingenix.org/carboncopies/BrainGenix/NES/PythonClient), as the `PythonClient` submodule
+ - [NetworkViewer](https://gitlab.braingenix.org/carboncopies/BrainGenix-NetworkViewer), the 3D viewer for Netmorph-grown networks, as the `src/components/netmorph_viewer` submodule
 
-### Changing the PythonClient version
+Clone with `git clone --recurse-submodules`. To bring a checkout up to date, with the submodule versions it pins and
+its Python dependencies, run `./Tools/Update.sh`.
 
-The submodule is pinned to a tagged PythonClient release. To move it, name the tag:
+### Changing the PythonClient or NetworkViewer version
+
+Each submodule is pinned to a tagged release. To move one, name the tag:
 
 ```bash
 ./Tools/PinClient.sh --list     # available releases
 ./Tools/PinClient.sh 1.1.0      # check out that tag and commit the pin
 ./Tools/PinClient.sh --check    # which release is pinned (CI runs this)
+./Tools/PinViewer.sh 1.0.0      # the same for the network viewer
 ```
 
-Then push the branch and open an MR. CI fails if the submodule points at an untagged commit.
+Then push the branch and open an MR. CI fails if a submodule points at an untagged commit.
+
+## Logging in to the BrainGenix API
+
+Scripts log in to the BrainGenix API with your own BrainGenix account, named
+like your account on the VM. Set it up once:
+
+1. **Your password**, once per VM, on that VM, from any folder:
+
+   ```bash
+   sudo braingenix-set-password
+   ```
+
+   It makes your account if you don't have one yet. If you use more than one
+   VM, choose the same password on each. "command not found" means it isn't
+   installed on that VM yet: ask an admin.
+
+2. **Save your login**, once on each computer you run scripts from (the VM,
+   your laptop), after `git submodule update --init PythonClient`:
+
+   ```bash
+   PythonClient/setup-credentials.sh                                             # on the VM
+   PythonClient/setup-credentials.sh --host pve.braingenix.org --port 8000      # on a laptop
+   ```
+
+   It explains and asks for your username and password, checks them with the
+   server and saves them. From then on, scripts log in by themselves.
+
+Details and troubleshooting: `PythonClient/Docs/LoggingIn.md`. Admins manage
+accounts and roles with `Tools/ManageUsers.py` in BrainGenix-API; see its
+`Docs/API.md`, section "Users, roles and passwords".
+
+## Working with stored data
+
+Netmorph outputs, saves, models, renders and Neuroglancer datasets are stored on
+the server, each with metadata: who made it, from what, how it ended, and your
+own fields such as batch, sample and results. How to add to it, find and fetch
+stored data, and mark results to keep: [doc/Working-with-stored-data.md](doc/Working-with-stored-data.md).
 
 ## Local server integration
 

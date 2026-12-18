@@ -1,0 +1,964 @@
+{
+ "name": "pyrpyr_recall",
+ "description": "Autoassociative CA3, Pyr-Pyr pathway, label recall_patterns (pattern_capacity.pattern_count, gen_autonm_labels.py 0.4.0): patterns of 8 to 12 pyramidal cells, each recalled (8 of its cells firing) from at least 50% of its 4-cell cues through usable Pyr-Pyr pairs, each keeping 8 cells that belong to no other pattern. Netmorph v2026.11.0.",
+ "target": "recall_patterns",
+ "parameters": [
+  "days",
+  "pyramidal",
+  "minneuronseparation",
+  "shape.radius",
+  "shape.thickness",
+  "dm.weight"
+ ],
+ "levels": {
+  "days": [
+   20.0,
+   21.0,
+   22.0,
+   23.0,
+   24.0,
+   25.0
+  ],
+  "pyramidal": [
+   16.0,
+   24.0,
+   32.0,
+   40.0,
+   48.0,
+   56.0,
+   64.0,
+   72.0,
+   80.0,
+   88.0,
+   96.0,
+   104.0,
+   112.0,
+   120.0,
+   128.0
+  ],
+  "minneuronseparation": [
+   10.0,
+   11.0,
+   12.0,
+   13.0,
+   14.0,
+   15.0
+  ],
+  "shape.radius": [
+   100.0,
+   110.0,
+   120.0,
+   130.0,
+   140.0,
+   150.0,
+   160.0,
+   170.0,
+   180.0,
+   190.0,
+   200.0
+  ],
+  "shape.thickness": [
+   20.0,
+   30.0,
+   40.0,
+   50.0
+  ],
+  "dm.weight": [
+   0.1,
+   0.2,
+   0.3,
+   0.4,
+   0.5,
+   0.6,
+   0.7,
+   0.8,
+   0.9,
+   1.0
+  ]
+ },
+ "grid_points": 237600,
+ "feasible_points": 235440,
+ "feasibility": {
+  "expression": "(pyramidal + 16) / (3.141592653589793 * `shape.radius`**2 * `shape.thickness`) * 1e6 < 178.5",
+  "why": "Cell density: pyramidal cells plus the 16 interneurons per 10^6 um^3 of the disc (radius and thickness in um, hence x1e6). Netmorph cannot place cells at 178.5 or more: every Phase 0 sample at 178.9 or more failed, every one at 178.3 or less completed."
+ },
+ "trees": 100,
+ "pred_step": 0.05492125984251968,
+ "sd_step": 0.009039048690342279,
+ "infeasible": 255,
+ "explorer": {
+  "title": "Pyr-Pyr requirement explorer",
+  "subtitle": "Say what the CA3 pyramidal network must hold; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+  "search": "An explorer for network requirements of a simulated hippocampal CA3 network grown with Netmorph. Choose how many memory patterns it must hold, what share of cues must recall each pattern, how much patterns may overlap and how reliable a grown network must be, and it lists the cheapest growth parameters that meet it.",
+  "unit": [
+   "pattern",
+   "patterns"
+  ],
+  "k_label": "Patterns the network must hold (K)",
+  "goal": "a grown network holds {k} {unit}",
+  "k_step": 1,
+  "k_max": 16,
+  "k_default": 4,
+  "names": {
+   "days": "Days",
+   "pyramidal": "Pyramidal",
+   "minneuronseparation": "Min. separation (\u00b5m)",
+   "shape.radius": "Radius (\u00b5m)",
+   "shape.thickness": "Thickness (\u00b5m)",
+   "dm.weight": "dm.weight"
+  },
+  "phrases": {
+   "pyramidal": "{v} pyramidal cells",
+   "days": "{v} days of growth"
+  },
+  "axis_names": {
+   "pyramidal": "pyramidal cells",
+   "days": "days"
+  },
+  "cost_options": [
+   [
+    "pyramidal",
+    "days"
+   ],
+   [
+    "days",
+    "pyramidal"
+   ]
+  ],
+  "axes": [
+   {
+    "key": "cue_fraction",
+    "legend": "Share of 4-cell cues that must recall a pattern",
+    "percent": true,
+    "line": "{v} of cues",
+    "short": "{v} of cues"
+   },
+   {
+    "key": "max_size",
+    "legend": "Largest pattern",
+    "option": "up to {v}",
+    "options": {
+     "8": "8 cells, disjoint"
+    },
+    "hints": {
+     "8": "Every pattern is exactly 8 cells; no cell is in two patterns.",
+     "12": "A pattern may grow to 12 cells and share up to 4 of them with other patterns; each keeps 8 of its own. Shared cells can be silenced in a pattern by setting weights to 0."
+    },
+    "short": "patterns of 8 to {v} cells",
+    "shorts": {
+     "8": "disjoint 8-cell patterns"
+    }
+   }
+  ],
+  "default_definition": {
+   "max_size": 12,
+   "cue_fraction": 0.5
+  },
+  "describer": "recall_patterns",
+  "labeler_flags": {
+   "-PATTERNSIZE": "min_size",
+   "-CUESIZE": "cue_size",
+   "-PATTERNMAXSIZE": "max_size",
+   "-CUEFRACTION": "cue_fraction"
+  },
+  "fixed_text": "Fixed in every definition here: patterns of at least 8 cells, cues of 4 cells, a pattern recalled when 8 of its cells fire, a pair usable with 8 or more AMPA synapses. Changing those needs a new relabel (NetmorphParOptim/relabel_definitions.sh).",
+  "offset_hint": "For a Netmorph or NES build that grows differently from the one the samples came from. Phase 2 on 2026-12-18 needed none.",
+  "label_name": "pattern count",
+  "k_axis": "patterns the network must hold (K)",
+  "reliability_default": "0.9",
+  "integer": true
+ },
+ "requirement": {
+  "thresholds": [
+   2,
+   3,
+   4,
+   5,
+   6,
+   8,
+   10
+  ],
+  "cost": [
+   "pyramidal",
+   "days"
+  ],
+  "K": 4,
+  "why": "Phase 2 test (2026-12-18): K = 4 patterns of at least 8 cells, each recalled from at least 50% of its 4-cell cues. Among parameter sets that reach K with margin, prefer the smallest network.",
+  "reliability": 0.9,
+  "build_offset": 0,
+  "reliability_why": "Probability that one grown run reaches K (trees' spread and seed scatter by pyramidal band, normal approximation, integer label reaches K above K - 0.5). Checked on Phase 2 (2026-12-18): expected 22.8 of 24 runs to reach 4, 23 did. build_offset 0: the Phase 0 to replicate offset (-0.5) did not show in Phase 2 (mean residual -0.2)."
+ },
+ "definitions": [
+  {
+   "tag": "max12-cf100",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 12,
+    "cue_size": 4,
+    "cue_fraction": 1.0,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 to 12 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 100% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so a pattern of 12 can share up to 4 cells with others. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 12 -CUEFRACTION 1.0",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 4.0,
+    "min": 0.0,
+    "max": 13.0
+   },
+   "oob_r2": 0.9234431770158172,
+   "oob_rmse": 0.7265009389841276,
+   "test_coverage": 0.9784172661870504,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.36514837167011077,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.4714045207910317,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.9574271077563381,
+      "dof": 8
+     }
+    ],
+    "all": 0.6454972243679029,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 12.66
+  },
+  {
+   "tag": "max12-cf25",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 12,
+    "cue_size": 4,
+    "cue_fraction": 0.25,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 to 12 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 25% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so a pattern of 12 can share up to 4 cells with others. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 12 -CUEFRACTION 0.25",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 6.0,
+    "min": 1.0,
+    "max": 14.0
+   },
+   "oob_r2": 0.9628983445100078,
+   "oob_rmse": 0.6440688998352531,
+   "test_coverage": 0.9856115107913669,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.36514837167011077,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.6666666666666667,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.7071067811865476,
+      "dof": 8
+     }
+    ],
+    "all": 0.5773502691896258,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 13.95
+  },
+  {
+   "tag": "max12-cf50",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 12,
+    "cue_size": 4,
+    "cue_fraction": 0.5,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 to 12 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 50% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so a pattern of 12 can share up to 4 cells with others. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 12 -CUEFRACTION 0.5",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 6.0,
+    "min": 1.0,
+    "max": 14.0
+   },
+   "oob_r2": 0.9508500451124716,
+   "oob_rmse": 0.6786185998460504,
+   "test_coverage": 0.9640287769784173,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.4472135954999579,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.33333333333333337,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.7071067811865476,
+      "dof": 8
+     }
+    ],
+    "all": 0.5270462766947299,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 13.73
+  },
+  {
+   "tag": "max12-cf75",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 12,
+    "cue_size": 4,
+    "cue_fraction": 0.75,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 to 12 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 75% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so a pattern of 12 can share up to 4 cells with others. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 12 -CUEFRACTION 0.75",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 5.0,
+    "min": 0.0,
+    "max": 14.0
+   },
+   "oob_r2": 0.9355451143008693,
+   "oob_rmse": 0.7458850790780749,
+   "test_coverage": 0.9784172661870504,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.5163977794943223,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.8819171036881969,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.8660254037844386,
+      "dof": 8
+     }
+    ],
+    "all": 0.7453559924999298,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 13.57
+  },
+  {
+   "tag": "max8-cf100",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 8,
+    "cue_size": 4,
+    "cue_fraction": 1.0,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 100% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so patterns are disjoint. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 8 -CUEFRACTION 1.0",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 4.0,
+    "min": 0.0,
+    "max": 12.0
+   },
+   "oob_r2": 0.9113631284775172,
+   "oob_rmse": 0.7268409038560928,
+   "test_coverage": 0.9928057553956835,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.36514837167011077,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.4714045207910317,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.9128709291752769,
+      "dof": 8
+     }
+    ],
+    "all": 0.6236095644623235,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 11.58
+  },
+  {
+   "tag": "max8-cf25",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 8,
+    "cue_size": 4,
+    "cue_fraction": 0.25,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 25% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so patterns are disjoint. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 8 -CUEFRACTION 0.25",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 5.0,
+    "min": 0.0,
+    "max": 14.0
+   },
+   "oob_r2": 0.9318015843552309,
+   "oob_rmse": 0.7182388290048184,
+   "test_coverage": 0.9856115107913669,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.36514837167011077,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.74535599249993,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.9128709291752768,
+      "dof": 8
+     }
+    ],
+    "all": 0.6871842709362768,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 13.45
+  },
+  {
+   "tag": "max8-cf50",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 8,
+    "cue_size": 4,
+    "cue_fraction": 0.5,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 50% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so patterns are disjoint. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 8 -CUEFRACTION 0.5",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 5.0,
+    "min": 0.0,
+    "max": 13.0
+   },
+   "oob_r2": 0.9265305484342866,
+   "oob_rmse": 0.7140857605190721,
+   "test_coverage": 1.0,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.25819888974716115,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.4714045207910317,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.8660254037844386,
+      "dof": 8
+     }
+    ],
+    "all": 0.5773502691896257,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 12.57
+  },
+  {
+   "tag": "max8-cf75",
+   "definition": {
+    "pattern_capacity_version": "0.2.0",
+    "min_size": 8,
+    "max_size": 8,
+    "cue_size": 4,
+    "cue_fraction": 0.75,
+    "recall_size": 8,
+    "overlap": "every pattern keeps min_size cells that are in no other pattern",
+    "search_seeds": [
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11,
+     12,
+     13,
+     14,
+     15,
+     16,
+     17,
+     18,
+     19,
+     20
+    ],
+    "tries": 300,
+    "min_ampa_synapses": 8
+   },
+   "text": "A pattern is 8 pyramidal cells. A cue (any 4 of its cells) recalls it when activity spreads through usable Pyr-Pyr pairs until 8 of its cells fire; a cell fires when 4 or more of its inputs fire. The pattern counts when at least 75% of its cues recall it. Every pattern keeps 8 cells that belong to no other pattern, so patterns are disjoint. The count is the most such patterns a greedy search finds in 20 tries.",
+   "command": "gen_autonm_labels.py ... -PATTERNSIZE 8 -CUESIZE 4 -PATTERNMAXSIZE 8 -CUEFRACTION 0.75",
+   "samples": 692,
+   "failed": 8,
+   "label": {
+    "median": 4.0,
+    "min": 0.0,
+    "max": 13.0
+   },
+   "oob_r2": 0.9237233700478821,
+   "oob_rmse": 0.6963446567544155,
+   "test_coverage": 0.9928057553956835,
+   "replicates": {
+    "column": "pyramidal",
+    "bands": [
+     {
+      "band": [
+       16.0,
+       48.0
+      ],
+      "sd": 0.36514837167011077,
+      "dof": 10
+     },
+     {
+      "band": [
+       48.0,
+       88.0
+      ],
+      "sd": 0.33333333333333337,
+      "dof": 6
+     },
+     {
+      "band": [
+       88.0,
+       129.0
+      ],
+      "sd": 0.8660254037844386,
+      "dof": 8
+     }
+    ],
+    "all": 0.5773502691896257,
+    "dof": 24,
+    "runs": 36,
+    "seeds": 3
+   },
+   "grid_max_pred": 12.27
+  }
+ ],
+ "phase2": [
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 23.0,
+    "pyramidal": 40.0,
+    "minneuronseparation": 10.0,
+    "shape.radius": 100.0,
+    "shape.thickness": 30.0,
+    "dm.weight": 0.3
+   },
+   "values": "4,4,4",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 23.0,
+    "pyramidal": 40.0,
+    "minneuronseparation": 10.0,
+    "shape.radius": 110.0,
+    "shape.thickness": 30.0,
+    "dm.weight": 0.5
+   },
+   "values": "4,4,4",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 20.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 10.0,
+    "shape.radius": 100.0,
+    "shape.thickness": 40.0,
+    "dm.weight": 0.2
+   },
+   "values": "5,5,5",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 20.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 10.0,
+    "shape.radius": 110.0,
+    "shape.thickness": 40.0,
+    "dm.weight": 0.2
+   },
+   "values": "5,5,5",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 20.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 13.0,
+    "shape.radius": 120.0,
+    "shape.thickness": 50.0,
+    "dm.weight": 0.3
+   },
+   "values": "5,4,5",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 20.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 13.0,
+    "shape.radius": 130.0,
+    "shape.thickness": 50.0,
+    "dm.weight": 0.3
+   },
+   "values": "4,4,4",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 20.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 13.0,
+    "shape.radius": 140.0,
+    "shape.thickness": 50.0,
+    "dm.weight": 0.3
+   },
+   "values": "3,4,4",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  },
+  {
+   "K": 4.0,
+   "tag": "max12-cf50",
+   "params": {
+    "days": 24.0,
+    "pyramidal": 48.0,
+    "minneuronseparation": 10.0,
+    "shape.radius": 150.0,
+    "shape.thickness": 40.0,
+    "dm.weight": 0.3
+   },
+   "values": "4,4,4",
+   "folder": "phase2_nm2026.11.0/confirm_K4"
+  }
+ ],
+ "settings_file": "src/models/autoassociative/NetmorphParOptim/pyrpyr_recall.settings.json"
+}

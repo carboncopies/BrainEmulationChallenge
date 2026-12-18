@@ -20,7 +20,7 @@ def connect(host, port, use_https=False, user="", password=""):
     cfg.Port = port
     cfg.UseHTTPS = use_https
     # Login: user/password if given, else BRAINGENIX_USER/BRAINGENIX_PASSWORD or
-    # the login saved with: python -m BrainGenix.Tools.Login
+    # the login saved with: PythonClient/setup-credentials.sh
     cfg.AuthenticationMethod = NES.Client.Authentication.Password
     try:
         if not hasattr(NES.Client, 'Credentials'):

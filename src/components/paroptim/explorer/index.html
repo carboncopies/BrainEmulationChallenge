@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Requirement explorer</title>
+<meta name="claude:search" content="An explorer for network requirements of networks grown with Netmorph: choose what a pathway must achieve and how reliably, and it lists the cheapest growth parameters that meet it, from a random-forest model of the Phase 0 samples and the measured seed-to-seed scatter. A chart shows the cost needed for each requirement level; a table lists parameter sets with their predicted chance of success.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#0a2540;--deep:#071b30;--ink:#fff;--soft:#b9cbe0;--sky:#8fd3ff;--pink:#ff5c8a;--line:#1f4468}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,3.5vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1{font-weight:300;font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 8px}
+h2{font-weight:300;font-size:clamp(26px,3.4vw,36px);line-height:1.1;margin:0 0 16px}
+h3{font-size:17px;margin:0 0 6px;font-weight:600}
+p{margin:0 0 12px;max-width:70ch}
+.sub{color:var(--soft);font-size:17px}
+.top{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,48px);align-items:start}
+@media(max-width:860px){.top{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:18px}
+fieldset{border:0;padding:0;margin:0}
+legend,label.l{display:block;font-weight:600;margin-bottom:6px}
+.hint{color:var(--soft);font-size:14px;margin:4px 0 0}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg label{flex:1 1 0;position:relative}
+.seg input{position:absolute;opacity:0;inset:0;margin:0}
+.seg span{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;cursor:pointer;color:var(--soft);white-space:nowrap}
+.seg input:checked+span{background:var(--sky);color:var(--bg);font-weight:700}
+.seg input:disabled+span{opacity:.35;cursor:not-allowed}
+.seg input:focus-visible+span{outline:3px solid var(--pink);outline-offset:-3px}
+.step{display:flex;align-items:center;gap:8px}
+button,select,input[type=number]{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--deep);color:var(--ink);padding:0 12px}
+button{cursor:pointer;white-space:nowrap}
+button:hover{border-color:var(--sky)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.step input{width:5.5em;text-align:center;font-size:22px;font-weight:600}
+#kdn,#kup{width:44px;font-size:22px;padding:0}
+select{width:100%}
+details{border-top:1px solid var(--line);padding-top:12px}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.ranges{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 8px;align-items:center;margin-top:10px}
+.ranges select{width:auto;min-width:5.5em}
+.find{font-size:clamp(22px,2.6vw,30px);font-weight:300;line-height:1.2;margin:0 0 6px}
+.find b{font-weight:700;color:var(--pink)}
+svg{display:block;width:100%;height:clamp(260px,38vw,420px);overflow:visible}
+svg text{fill:var(--soft);font:13px "Hanken Grotesk",system-ui,sans-serif}
+.alt{background:var(--deep)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--soft);font-weight:600;font-size:14px}
+th:first-child,td:first-child{text-align:left}
+tr.grown td{color:var(--sky)}
+.chance{display:inline-block;height:6px;border-radius:3px;background:var(--pink);vertical-align:middle;margin-right:8px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px;margin:8px 0 28px}
+.fig .n{font-size:clamp(30px,4vw,44px);font-weight:300;line-height:1}
+.fig .n.ac{color:var(--pink)}
+.fig .t{color:var(--soft);font-size:14px;margin-top:6px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:28px}
+code{font-size:14px;background:var(--deep);padding:1px 5px;border-radius:5px;overflow-wrap:anywhere}
+pre{background:var(--deep);padding:12px;border-radius:10px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;margin:0 0 12px}
+.alt pre,.alt code{background:var(--bg)}
+#status{color:var(--soft)}
+#axes{display:contents}
+.ds{margin:14px 0 0;max-width:420px}
+.ds select{width:100%}
+a{color:var(--sky)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<!--EMBED-->
+<header class="band" style="padding-bottom:0">
+ <div class="wrap">
+  <h1 id="title">Requirement explorer</h1>
+  <p class="sub" id="sub"></p>
+  <div class="ds" id="dsbox" hidden><label class="l" for="ds">Pathway and label</label><select id="ds"></select></div>
+ </div>
+</header>
+
+<section class="band">
+ <div class="wrap top">
+  <form id="req" autocomplete="off">
+   <fieldset>
+    <label class="l" for="k" id="kl">Required value (K)</label>
+    <div class="step"><button type="button" id="kdn" aria-label="Lower K">−</button><input id="k" type="number" min="1" max="16" step="1" value="4"><button type="button" id="kup" aria-label="Higher K">+</button></div>
+   </fieldset>
+   <div id="axes"></div>
+   <fieldset>
+    <label class="l" for="rel" id="rell">Chance that one grown network reaches K</label>
+    <select id="rel">
+     <option value="0.5">50% (prediction reaches K)</option>
+     <option value="0.8">80%</option>
+     <option value="0.9" selected>90%</option>
+     <option value="0.95">95%</option>
+     <option value="0.99">99%</option>
+    </select>
+   </fieldset>
+   <fieldset>
+    <label class="l" for="cost">Cheapest means</label>
+    <select id="cost"></select>
+   </fieldset>
+   <details>
+    <summary>Limit parameters and adjust for the build</summary>
+    <div class="ranges" id="ranges"></div>
+    <div style="margin-top:14px">
+     <label class="l" for="off" id="offl">Build offset (added to predictions)</label>
+     <input id="off" type="number" step="0.1" value="0">
+     <p class="hint" id="offh"></p>
+    </div>
+    <button type="button" id="reset" style="margin-top:12px">Reset all</button>
+   </details>
+  </form>
+
+  <div>
+   <p class="find" id="find">Loading the model data…</p>
+   <p class="hint" id="findsub"></p>
+   <svg id="chart" role="img" aria-label="Cost needed for each required value"></svg>
+  </div>
+ </div>
+</section>
+
+<section class="band alt">
+ <div class="wrap">
+  <div class="bar">
+   <h2 style="margin:0" id="ttitle">Cheapest parameter sets</h2>
+   <div class="step">
+    <label for="rows" class="hint" style="margin:0">Rows</label>
+    <select id="rows" style="width:auto"><option>10</option><option selected>25</option><option>100</option></select>
+    <button type="button" id="copy">Copy rows</button>
+   </div>
+  </div>
+  <div class="scroll"><table class="stack" id="tbl"></table></div>
+  <p class="hint" id="tnote" style="margin-top:12px"></p>
+  <p class="hint">Copy rows puts the listed parameter sets on the clipboard with a header row, tab-separated: paste them into a samples sheet for the labeler.</p>
+ </div>
+</section>
+
+<section class="band">
+ <div class="wrap">
+  <h2 id="qtitle">How far to trust it</h2>
+  <div class="figs" id="figs"></div>
+  <div class="cols">
+   <div>
+    <h3>The label behind the numbers</h3>
+    <p id="defn"></p>
+    <p class="hint" id="fixed"></p>
+   </div>
+   <div>
+    <h3>The chance of success</h3>
+    <p id="chancetext"></p>
+    <p id="p2check" class="hint"></p>
+   </div>
+   <div>
+    <h3>Grow a set to check it</h3>
+    <p>Copy the rows into a samples sheet and grow them with the labeler, with this definition:</p>
+    <pre id="cmd"></pre>
+    <p class="hint">Or, for the definition in <code id="sfile"></code>: <code>confirm.py select</code> and <code>run_confirm.sh</code> (src/components/paroptim).</p>
+   </div>
+  </div>
+  <p class="hint" id="status" style="margin-top:24px"></p>
+ </div>
+</section>
+
+<script>
+{
+const Z = {0.5:0, 0.8:0.8416, 0.9:1.2816, 0.95:1.6449, 0.99:2.3263};
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = (x, d=0) => Number(x).toFixed(d);
+const pct = x => x >= 0.995 ? '>99%' : x < 0.005 ? '<1%' : Math.round(x*100) + '%';
+function Phi(x){const t=1/(1+0.3275911*Math.abs(x)/Math.SQRT2),y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-(x*x)/2);return x>=0?(1+y)/2:(1-y)/2}
+const EMB = window.EXPLORER_EMBED || null;
+
+let CAT = [], NAME = null, IX = null, EX = {}, P = [], LV = {}, N = 0, LI = [], DEFS = [], KS = [], loaded = {}, state = null, DEFAULT = null, gen = 0;
+
+// Words from the dataset's explorer block (build.py fills in defaults)
+const nm = p => (EX.names && EX.names[p]) || p;
+const axisName = p => (EX.axis_names && EX.axis_names[p]) || nm(p).toLowerCase();
+const phrase = (p, v) => ((EX.phrases && EX.phrases[p]) || (nm(p) + ' {v}')).replace('{v}', v);
+const unit = k => EX.unit[k === 1 ? 0 : 1];
+const kDec = () => { const s = String(EX.k_step); return s.includes('.') ? s.split('.')[1].length : 0; };
+const fmtK = k => Number(k).toLocaleString('en-US', {minimumFractionDigits: kDec(), maximumFractionDigits: kDec()});
+const goal = k => EX.goal.replace('{k}', fmtK(k)).replace('{unit}', unit(k));
+const thr = k => EX.integer ? k - 0.5 : k;
+const lowerFirst = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t;
+const same = (a, b) => a === b || Math.abs(Number(a) - Number(b)) < 1e-9;
+// An axis value in words: kind 'option' (the control), 'short' (titles), 'line' (chart lines)
+function axisText(a, v, kind){
+  const t = a.percent ? Math.round(v*100) + '%' : String(v);
+  const map = a[kind + 's']; if(map && map[String(v)] !== undefined) return map[String(v)];
+  return a[kind] ? a[kind].replace('{v}', t) : (kind === 'option' ? t : `${a.legend || a.key}: ${t}`);
+}
+
+async function fetchBytes(url, onBytes){
+  const r = await fetch(url); if(!r.ok) throw new Error(url + ': ' + r.status);
+  const rd = r.body.getReader(), parts = []; let n = 0;
+  for(;;){ const {done, value} = await rd.read(); if(done) break; parts.push(value); n += value.length; onBytes && onBytes(n); }
+  return new Uint8Array(await new Blob(parts).arrayBuffer());
+}
+const getJSON = async url => JSON.parse(new TextDecoder().decode(await fetchBytes(url)));
+async function gunzip(u8){
+  if(u8[0] !== 0x1f || u8[1] !== 0x8b) return u8;   // the server already unpacked it
+  const s = new Blob([u8]).stream().pipeThrough(new DecompressionStream('gzip'));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+function b64(s){ const b = atob(s), a = new Uint8Array(b.length); for(let i=0;i<b.length;i++) a[i]=b.charCodeAt(i); return a; }
+const folder = () => 'data/' + ((CAT.find(c => c.name === NAME) || {}).folder || NAME) + '/';
+
+async function loadDef(D){
+  if(loaded[D.tag]) return loaded[D.tag];
+  const my = gen;
+  const raw = EMB ? b64(EMB.bins[D.tag]) : await fetchBytes(folder() + D.tag + '.bin.gz', n => $('status').textContent = `Loading ${D.tag}: ${(n/1e6).toFixed(1)} MB`);
+  const u = await gunzip(raw);
+  if(my !== gen) return null;
+  if(u.length !== 2*N) throw new Error(`${D.tag}: ${u.length} bytes, expected ${2*N}`);
+  const pred = new Float32Array(N), s = new Float32Array(N);
+  const rep = D.replicates, bc = rep ? P.indexOf(rep.column) : -1;
+  for(let i=0;i<N;i++){
+    const q = u[i];
+    if(q === IX.infeasible){ pred[i] = NaN; s[i] = NaN; continue; }
+    pred[i] = q * IX.pred_step;
+    const t = u[N+i] * IX.sd_step;
+    let noise = rep ? rep.all : 0;
+    if(rep && bc >= 0){ const v = LV[rep.column][LI[bc][i]]; for(const b of rep.bands) if(v >= b.band[0] && v < b.band[1]) noise = b.sd; }
+    s[i] = Math.max(Math.sqrt(t*t + noise*noise), 1e-9);
+  }
+  $('status').textContent = '';
+  return loaded[D.tag] = {pred, s, info: D};
+}
+
+function save(){ try{ localStorage.setItem('paroptim-explorer:' + NAME, JSON.stringify(state)) }catch(e){} }
+function restore(){ try{ return JSON.parse(localStorage.getItem('paroptim-explorer:' + NAME)) }catch(e){ return null } }
+
+const axisValues = a => [...new Set(DEFS.map(d => d.definition[a.key]).filter(v => v !== undefined))].sort((x, y) => x - y);
+const defFor = vals => DEFS.find(d => EX.axes.every(a => same(d.definition[a.key], vals[a.key]))) || null;
+const lineAxis = () => EX.axes.find(a => a.line);
+const cost = () => state.cost.split(',');
+const val = (p, i) => LV[p][LI[P.indexOf(p)][i]];
+
+function inLimits(i){
+  for(let j=0;j<P.length;j++){ const l = state.lim[P[j]]; if(l && (LI[j][i] < l[0] || LI[j][i] > l[1])) return false; }
+  return true;
+}
+// The value point i reaches with the required chance: prediction + offset - z * SD
+const reach = (D, i, z) => D.pred[i] + state.off - z*D.s[i];
+const chance = (D, i, k) => Phi((D.pred[i] + state.off - thr(k)) / D.s[i]);
+function cmp(a, b){ for(let j=0;j<a.length;j++) if(a[j] !== b[j]) return a[j] - b[j]; return 0; }
+
+// Cheapest value of the first cost parameter for every K in KS
+function frontier(D, z){
+  const c0 = cost()[0], j0 = P.indexOf(c0), best = new Array(KS.length);
+  for(let i=0;i<N;i++){
+    if(Number.isNaN(D.pred[i]) || !inLimits(i)) continue;
+    const r = reach(D, i, z), v = LV[c0][LI[j0][i]];
+    for(let j=0;j<KS.length && thr(KS[j]) <= r;j++) if(best[j] === undefined || v < best[j]) best[j] = v;
+  }
+  return best;
+}
+
+function cheapest(D, k, z, n){
+  const out = [];
+  for(let i=0;i<N;i++) if(!Number.isNaN(D.pred[i]) && inLimits(i) && reach(D, i, z) >= thr(k)) out.push(i);
+  const cs = cost(), ck = new Map(out.map(i => [i, cs.map(p => val(p, i))]));
+  out.sort((a, b) => cmp(ck.get(a), ck.get(b)) || chance(D, b, k) - chance(D, a, k));
+  return {count: out.length, rows: out.slice(0, n)};
+}
+
+function indexOfParams(p){
+  let i = 0;
+  for(let j=0;j<P.length;j++){ const l = LV[P[j]], x = l.findIndex(v => Math.abs(v - p[P[j]]) < 1e-9); if(x < 0) return -1; i = i*l.length + x; }
+  return i;
+}
+
+function draw(lines, k, cur){
+  const svg = $('chart'), W = svg.clientWidth || 600, H = svg.clientHeight || 360;
+  const m = {l:58, r:118, t:30, b:44}, c0 = cost()[0];
+  const ys = LV[c0], ymin = ys[0], ymax = ys[ys.length-1];
+  let last = KS.indexOf(k);
+  for(const L of lines) L.best.forEach((v, j) => { if(v !== undefined) last = Math.max(last, j); });
+  const jM = Math.min(KS.length - 1, Math.max(last + 2, Math.min(9, KS.length - 1)));
+  const x0 = KS[0], x1 = KS[jM] > x0 ? KS[jM] : x0 + 1;
+  const X = x => m.l + (x - x0) / (x1 - x0) * (W - m.l - m.r), Y = y => m.t + (1 - (y - ymin) / ((ymax - ymin) || 1)) * (H - m.t - m.b);
+  let g = '';
+  for(const y of ys.filter((v, j) => ys.length < 9 || j % Math.ceil(ys.length / 8) === 0)) g += `<line x1="${m.l}" x2="${W-m.r}" y1="${Y(y)}" y2="${Y(y)}" stroke="#1f4468"/><text x="${m.l-8}" y="${Y(y)+4}" text-anchor="end">${y}</text>`;
+  const every = Math.ceil((jM + 1) / 14);
+  for(let j=0;j<=jM;j++) if(j % every === 0) g += `<text x="${X(KS[j])}" y="${H-m.b+20}" text-anchor="middle">${fmtK(KS[j])}</text>`;
+  g += `<text x="${(m.l+W-m.r)/2}" y="${H-4}" text-anchor="middle">${esc(lowerFirst(EX.k_axis || EX.k_label))}</text>`;
+  g += `<text x="${m.l-50}" y="${m.t-16}" text-anchor="start">${esc(axisName(c0))} needed</text>`;
+  g += `<line x1="${X(k)}" x2="${X(k)}" y1="${m.t}" y2="${H-m.b}" stroke="#ff5c8a" stroke-dasharray="4 4"/>`;
+  const labels = [];
+  for(const L of lines){
+    const pts = []; for(let j=0;j<=jM;j++) if(L.best[j] !== undefined) pts.push([X(KS[j]), Y(L.best[j])]);
+    if(!pts.length) continue;
+    g += `<polyline fill="none" stroke="${L.sel?'#ff5c8a':'#8fd3ff'}" stroke-opacity="${L.sel?1:0.55}" stroke-width="${L.sel?3.5:2}" stroke-linejoin="round" points="${pts.map(p=>p.join(',')).join(' ')}"/>`;
+    if(pts.length <= 40) for(const p of pts) g += `<circle cx="${p[0]}" cy="${p[1]}" r="${L.sel?3.5:2.5}" fill="${L.sel?'#ff5c8a':'#8fd3ff'}" fill-opacity="${L.sel?1:0.7}"/>`;
+    const e = pts[pts.length-1]; if(L.label) labels.push({x:e[0]+8, y:e[1], t:L.label, sel:L.sel});
+  }
+  labels.sort((a,b) => a.y - b.y); for(let j=1;j<labels.length;j++) if(labels[j].y - labels[j-1].y < 16) labels[j].y = labels[j-1].y + 16;
+  for(const L of labels) g += `<text x="${L.x}" y="${L.y+4}" style="fill:${L.sel?'#ff5c8a':'#8fd3ff'};font-weight:${L.sel?700:400}">${esc(L.t)}</text>`;
+  if(cur !== undefined) g += `<circle cx="${X(k)}" cy="${Y(cur)}" r="8" fill="none" stroke="#fff" stroke-width="2"/>`;
+  svg.setAttribute('viewBox', `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+
+const predDigits = () => DEFS.some(d => d.label.max >= 100) ? 0 : Math.max(1, kDec() + 1);
+const fmtPred = x => Number(x).toLocaleString('en-US', {minimumFractionDigits: predDigits(), maximumFractionDigits: predDigits()});
+
+let lastRows = [], busy = false, again = false;
+async function update(){
+  if(busy){ again = true; return; } busy = true;
+  try{
+    save();
+    const z = Z[state.rel], k = state.k, Dcur = defFor(state.def), my = gen;
+    const L = lineAxis();
+    const group = L ? axisValues(L).map(v => ({v, d: defFor({...state.def, [L.key]: v})})).filter(o => o.d) : (Dcur ? [{d: Dcur}] : []);
+    for(const o of group) if(!(await loadDef(o.d)) || my !== gen) return;
+    const lines = group.map(o => ({label: L ? axisText(L, o.v, 'line') : '', best: frontier(loaded[o.d.tag], z), sel: o.d === Dcur}));
+    const sel = lines.find(l => l.sel), kj = KS.findIndex(x => same(x, k));
+    draw(lines, k, sel && sel.best[kj]);
+    if(!Dcur){ $('find').textContent = 'This definition has not been labeled yet.'; $('findsub').textContent = ''; $('tbl').innerHTML = ''; return; }
+    const D = loaded[Dcur.tag];
+    const {count, rows} = cheapest(D, k, z, +state.rows);
+    lastRows = rows;
+    const relp = Math.round(state.rel*100) + '%', cs = cost();
+    if(rows.length){
+      const i = rows[0];
+      $('find').innerHTML = `<b>${esc(phrase(cs[0], val(cs[0], i)))}</b>${cs.slice(1).map(p => ', ' + esc(phrase(p, val(p, i)))).join('')}: ${pct(chance(D, i, k))} chance ${esc(goal(k))}`;
+      $('findsub').textContent = `${count.toLocaleString('en-US')} of the ${IX.feasible_points.toLocaleString('en-US')} feasible parameter sets reach ${fmtK(k)} with at least ${relp} chance${Object.keys(state.lim).length ? ', within your limits' : ''}. ${L ? `Each line: the cheapest network for each K, by ${L.legend.toLowerCase()}.` : 'The line: the cheapest network for each K.'}`;
+    } else {
+      $('find').innerHTML = `No parameter set reaches <b>${esc(fmtK(k) + ' ' + unit(k))}</b> with ${relp} chance`;
+      $('findsub').textContent = `The model's highest prediction for this ${EX.axes.length ? 'definition' : 'label'} is ${fmtPred(D.info.grid_max_pred)}. Lower K or the chance, widen the limits${EX.axes.length ? ', or choose another definition' : ''}.`;
+    }
+    // table
+    const grown = new Map();
+    for(const g of IX.phase2) if(g.tag === Dcur.tag) grown.set(indexOfParams(g.params), g);
+    const head = [...cs, ...P.filter(p => !cs.includes(p))];
+    let h = '<thead><tr>' + head.map(p => `<th>${esc(nm(p))}</th>`).join('') + '<th>Predicted</th><th>Chance of ≥ K</th><th>Grown (Phase 2)</th></tr></thead><tbody>';
+    for(const i of rows){
+      const c = chance(D, i, k), g = grown.get(i);
+      h += `<tr${g?' class="grown"':''}>` + head.map(p => `<td>${val(p, i)}</td>`).join('')
+         + `<td>${fmtPred(D.pred[i] + state.off)}</td><td><span class="chance" style="width:${Math.round(c*48)}px"></span>${pct(c)}</td><td>${g ? esc(g.values) : ''}</td></tr>`;
+    }
+    $('tbl').innerHTML = h + '</tbody>';
+    $('ttitle').textContent = `Cheapest parameter sets for ${fmtK(k)} ${unit(k)}`;
+    $('tnote').textContent = `Sorted by ${cs.map(axisName).join(', then ')}, then by chance. Predicted: mean of the model's ${IX.trees} trees${state.off ? ', plus the build offset' : ''}. Rows in blue were grown in Phase 2 (one value per seed).`;
+    quality(D);
+  } catch(err){ $('find').textContent = 'Could not load the model data: ' + err.message; }
+  finally { busy = false; if(again){ again = false; update(); } }
+}
+
+function quality(D){
+  const I = D.info, r = I.replicates, ratio = r ? I.oob_rmse / r.all : NaN, Dn = I.definition;
+  const dg = I.label.max >= 100 ? 0 : 2;
+  const figs = [
+    [fmt(I.oob_r2, 2), 'model fit, out-of-bag R²', false],
+    [Math.round(I.test_coverage*100) + '%', 'held-out samples inside the trees’ 95% interval', false],
+    [r ? '±' + Number(r.all).toLocaleString('en-US', {maximumFractionDigits: dg}) : '–', `${EX.unit[1]}, seed-to-seed scatter (SD${r && r.runs ? `, ${r.runs} runs` : ''})`, false],
+    [r ? fmt(ratio, 2) + '×' : '–', 'model error ÷ seed scatter: near 1, more samples will not help', ratio > 1.6],
+    [Number(I.label.median).toLocaleString('en-US'), `median ${EX.unit[1]} in Phase 0 (${I.label.min.toLocaleString('en-US')}–${I.label.max.toLocaleString('en-US')}), ${I.samples} networks`, false]];
+  $('figs').innerHTML = figs.map(f => `<div class="fig"><div class="n${f[2]?' ac':''}">${esc(f[0])}</div><div class="t">${esc(f[1])}</div></div>`).join('');
+  $('qtitle').textContent = 'How far to trust it' + (EX.axes.length ? ': ' + EX.axes.map(a => axisText(a, Dn[a.key], 'short')).join('; ') : '');
+  $('defn').textContent = I.text;
+  $('fixed').textContent = EX.fixed_text || '';
+  $('cmd').textContent = I.command;
+  $('sfile').textContent = IX.settings_file;
+  $('chancetext').textContent = `The ${EX.label_name || IX.target} of a grown network scatters around the model’s prediction for two reasons: the model is unsure (the spread of its ${IX.trees} trees), and Netmorph grows a different network with every seed (${r ? `measured on ${r.runs ? r.runs + ' ' : ''}replicate runs` : 'not measured for this dataset, so the chance counts the model’s doubt only'}). The chance combines both, as a normal spread around the prediction${EX.integer ? '; a count reaches K when it lands above K − ½' : ''}.`;
+  const g2 = IX.phase2.filter(g => g.tag === I.tag);
+  if(g2.length){
+    let exp = 0, got = 0, n = 0;
+    for(const g of g2){ const i = indexOfParams(g.params); const vals = g.values.split(',').map(Number).filter(v => v >= 0);
+      if(i < 0) continue; const c = chance(D, i, g.K); exp += c * vals.length; got += vals.filter(v => v >= g.K).length; n += vals.length; }
+    $('p2check').textContent = `Check against Phase 2 (${g2.length} parameter sets, ${n} grown networks, K = ${fmtK(g2[0].K)}): with the current build offset this rule expects ${fmt(exp,1)} of them to reach K; ${got} did.`;
+  } else $('p2check').textContent = 'No Phase 2 runs for this definition yet: grow a few of the sets above to check the chance against real runs.';
+}
+
+function seg(id, name, opts, v){
+  $(id).innerHTML = opts.map((o, j) => `<label><input type="radio" name="${name}" id="${name}_${j}" value="${j}"${same(o.v, v) ? ' checked' : ''}${o.off ? ' disabled' : ''}><span>${esc(o.t)}</span></label>`).join('');
+}
+
+function ranges(){
+  $('ranges').innerHTML = P.map((p, j) => {
+    const l = LV[p], cur = state.lim[p] || [0, l.length-1];
+    const opt = s => l.map((v, x) => `<option value="${x}"${x === s ? ' selected' : ''}>${v}</option>`).join('');
+    return `<label for="lo${j}">${esc(nm(p))}</label><select id="lo${j}" data-p="${esc(p)}" data-e="0" aria-label="${esc(nm(p))} from">${opt(cur[0])}</select><select id="hi${j}" data-p="${esc(p)}" data-e="1" aria-label="${esc(nm(p))} to">${opt(cur[1])}</select>`;
+  }).join('');
+}
+
+function syncForm(){
+  $('k').value = state.k; $('rel').value = state.rel; $('cost').value = state.cost; $('off').value = state.off; $('rows').value = state.rows;
+  EX.axes.forEach((a, j) => {
+    seg('ax' + j, 'ax' + j, axisValues(a).map(v => ({v, t: axisText(a, v, 'option'), off: !defFor({...state.def, [a.key]: v})})), state.def[a.key]);
+    const h = a.hints && a.hints[String(state.def[a.key])]; $('axh' + j).textContent = h || '';
+  });
+  ranges();
+}
+
+function words(){
+  document.title = EX.title; $('title').textContent = EX.title; $('sub').textContent = EX.subtitle;
+  $('kl').textContent = EX.k_label;
+  const k = $('k'); k.min = KS[0]; k.max = KS[KS.length-1]; k.step = EX.k_step;
+  $('kdn').setAttribute('aria-label', 'Lower K'); $('kup').setAttribute('aria-label', 'Higher K');
+  $('rell').textContent = 'Chance that ' + EX.goal.replace('{k}', 'K').replace('{unit}', EX.unit[1]);
+  $('cost').innerHTML = EX.cost_options.map(o => `<option value="${esc(o.join(','))}">fewest ${o.map(p => esc(axisName(p))).join(', then fewest ')}</option>`).join('');
+  $('axes').innerHTML = EX.axes.map((a, j) => `<fieldset><legend>${esc(a.legend || a.key)}</legend><div class="seg" id="ax${j}"></div><p class="hint" id="axh${j}"></p></fieldset>`).join('');
+  $('offl').textContent = `Build offset (${EX.unit[1]} added to predictions)`;
+  $('offh').textContent = EX.offset_hint || '';
+  $('off').step = EX.k_step;
+  $('chart').setAttribute('aria-label', `${axisName(cost0())} needed for each ${EX.k_label}`);
+}
+const cost0 = () => (EX.cost_options[0] || [P[0]])[0];
+
+function setK(v){
+  const s = EX.k_step, lo = KS[0], hi = KS[KS.length-1];
+  state.k = +(Math.min(hi, Math.max(lo, Math.round((+v || lo) / s) * s))).toFixed(kDec() + 2);
+}
+
+async function init(name, saved){
+  gen++; loaded = {}; NAME = name; lastRows = [];
+  $('find').textContent = 'Loading the model data…';
+  IX = EMB ? EMB.index : await getJSON(folder() + 'index.json');
+  EX = IX.explorer; P = IX.parameters; LV = IX.levels; N = IX.grid_points; DEFS = IX.definitions;
+  if(!EX.axes.length && DEFS.length > 1){   // no axes in the settings: one per varying definition field
+    const keys = Object.keys(DEFS[0].definition).filter(key => typeof DEFS[0].definition[key] !== 'object' && new Set(DEFS.map(d => String(d.definition[key]))).size > 1);
+    EX.axes = keys.map((key, j) => ({key, legend: key, line: j === 0 ? `${key} {v}` : undefined}));
+  }
+  LI = P.map(() => new Uint16Array(N)); let stride = N;
+  P.forEach((p, j) => { const L = LV[p].length; stride /= L; for(let i=0;i<N;i++) LI[j][i] = Math.floor(i / stride) % L; });
+  KS = Array.from({length: Math.max(1, Math.round(EX.k_max / EX.k_step))}, (_, j) => +((j + 1) * EX.k_step).toFixed(kDec() + 2));
+  const d0 = {}; for(const a of EX.axes) d0[a.key] = DEFS[0].definition[a.key];
+  DEFAULT = {k: EX.k_default, def: Object.assign(d0, EX.default_definition || {}), rel: EX.reliability_default in Z ? EX.reliability_default : '0.9',
+             cost: (EX.cost_options[0] || [P[0]]).join(','), off: 0, rows: '25', lim: {}};
+  if(!defFor(DEFAULT.def)) DEFAULT.def = d0;
+  words();
+  const prev = (saved && saved.name === name && saved.state) || restore() || {};
+  state = Object.assign({}, DEFAULT, prev, {def: Object.assign({}, DEFAULT.def, prev.def || {}), lim: Object.assign({}, prev.lim || {})});
+  if(!defFor(state.def)) state.def = Object.assign({}, DEFAULT.def);
+  if(!EX.cost_options.some(o => o.join(',') === state.cost)) state.cost = DEFAULT.cost;
+  for(const p of Object.keys(state.lim)) if(!P.includes(p)) delete state.lim[p];
+  setK(state.k);
+  $('ds').value = name;
+  syncForm(); update();
+}
+
+$('req').addEventListener('submit', e => e.preventDefault());
+$('req').addEventListener('change', e => {
+  const t = e.target;
+  const ax = /^ax(\d+)$/.exec(t.name || '');
+  if(ax){ const a = EX.axes[+ax[1]]; state.def[a.key] = axisValues(a)[+t.value]; }
+  else if(t.id === 'k') setK(t.value);
+  else if(t.id === 'rel') state.rel = t.value;
+  else if(t.id === 'cost') state.cost = t.value;
+  else if(t.id === 'off') state.off = +t.value || 0;
+  else if(t.dataset.p){ const p = t.dataset.p, l = LV[p], cur = state.lim[p] || [0, l.length-1]; cur[+t.dataset.e] = +t.value;
+    if(cur[0] > cur[1]) cur.reverse(); if(cur[0] === 0 && cur[1] === l.length-1) delete state.lim[p]; else state.lim[p] = cur; }
+  else return;
+  const id = t.id; syncForm(); document.getElementById(id)?.focus(); update();
+});
+$('kdn').addEventListener('click', () => { setK(state.k - EX.k_step); syncForm(); update(); });
+$('kup').addEventListener('click', () => { setK(state.k + EX.k_step); syncForm(); update(); });
+$('rows').addEventListener('change', e => { state.rows = e.target.value; update(); });
+$('reset').addEventListener('click', () => { state = Object.assign({}, DEFAULT, {def: Object.assign({}, DEFAULT.def), lim: {}}); setK(state.k); syncForm(); update(); });
+$('ds').addEventListener('change', e => {
+  const u = new URL(location.href); u.searchParams.set('data', e.target.value); try{ history.replaceState(null, '', u); }catch(err){}
+  init(e.target.value).catch(err => $('find').textContent = 'Could not load the model data: ' + err.message);
+});
+$('copy').addEventListener('click', async () => {
+  const lines = [P.join('\t'), ...lastRows.map(i => P.map(p => val(p, i)).join('\t'))];
+  try{ await navigator.clipboard.writeText(lines.join('\n')); $('copy').textContent = `Copied ${lastRows.length} rows`; }
+  catch(e){ $('copy').textContent = 'Copy was blocked by the browser'; }
+  setTimeout(() => $('copy').textContent = 'Copy rows', 2500);
+});
+const ro = new ResizeObserver(() => { if(state && Object.keys(loaded).length) update(); }); ro.observe($('chart'));
+addEventListener('claude:export', e => e.detail.setRows('#tbl', lastRows.map(i => Object.fromEntries(P.map(p => [nm(p), String(val(p, i))])))));
+
+async function boot(saved){
+  try{
+    CAT = EMB ? EMB.catalog : await getJSON('data/catalog.json');
+    if(!CAT.length) throw new Error('data/catalog.json lists no datasets: run build.py');
+    $('ds').innerHTML = CAT.map(c => `<option value="${esc(c.name)}">${esc(c.title)}</option>`).join('');
+    $('dsbox').hidden = CAT.length < 2;
+    const want = (saved && saved.name) || new URLSearchParams(location.search).get('data');
+    await init(CAT.some(c => c.name === want) ? want : CAT[0].name, saved);
+    window.claude?.hot?.snapshot?.(() => ({name: NAME, state}));
+  }catch(err){
+    $('find').textContent = 'Could not load the model data: ' + err.message + (location.protocol === 'file:' ? '. Opened from disk: use a file made with build.py --standalone, or serve this folder (python3 -m http.server).' : '. Run build.py, then serve this folder over HTTP (python3 -m http.server).');
+  }
+}
+const h = window.claude?.hot;
+h?.ready ? h.ready(s => boot(s || {})) : boot(h?.data ?? {});
+}
+</script>
+</body>
+</html>

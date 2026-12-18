@@ -4,6 +4,8 @@
 #        file (see Tools/CI/check_syntax.py for the known-broken list).
 #        Client_Pin: the PythonClient submodule must point at a tagged release
 #        (Tools/PinClient.sh --check; pin with Tools/PinClient.sh <tag>).
+#        Viewer_Pin: the same for the network viewer submodule,
+#        src/components/netmorph_viewer (Tools/PinViewer.sh).
 # Test:  unit tests in tests/. These cover pure helpers only; running the
 #        challenge models needs a live BrainGenix API + NES and is not done here.
 
@@ -13,7 +15,7 @@ default:
     - linux
 
 variables:
-  # Tests don't use the PythonClient submodule, and it lives in another group.
+  # Tests don't use the PythonClient or viewer submodules, which live in other groups.
   GIT_SUBMODULE_STRATEGY: none
   PIP_CACHE_DIR: "$CI_PROJECT_DIR/.cache/pip"
   MPLBACKEND: Agg
@@ -43,6 +45,11 @@ Client_Pin:
     - git config --global --add safe.directory "$CI_PROJECT_DIR"
   script:
     - bash Tools/PinClient.sh --check
+
+Viewer_Pin:
+  extends: Client_Pin
+  script:
+    - bash Tools/PinViewer.sh --check
 
 Unit_Tests:
   stage: Test

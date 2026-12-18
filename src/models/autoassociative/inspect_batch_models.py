@@ -15,7 +15,7 @@ def get_Args():
     Parser = argparse.ArgumentParser(description="Batch inspection script")
     Parser.add_argument("-Host", default="localhost", type=str, help="Host to connect to")
     Parser.add_argument("-Port", default=8000, type=int, help="Port number to connect to")
-    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: from the credentials file, see python -m BrainGenix.Tools.Login)")
+    Parser.add_argument("-user", default="", type=str, help="BrainGenix API username (default: from the credentials file, see PythonClient/setup-credentials.sh)")
     Parser.add_argument("-password", default="", type=str, help="BrainGenix API password (better: use the credentials file)")
     Parser.add_argument("-UseHTTPS", default=False, type=bool, help="Enable or disable HTTPS")
     return Parser.parse_args()
@@ -49,7 +49,7 @@ if __name__ == '__main__':
 
     # Load information about completed batch runs.
     # The login comes from -user/-password if given, else from BRAINGENIX_USER/
-    # BRAINGENIX_PASSWORD or the credentials file (python -m BrainGenix.Tools.Login).
+    # BRAINGENIX_PASSWORD or the credentials file (PythonClient/setup-credentials.sh).
     loginargs = {'username': Args.user, 'password': Args.password} if (Args.user or Args.password) else {}
     batchrun = BatchRun(
         host=Args.Host,

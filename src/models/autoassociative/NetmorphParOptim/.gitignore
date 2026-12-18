@@ -1,2 +1,7 @@
 # The parent directory ignores *.json; keep the parameter-space definitions.
 !*_parspace.json
+# Settings files of the parameter-optimization scripts (src/components/paroptim)
+!*.settings.json
+
+# Outputs of src/components/paroptim
+results_*/
