@@ -11,7 +11,7 @@
 #
 # E.g. Run this as: ./gen_autonm_labels.py -fitcpus -deleteresident
 
-scriptversion='0.2.0'
+scriptversion='0.3.0'
 
 import numpy as np
 from datetime import datetime
@@ -31,6 +31,7 @@ import subprocess
 import glob
 
 import vbpcommon as vbp
+import pattern_capacity
 from BrainGenix.BG_API import NES
 from BrainGenix.Tools.BatchRun import BatchRun, LoadNetmorphConfiguration, ConnectClient
 
@@ -78,7 +79,7 @@ def get_Args():
 # Any other column is an error, so that a misspelled header (e.g. 'dm.weight '
 # with a trailing space) cannot silently fall back to a default value.
 PARAMETER_COLUMNS = ['days', 'pyramidal', 'interneuron', 'minneuronseparation', 'shape.radius', 'shape.thickness', 'dm.weight']
-LABEL_COLUMNS = ['usable_conns1', 'usable_conns2']
+LABEL_COLUMNS = ['usable_conns1', 'usable_conns2', 'usable_conns2_pyrint', 'robust_patterns', 'robust_patterns_seeds']
 
 def get_sample_data(Args)->tuple:
     df = pds.read_excel(open(Args.excel,'rb'))
@@ -254,7 +255,12 @@ def usable_connections_method1(MySim)->int:
     return NumActive()
 
 # --- Based on the version at the end of autoassociative_reservoir.py
-def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
+# Returns the number of usable pyramidal-to-pyramidal connections, the number of
+# usable pyramidal-to-interneuron connections, and the usable pyramidal-to-pyramidal
+# matrix for pattern_capacity (-1, -1, None if the connectome could not be retrieved).
+# Up to version 0.2.0 of this script, usable_conns2 counted both (pyramidal to any
+# neuron); that sum is usable_conns2 + usable_conns2_pyrint.
+def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->tuple:
     global batchrun
     connections_before_dict = 'not returned'
     try:
@@ -264,7 +270,7 @@ def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
         #vbp.ErrorExit(DBdata, 'NES error: failed to receive model connectome')
         print('NES error: failed to receive model connectome')
         batchrun.RTfailed('getconn_failed', 'Response: %s, Exception: %s' % (str(connections_before_dict), str(e)) )
-        return -1
+        return -1, -1, None
 
     def get_prepost_pyramidal_AMPA(connections_dict:dict)->tuple:
         numneurons = len(connections_dict["ConnectionGPeakSum"])
@@ -290,9 +296,23 @@ def usable_connections_method2(MySim, PREPOSTGPEAKSUMTARGET:float)->int:
     pyramidal, gpeaksummatrix = get_prepost_pyramidal_AMPA(connections_before_dict)
     proportiontargetgpeaksum = gpeaksummatrix / PREPOSTGPEAKSUMTARGET
     attargetgpeaksum = (gpeaksummatrix >= PREPOSTGPEAKSUMTARGET)
-    print('Number of pre-post pyramidal connections at target g_sum_peak: %d' % int(attargetgpeaksum.sum()))
+    usable_pyr = pattern_capacity.usable_from_gpeaksum(gpeaksummatrix, pyramidal, PREPOSTGPEAKSUMTARGET)
+    pyrpyr = int(usable_pyr.sum())
+    pyrint = int(attargetgpeaksum.sum()) - pyrpyr
+    print('Number of pre-post pyramidal-pyramidal connections at target g_sum_peak: %d (and pyramidal-interneuron: %d)' % (pyrpyr, pyrint))
 
-    return int(attargetgpeaksum.sum())
+    return pyrpyr, pyrint, usable_pyr
+
+# Pattern capacity: disjoint patterns of PATTERNSIZE pyramidal cells that are
+# recalled from every cue of CUESIZE of their cells (see pattern_capacity.py).
+# Computed here, while the connectome is at hand on the server.
+def usable_connections_method3(usable_pyr, evalcriteriadata:dict)->tuple:
+    if usable_pyr is None:
+        return -1, ''
+    r = pattern_capacity.robust_pattern_count(usable_pyr, evalcriteriadata['PATTERNSIZE'], evalcriteriadata['CUESIZE'])
+    print('Disjoint robust patterns of %d cells (cue %d): %d (per search seed: %s)' % (
+        evalcriteriadata['PATTERNSIZE'], evalcriteriadata['CUESIZE'], r['count'], r['per_seed']))
+    return r['count'], ','.join(map(str, r['per_seed']))
 
 # Return 'failed', 'completed' or 'running', percent done, check succeeded
 def evaluate_state_and_check_connectome(netmorphrun:dict, evalcriteriadata:dict)->tuple:
@@ -330,11 +350,15 @@ def evaluate_state_and_check_connectome(netmorphrun:dict, evalcriteriadata:dict)
 
         print('...checking connectome for run %d' % netmorphrun['runID'])
         result1 = int(usable_connections_method1(MySim))
-        result2 = int(usable_connections_method2(MySim, evalcriteriadata['PREPOSTGPEAKSUMTARGET']))
+        result2, result2_pyrint, usable_pyr = usable_connections_method2(MySim, evalcriteriadata['PREPOSTGPEAKSUMTARGET'])
+        result3, result3_seeds = usable_connections_method3(usable_pyr, evalcriteriadata)
         if result1 == -1 or result2 == -1:
             check_succeeded = False
         netmorphrun['usable_conns1'] = result1
-        netmorphrun['usable_conns2'] = result2
+        netmorphrun['usable_conns2'] = int(result2)
+        netmorphrun['usable_conns2_pyrint'] = int(result2_pyrint)
+        netmorphrun['robust_patterns'] = int(result3)
+        netmorphrun['robust_patterns_seeds'] = result3_seeds
         return 'completed', 100.0, check_succeeded
 
     return 'running', Percent, True
@@ -488,9 +512,11 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
 def update_experiments_database(batchinfo:dict):
     for netmorphrun in batchinfo.values():
         if 'DBdata' in netmorphrun and netmorphrun['status'] != 'prepped': # only ones that were just run and completed or failed
-            for k in ['usable_conns1', 'usable_conns2']:
+            for k in ['usable_conns1', 'usable_conns2', 'usable_conns2_pyrint', 'robust_patterns', 'robust_patterns_seeds']:
                 if k in netmorphrun:
                     vbp.AddOutputToDB(netmorphrun['DBdata'], k, netmorphrun[k])
+            if 'robust_patterns' in netmorphrun:
+                vbp.AddOutputToDB(netmorphrun['DBdata'], 'robust_patterns_definition', PATTERN_DEFINITION)
             outputdir = netmorphrun['DBdata']['entry']['OUT'].get('NetmorphOutputDirectory')
             if outputdir:
                 for k, v in read_netmorph_report(outputdir).items():
@@ -503,14 +529,24 @@ def update_experiments_database(batchinfo:dict):
 def write_excel_with_results(batchrun, df, Args):
     df['usable_conns1']=0 # add column
     df['usable_conns2']=0 # add column
+    df['usable_conns2_pyrint']=0 # add column
+    df['robust_patterns']=0 # add column
+    df['robust_patterns_seeds']='' # add column
     completed_batchinfo = batchrun.get_previously_completed()
     for netmorphrun in completed_batchinfo.values():
         if netmorphrun['status'] == 'completed':
             df.loc[netmorphrun['runID'], 'usable_conns1'] = netmorphrun['usable_conns1']
             df.loc[netmorphrun['runID'], 'usable_conns2'] = netmorphrun['usable_conns2']
+            # Runs completed by version 0.2.0 or earlier have no pattern count or Pyr-Int
+            # count (-1), and their usable_conns2 includes the Pyr-Int connections.
+            df.loc[netmorphrun['runID'], 'usable_conns2_pyrint'] = netmorphrun.get('usable_conns2_pyrint', -1)
+            df.loc[netmorphrun['runID'], 'robust_patterns'] = netmorphrun.get('robust_patterns', -1)
+            df.loc[netmorphrun['runID'], 'robust_patterns_seeds'] = netmorphrun.get('robust_patterns_seeds', '')
         else:
             df.loc[netmorphrun['runID'], 'usable_conns1'] = -1
             df.loc[netmorphrun['runID'], 'usable_conns2'] = -1
+            df.loc[netmorphrun['runID'], 'usable_conns2_pyrint'] = -1
+            df.loc[netmorphrun['runID'], 'robust_patterns'] = -1
 
     path = Path(Args.excel)
     labeldate = datetime.now().strftime('%Y%m%d')
@@ -599,6 +635,9 @@ if __name__ == '__main__':
         "pars",
         "usable_conns1",
         "usable_conns2",
+        "usable_conns2_pyrint",
+        "robust_patterns",
+        "robust_patterns_seeds",
     ]
 
     RESOURCESLOWBYTES = 2*1024*1024*1024 # 2GB
@@ -629,9 +668,15 @@ if __name__ == '__main__':
     # a cue of at least Args.CUESIZE active neurons.
     PREPOSTGPEAKSUMTARGET = RETRIEVALPEAKCONDUCTANCEATMAXWEIGHT / Args.CUESIZE
 
+    # How the robust_patterns label is defined, recorded with every result.
+    PATTERN_DEFINITION = pattern_capacity.definition(Args.PATTERNSIZE, Args.CUESIZE) | {
+        'usable_gpeaksum_nS': PREPOSTGPEAKSUMTARGET}
+
     EVALCRITERIADATA = {
         "PREPOSTGPEAKSUMTARGET": PREPOSTGPEAKSUMTARGET,
         "savemodels": Args.savemodels,
+        "PATTERNSIZE": Args.PATTERNSIZE,
+        "CUESIZE": Args.CUESIZE,
     }
 
     modelcontent = LoadNetmorphConfiguration(Args.modelfile)
