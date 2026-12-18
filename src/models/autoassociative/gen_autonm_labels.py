@@ -11,7 +11,7 @@
 #
 # E.g. Run this as: ./gen_autonm_labels.py -fitcpus -deleteresident
 
-scriptversion='0.4.0'
+scriptversion='0.4.1'
 
 import numpy as np
 from datetime import datetime
@@ -74,6 +74,13 @@ def get_Args():
     Parser.add_argument("-randomseed", default=20240628, type=int, help="Specify a random seed (def: 20240628, 0: auto-pick)")
     Parser.add_argument("-NESsrc", default=os.path.expanduser("~/src/BrainGenix-NES"), type=str, help="NES source checkout the running NES server was built from, used to record versions (def: ~/src/BrainGenix-NES)")
     Parser.add_argument("-netmorphversion", default="", type=str, help="NetmorphCMake version to record (def: detect from NESsrc)")
+    # Metadata of the stored Netmorph outputs (NES Docs/Metadata.md), so that anyone
+    # who finds an output in NES storage can tell what it was for and what it scored.
+    Parser.add_argument("-batch", default="", type=str, help="Batch name in each output's metadata (def: <excel stem>-RS<randomseed>)")
+    Parser.add_argument("-tags", default="", type=str, help="Comma-separated tags in each output's metadata, e.g. paroptim,phase1 (Storage/List can filter on one)")
+    Parser.add_argument("-description", default="", type=str, help="What the batch is for, in each output's metadata")
+    Parser.add_argument("-keep", default="", type=str, help="Mark each labeled output do_not_delete, with this reason (def: no mark)")
+    Parser.add_argument("-nometadata", action="store_true", help="Write no user metadata (NES still writes its own)")
     return Parser.parse_args()
 
 # Load samples parameter values from Excel file, return data frame and column identifiers
@@ -378,6 +385,8 @@ def evaluate_state_and_check_connectome(netmorphrun:dict, evalcriteriadata:dict)
         netmorphrun['robust_patterns_seeds'] = result3_seeds
         netmorphrun['recall_patterns'] = int(result4)
         netmorphrun['recall_patterns_seeds'] = result4_seeds
+        if check_succeeded:
+            record_results_metadata(netmorphrun)
         return 'completed', 100.0, check_succeeded
 
     return 'running', Percent, True
@@ -489,6 +498,39 @@ def get_sample_modelcontent(launchdata:dict, pars:list)->str:
     return sample_modelcontent
 
 
+# NES stored-item metadata (NES Docs/Metadata.md). NES and PythonClient record how an
+# output was made; this script adds what it is for (batch, sample, parameters) when the
+# run starts, and its labels when they are known.
+METADATA = {'user': {}, 'keep': '', 'write': True}
+
+def start_metadata(netmorphrun:dict, launchdata:dict)->dict:
+    if not METADATA['write']:
+        return None
+    md = dict(METADATA['user'])
+    md['sample'] = netmorphrun['runID']
+    md['parameters'] = dict(zip(PARAMETER_COLUMNS, netmorphrun['pars']))
+    md['randomseed'] = launchdata['randomseed']
+    md['labeler'] = 'gen_autonm_labels.py ' + scriptversion
+    return md
+
+def record_results_metadata(netmorphrun:dict):
+    """Labels of a finished run into its output's metadata, and the do_not_delete mark if asked."""
+    oid = netmorphrun.get('NetmorphOutputID')
+    if not METADATA['write'] or not oid:
+        return
+    results = {k: netmorphrun[k] for k in ('usable_conns1', 'usable_conns2', 'usable_conns2_pyrint',
+                                           'robust_patterns', 'recall_patterns') if k in netmorphrun}
+    try:
+        batchrun.ClientInstance.Storage_SetMetadata('NetmorphOutput', oid, results=results,
+            label_definitions={'robust_patterns': PATTERN_DEFINITION, 'recall_patterns': RECALL_DEFINITION},
+            labeled=datetime.utcnow().strftime('%Y-%m-%dT%H:%M:%SZ'))
+        if METADATA['keep']:
+            batchrun.ClientInstance.Storage_SetDoNotDelete('NetmorphOutput', oid, True, METADATA['keep'])
+        batchrun.RTsuccess('metadata')
+    except Exception as e:
+        print('...could not write the metadata of run %d (output %s): %s' % (netmorphrun['runID'], oid, str(e)))
+        batchrun.RTfailed('metadata_failed', 'Output %s, Exception: %s' % (oid, str(e)))
+
 def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
     global batchrun
     sample_modelcontent = get_sample_modelcontent(launchdata, netmorphrun['pars'])
@@ -508,7 +550,7 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
     # Start a Netmorph neural morphogenesis simulation
     response = 'not returned'
     try:
-        response = MySim.Netmorph_Start(sample_modelcontent, _NeuronClass='LIFC')
+        response = MySim.Netmorph_Start(sample_modelcontent, _NeuronClass='LIFC', metadata=start_metadata(netmorphrun, launchdata))
         NetmorphOutputDirectory, NetmorphErrCode = response
         if NetmorphErrCode != 0:
             vbp.ErrorToDB(netmorphrun['DBdata'], 'Netmorph error: %s\nNetmorph output dir: %s' % (str(NetmorphErrCode), str(NetmorphOutputDirectory)))
@@ -524,6 +566,9 @@ def sample_launch_requests(netmorphrun:dict, launchdata:dict)->bool:
         return False
 
     vbp.AddOutputToDB(netmorphrun['DBdata'], 'NetmorphOutputDirectory', str(NetmorphOutputDirectory))
+    netmorphrun['NetmorphOutputID'] = getattr(MySim, 'NetmorphOutputID', '')
+    if netmorphrun['NetmorphOutputID']:
+        vbp.AddOutputToDB(netmorphrun['DBdata'], 'NetmorphOutputID', netmorphrun['NetmorphOutputID'])
     print('...launched Nemorph run with data sample ID %d' % netmorphrun['runID'])
     return True
 
@@ -725,6 +770,14 @@ if __name__ == '__main__':
     }
     EXTRAPREPDATA['launchdata'] = LAUNCHDATA
 
+    METADATA['write'] = not Args.nometadata
+    METADATA['keep'] = Args.keep
+    METADATA['user'] = {'batch': Args.batch or '%s-RS%d' % (Path(Args.excel).stem, Args.randomseed)}
+    if Args.tags:
+        METADATA['user']['tags'] = [t.strip() for t in Args.tags.split(',') if t.strip()]
+    if Args.description:
+        METADATA['user']['description'] = Args.description
+
     # Determine total and batch sizes
     logicalCPUs = os.cpu_count()
     numsamples = df.shape[0] # Args.batchsize
@@ -762,6 +815,8 @@ if __name__ == '__main__':
     batchrun.resource_tests['launch_failed'] = 0
     batchrun.resource_tests['netmorphstatus'] = 0
     batchrun.resource_tests['netmorphstatus_failed'] = 0
+    batchrun.resource_tests['metadata'] = 0
+    batchrun.resource_tests['metadata_failed'] = 0
 
     if Args.RCIncludeHeap:
         try:

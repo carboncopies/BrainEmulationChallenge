@@ -38,7 +38,9 @@ on NES and writes `<samples>-labeled-RS<seed>.xlsx` with the label columns.
   Up to 0.2.0 it also counted usable pyramidal-to-interneuron pairs (0 to 308 per
   sample in Phase 0); that count is now `usable_conns2_pyrint`.
 - 0.3.0 also writes `robust_patterns` and `robust_patterns_seeds`; 0.4.0 adds
-  `recall_patterns` (`-PATTERNMAXSIZE`, `-CUEFRACTION`).
+  `recall_patterns` (`-PATTERNMAXSIZE`, `-CUEFRACTION`). 0.4.1 writes each
+  output's NES metadata (`-batch`, `-tags`, `-description`, `-keep`): see
+  "NES metadata of the outputs" in src/components/paroptim/README.md.
 - `../relabel_patterns.py` adds the pattern columns (`-recall` for `recall_patterns`) to a batch labeled by an older
   version, from the Netmorph output it left on the server.
 
@@ -71,6 +73,8 @@ placed; that comes back with the pathways that involve interneurons.
   `Phase1_1500_samples*.xlsx`, `Phase1_1500_700_combined_labeled-RS20240628.xlsx`.
 - `test_sample.xlsx`, `test_sample_labeled_1.xlsx`: small test set.
 - `results_*/`: outputs of the scripts (not committed).
+- `docs/`: the study's write-ups as Markdown: the results (`pyrpyr_results.md`)
+  and the hand-off for the next pathway (`pyrpyr_handoff.md`).
 
 ## app/
 

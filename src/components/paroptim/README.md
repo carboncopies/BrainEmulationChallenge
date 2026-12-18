@@ -15,11 +15,12 @@ file as its only argument.
 | label | the example's `gen_autonm_labels.py` | grows and simulates each sample on NES; writes the labeled sheet |
 | 1 | `analyze.py` | fits a random forest, runs the good-enough checks, compares grid predictions with the data |
 | noise | `seed_replicates.py` | reruns about 12 samples with new seeds: the scatter no model can beat |
-| 2 | `select_samples.py` | if the checks fail: draws new samples across bins of the predicted label |
+| 2 | `select_samples.py` | if the checks fail (Phase 1): draws new samples, across bins of the predicted label or near the requirement frontier, and writes the batch script that grows them |
 | 3 | `explain.py` | SHAP values and partial dependence: how each parameter drives the label |
 | 4 | `recommend.py` | the cheapest parameter sets that reach each required label value, with margin |
 | 5 | `confirm.py` | Phase 2: grows the cheapest sets for a required value K with several seeds, and reports how many runs reach K |
-| – | `explorer/` | a page to choose a requirement (K, cue share, overlap, chance) and see the cheapest parameter sets; see explorer/README.md |
+| – | `explorer/` | a page to choose a requirement and see the cheapest parameter sets, for any pathway or model; runs on a laptop; see explorer/README.md |
+| – | `annotate_storage.py` | writes what a finished batch was for and what it found into the NES metadata of its outputs (new batches do this themselves) |
 
 Repeat label → 1 → 2 until the checks in `analyze.py` pass (or until the model's
 error is near the seed-replicate scatter: then more samples will not help). Then
@@ -55,12 +56,76 @@ JSON. Paths are relative to the settings file. Name it `*.settings.json`.
 | `checks` | analyze | thresholds of the good-enough checks; defaults in `analyze.py` |
 | `replicates`, `replicates_tag` | analyze | the directory of `seed_replicates.py` and the `--tag` its analysis used (`{target}` = the label), for the noise check |
 | `sampling` | sample | bounds, increments, number of samples, seed, output sheet |
-| `selection` | select_samples | `bins` (lower edges of the predicted label), `per_bin`, `seed`, `exclude` (sheets already simulated), `output` |
+| `selection` | select_samples | `strategy` (`bins` or `frontier`); for bins: `bins` (lower edges of the predicted label), `per_bin`; for frontier: `thresholds`, `per_threshold`, `p_range`, `window`; both: `seed`, `exclude` (sheets already simulated), `output`, `randomseed` (Netmorph seed of the batch). See the script's help |
 | `requirement` | analyze, recommend, confirm | `thresholds` (label values to reach), `cost` (column or columns to minimise), `top`, `reliability` (probability that one grown run reaches the value; default 0.9), `build_offset` (added to predictions; default 0) |
-| `replicates_band` | recommend, confirm | the column whose bands the seed-replicate scatter was measured by (default `pyramidal`) |
-| `labeler`, `modelfile`, `labeler_args` | confirm | the example's `gen_autonm_labels.py`, its Netmorph model file, and extra labeler arguments (e.g. the label's definition) |
+| `replicates_band` | recommend, confirm, explorer | the column whose bands the seed-replicate scatter was measured by (default `pyramidal`) |
+| `replicates_band_edges` | explorer | band edges of that column, for the scatter per band (e.g. `[16, 48, 88, 129]`) |
+| `explorer` | explorer | the page's words and controls; see explorer/README.md |
+| `labeler`, `modelfile`, `labeler_args` | confirm, select_samples | the example's `gen_autonm_labels.py`, its Netmorph model file, and extra labeler arguments (e.g. the label's definition) |
 | `confirm_dir` | confirm | where Phase 2 runs and results go (default: `outdir`); keep them, they are data |
 | `outdir` | all | where results go |
+
+## Phase 1: more samples, when the model is not good enough
+
+`analyze.py` decides whether Phase 1 is needed. Run it when the checks fail
+**and** the model's error is well above the seed-replicate scatter (ratio above
+about 1.5) **and** the learning curve still falls. If the error is already near
+the scatter, more samples cannot help: no model beats the noise of Netmorph
+itself. (Pyr-Pyr, 2026-12-18: ratio 1.29, so Phase 1 was skipped.)
+
+1. Choose how to pick the samples, in the settings' `selection` block:
+   - `frontier` (for a requirement): for each required value K, the grid
+     points whose chance of reaching K is still undecided (5% to 97%) and
+     whose cost is within `window` levels of the cheapest sets; drawn with
+     weight on the trees' spread, the part of the doubt that samples reduce.
+     These are the points that decide which set gets recommended. 20 per K
+     gives 140 samples for the 7 Pyr-Pyr thresholds.
+   - `bins` (Marianna's method, for the whole range): even numbers of
+     samples across bins of the predicted label, e.g. 60 per bin.
+2. Check, then select:
+
+       python select_samples.py SETTINGS.json --dry-run     # what would be drawn
+       python select_samples.py SETTINGS.json               # writes the sheet and run_<name>.sh
+
+   It never draws a parameter set already simulated or an infeasible one,
+   and never overwrites. Outputs: the sample sheet (only the columns the
+   labeler accepts), `_predictions.csv`, `_selection.json` and the batch
+   script.
+3. Grow and label on NES: `run_<name>.sh` (where NES runs; rerun it to
+   continue after a stop). It runs the settings' labeler with the settings'
+   `labeler_args` and the Phase 0 seed, and writes
+   `<name>-labeled-<date>-RS<seed>.xlsx`. It also fills each output's NES
+   metadata and marks the outputs do_not_delete (see below).
+4. Add that labeled sheet to `labeled` in the settings, and run `analyze.py`
+   again. For other definitions of a pattern label, relabel the new outputs
+   from storage (`relabel_patterns.py`, as in `relabel_definitions.sh`) rather
+   than growing them again.
+5. Repeat 2 to 4 until the checks pass or the error reaches the scatter; then
+   `recommend.py`, the explorer (`explorer/build.py`) and Phase 2 (`confirm.py`).
+
+## NES metadata of the outputs
+
+Every Netmorph output a batch makes stays in NES storage
+(`<owner>/NetmorphOutput/<id>/`), with a `metadata.json` that NES fills in
+(NES Docs/Metadata.md): who, when, which NES and Netmorph build, the model
+text, seed, outcome, files, and the client's script, arguments and git commit.
+The scripts here add what only they know, through PythonClient's storage
+routes, so that a team member who finds an output (or lists outputs by tag)
+can tell what it was for and what it showed:
+
+| When | What | How |
+| --- | --- | --- |
+| a run starts | `batch`, `sample`, `parameters`, `randomseed`, `labeler`, `tags`, `description` | `Netmorph_Start(..., metadata=...)` in `gen_autonm_labels.py` (`-batch`, `-tags`, `-description`) |
+| a run is labeled | `results` (the labels), `label_definitions`, `labeled` | `Storage_SetMetadata` |
+| the data matters to a result | `do_not_delete` with the reason | `Storage_SetDoNotDelete` (`-keep REASON`) |
+| a batch made before this | all of the above, and labels under every relabeled definition (`results_by_definition`) | `annotate_storage.py --expsdb ... --relabel ... --write` |
+
+`confirm.py`, `seed_replicates.py` and `select_samples.py` write batch scripts
+that pass these flags. Find the outputs later with
+`Storage_List("NetmorphOutput", tag="phase2")` (or `BG_API.BGNES_list_stored`),
+and read one with `Storage_GetMetadata`. Keep reasons short and specific: they
+are why clean-up tools leave the data alone. The Pyr-Pyr study's 760 outputs
+(Phase 0, seed replicates, Phase 2) were annotated on 2026-12-18.
 
 ## Changes from the notebooks
 

@@ -101,7 +101,11 @@ def cmd_select(a):
     for s in a.seeds:
         args = ['"$PYTHON"', shlex.quote(labeler), '-excel', '../' + SAMPLES_XLSX,
                 '-modelfile', shlex.quote(modelfile), '-ExpsDB', './ExpsDB.json',
-                '-randomseed', str(s), '-deleteresident']
+                '-randomseed', str(s), '-deleteresident',
+                # NES metadata of each output (gen_autonm_labels.py >= 0.4.1, NES Docs/Metadata.md)
+                '-batch', shlex.quote('seed_replicates/%s' % os.path.basename(os.path.abspath(a.outdir))),
+                '-tags', 'paroptim,seed-replicates',
+                '-keep', shlex.quote('Seed replicates: the measured seed-to-seed scatter of the parameter model')]
         if a.batchlimit:
             args += ['-batchlimit', str(a.batchlimit)]
         args += a.extra

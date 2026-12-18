@@ -83,7 +83,11 @@ def cmd_select(st, a):
              'PYTHON=${PYTHON:-python3}']
     for s in a.seeds:
         args = ['"$PYTHON"', shlex.quote(labeler), '-excel', '../' + SHEET, '-modelfile', shlex.quote(modelfile),
-                '-ExpsDB', './ExpsDB.json', '-randomseed', str(s), '-deleteresident'] + [shlex.quote(x) for x in extra]
+                '-ExpsDB', './ExpsDB.json', '-randomseed', str(s), '-deleteresident',
+                # NES metadata of each output (gen_autonm_labels.py >= 0.4.1, NES Docs/Metadata.md)
+                '-batch', shlex.quote(f'{st.name}/phase2_confirm_K{a.k:g}'), '-tags', shlex.quote(f'paroptim,phase2,{st.name}'),
+                '-keep', shlex.quote(f'Phase 2 test of {st.name}, K = {a.k:g}: evidence for the recommended parameters')
+                ] + [shlex.quote(x) for x in extra]
         lines.append(f'mkdir -p seed{s} && (cd seed{s} && {" ".join(args)} > run.log 2>&1) &')
     lines += ['wait', 'ls -l confirm-labeled-*RS*.xlsx']
     sh = os.path.join(d, 'run_confirm.sh')

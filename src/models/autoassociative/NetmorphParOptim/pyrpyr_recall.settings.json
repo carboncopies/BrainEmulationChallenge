@@ -68,6 +68,7 @@
   },
   "replicates": "seed_replicates_nm2026.11.0/recall",
   "selection": {
+    "strategy": "frontier",
     "bins": [
       0,
       2,
@@ -76,11 +77,28 @@
       8
     ],
     "per_bin": 60,
+    "thresholds": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      10
+    ],
+    "per_threshold": 20,
+    "p_range": [
+      0.05,
+      0.97
+    ],
+    "window": 2,
     "seed": 2024,
     "exclude": [
       "Phase0_700_samples_nm2026.11.0.xlsx"
     ],
-    "output": "Phase1_recall_nm2026.11.0.xlsx"
+    "output": "phase1_nm2026.11.0/Phase1_recall_frontier.xlsx",
+    "randomseed": 20240628,
+    "why": "Not run: the model error is near the seed scatter (ratio 1.29), so Phase 1 was skipped (2026-12-18). If a later pathway or requirement needs it, frontier samples the undecided grid points near the cheapest sets for each K; bins (Marianna's) covers the whole label range."
   },
   "outdir": "results_pyrpyr_recall",
   "requirement": {
@@ -118,5 +136,91 @@
   "replicates_tag": "{target}_reponly",
   "replicates_why": "recall_patterns of the 36 replicate runs of 2026-12-18, computed from their Netmorph files with relabel_patterns.py -recall; scatter among those runs only.",
   "confirm_dir": "phase2_nm2026.11.0",
-  "replicates_band": "pyramidal"
+  "replicates_band": "pyramidal",
+  "replicates_band_edges": [
+    16,
+    48,
+    88,
+    129
+  ],
+  "explorer": {
+    "title": "Pyr-Pyr requirement explorer",
+    "subtitle": "Say what the CA3 pyramidal network must hold; see the cheapest Netmorph parameters that grow it, and the chance that one grown network does.",
+    "search": "An explorer for network requirements of a simulated hippocampal CA3 network grown with Netmorph. Choose how many memory patterns it must hold, what share of cues must recall each pattern, how much patterns may overlap and how reliable a grown network must be, and it lists the cheapest growth parameters that meet it.",
+    "unit": [
+      "pattern",
+      "patterns"
+    ],
+    "k_label": "Patterns the network must hold (K)",
+    "goal": "a grown network holds {k} {unit}",
+    "k_step": 1,
+    "k_max": 16,
+    "k_default": 4,
+    "names": {
+      "days": "Days",
+      "pyramidal": "Pyramidal",
+      "minneuronseparation": "Min. separation (µm)",
+      "shape.radius": "Radius (µm)",
+      "shape.thickness": "Thickness (µm)",
+      "dm.weight": "dm.weight"
+    },
+    "phrases": {
+      "pyramidal": "{v} pyramidal cells",
+      "days": "{v} days of growth"
+    },
+    "axis_names": {
+      "pyramidal": "pyramidal cells",
+      "days": "days"
+    },
+    "cost_options": [
+      [
+        "pyramidal",
+        "days"
+      ],
+      [
+        "days",
+        "pyramidal"
+      ]
+    ],
+    "axes": [
+      {
+        "key": "cue_fraction",
+        "legend": "Share of 4-cell cues that must recall a pattern",
+        "percent": true,
+        "line": "{v} of cues",
+        "short": "{v} of cues"
+      },
+      {
+        "key": "max_size",
+        "legend": "Largest pattern",
+        "option": "up to {v}",
+        "options": {
+          "8": "8 cells, disjoint"
+        },
+        "hints": {
+          "8": "Every pattern is exactly 8 cells; no cell is in two patterns.",
+          "12": "A pattern may grow to 12 cells and share up to 4 of them with other patterns; each keeps 8 of its own. Shared cells can be silenced in a pattern by setting weights to 0."
+        },
+        "short": "patterns of 8 to {v} cells",
+        "shorts": {
+          "8": "disjoint 8-cell patterns"
+        }
+      }
+    ],
+    "default_definition": {
+      "max_size": 12,
+      "cue_fraction": 0.5
+    },
+    "describer": "recall_patterns",
+    "labeler_flags": {
+      "-PATTERNSIZE": "min_size",
+      "-CUESIZE": "cue_size",
+      "-PATTERNMAXSIZE": "max_size",
+      "-CUEFRACTION": "cue_fraction"
+    },
+    "fixed_text": "Fixed in every definition here: patterns of at least 8 cells, cues of 4 cells, a pattern recalled when 8 of its cells fire, a pair usable with 8 or more AMPA synapses. Changing those needs a new relabel (NetmorphParOptim/relabel_definitions.sh).",
+    "offset_hint": "For a Netmorph or NES build that grows differently from the one the samples came from. Phase 2 on 2026-12-18 needed none.",
+    "label_name": "pattern count",
+    "k_axis": "patterns the network must hold (K)"
+  }
 }
