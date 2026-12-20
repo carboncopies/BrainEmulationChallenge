@@ -1,0 +1,465 @@
+{
+ "rule": "arm A matches R1 = grown-model pair table identical and Netmorph synapses file identical, 3/3 seeds",
+ "ok": false,
+ "identity": {
+  "Hp1": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    6600,
+    6608
+   ],
+   "keys_only_in_one": 1642,
+   "value_diffs": 1110,
+   "examples": [
+    [
+     [
+      18,
+      0,
+      "AMPA"
+     ],
+     [
+      1,
+      0.98,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      18,
+      14,
+      "AMPA"
+     ],
+     [
+      1,
+      0.98,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      18,
+      21,
+      "AMPA"
+     ],
+     null,
+     [
+      1,
+      0.98,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      18,
+      21,
+      "NMDA"
+     ],
+     null,
+     [
+      1,
+      0.55,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      18,
+      52,
+      "AMPA"
+     ],
+     [
+      1,
+      0.98,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1843641,
+      "Sph": 146,
+      "Cyl": 1822902,
+      "Box": 20593,
+      "Comp": 1823048,
+      "Rec": 23567,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1843687,
+      "Sph": 146,
+      "Cyl": 1822902,
+      "Box": 20639,
+      "Comp": 1823048,
+      "Rec": 23619,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  },
+  "Hp2": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    7026,
+    6363
+   ],
+   "keys_only_in_one": 5647,
+   "value_diffs": 3114,
+   "examples": [
+    [
+     [
+      0,
+      2,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      3,
+      "GABA"
+     ],
+     null,
+     [
+      2,
+      1.6,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      8,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      9,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      17,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1805418,
+      "Sph": 146,
+      "Cyl": 1784100,
+      "Box": 21172,
+      "Comp": 1784246,
+      "Rec": 24842,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1855897,
+      "Sph": 146,
+      "Cyl": 1834872,
+      "Box": 20879,
+      "Comp": 1835018,
+      "Rec": 24311,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  },
+  "Hp3": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    6476,
+    6859
+   ],
+   "keys_only_in_one": 6365,
+   "value_diffs": 2723,
+   "examples": [
+    [
+     [
+      0,
+      1,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      4,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      5,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      7,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      8,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1851087,
+      "Sph": 146,
+      "Cyl": 1830316,
+      "Box": 20625,
+      "Comp": 1830462,
+      "Rec": 23767,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1812173,
+      "Sph": 146,
+      "Cyl": 1792414,
+      "Box": 19613,
+      "Comp": 1792560,
+      "Rec": 22891,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  }
+ }
+}

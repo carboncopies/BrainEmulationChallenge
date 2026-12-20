@@ -1,0 +1,30 @@
+== Hp2_w1 against STEP1_ASSUMPTIONS v4 (2026-12-15), /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json
+id       key   metric                                       stat          value  band                   status        reported
+A-01           proportion.interneuron                       mean         0.1233  0.07..0.125            PASS          
+A-03           length.axon.interneuron                      mean      5.215e+04  2.1e+04..5.9e+04       PASS          median 5.113e+04, sd 8388, p10 4.342e+04, p90 6.103e+04, min 3.839e+04, max 7.271e+04, n 18
+A-04           neurite pile-up check                                                                    NOT EVALUATED tolerance OPEN (uniform-soma simulation per geometry not yet run) and the voxel unevenness measure is not yet in the tes
+A-05           length.dendrite.pyramidal                    mean      1.206e+04  9300..1.58e+04         PASS          median 1.169e+04, sd 3865, p10 8403, p90 1.59e+04, min 5074, max 3.577e+04, n 128
+A-06           length.dendrite.interneuron                  mean           8988  7000..1.1e+04          PASS          median 9159, sd 1758, p10 6716, p90 1.054e+04, min 6031, max 1.247e+04, n 18
+A-07           reach_max.dendrite.interneuron               mean          280.3  -..-                   REPORT        median 285.8, sd 17.26, p10 256.6, p90 299.6, min 242.8, max 304.4, n 18
+A-08     PP    syn_per_pair.pyramidal.to.pyramidal          mean          1.826  0.75..2.5              PASS          median 1, frac_ge_3 0.1888, p90 4, max 13, n 2224
+A-08     PI    syn_per_pair.pyramidal.to.interneuron        mean          2.773  0.75..3.75             PASS          median 2, frac_ge_3 0.3461, p90 6, max 14, n 445
+A-09           syn_per_pair.interneuron.to.pyramidal        mean          7.274  -..-                   REPORT        median 6, p10 1, p90 15, n 2160
+A-10           syn_per_pair.interneuron.to.interneuron      mean          1.469  -..-                   REPORT        median 1, p90 3, max 6, n 113
+B-01           recall requirement (functional anchor of gro                                             NOT EVALUATED functional: needs G_needed (OPEN, NES measurement) and a recall run; not a structural measure
+B-02           conn_prob.pyramidal.to.pyramidal             mean         0.1368  -..-                   REPORT        
+B-03           sources.pyramidal.from.pyramidal             mean          17.38  -..-                   REPORT        
+B-04           sources.pyramidal.from.pyramidal             median            5  -..-                   REPORT        p10 0, p90 52.6, max 110, mean 17.38
+B-05           g_in.pyramidal.from.interneuron              mean           98.2  84..140                PASS          p10 36.56, median 90, min 13.6, n 128
+B-05b          syn_dendrite.pyramidal.from.interneuron      mean          122.8  -..-                   REPORT        p10 45.7, median 112.5, min 17, n 128, frac_ge_140 0.3828
+B-06           sources.interneuron.from.pyramidal           mean          24.72  -..-                   REPORT        median 7.5, p10 1, n 18
+B-07     IP    conn_prob.interneuron.to.pyramidal           mean         0.9375  -..-                   REPORT        
+B-07     II    conn_prob.interneuron.to.interneuron         mean         0.3693  -..-                   REPORT        
+B-08           syn_path_from_soma.interneuron.to.pyramidal  median            -  -                      n/a           
+C-01           cells_per_volume                             mean      3.111e+04  -..-                   REPORT        
+C-02           reach_max.axon.interneuron                   mean          394.8  -..-                   REPORT        median 384.7, max 485.8
+CAP-01         6.86 nS pair cap                                                                         NOT EVALUATED functional (sum over memory >= G_needed, OPEN); evaluated on an encoded design, not on the grown structure
+CAP-02         per-synapse / per-pair ceiling                                                           NOT EVALUATED evaluated on an encoded design (weights), not on the grown structure; the Nov 28 programmed designs break it (RESCORE.md
+CAP-03         per-cell limit on total excitatory input                                                 NOT EVALUATED not evaluated by the tester yet: g_exc.pyramidal on BEC main reads conductance x stored weight (0.2 after conversion), n
+REC-01         recall reporting (Q2)                                                                    NOT EVALUATED recall run (step 4), not structural
+REC-02         engram definition and four checks                                                        NOT EVALUATED recall run (step 4), not structural
+

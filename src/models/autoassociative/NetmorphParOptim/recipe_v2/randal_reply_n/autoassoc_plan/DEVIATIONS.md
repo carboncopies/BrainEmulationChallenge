@@ -101,3 +101,16 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
   - ModelSave keeps edited receptor weights. R1's offline GABA-weight patch may be unnecessary; not yet tested.
   - Smoke test: delays and latencies are identical to a2 (1.1 ms for all 4,556 grown receptors).
 - **Not in master:** our NES branches windowed GetSpikeTimes and gnorm-lookback. No runner depends on them.
+- **R1R-1 (2026-12-20, w3:p8): arm A failed the identity gate; arm B run anyway on the latest (a3) stack.**
+  - **Gate result:** `r1r_compare.py gateA` exit 5 on 3/3 seeds. The pair tables and the Netmorph `.synapses` files differ from R1.
+  - **Diagnosis:** offline, on the saved files; see `R1R/R1R_RESULTS.md` §3.
+    - With the pointer-valued Netmorph labels masked, the soma positions are identical on all 3 seeds.
+    - Hp1: identical topology, with last-digit coordinate differences amplified chaotically, up to 79–121 µm.
+    - Hp2 and Hp3: whole-arbor divergence from the second root node on.
+    - Arbors fall into families per seed: arm A's Hp3 shares the old-stack H3 family (grown under Admonishing on the old stack); R1's Hp2 shares the H2 family.
+    - So the account or storage path does not explain it: Netmorph growth inside NES is not reproducible from the seed. This is run-to-run nondeterminism at floating-point level, amplified by growth; its source (concurrent growths in one NES, or pointer-ordered containers) is not isolated.
+    - Harmless for the scores: 0 verdict flips. Every difference is within seed-to-seed spread.
+  - **Decision (hub, for John's "latest stack for everything"; arm B is the new baseline):** PREREG_R1R §5 stop rule overridden. Arm B runs with the frozen scripts on the a3 stack, via the new wrapper `R1R/run_r1r_B.sh` (sha256 14409efcca961d3802d4457b4cd6cbd3e2d6db4b2631254dad8f02c38eecb804).
+    - Stack: NES 8d24c16a3, API 8c0cd092c, PythonClient 55dd018, tester dd5b9179; ports 8740–8744, cores 48–55, John's login.
+    - Predictions B-1 and B-2 (identity with arm A) can no longer be tested. They are scored as "not testable (nondeterministic growth)", and arm B is compared with arm A statistically. B-3, B-4, B-5 (verdicts only) and D stay as preregistered.
+  - Prediction R-4 missed: the default-type run still evaluates the pyramidal/interneuron gates, because the profile maps excitatory/inhibitory onto them.
