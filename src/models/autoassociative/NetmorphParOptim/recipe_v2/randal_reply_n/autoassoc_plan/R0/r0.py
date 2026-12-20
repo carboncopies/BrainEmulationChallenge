@@ -5,9 +5,9 @@ Every verdict comes from readback (GetConnectome, saved model file). Writes runs
 import sys, os, json, time, glob, shutil, struct
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke')      # nes_lib: new client + Credentials login
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/tools')      # model_delays.REC (72-byte LIFCReceptorBase)
-sys.path.insert(0, '/home/johnjose/BrainGenix/wt/bec-autoassoc/src/components/realism_tester')  # rt.io_nes (tester on main)
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack')      # nes_lib: new client + Credentials login
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')      # model_delays.REC (72-byte LIFCReceptorBase)
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc  # rt.io_nes (tester on main)
 import nes_lib as L
 import BrainGenix.NES as NES
 from model_delays import REC
@@ -64,10 +64,9 @@ def load(name):
     R['timing'].setdefault('modelload_s', []).append(round(time.time() - t0, 2)); log('loaded', name, r); return s
 def recs(path):
     """Receptor table of a saved model plus pre/post neuron of each receptor (via neuron flats)."""
-    b = open(path, 'rb').read(76); h = dict(zip(['SG','Sph','Cyl','Box','Comp','Rec','Neu','Reg','Circ'], struct.unpack('<9Q', b[4:76])))
-    off = 76+16*h['SG']+40*h['Sph']+64*h['Cyl']+56*h['Box']+32*h['Comp']
+    h, off, _ = MF.layout(path)   # model file version 0 or 1
     r = np.array(np.memmap(path, dtype=REC, mode='r', offset=off, shape=(h['Rec'],)))
-    fl = io_nes._neuron_flats(np.memmap(path, dtype='u1', mode='r'), off + 72 * h['Rec'], h)
+    fl = MF.neurons(path, h, off)
     c2n = {}
     for i, n in enumerate(fl):
         for k in ('soma', 'dend', 'axon'):

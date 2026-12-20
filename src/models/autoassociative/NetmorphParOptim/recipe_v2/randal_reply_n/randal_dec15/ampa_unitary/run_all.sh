@@ -1,7 +1,7 @@
 #!/bin/bash
 # ampa-unitary-I: start own instance (8730-8734, cores 40-47), run the unitary-EPSP sim, stop the instance on exit (own pids only).
 set -u; D=/home/johnjose/cos/netmorph_work/randal_dec15/ampa_unitary; cd $D
-PY=/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python
+PY=${BGX_PY:-/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/venv/bin/python}
 trap "$D/inst_au.sh stop" EXIT
 sha256sum -c PREREG.sha256 || { echo "PREREG hash mismatch"; exit 3; }
 # Login: John's saved login (~/.config/braingenix/credentials.json, PythonClient/setup-credentials.sh); was the shared Admonishing login

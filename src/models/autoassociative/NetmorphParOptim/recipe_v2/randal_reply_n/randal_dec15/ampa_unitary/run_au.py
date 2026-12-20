@@ -3,7 +3,7 @@ Usage: run_au.py <port> <outdir>. Writes <outdir>/result.json and vm.npz; saves 
 import sys, os, json, time, glob
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack')
 import nes_lib as L
 import BrainGenix.NES as NES
 

@@ -3,7 +3,7 @@ Spec: name, model (NES model name; R1 weight-1 model, loaded by name across user
 ap: [[t_ms, cell], ...] forced spikes, run_ms. Weight = conductance / g_peak_sum (R0 check i). Everything not in 'set' must read back unchanged.
 Simulation settings (PREREG_R2 1): abstracted functional, precise spike times, STDP off, Dt 0.1 ms, seed 0; ResetMethod and fatigue as built."""
 import sys, os, json, time
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack')
 for k in ('BRAINGENIX_USER', 'BRAINGENIX_PASSWORD'): os.environ.pop(k, None)   # John's saved login only
 import nes_lib as L
 import BrainGenix.NES as NES

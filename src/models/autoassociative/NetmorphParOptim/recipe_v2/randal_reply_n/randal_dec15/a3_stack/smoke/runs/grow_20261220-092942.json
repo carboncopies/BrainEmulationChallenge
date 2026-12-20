@@ -1,0 +1,42 @@
+{
+ "port": 8750,
+ "what": "grow",
+ "stamp": "20261220-092942",
+ "user": "johnjose",
+ "client": "/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/src/pyclient-55dd018/BrainGenix/NES/__init__.py",
+ "grow_wall_s": 231.29112696647644,
+ "netmorph_response": {
+  "Success": true,
+  "NetmorphStatus": "Done",
+  "NetmorphOutputDirectory": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/68287684-3897-4b52-978c-03d5af32e112/"
+ },
+ "modelsave": "{'ReqID': 307, 'StatusCode': 0, 'TaskStatus': 0}",
+ "model_path": "/var/lib/BrainGenix/NES/johnjose/Models/a3smoke-grow-20261220-092942",
+ "delays": {
+  "model": "/var/lib/BrainGenix/NES/johnjose/Models/a3smoke-grow-20261220-092942",
+  "file_version": 1,
+  "header": {
+   "SG": 256912,
+   "Sph": 35,
+   "Cyl": 253339,
+   "Box": 3538,
+   "Comp": 253374,
+   "Rec": 4556,
+   "Neu": 35,
+   "Reg": 4,
+   "Circ": 4
+  },
+  "n_receptors": 4556,
+  "delay_min": 1.100000023841858,
+  "delay_median": 1.100000023841858,
+  "delay_max": 1.100000023841858,
+  "delay_values": {
+   "1.1": 4556
+  },
+  "nt_counts": {
+   "0": 1399,
+   "1": 2139,
+   "2": 1018
+  }
+ }
+}

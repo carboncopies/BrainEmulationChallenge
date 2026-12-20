@@ -2,7 +2,7 @@
 # R2 (PREREG_R2): own instance 8730-8734, NES on cores 40-47; John's saved login (no login in the environment).
 # pilots (3 sims in parallel) -> DYN-04 spacing -> main sims (up to 7 in parallel, each reloads the R1 weight-1 model) -> stop -> analysis.
 set -u; D=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R2; cd $D
-PY=/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python; PAR=${PAR:-7}
+PY=${BGX_PY:-/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/venv/bin/python}; PAR=${PAR:-7}
 unset BRAINGENIX_USER BRAINGENIX_PASSWORD
 trap "$D/inst_r2.sh stop" EXIT
 ( cd ../.. && sha256sum -c autoassoc_plan/FROZEN_R2.sha256 ) || { echo "FROZEN_R2 hash mismatch"; exit 3; }

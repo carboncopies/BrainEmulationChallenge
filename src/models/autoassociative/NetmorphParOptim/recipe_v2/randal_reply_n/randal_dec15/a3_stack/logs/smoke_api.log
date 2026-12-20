@@ -1,0 +1,112 @@
+ -- Logging in as johnjose (from /home/johnjose/.config/braingenix/credentials.json (default entry localhost:8720))
+{
+ "port": 8750,
+ "what": "api",
+ "stamp": "20261220-092933",
+ "user": "johnjose",
+ "client": "/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/src/pyclient-55dd018/BrainGenix/NES/__init__.py",
+ "modelsave": "{'ReqID': 95, 'StatusCode': 0, 'TaskStatus': 0}",
+ "model_path": "/var/lib/BrainGenix/NES/johnjose/Models/a3smoke-api-20261220-092933",
+ "file_version": 1,
+ "receptors": [
+  {
+   "kind": "netmorph",
+   "src": "src0",
+   "dst": "tgt0",
+   "g": 200.0,
+   "hillock_um": 100.0,
+   "velocity_param": 1.0,
+   "syn_delay": 1.0,
+   "expected_delay_ms": 1.1,
+   "tgt_spikes": [
+    11.160160064697266
+   ],
+   "latency_ms": 1.1601600646972656,
+   "saved_OnsetDelay_ms": 1.100000023841858
+  },
+  {
+   "kind": "stamped",
+   "src": "src1",
+   "dst": "tgt1",
+   "g": 200.0,
+   "delay": 1.1,
+   "expected_delay_ms": 1.1,
+   "tgt_spikes": [
+    11.160160064697266
+   ],
+   "latency_ms": 1.1601600646972656,
+   "saved_OnsetDelay_ms": 1.100000023841858
+  },
+  {
+   "kind": "netmorph",
+   "src": "src2",
+   "dst": "tgt2",
+   "g": 200.0,
+   "hillock_um": 1000.0,
+   "velocity_param": 4.0,
+   "syn_delay": 0.0,
+   "expected_delay_ms": 0.25,
+   "tgt_spikes": [
+    10.310140609741211
+   ],
+   "latency_ms": 0.31014060974121094,
+   "saved_OnsetDelay_ms": 0.25
+  },
+  {
+   "kind": "stamped",
+   "src": "src3",
+   "dst": "tgt3",
+   "g": 200.0,
+   "delay": 0.25,
+   "expected_delay_ms": 0.25,
+   "tgt_spikes": [
+    10.310140609741211
+   ],
+   "latency_ms": 0.31014060974121094,
+   "saved_OnsetDelay_ms": 0.25
+  },
+  {
+   "kind": "netmorph",
+   "src": "src4",
+   "dst": "tgt4",
+   "g": 200.0,
+   "hillock_um": 2000.0,
+   "velocity_param": 0.5,
+   "syn_delay": 0.0,
+   "expected_delay_ms": 4.0,
+   "tgt_spikes": [
+    14.060226440429688
+   ],
+   "latency_ms": 4.0602264404296875,
+   "saved_OnsetDelay_ms": 4.0
+  },
+  {
+   "kind": "stamped",
+   "src": "src5",
+   "dst": "tgt5",
+   "g": 200.0,
+   "delay": 4.0,
+   "expected_delay_ms": 4.0,
+   "tgt_spikes": [
+    14.060226440429688
+   ],
+   "latency_ms": 4.0602264404296875,
+   "saved_OnsetDelay_ms": 4.0
+  },
+  {
+   "kind": "netmorph",
+   "src": "src6",
+   "dst": "tgt6",
+   "g": 200.0,
+   "hillock_um": 0.0,
+   "velocity_param": 4.0,
+   "syn_delay": 0.25,
+   "expected_delay_ms": 0.25,
+   "tgt_spikes": [
+    10.310140609741211
+   ],
+   "latency_ms": 0.31014060974121094,
+   "saved_OnsetDelay_ms": 0.25
+  }
+ ]
+}

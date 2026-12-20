@@ -5,7 +5,9 @@
 # (per-user folders). Auth: the API uses the shared /etc/BrainGenix/API users. make|start|stop|status
 # Never touches the c08/c12 instances, BrainGenix-NES/, wt/linefix-instance or rkoene's NES/API.
 d=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1/inst; cmd=$1; P=8730; CPUS=40-47  # R1 own instance (w3:p8); not 48-63 (jobs #08/#12)
-NB=/home/johnjose/BrainGenix/wt/nes-master-a2/Binaries; AB=/home/johnjose/BrainGenix/wt/api-master-a2/Binaries
+NB=${BGX_NES_BIN:-/home/johnjose/BrainGenix/wt/nes-master-r1r/Binaries}; AB=${BGX_API_BIN:-/home/johnjose/BrainGenix/wt/api-master-r1r/Binaries}  # stack a3 (2026-12-20); a2 was wt/*-master-a2
+# stack a3 (2026-12-20): binaries above are the a3 builds (BGX_NES_BIN/BGX_API_BIN of a3_stack/env.sh). An inst/ made before keeps its a2 symlinks:
+#   stop it, move it aside (mv inst inst_a2) and make again. Ports 8730-8734 are in use by R1R (w3:p8) on 2026-12-20: change P= first.
 case $cmd in
 make) [ -d $d/nes ] && { echo exists; exit 1; }
   mkdir -p $d/nes $d/api

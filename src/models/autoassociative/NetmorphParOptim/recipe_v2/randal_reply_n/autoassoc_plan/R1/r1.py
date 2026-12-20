@@ -7,11 +7,11 @@ Usage: r1.py <port> [seed ...]   (default all three). Writes runs/r1_<stamp>.jso
 import sys, os, json, time, glob, shutil, struct
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/tools')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')
 import nes_lib as L
 import BrainGenix.NES as NES
 from model_delays import REC
-sys.path.insert(0, '/home/johnjose/BrainGenix/wt/bec-autoassoc/src/components/realism_tester')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
 from rt import io_nes
 
 port = int(sys.argv[1]); SEEDS = [int(s) for s in sys.argv[2:]] or [63121, 63122, 63123]
@@ -59,10 +59,9 @@ def model_path(name):
         time.sleep(1)
     raise RuntimeError('saved model %s not found' % name)
 def recs(path):
-    b = open(path, 'rb').read(76); h = dict(zip(['SG','Sph','Cyl','Box','Comp','Rec','Neu','Reg','Circ'], struct.unpack('<9Q', b[4:76])))
-    off = 76+16*h['SG']+40*h['Sph']+64*h['Cyl']+56*h['Box']+32*h['Comp']
+    h, off, _ = MF.layout(path)   # model file version 0 or 1
     r = np.array(np.memmap(path, dtype=REC, mode='r', offset=off, shape=(h['Rec'],)))
-    fl = io_nes._neuron_flats(np.memmap(path, dtype='u1', mode='r'), off + 72 * h['Rec'], h)
+    fl = MF.neurons(path, h, off)
     c2n = {}
     for i, n in enumerate(fl):
         for k in ('soma', 'dend', 'axon'):

@@ -83,3 +83,21 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 ## O2-E1 (2026-12-18, John, J1): post-hoc exploratory rerun of O-2 at R2's measured G_needed
 - **Decision:** rerun the O-2 capacity sweep offline at G 13.72 nS (R2, H′1) and 14.7 nS (sensitivity), in place of the assumed 19/16 nS. Labelled **E (post hoc)** per PROTOCOL v2; `PREREG_O2.md` is not edited and its scored verdict stands.
 - **Result:** no arm reaches P ≥ 2 (max capacity 1); 15/20 arms hold P = 1 at 13.72 nS, 12/20 at 14.7 nS (11 at 16, 6 at 19); H-cap trims give no second memory. Details: `o2/RESULTS_O2_GNEEDED.md`, `o2/DEVIATIONS.md` item 6.
+
+## STACK-a3 (2026-12-20, John; done by w3:p4): stack a2 → a3 for every netmorph/NES script from 2026-12-20
+- **Decision (John):** "get the latest stack on everything and do our experiments".
+- **The new default stack, a3:**
+  - NES 8d24c16a3 and API 8c0cd092c (the R1R arm-B builds);
+  - PythonClient 55dd018;
+  - realism tester BEC main dd5b9179 (tester tree fc5800cb).
+- **Set in:** `randal_dec15/a3_stack/env.sh` and `rt_dir.py`.
+- **Details:** `randal_dec15/a3_stack/REPORT.md`.
+- **Runs before 2026-12-20 used a2** (NES ba758ff6a, PythonClient 8b3c6f8, the tester copies of Dec 15): R0, R1, O-1, R2 and O-2. Their results stay as they are. Frozen PREREGs are not edited.
+- **R1R is the exception:** it names its own stacks (arm A on a2, arm B on a3) and is not affected.
+- **What changes for new runs, so that comparisons to a2 results are not mistaken for effects:**
+  - Saved models are file version 1. Our runners now read both versions (`a3_stack/tools/model_file.py`), with identical results on a2 files.
+  - Grown models no longer duplicate neurites: about half the compartments; neuron and receptor counts are unchanged in the smoke test.
+  - STDP pairing defaults to "Nearest" (a2: "Legacy"). Pass `SetSTDP(True, _Mode="Legacy")` to compare with R0.
+  - ModelSave keeps edited receptor weights. R1's offline GABA-weight patch may be unnecessary; not yet tested.
+  - Smoke test: delays and latencies are identical to a2 (1.1 ms for all 4,556 grown receptors).
+- **Not in master:** our NES branches windowed GetSpikeTimes and gnorm-lookback. No runner depends on them.

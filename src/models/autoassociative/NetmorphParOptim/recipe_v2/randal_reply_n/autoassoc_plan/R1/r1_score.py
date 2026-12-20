@@ -2,11 +2,11 @@
 Usage: r1_score.py runs/r1_<stamp>.json  -> tester/<Hpn>_{netmorph,w1}/ and runs/score_<stamp>.json; prints a summary."""
 import sys, os, json, struct, subprocess, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
-TD = '/home/johnjose/BrainGenix/wt/bec-autoassoc/src/components/realism_tester'   # tester on main (this folder equals origin/main)
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; TD = MF.RTDIR   # stack a3: tester of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
 sys.path.insert(0, TD)
 from rt import io_nes
 from realism_tester import cell_types_from
-PY = '/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python'
+PY = os.environ.get('BGX_PY', '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/venv/bin/python')   # stack a3 venv (PythonClient 55dd018)
 STEP1 = os.path.join(RN, 'randal_dec6/STEP1_ASSUMPTIONS_v4.json')
 SCAN = {'Hp1': (99.8, 34.2, 7.38, 0.168), 'Hp2': (98.7, 36.6, 7.31, 0.168), 'Hp3': (94.8, 41.6, 7.04, 0.154)}   # PREREG section 4 (E): B-05 mean, p10, A-09 mean, share > 12
 HREF = {'Hp1': 'H1', 'Hp2': 'H2', 'Hp3': 'H3'}
@@ -24,10 +24,9 @@ def gates(res):
     m = res['models'][0]; return [dict(id=s['id'], status=s['status'], value=s.get('value'), band=s.get('band'), metric=s.get('metric'), reported=s.get('reported')) for s in m['step1']], m['metrics']
 def delays(path, types):
     """per pathway (pre type -> post type, transmitter): n receptors, min / median / max OnsetDelay_ms, from the saved model."""
-    REC = io_nes.REC; b = open(path, 'rb').read(76); h = dict(zip(['SG','Sph','Cyl','Box','Comp','Rec','Neu','Reg','Circ'], struct.unpack('<9Q', b[4:76])))
-    off = 76+16*h['SG']+40*h['Sph']+64*h['Cyl']+56*h['Box']+32*h['Comp']
+    REC = io_nes.REC; h, off, _ = MF.layout(path)   # model file version 0 or 1
     r = np.array(np.memmap(path, dtype=REC, mode='r', offset=off, shape=(h['Rec'],)))
-    fl = io_nes._neuron_flats(np.memmap(path, dtype='u1', mode='r'), off + REC.itemsize * h['Rec'], h); c2n = {}
+    fl = MF.neurons(path, h, off); c2n = {}
     for i, n in enumerate(fl):
         for k in ('soma', 'dend', 'axon'):
             for cid in n[k]: c2n[int(cid)] = i
