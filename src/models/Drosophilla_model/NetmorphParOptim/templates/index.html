@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Drosophila mushroom body: parameter counterfactuals</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  body { font-family: -apple-system, Helvetica, Arial, sans-serif; margin: 24px auto; max-width: 1000px; padding: 0 16px; color: #222; }
+  h1 { font-size: 1.3rem; }
+  h2 { font-size: 1.05rem; margin-top: 28px; }
+  table { border-collapse: collapse; width: 100%; font-size: 0.9rem; }
+  th, td { border-bottom: 1px solid #ddd; padding: 6px 8px; text-align: left; }
+  th { background: #f4f4f4; }
+  input[type=number] { width: 110px; padding: 3px; }
+  button { padding: 7px 14px; margin: 4px 6px 4px 0; cursor: pointer; }
+  .controls { display: flex; gap: 20px; flex-wrap: wrap; align-items: center; margin: 12px 0; }
+  .muted { color: #666; font-size: 0.85rem; }
+  .ok { color: #1a7f37; font-weight: 600; }
+  .bad { color: #b42318; font-weight: 600; }
+  .changed { background: #fff6d6; }
+  #status { margin: 10px 0; min-height: 1.2em; }
+</style>
+</head>
+<body>
+{% raw %}
+<h1>Parameter counterfactuals: drivable KC fraction</h1>
+<p class="muted">Pick a baseline, set the required lower bound, and find nearby parameter settings
+predicted to reach it. Results are snapped to the simulated parameter levels.</p>
+
+<h2>Baseline</h2>
+<table id="baseline">
+  <thead><tr><th>Vary</th><th>Parameter</th><th>Value</th><th>Allowed range</th></tr></thead>
+  <tbody></tbody>
+</table>
+<p id="basepred" class="muted"></p>
+
+<div class="controls">
+  <label>Required lower bound
+    <input type="number" id="tau" step="0.01" min="0" max="1"></label>
+  <label>Number of results
+    <input type="number" id="ncfs" value="7" min="1" max="30"></label>
+</div>
+<button id="btn-new">New random baseline</button>
+<button id="btn-dice">Find counterfactuals (DiCE)</button>
+<button id="btn-grid">Nearest on grid</button>
+<div id="status"></div>
+
+<h2 id="results-title"></h2>
+<table id="results"><thead></thead><tbody></tbody></table>
+
+<script>
+let DEFAULTS = null;
+let PARAMS = [];
+
+const fmt = (x) => (typeof x === 'number' ? (Number.isInteger(x) ? x : +x.toFixed(3)) : x);
+const $ = (id) => document.getElementById(id);
+
+function setStatus(msg, bad) {
+  const el = $('status');
+  el.textContent = msg;
+  el.className = bad ? 'bad' : 'muted';
+}
+
+async function loadDefaults() {
+  setStatus('Loading a baseline...');
+  const res = await fetch('/api/default_values');
+  DEFAULTS = await res.json();
+  PARAMS = Object.keys(DEFAULTS.permitted_ranges);
+  $('tau').value = DEFAULTS.threshold;
+
+  const tbody = $('baseline').querySelector('tbody');
+  tbody.innerHTML = '';
+  for (const p of PARAMS) {
+    const [lo, hi] = DEFAULTS.permitted_ranges[p];
+    const levels = DEFAULTS.levels[p];
+    const tr = document.createElement('tr');
+    tr.innerHTML =
+      '<td><input type="checkbox" class="vary" data-p="' + p + '" checked></td>' +
+      '<td>' + p + '</td>' +
+      '<td><input type="number" step="any" class="val" data-p="' + p + '" value="' + DEFAULTS.query_instance[p] + '"></td>' +
+      '<td class="muted" title="Levels: ' + levels.map(fmt).join(', ') + '">' +
+        fmt(lo) + ' to ' + fmt(hi) + ' (' + levels.length + ' levels)</td>';
+    tbody.appendChild(tr);
+  }
+  const pr = DEFAULTS.prediction;
+  $('basepred').textContent = 'Baseline prediction ' + fmt(pr.pred) + ', lower bound ' + fmt(pr.lower) + ', upper bound ' + fmt(pr.upper);
+  clearResults();
+  setStatus('');
+}
+
+function currentQuery() {
+  const q = {};
+  document.querySelectorAll('.val').forEach(el => { q[el.dataset.p] = parseFloat(el.value); });
+  return q;
+}
+
+function currentVary() {
+  return Array.from(document.querySelectorAll('.vary')).filter(el => el.checked).map(el => el.dataset.p);
+}
+
+function clearResults() {
+  $('results-title').textContent = '';
+  $('results').querySelector('thead').innerHTML = '';
+  $('results').querySelector('tbody').innerHTML = '';
+}
+
+function showResults(title, cfs, query, tau) {
+  $('results-title').textContent = title;
+  const cols = PARAMS.concat(['pred', 'lower', 'distance']);
+  $('results').querySelector('thead').innerHTML =
+    '<tr>' + cols.map(c => '<th>' + c + '</th>').join('') + '<th>lower &ge; ' + tau + '</th></tr>';
+  const tbody = $('results').querySelector('tbody');
+  tbody.innerHTML = '';
+  if (!cfs.length) {
+    tbody.innerHTML = '<tr><td colspan="' + (cols.length + 1) + '">No counterfactuals found.</td></tr>';
+    return;
+  }
+  for (const cf of cfs) {
+    const tr = document.createElement('tr');
+    let html = '';
+    for (const c of cols) {
+      const changed = PARAMS.includes(c) && Math.abs(cf[c] - query[c]) > 1e-9;
+      html += '<td' + (changed ? ' class="changed"' : '') + '>' + fmt(cf[c]) + '</td>';
+    }
+    const ok = cf.lower >= tau - 1e-9;
+    html += '<td class="' + (ok ? 'ok' : 'bad') + '">' + (ok ? 'yes' : 'no') + '</td>';
+    tr.innerHTML = html;
+    tbody.appendChild(tr);
+  }
+}
+
+async function post(url, body) {
+  const res = await fetch(url, {
+    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  if (!data.success) throw new Error(data.error || 'Request failed');
+  return data;
+}
+
+async function run(kind) {
+  const query = currentQuery();
+  const tau = parseFloat($('tau').value);
+  const body = {
+    query_instance: query,
+    threshold: tau,
+    total_CFs: parseInt($('ncfs').value, 10),
+    permitted_range: DEFAULTS.permitted_ranges,
+    features_to_vary: currentVary()
+  };
+  const btns = document.querySelectorAll('button');
+  btns.forEach(b => b.disabled = true);
+  try {
+    if (kind === 'dice') {
+      setStatus('Running DiCE...');
+      const data = await post('/api/generate', body);
+      const qp = data.query_predictions;
+      $('basepred').textContent = 'Baseline prediction ' + fmt(qp.pred) + ', lower bound ' + fmt(qp.lower) + ', upper bound ' + fmt(qp.upper);
+      showResults('DiCE counterfactuals (snapped to simulated levels)', data.counterfactuals, query, tau);
+      setStatus('');
+    } else {
+      setStatus('Searching the grid (the first call builds and scores the whole grid, so it can take a while)...');
+      const data = await post('/api/nearest_on_grid', body);
+      showResults('Nearest grid points: ' + data.n_feasible + ' of ' + data.n_grid + ' grid points reach the lower bound',
+                  data.counterfactuals, query, tau);
+      setStatus('');
+    }
+  } catch (e) {
+    setStatus(e.message, true);
+  } finally {
+    btns.forEach(b => b.disabled = false);
+  }
+}
+
+$('btn-new').addEventListener('click', loadDefaults);
+$('btn-dice').addEventListener('click', () => run('dice'));
+$('btn-grid').addEventListener('click', () => run('grid'));
+loadDefaults();
+</script>
+{% endraw %}
+</body>
+</html>
