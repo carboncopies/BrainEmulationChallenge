@@ -58,13 +58,15 @@ shape=regions;
 regions=In;
 
 # 3D appearance of each region
-In.shape=disc;
+# A hexagon can be tiled, which attraction_wraparound (below) needs.
+In.shape=hexagon;
 In.neurons=0;
 In.pyramidal=16;
 In.interneuron=16;
 In.minneuronseparation=10;
 In.centerZ=-300;
-In.shape.radius=100;
+# Center to corner. 110 gives the same area as the disc with radius 100 used until 2026-12.
+In.shape.radius=110;
 In.shape.thickness=20;
 
 # REGION SPECIFIC AND NEURON TYPE SPECIFIC MODEL PARAMETERS
@@ -139,6 +141,11 @@ all_axons.direction_model=segment_history_tension;
 all_axons.dm_label=axondm;
 all_axons.axondm.dm_weight=0.2;
 all_axons.axondm.direction_model=cell_attraction;
+# Attraction as if the tissue went on sideways, so that axons do not ball up at the center.
+attraction_wraparound=In;
+# Attraction fades where the summed pull is weak: dm_weight is its maximum strength, and
+# half of that is reached where the pull equals that of one attraction point at 3 micron.
+all_axons.axondm.attraction_half_distance=3;
 
 detailed_chemical_factors=true;
 soma_attraction_weight=0.0;
@@ -317,8 +324,10 @@ Abranchesatturns=false;
 Dbranchesatturns=false;
 candidate_synapses=true;
 
+# Fibre diameters: Netmorph's default model since 2026-12 (path_distance) sets them by
+# kind of fibre and distance from the soma. It needs a NES with that Netmorph: with an
+# older one, fibres get no diameters.
 fibrediameter=true;
-neurite_diameter_model=rall;
 
 # SIMULATION RUNTIME AND SAMPLING PARAMETERS
 # Data is collected at intervals of 4320 seconds.
