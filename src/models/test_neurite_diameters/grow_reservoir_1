@@ -398,9 +398,10 @@ Abranchesatturns=false;
 Dbranchesatturns=false;
 candidate_synapses=true;
 
+# Fibre diameters: Netmorph's default model since 2026-12 (path_distance) sets them by
+# kind of fibre and distance from the soma. It needs a NES with that Netmorph: with an
+# older one, fibres get no diameters.
 fibrediameter=true;
-neurite_diameter_model=rall;
-ndm.d_max=10.0;
 
 # SIMULATION RUNTIME AND SAMPLING PARAMETERS
 # Data is collected at intervals of 4320 seconds.
