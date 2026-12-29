@@ -705,6 +705,10 @@ pyr1.oblique.E_competes_with=same_arbor;
 D_synmax.pyramidal.pyramidal=4;
 D_synmax.pyramidal.interneuron=4;
 D_synmax.interneuron.pyramidal=4;
+# Keep the original axon contact point formula so that this model, used by
+# the BrainGenix xor_scnm tutorial, grows the same network as before the
+# 2026-11 fix. Remove this line (or set corrected) for the corrected formula.
+synapse_contact_fraction=legacy;
 
 # GENERAL SIMULATION PARAMETERS
 # Branching is not enforced at the root length of axons and dendrites
@@ -723,6 +727,11 @@ branchinsegment=true;
 Abranchesatturns=false;
 Dbranchesatturns=false;
 candidate_synapses=true;
+
+# Keep the synapse rule that Netmorph used until 2026-11 (D_synmax between the
+# center lines of fibres), so that this model grows the same network with later
+# versions. Earlier versions ignore this line.
+netmorph_compat=2026.11;
 
 fibrediameter=true;
 neurite_diameter_model=rall;
