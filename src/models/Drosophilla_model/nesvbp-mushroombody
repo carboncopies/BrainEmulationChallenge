@@ -304,8 +304,10 @@ Abranchesatturns=false;
 Dbranchesatturns=false;
 candidate_synapses=true;
 
+# Fibre diameters: Netmorph's default model since 2026-12 (path_distance) sets them by
+# kind of fibre and distance from the soma. It needs a NES with that Netmorph: with an
+# older one, fibres get no diameters.
 fibrediameter=true;
-neurite_diameter_model=rall;
 
 # CANDIDATE SYNAPSE MAX DISTANCE, PER PRE/POST TYPE PAIR
 # The reference example only ever connects pyramidal<->pyramidal and
