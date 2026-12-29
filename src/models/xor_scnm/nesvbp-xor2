@@ -423,6 +423,11 @@ Abranchesatturns=false;
 Dbranchesatturns=false;
 candidate_synapses=true;
 
+# Keep the synapse rule that Netmorph used until 2026-11 (D_synmax between the
+# center lines of fibres), so that this model grows the same network with later
+# versions. Earlier versions ignore this line.
+netmorph_compat=2026.11;
+
 fibrediameter=true;
 neurite_diameter_model=rall;
 ndm.d_max=10.0;
