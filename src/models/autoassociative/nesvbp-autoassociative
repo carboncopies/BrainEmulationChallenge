@@ -329,6 +329,19 @@ candidate_synapses=true;
 # older one, fibres get no diameters.
 fibrediameter=true;
 
+# Largest gap [micron] between the surfaces of an axon and a dendrite that a synapse can bridge.
+# Fibres turn aside for each other (avoid_fibres, the default since 2026-12), and then many pass
+# just over 0.1 micron from an interneuron dendrite. 0.2 is what a bouton can bridge: the model
+# draws an axon as an even cylinder, 0.29 micron wide for a pyramidal cell. Real boutons are
+# 0.40 micron wide on shafts of 0.17 micron, often to one side of the shaft (CA3 to CA1 axons,
+# Shepherd and Harris 1998, J Neurosci 18:8300). Such a bouton reaches about 0.17 micron beyond the
+# cylinder, and the synaptic cleft adds 0.02. Boutons of cortical interneurons are larger, about
+# 0.77 by 0.47 micron (Karube et al. 2004, J Neurosci 24:2853).
+# Not set here, so Netmorph's defaults apply: pyramidal to pyramidal 1.0 (reached by spines), and
+# interneuron to pyramidal 0.1 (mostly on the soma and dendritic shafts, not on spines).
+D_synmax.pyramidal.interneuron=0.2;
+D_synmax.interneuron.interneuron=0.2;
+
 # SIMULATION RUNTIME AND SAMPLING PARAMETERS
 # Data is collected at intervals of 4320 seconds.
 # This data is used to produce statistical output
