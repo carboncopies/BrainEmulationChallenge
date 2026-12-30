@@ -1,0 +1,262 @@
+{
+ "arm": "B",
+ "stamp": "20261220-101830",
+ "port": 8740,
+ "prereg": "../PREREG_R1R.md",
+ "pyclient": "/home/johnjose/BrainGenix/wt/pyclient-main-r1r",
+ "seeds": {
+  "63121": {
+   "name": "Hp1",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/models/Hp1.netmorph",
+   "modeltext_sha256": "f0811916c25b27968259f1b2a945223dbf758df4f4e6c6cd35b855e4386f2734",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H1/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/",
+   "start_err": 0,
+   "t_start": 1797790711.3366942,
+   "status": "Done",
+   "grow_s": 1550.4,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/202612201018_net.txt.synapses",
+    "synapses_bytes": 3837996,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/202612201018_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1-grown-20261220-101830",
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6093,
+    "n_keys_conn": 6093,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2254,
+     "values": {
+      "0.2": 2254
+     }
+    },
+    "GABA": {
+     "n_groups": 2315,
+     "values": {
+      "0.2": 2315
+     }
+    },
+    "NMDA": {
+     "n_groups": 1524,
+     "values": {
+      "0.2": 1524
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 540, 'StatusCode': 0}",
+    "s": 0.11,
+    "gaba_after": {
+     "n_groups": 2315,
+     "values": {
+      "1.0": 2315
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1_w1-20261220-101830",
+   "patch": {
+    "gaba_receptors_set_w1": 16200,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2315,
+     "values": {
+      "1.0": 2315
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6093,
+     "n_keys_conn": 6093,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   }
+  },
+  "63122": {
+   "name": "Hp2",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/models/Hp2.netmorph",
+   "modeltext_sha256": "2076f113515e0c2cb430e2ad5b6747f2fdd90ccd433bdbecc8d374af3cfe2ebc",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H2/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/",
+   "start_err": 0,
+   "t_start": 1797790711.3781276,
+   "status": "Done",
+   "grow_s": 1488.9,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/202612201018_net.txt.synapses",
+    "synapses_bytes": 4049139,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/202612201018_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2-grown-20261220-101830",
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6998,
+    "n_keys_conn": 6998,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2665,
+     "values": {
+      "0.2": 2665
+     }
+    },
+    "GABA": {
+     "n_groups": 2273,
+     "values": {
+      "0.2": 2273
+     }
+    },
+    "NMDA": {
+     "n_groups": 2060,
+     "values": {
+      "0.2": 2060
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 1781, 'StatusCode': 0}",
+    "s": 0.17,
+    "gaba_after": {
+     "n_groups": 2273,
+     "values": {
+      "1.0": 2273
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2_w1-20261220-101830",
+   "patch": {
+    "gaba_receptors_set_w1": 15878,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2273,
+     "values": {
+      "1.0": 2273
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6998,
+     "n_keys_conn": 6998,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   }
+  },
+  "63123": {
+   "name": "Hp3",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/models/Hp3.netmorph",
+   "modeltext_sha256": "bf225a68f60e350e0b994ea0a16da43a56f2aac007f71162ad0e363e2a019b4b",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H3/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/",
+   "start_err": 0,
+   "t_start": 1797790711.4262884,
+   "status": "Done",
+   "grow_s": 1468.8,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/202612201018_net.txt.synapses",
+    "synapses_bytes": 3716341,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/202612201018_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3-grown-20261220-101830",
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6853,
+    "n_keys_conn": 6853,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2537,
+     "values": {
+      "0.2": 2537
+     }
+    },
+    "GABA": {
+     "n_groups": 2255,
+     "values": {
+      "0.2": 2255
+     }
+    },
+    "NMDA": {
+     "n_groups": 2061,
+     "values": {
+      "0.2": 2061
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 2595, 'StatusCode': 0}",
+    "s": 0.11,
+    "gaba_after": {
+     "n_groups": 2255,
+     "values": {
+      "1.0": 2255
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3_w1-20261220-101830",
+   "patch": {
+    "gaba_receptors_set_w1": 15215,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2255,
+     "values": {
+      "1.0": 2255
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6853,
+     "n_keys_conn": 6853,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   }
+  }
+ },
+ "done": true
+}

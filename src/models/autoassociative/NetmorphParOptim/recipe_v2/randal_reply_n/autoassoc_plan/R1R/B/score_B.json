@@ -1,0 +1,3606 @@
+{
+ "label": "B",
+ "run": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/runs/r1r_B_20261220-101830.json",
+ "tester_dir": "/home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester",
+ "tester_sha": "dd5b9179795db515de275554aa8d2a59c618e12a",
+ "step1": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json",
+ "seeds": {
+  "Hp1": {
+   "seed": 63121,
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/",
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1_w1-20261220-101830",
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1-grown-20261220-101830",
+   "tester_runs": {
+    "netmorph": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/ --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp1_netmorph --format netmorph --name Hp1",
+     "rc": 0
+    },
+    "w1_typed": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp1_w1_typed --format nes --cell-types /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/ --name Hp1_w1",
+     "rc": 0
+    },
+    "w1_default": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp1_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp1_w1_default --format nes --name Hp1_w1_default",
+     "rc": 0
+    }
+   },
+   "gates_netmorph": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 53625.802518061995,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 57354.95766565786,
+      "sd": 9161.400473570093,
+      "p10": 42858.04631202851,
+      "p90": 63819.66143895729,
+      "min": 35367.6079069614,
+      "max": 69089.01299319926,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 11680.690468584322,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11056.165721004316,
+      "sd": 3288.114168052691,
+      "p10": 8180.763156565271,
+      "p90": 15539.802964707138,
+      "min": 6528.109064548511,
+      "max": 24257.287355699867,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8666.376015797905,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8686.255117250774,
+      "sd": 2213.190797482161,
+      "p10": 6278.642187298629,
+      "p90": 10748.59713803168,
+      "min": 4903.765844079087,
+      "max": 14072.462119975135,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 285.4784011819485,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.8267455487538,
+      "sd": 15.72978005752061,
+      "p10": 264.3373836869152,
+      "p90": 301.35014266462144,
+      "min": 259.27383128080163,
+      "max": 319.28926374722,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.954573357888275,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19030079803560468,
+      "p90": 4.0,
+      "max": 19.0,
+      "n": 1629
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.0848,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.2816,
+      "p90": 4.0,
+      "max": 9.0,
+      "n": 625
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.388038942976356,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2157
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.6708860759493671,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 158
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.10020915354330709,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 12.7265625,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 35.0,
+      "max": 124.0,
+      "mean": 12.7265625
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 124.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 44.0,
+      "median": 110.0,
+      "min": 14.0,
+      "n": 128,
+      "frac_ge_140": 0.3515625
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 34.72222222222222,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 24.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9361979166666666,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.5163398692810458,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "REPORT",
+     "value": 108.45813775848293,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {
+      "mean": 145.33887250820274,
+      "p10": 30.271751303101862,
+      "p90": 306.6792028738479,
+      "max": 824.2992206479028,
+      "n": 15936
+     }
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 23236.62169141672,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 392.34517669589934,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 373.95052205587376,
+      "max": 472.9934907404082
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_typed": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 53625.80254765346,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 57354.95774553495,
+      "sd": 9161.400509272034,
+      "p10": 42858.04612938528,
+      "p90": 63819.66152913914,
+      "min": 35367.60806591548,
+      "max": 69089.01308029021,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 11680.690469913614,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11056.165769398665,
+      "sd": 3288.11416124817,
+      "p10": 8180.763134738434,
+      "p90": 15539.802933543084,
+      "min": 6528.109117282665,
+      "max": 24257.287176261398,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8666.376038003962,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8686.255158594617,
+      "sd": 2213.190801276103,
+      "p10": 6278.642244717053,
+      "p90": 10748.597153010567,
+      "min": 4903.765871124378,
+      "max": 14072.462170577432,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 285.4784007238764,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.826738185521,
+      "sd": 15.729780345263853,
+      "p10": 264.33738000535294,
+      "p90": 301.3501414382908,
+      "min": 259.27382757343764,
+      "max": 319.289259336195,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.954573357888275,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19030079803560468,
+      "p90": 4.0,
+      "max": 19.0,
+      "n": 1629
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.0848,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.2816,
+      "p90": 4.0,
+      "max": 9.0,
+      "n": 625
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.388038942976356,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2157
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.6708860759493671,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 158
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.10020915354330709,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 12.7265625,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 35.0,
+      "max": 124.0,
+      "mean": 12.7265625
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 99.59999406337738,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 35.199997901916504,
+      "median": 87.99999475479126,
+      "min": 11.199999332427979,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 124.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 44.0,
+      "median": 110.0,
+      "min": 14.0,
+      "n": 128,
+      "frac_ge_140": 0.3515625
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 34.72222222222222,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 24.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9361979166666666,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.5163398692810458,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 30500.525726576972,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 392.3451753070705,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 373.95051811862663,
+      "max": 472.99349345706713
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_default": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 53625.80254765346,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 57354.95774553495,
+      "sd": 9161.400509272034,
+      "p10": 42858.04612938528,
+      "p90": 63819.66152913914,
+      "min": 35367.60806591548,
+      "max": 69089.01308029021,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 11680.690469913614,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11056.165769398665,
+      "sd": 3288.11416124817,
+      "p10": 8180.763134738434,
+      "p90": 15539.802933543084,
+      "min": 6528.109117282665,
+      "max": 24257.287176261398,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8666.376038003962,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8686.255158594617,
+      "sd": 2213.190801276103,
+      "p10": 6278.642244717053,
+      "p90": 10748.597153010567,
+      "min": 4903.765871124378,
+      "max": 14072.462170577432,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 285.4784007238764,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.826738185521,
+      "sd": 15.729780345263853,
+      "p10": 264.33738000535294,
+      "p90": 301.3501414382908,
+      "min": 259.27382757343764,
+      "max": 319.289259336195,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.954573357888275,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19030079803560468,
+      "p90": 4.0,
+      "max": 19.0,
+      "n": 1629
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.0848,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.2816,
+      "p90": 4.0,
+      "max": 9.0,
+      "n": 625
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.388038942976356,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2157
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.6708860759493671,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 158
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.10020915354330709,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 12.7265625,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 35.0,
+      "max": 124.0,
+      "mean": 12.7265625
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 99.59999406337738,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 35.199997901916504,
+      "median": 87.99999475479126,
+      "min": 11.199999332427979,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 124.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 44.0,
+      "median": 110.0,
+      "min": 14.0,
+      "n": 128,
+      "frac_ge_140": 0.3515625
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 34.72222222222222,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 24.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9361979166666666,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.5163398692810458,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 30500.525726576972,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 392.3451753070705,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 373.95051811862663,
+      "max": 472.99349345706713
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "meta_w1_typed": {
+    "file_version": 1,
+    "cell_type_source": "supplied: /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 934094,
+     "Sph": 146,
+     "Cyl": 913261,
+     "Box": 20687,
+     "Comp": 913407,
+     "Rec": 23553,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "receptors_grouped_when_saved": true
+   },
+   "meta_w1_default": {
+    "file_version": 1,
+    "cell_type_source": "Netmorph neuron type stored in the NES model file (version 1)",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 934094,
+     "Sph": 146,
+     "Cyl": 913261,
+     "Box": 20687,
+     "Comp": 913407,
+     "Rec": 23553,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    }
+   },
+   "type_map_default": {
+    "interneuron": "interneuron",
+    "pyramidal": "pyramidal"
+   },
+   "cell_types": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
+   },
+   "delays": {
+    "pyramidal->pyramidal AMPA": {
+     "n": 3184,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->interneuron AMPA": {
+     "n": 1303,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->pyramidal GABA": {
+     "n": 15936,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->interneuron GABA": {
+     "n": 264,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->pyramidal NMDA": {
+     "n": 2866,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    }
+   },
+   "file_facts_w1": {
+    "version": 1,
+    "flags": 1,
+    "counts": {
+     "SG": 934094,
+     "Sph": 146,
+     "Cyl": 913261,
+     "Box": 20687,
+     "Comp": 913407,
+     "Rec": 23553,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "n_neurons": 146,
+    "unmapped": 0
+   },
+   "B05": [
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 99.59999406337738,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 35.199997901916504,
+      "median": 87.99999475479126,
+      "min": 11.199999332427979,
+      "n": 128
+     }
+    }
+   ]
+  },
+  "Hp2": {
+   "seed": 63122,
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/",
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2_w1-20261220-101830",
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2-grown-20261220-101830",
+   "tester_runs": {
+    "netmorph": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/ --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp2_netmorph --format netmorph --name Hp2",
+     "rc": 0
+    },
+    "w1_typed": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp2_w1_typed --format nes --cell-types /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/ --name Hp2_w1",
+     "rc": 0
+    },
+    "w1_default": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp2_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp2_w1_default --format nes --name Hp2_w1_default",
+     "rc": 0
+    }
+   },
+   "gates_netmorph": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 52153.22166417479,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 51127.90359236898,
+      "sd": 8387.53446028851,
+      "p10": 43422.539720759334,
+      "p90": 61027.141772785755,
+      "min": 38389.272699069596,
+      "max": 72713.78413871616,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12059.001831882044,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11693.347177340063,
+      "sd": 3864.600256661797,
+      "p10": 8403.311035034203,
+      "p90": 15897.122981787548,
+      "min": 5074.48791801858,
+      "max": 35768.48853223902,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8987.530627641094,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 9159.351071112123,
+      "sd": 1757.9797006642598,
+      "p10": 6715.820779810845,
+      "p90": 10538.682423864893,
+      "min": 6030.56695622319,
+      "max": 12469.481983138323,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 280.26929449149213,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.75310615113995,
+      "sd": 17.264279133812373,
+      "p10": 256.6437800577726,
+      "p90": 299.57996820211304,
+      "min": 242.81391533298003,
+      "max": 304.40968828868273,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.8490480507706255,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19990933816863102,
+      "p90": 4.0,
+      "max": 11.0,
+      "n": 2206
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.6949891067538125,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.3333333333333333,
+      "p90": 6.0,
+      "max": 17.0,
+      "n": 459
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.274074074074074,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2160
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4690265486725664,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 113
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13570374015748032,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 54.3,
+      "max": 115.0,
+      "mean": 17.234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 122.75,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 45.7,
+      "median": 112.5,
+      "min": 17.0,
+      "n": 128,
+      "frac_ge_140": 0.3828125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 25.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 8.0,
+      "p10": 1.0,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.369281045751634,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "REPORT",
+     "value": 109.56324687178173,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {
+      "mean": 146.70421011029234,
+      "p10": 31.78697864578089,
+      "p90": 312.0125257472038,
+      "max": 819.7822885873667,
+      "n": 15712
+     }
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 23236.62169141672,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.8430183128399,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 384.69580643826885,
+      "max": 485.8444915488404
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_typed": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 52153.2216993285,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 51127.90363795442,
+      "sd": 8387.534474287455,
+      "p10": 43422.53952690914,
+      "p90": 61027.14168018666,
+      "min": 38389.27277078321,
+      "max": 72713.78426841031,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12059.00183884934,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11693.34719207098,
+      "sd": 3864.6002544025946,
+      "p10": 8403.311046868172,
+      "p90": 15897.122911543822,
+      "min": 5074.488047527642,
+      "max": 35768.4886120901,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8987.530639310973,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 9159.351096168131,
+      "sd": 1757.9797046953367,
+      "p10": 6715.8208207319485,
+      "p90": 10538.682389755868,
+      "min": 6030.566971956236,
+      "max": 12469.482131831997,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 280.2692939725231,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.7531013747614,
+      "sd": 17.264277490532706,
+      "p10": 256.6437777282145,
+      "p90": 299.57996410752713,
+      "min": 242.81391624729397,
+      "max": 304.4096895908321,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.8490480507706255,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19990933816863102,
+      "p90": 4.0,
+      "max": 11.0,
+      "n": 2206
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.6949891067538125,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.3333333333333333,
+      "p90": 6.0,
+      "max": 17.0,
+      "n": 459
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.274074074074074,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2160
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4690265486725664,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 113
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13570374015748032,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 54.3,
+      "max": 115.0,
+      "mean": 17.234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 98.19999414682388,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 36.559997820854186,
+      "median": 89.99999463558197,
+      "min": 13.599999189376831,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 122.75,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 45.7,
+      "median": 112.5,
+      "min": 17.0,
+      "n": 128,
+      "frac_ge_140": 0.3828125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 25.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 8.0,
+      "p10": 1.0,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.369281045751634,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 31108.62390619529,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.8430158229739,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 384.69580081838126,
+      "max": 485.84447805206185
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_default": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 52153.2216993285,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 51127.90363795442,
+      "sd": 8387.534474287455,
+      "p10": 43422.53952690914,
+      "p90": 61027.14168018666,
+      "min": 38389.27277078321,
+      "max": 72713.78426841031,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12059.00183884934,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11693.34719207098,
+      "sd": 3864.6002544025946,
+      "p10": 8403.311046868172,
+      "p90": 15897.122911543822,
+      "min": 5074.488047527642,
+      "max": 35768.4886120901,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8987.530639310973,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 9159.351096168131,
+      "sd": 1757.9797046953367,
+      "p10": 6715.8208207319485,
+      "p90": 10538.682389755868,
+      "min": 6030.566971956236,
+      "max": 12469.482131831997,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 280.2692939725231,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 285.7531013747614,
+      "sd": 17.264277490532706,
+      "p10": 256.6437777282145,
+      "p90": 299.57996410752713,
+      "min": 242.81391624729397,
+      "max": 304.4096895908321,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.8490480507706255,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.19990933816863102,
+      "p90": 4.0,
+      "max": 11.0,
+      "n": 2206
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.6949891067538125,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.3333333333333333,
+      "p90": 6.0,
+      "max": 17.0,
+      "n": 459
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 7.274074074074074,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2160
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4690265486725664,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 6.0,
+      "n": 113
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13570374015748032,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 5.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 54.3,
+      "max": 115.0,
+      "mean": 17.234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 98.19999414682388,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 36.559997820854186,
+      "median": 89.99999463558197,
+      "min": 13.599999189376831,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 122.75,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 45.7,
+      "median": 112.5,
+      "min": 17.0,
+      "n": 128,
+      "frac_ge_140": 0.3828125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 25.5,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 8.0,
+      "p10": 1.0,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.369281045751634,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 31108.62390619529,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.8430158229739,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 384.69580081838126,
+      "max": 485.84447805206185
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "meta_w1_typed": {
+    "file_version": 1,
+    "cell_type_source": "supplied: /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 913390,
+     "Sph": 146,
+     "Cyl": 892050,
+     "Box": 21194,
+     "Comp": 892196,
+     "Rec": 24885,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "receptors_grouped_when_saved": true
+   },
+   "meta_w1_default": {
+    "file_version": 1,
+    "cell_type_source": "Netmorph neuron type stored in the NES model file (version 1)",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 913390,
+     "Sph": 146,
+     "Cyl": 892050,
+     "Box": 21194,
+     "Comp": 892196,
+     "Rec": 24885,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    }
+   },
+   "type_map_default": {
+    "interneuron": "interneuron",
+    "pyramidal": "pyramidal"
+   },
+   "cell_types": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
+   },
+   "delays": {
+    "pyramidal->pyramidal AMPA": {
+     "n": 4079,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->interneuron AMPA": {
+     "n": 1237,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->pyramidal GABA": {
+     "n": 15712,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->interneuron GABA": {
+     "n": 166,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->pyramidal NMDA": {
+     "n": 3691,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    }
+   },
+   "file_facts_w1": {
+    "version": 1,
+    "flags": 1,
+    "counts": {
+     "SG": 913390,
+     "Sph": 146,
+     "Cyl": 892050,
+     "Box": 21194,
+     "Comp": 892196,
+     "Rec": 24885,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "n_neurons": 146,
+    "unmapped": 0
+   },
+   "B05": [
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 98.19999414682388,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 36.559997820854186,
+      "median": 89.99999463558197,
+      "min": 13.599999189376831,
+      "n": 128
+     }
+    }
+   ]
+  },
+  "Hp3": {
+   "seed": 63123,
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/",
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3_w1-20261220-101830",
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3-grown-20261220-101830",
+   "tester_runs": {
+    "netmorph": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/ --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp3_netmorph --format netmorph --name Hp3",
+     "rc": 0
+    },
+    "w1_typed": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp3_w1_typed --format nes --cell-types /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/ --name Hp3_w1",
+     "rc": 0
+    },
+    "w1_default": {
+     "cmd": "/home/johnjose/BrainGenix/BrainEmulationChallenge/venv/bin/python -I /home/johnjose/BrainGenix/wt/bec-rt-main-r1r/src/components/realism_tester/realism_tester.py --model /var/lib/BrainGenix/NES/johnjose/Models/R1RB-Hp3_w1-20261220-101830 --profile ca3_verified --step1 /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/randal_dec6/STEP1_ASSUMPTIONS_v4.json --out /home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1R/B/tester/B_Hp3_w1_default --format nes --name Hp3_w1_default",
+     "rc": 0
+    }
+   },
+   "gates_netmorph": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 49839.90535689865,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 50227.559279144756,
+      "sd": 5495.495896983285,
+      "p10": 43146.356651408474,
+      "p90": 56397.82505485997,
+      "min": 40930.187506891976,
+      "max": 60340.50360212015,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12087.119198062775,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11654.196664892283,
+      "sd": 4135.861131515735,
+      "p10": 8509.665940138324,
+      "p90": 15492.965248098582,
+      "min": 6445.197183156337,
+      "max": 42789.5825551142,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8616.220763975327,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8706.377382556951,
+      "sd": 1928.9885571833363,
+      "p10": 6327.022011261874,
+      "p90": 10851.00547736538,
+      "min": 5860.616977748054,
+      "max": 12291.67058044934,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 283.72808171126957,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 279.1726115799741,
+      "sd": 29.47591862994868,
+      "p10": 252.87487386660501,
+      "p90": 324.8790688130933,
+      "min": 250.48331694186896,
+      "max": 343.91595705553067,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.6415514935354436,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.1506910387873384,
+      "p90": 3.0,
+      "max": 12.0,
+      "n": 2243
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.479591836734694,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.30272108843537415,
+      "p90": 5.0,
+      "max": 14.0,
+      "n": 294
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 6.995357474466109,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2154
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4554455445544554,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 4.0,
+      "n": 101
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13797982283464566,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.5234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 8.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 57.3,
+      "max": 99.0,
+      "mean": 17.5234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 117.71875,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 52.0,
+      "median": 105.5,
+      "min": 25.0,
+      "n": 128,
+      "frac_ge_140": 0.3203125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 16.333333333333332,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 5.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9348958333333334,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.3300653594771242,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "REPORT",
+     "value": 107.27220725768296,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {
+      "mean": 146.5927227194387,
+      "p10": 30.88763932329934,
+      "p90": 314.1202102769233,
+      "max": 831.3962049226025,
+      "n": 15068
+     }
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 23236.62169141672,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.2552496157365,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 391.68680516707263,
+      "max": 503.28171013235186
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_typed": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 49839.9053708374,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 50227.55900216414,
+      "sd": 5495.495950887008,
+      "p10": 43146.356546878655,
+      "p90": 56397.825423428665,
+      "min": 40930.187227318616,
+      "max": 60340.50392434775,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12087.119196000756,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11654.196696838237,
+      "sd": 4135.861141710124,
+      "p10": 8509.665953111089,
+      "p90": 15492.965173982126,
+      "min": 6445.197219627691,
+      "max": 42789.58248243347,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8616.22077752415,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8706.377500341336,
+      "sd": 1928.9885777898087,
+      "p10": 6327.021997831006,
+      "p90": 10851.005474889962,
+      "min": 5860.617005715131,
+      "max": 12291.670569491787,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 283.72808422903483,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 279.17261860515305,
+      "sd": 29.475918038483314,
+      "p10": 252.8748877514525,
+      "p90": 324.87906452446225,
+      "min": 250.48331295510224,
+      "max": 343.91595685703044,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.6415514935354436,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.1506910387873384,
+      "p90": 3.0,
+      "max": 12.0,
+      "n": 2243
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.479591836734694,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.30272108843537415,
+      "p90": 5.0,
+      "max": 14.0,
+      "n": 294
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 6.995357474466109,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2154
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4554455445544554,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 4.0,
+      "n": 101
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13797982283464566,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.5234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 8.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 57.3,
+      "max": 99.0,
+      "mean": 17.5234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 94.17499438673258,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 41.59999752044678,
+      "median": 84.39999496936798,
+      "min": 19.999998807907104,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 117.71875,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 52.0,
+      "median": 105.5,
+      "min": 25.0,
+      "n": 128,
+      "frac_ge_140": 0.3203125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 16.333333333333332,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 5.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9348958333333334,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.3300653594771242,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 30276.14640812061,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.2552475406224,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 391.68680197116373,
+      "max": 503.2817152640243
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "gates_w1_default": [
+    {
+     "id": "A-01",
+     "status": "PASS",
+     "value": 0.1232876712328767,
+     "band": [
+      0.07,
+      0.125
+     ],
+     "metric": "proportion.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "A-03",
+     "status": "PASS",
+     "value": 49839.9053708374,
+     "band": [
+      21000.0,
+      59000.0
+     ],
+     "metric": "length.axon.interneuron",
+     "reported": {
+      "median": 50227.55900216414,
+      "sd": 5495.495950887008,
+      "p10": 43146.356546878655,
+      "p90": 56397.825423428665,
+      "min": 40930.187227318616,
+      "max": 60340.50392434775,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-04",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "A-05",
+     "status": "PASS",
+     "value": 12087.119196000756,
+     "band": [
+      9300.0,
+      15800.0
+     ],
+     "metric": "length.dendrite.pyramidal",
+     "reported": {
+      "median": 11654.196696838237,
+      "sd": 4135.861141710124,
+      "p10": 8509.665953111089,
+      "p90": 15492.965173982126,
+      "min": 6445.197219627691,
+      "max": 42789.58248243347,
+      "n": 128
+     }
+    },
+    {
+     "id": "A-06",
+     "status": "PASS",
+     "value": 8616.22077752415,
+     "band": [
+      7000.0,
+      11000.0
+     ],
+     "metric": "length.dendrite.interneuron",
+     "reported": {
+      "median": 8706.377500341336,
+      "sd": 1928.9885777898087,
+      "p10": 6327.021997831006,
+      "p90": 10851.005474889962,
+      "min": 5860.617005715131,
+      "max": 12291.670569491787,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-07",
+     "status": "REPORT",
+     "value": 283.72808422903483,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.dendrite.interneuron",
+     "reported": {
+      "median": 279.17261860515305,
+      "sd": 29.475918038483314,
+      "p10": 252.8748877514525,
+      "p90": 324.87906452446225,
+      "min": 250.48331295510224,
+      "max": 343.91595685703044,
+      "n": 18
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 1.6415514935354436,
+     "band": [
+      0.75,
+      2.5
+     ],
+     "metric": "syn_per_pair.pyramidal.to.pyramidal",
+     "reported": {
+      "median": 1.0,
+      "frac_ge_3": 0.1506910387873384,
+      "p90": 3.0,
+      "max": 12.0,
+      "n": 2243
+     }
+    },
+    {
+     "id": "A-08",
+     "status": "PASS",
+     "value": 2.479591836734694,
+     "band": [
+      0.75,
+      3.75
+     ],
+     "metric": "syn_per_pair.pyramidal.to.interneuron",
+     "reported": {
+      "median": 2.0,
+      "frac_ge_3": 0.30272108843537415,
+      "p90": 5.0,
+      "max": 14.0,
+      "n": 294
+     }
+    },
+    {
+     "id": "A-09",
+     "status": "REPORT",
+     "value": 6.995357474466109,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.pyramidal",
+     "reported": {
+      "median": 6.0,
+      "p10": 1.0,
+      "p90": 15.0,
+      "n": 2154
+     }
+    },
+    {
+     "id": "A-10",
+     "status": "REPORT",
+     "value": 1.4554455445544554,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_per_pair.interneuron.to.interneuron",
+     "reported": {
+      "median": 1.0,
+      "p90": 3.0,
+      "max": 4.0,
+      "n": 101
+     }
+    },
+    {
+     "id": "B-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "B-02",
+     "status": "REPORT",
+     "value": 0.13797982283464566,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.pyramidal.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-03",
+     "status": "REPORT",
+     "value": 17.5234375,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-04",
+     "status": "REPORT",
+     "value": 8.0,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.pyramidal.from.pyramidal",
+     "reported": {
+      "p10": 0.0,
+      "p90": 57.3,
+      "max": 99.0,
+      "mean": 17.5234375
+     }
+    },
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 94.17499438673258,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 41.59999752044678,
+      "median": 84.39999496936798,
+      "min": 19.999998807907104,
+      "n": 128
+     }
+    },
+    {
+     "id": "B-05b",
+     "status": "REPORT",
+     "value": 117.71875,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "syn_dendrite.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 52.0,
+      "median": 105.5,
+      "min": 25.0,
+      "n": 128,
+      "frac_ge_140": 0.3203125
+     }
+    },
+    {
+     "id": "B-06",
+     "status": "REPORT",
+     "value": 16.333333333333332,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "sources.interneuron.from.pyramidal",
+     "reported": {
+      "median": 5.5,
+      "p10": 0.7000000000000002,
+      "n": 18
+     }
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.9348958333333334,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "B-07",
+     "status": "REPORT",
+     "value": 0.3300653594771242,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "conn_prob.interneuron.to.interneuron",
+     "reported": {}
+    },
+    {
+     "id": "B-08",
+     "status": "n/a",
+     "value": null,
+     "band": null,
+     "metric": "syn_path_from_soma.interneuron.to.pyramidal",
+     "reported": {}
+    },
+    {
+     "id": "C-01",
+     "status": "REPORT",
+     "value": 30276.14640812061,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "cells_per_volume",
+     "reported": {}
+    },
+    {
+     "id": "C-02",
+     "status": "REPORT",
+     "value": 394.2552475406224,
+     "band": [
+      null,
+      null
+     ],
+     "metric": "reach_max.axon.interneuron",
+     "reported": {
+      "median": 391.68680197116373,
+      "max": 503.2817152640243
+     }
+    },
+    {
+     "id": "CAP-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "CAP-03",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-01",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    },
+    {
+     "id": "REC-02",
+     "status": "NOT EVALUATED",
+     "value": null,
+     "band": null,
+     "metric": null,
+     "reported": null
+    }
+   ],
+   "meta_w1_typed": {
+    "file_version": 1,
+    "cell_type_source": "supplied: /var/lib/BrainGenix/NES/johnjose/NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 915979,
+     "Sph": 146,
+     "Cyl": 896207,
+     "Box": 19626,
+     "Comp": 896353,
+     "Rec": 22895,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "receptors_grouped_when_saved": true
+   },
+   "meta_w1_default": {
+    "file_version": 1,
+    "cell_type_source": "Netmorph neuron type stored in the NES model file (version 1)",
+    "geometry_mode": "labelled",
+    "axon_dendrite_labels": "read from compartment lists",
+    "counts": {
+     "SG": 915979,
+     "Sph": 146,
+     "Cyl": 896207,
+     "Box": 19626,
+     "Comp": 896353,
+     "Rec": 22895,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    }
+   },
+   "type_map_default": {
+    "interneuron": "interneuron",
+    "pyramidal": "pyramidal"
+   },
+   "cell_types": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
+   },
+   "delays": {
+    "pyramidal->pyramidal AMPA": {
+     "n": 3682,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->interneuron AMPA": {
+     "n": 729,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->pyramidal GABA": {
+     "n": 15068,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "interneuron->interneuron GABA": {
+     "n": 147,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    },
+    "pyramidal->pyramidal NMDA": {
+     "n": 3269,
+     "min": 1.100000023841858,
+     "median": 1.100000023841858,
+     "max": 1.100000023841858
+    }
+   },
+   "file_facts_w1": {
+    "version": 1,
+    "flags": 1,
+    "counts": {
+     "SG": 915979,
+     "Sph": 146,
+     "Cyl": 896207,
+     "Box": 19626,
+     "Comp": 896353,
+     "Rec": 22895,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    "n_neurons": 146,
+    "unmapped": 0
+   },
+   "B05": [
+    {
+     "id": "B-05",
+     "status": "PASS",
+     "value": 94.17499438673258,
+     "band": [
+      84.0,
+      140.0
+     ],
+     "metric": "g_in.pyramidal.from.interneuron",
+     "reported": {
+      "p10": 41.59999752044678,
+      "median": 84.39999496936798,
+      "min": 19.999998807907104,
+      "n": 128
+     }
+    }
+   ]
+  }
+ }
+}

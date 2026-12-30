@@ -460,11 +460,475 @@
    ]
   }
  },
- "identity_B_vs_A": null,
+ "identity_B_vs_A": {
+  "Hp1": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    6608,
+    6093
+   ],
+   "keys_only_in_one": 4971,
+   "value_diffs": 2954,
+   "examples": [
+    [
+     [
+      0,
+      1,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      3,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      15,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      16,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      51,
+      "GABA"
+     ],
+     [
+      3,
+      2.4,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "model.netmorph": false,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1843687,
+      "Sph": 146,
+      "Cyl": 1822902,
+      "Box": 20639,
+      "Comp": 1823048,
+      "Rec": 23619,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 1,
+     "flags": 1,
+     "counts": {
+      "SG": 934094,
+      "Sph": 146,
+      "Cyl": 913261,
+      "Box": 20687,
+      "Comp": 913407,
+      "Rec": 23553,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  },
+  "Hp2": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    6363,
+    6998
+   ],
+   "keys_only_in_one": 5619,
+   "value_diffs": 3150,
+   "examples": [
+    [
+     [
+      0,
+      2,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      3,
+      "GABA"
+     ],
+     [
+      2,
+      1.6,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      8,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      0,
+      9,
+      "GABA"
+     ],
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ],
+    [
+     [
+      0,
+      17,
+      "GABA"
+     ],
+     null,
+     [
+      1,
+      0.8,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "model.netmorph": false,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1855897,
+      "Sph": 146,
+      "Cyl": 1834872,
+      "Box": 20879,
+      "Comp": 1835018,
+      "Rec": 24311,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 1,
+     "flags": 1,
+     "counts": {
+      "SG": 913390,
+      "Sph": 146,
+      "Cyl": 892050,
+      "Box": 21194,
+      "Comp": 892196,
+      "Rec": 24885,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  },
+  "Hp3": {
+   "pair_table_equal": false,
+   "n_pairs": [
+    6859,
+    6853
+   ],
+   "keys_only_in_one": 220,
+   "value_diffs": 210,
+   "examples": [
+    [
+     [
+      18,
+      57,
+      "NMDA"
+     ],
+     null,
+     [
+      1,
+      0.55,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      18,
+      144,
+      "NMDA"
+     ],
+     null,
+     [
+      1,
+      0.55,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      19,
+      20,
+      "NMDA"
+     ],
+     null,
+     [
+      1,
+      0.55,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      19,
+      93,
+      "NMDA"
+     ],
+     null,
+     [
+      2,
+      1.1,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ]
+    ],
+    [
+     [
+      19,
+      118,
+      "AMPA"
+     ],
+     [
+      1,
+      0.98,
+      [
+       1.1
+      ],
+      [
+       0.2
+      ]
+     ],
+     null
+    ]
+   ],
+   "receptor_digest_equal": false,
+   "netmorph_files_equal": {
+    ".nibr.clp": true,
+    "model.netmorph": false,
+    "net.txt.bifurcationnodes": false,
+    "net.txt.continuationnodes": false,
+    "net.txt.growthcones": false,
+    "net.txt.header": true,
+    "net.txt.neurons": false,
+    "net.txt.obliquenodes": false,
+    "net.txt.rootnodes": false,
+    "net.txt.synapses": false,
+    "net.txt.tuftnodes": false,
+    "report": false,
+    "stats.m": false,
+    "warnings": true
+   },
+   "file_facts": [
+    {
+     "version": 0,
+     "flags": 0,
+     "counts": {
+      "SG": 1812173,
+      "Sph": 146,
+      "Cyl": 1792414,
+      "Box": 19613,
+      "Comp": 1792560,
+      "Rec": 22891,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    },
+    {
+     "version": 1,
+     "flags": 1,
+     "counts": {
+      "SG": 915979,
+      "Sph": 146,
+      "Cyl": 896207,
+      "Box": 19626,
+      "Comp": 896353,
+      "Rec": 22895,
+      "Neu": 146,
+      "Reg": 2,
+      "Circ": 2
+     },
+     "n_neurons": 146,
+     "unmapped": 0
+    }
+   ]
+  }
+ },
  "cols": [
   "old",
   "rescore",
-  "A"
+  "A",
+  "B"
  ],
  "table": {
   "Hp1|A-01|proportion.interneuron|netmorph": {
@@ -479,6 +943,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -499,6 +968,11 @@
     "status": "PASS",
     "value": 54260.32169578317,
     "p10": 45220.14991334265
+   },
+   "B": {
+    "status": "PASS",
+    "value": 53625.802518061995,
+    "p10": 42858.04631202851
    }
   },
   "Hp1|A-05|length.dendrite.pyramidal|netmorph": {
@@ -516,6 +990,11 @@
     "status": "PASS",
     "value": 11596.890988151361,
     "p10": 8148.492861227158
+   },
+   "B": {
+    "status": "PASS",
+    "value": 11680.690468584322,
+    "p10": 8180.763156565271
    }
   },
   "Hp1|A-06|length.dendrite.interneuron|netmorph": {
@@ -533,6 +1012,11 @@
     "status": "PASS",
     "value": 8589.49178402148,
     "p10": 5807.706026442201
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8666.376015797905,
+    "p10": 6278.642187298629
    }
   },
   "Hp1|A-08|syn_per_pair.pyramidal.to.pyramidal|netmorph": {
@@ -549,6 +1033,11 @@
    "A": {
     "status": "PASS",
     "value": 1.7307692307692308,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.954573357888275,
     "p10": null
    }
   },
@@ -567,6 +1056,11 @@
     "status": "PASS",
     "value": 1.988135593220339,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.0848,
+    "p10": null
    }
   },
   "Hp1|A-09|syn_per_pair.interneuron.to.pyramidal|netmorph": {
@@ -584,6 +1078,11 @@
     "status": "REPORT",
     "value": 7.33826247689464,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.388038942976356,
+    "p10": 1.0
    }
   },
   "Hp1|B-05|g_in.pyramidal.from.interneuron|netmorph": {
@@ -598,6 +1097,11 @@
     "p10": null
    },
    "A": {
+    "status": "n/a",
+    "value": null,
+    "p10": null
+   },
+   "B": {
     "status": "n/a",
     "value": null,
     "p10": null
@@ -618,6 +1122,11 @@
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
    }
   },
   "Hp1|A-03|length.axon.interneuron|w1": {
@@ -635,6 +1144,11 @@
     "status": "PASS",
     "value": 54260.32176693887,
     "p10": 45220.14988435058
+   },
+   "B": {
+    "status": "PASS",
+    "value": 53625.80254765346,
+    "p10": 42858.04612938528
    }
   },
   "Hp1|A-05|length.dendrite.pyramidal|w1": {
@@ -652,6 +1166,11 @@
     "status": "PASS",
     "value": 11596.89097768748,
     "p10": 8148.492770630928
+   },
+   "B": {
+    "status": "PASS",
+    "value": 11680.690469913614,
+    "p10": 8180.763134738434
    }
   },
   "Hp1|A-06|length.dendrite.interneuron|w1": {
@@ -669,6 +1188,11 @@
     "status": "PASS",
     "value": 8589.491797135917,
     "p10": 5807.706050991614
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8666.376038003962,
+    "p10": 6278.642244717053
    }
   },
   "Hp1|A-08|syn_per_pair.pyramidal.to.pyramidal|w1": {
@@ -685,6 +1209,11 @@
    "A": {
     "status": "PASS",
     "value": 1.7307692307692308,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.954573357888275,
     "p10": null
    }
   },
@@ -703,6 +1232,11 @@
     "status": "PASS",
     "value": 1.988135593220339,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.0848,
+    "p10": null
    }
   },
   "Hp1|A-09|syn_per_pair.interneuron.to.pyramidal|w1": {
@@ -720,6 +1254,11 @@
     "status": "REPORT",
     "value": 7.33826247689464,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.388038942976356,
+    "p10": 1.0
    }
   },
   "Hp1|B-05|g_in.pyramidal.from.interneuron|w1": {
@@ -737,6 +1276,11 @@
     "status": "PASS",
     "value": 99.249994084239,
     "p10": 33.91999797821045
+   },
+   "B": {
+    "status": "PASS",
+    "value": 99.59999406337738,
+    "p10": 35.199997901916504
    }
   },
   "Hp1|A-01|proportion.interneuron|w1_default": {
@@ -747,6 +1291,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -763,6 +1312,11 @@
     "status": "PASS",
     "value": 54260.32176693887,
     "p10": 45220.14988435058
+   },
+   "B": {
+    "status": "PASS",
+    "value": 53625.80254765346,
+    "p10": 42858.04612938528
    }
   },
   "Hp1|A-05|length.dendrite.pyramidal|w1_default": {
@@ -776,6 +1330,11 @@
     "status": "PASS",
     "value": 11596.89097768748,
     "p10": 8148.492770630928
+   },
+   "B": {
+    "status": "PASS",
+    "value": 11680.690469913614,
+    "p10": 8180.763134738434
    }
   },
   "Hp1|A-06|length.dendrite.interneuron|w1_default": {
@@ -789,6 +1348,11 @@
     "status": "PASS",
     "value": 8589.491797135917,
     "p10": 5807.706050991614
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8666.376038003962,
+    "p10": 6278.642244717053
    }
   },
   "Hp1|A-08|syn_per_pair.pyramidal.to.pyramidal|w1_default": {
@@ -801,6 +1365,11 @@
    "A": {
     "status": "PASS",
     "value": 1.7307692307692308,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.954573357888275,
     "p10": null
    }
   },
@@ -815,6 +1384,11 @@
     "status": "PASS",
     "value": 1.988135593220339,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.0848,
+    "p10": null
    }
   },
   "Hp1|A-09|syn_per_pair.interneuron.to.pyramidal|w1_default": {
@@ -828,6 +1402,11 @@
     "status": "REPORT",
     "value": 7.33826247689464,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.388038942976356,
+    "p10": 1.0
    }
   },
   "Hp1|B-05|g_in.pyramidal.from.interneuron|w1_default": {
@@ -841,6 +1420,11 @@
     "status": "PASS",
     "value": 99.249994084239,
     "p10": 33.91999797821045
+   },
+   "B": {
+    "status": "PASS",
+    "value": 99.59999406337738,
+    "p10": 35.199997901916504
    }
   },
   "Hp2|A-01|proportion.interneuron|netmorph": {
@@ -855,6 +1439,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -875,6 +1464,11 @@
     "status": "PASS",
     "value": 52647.40851086569,
     "p10": 45233.637634458886
+   },
+   "B": {
+    "status": "PASS",
+    "value": 52153.22166417479,
+    "p10": 43422.539720759334
    }
   },
   "Hp2|A-05|length.dendrite.pyramidal|netmorph": {
@@ -892,6 +1486,11 @@
     "status": "PASS",
     "value": 12032.679046721121,
     "p10": 8569.309851609165
+   },
+   "B": {
+    "status": "PASS",
+    "value": 12059.001831882044,
+    "p10": 8403.311035034203
    }
   },
   "Hp2|A-06|length.dendrite.interneuron|netmorph": {
@@ -909,6 +1508,11 @@
     "status": "PASS",
     "value": 8430.07283086269,
     "p10": 5541.390805611034
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8987.530627641094,
+    "p10": 6715.820779810845
    }
   },
   "Hp2|A-08|syn_per_pair.pyramidal.to.pyramidal|netmorph": {
@@ -925,6 +1529,11 @@
    "A": {
     "status": "PASS",
     "value": 1.9979024646040902,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.8490480507706255,
     "p10": null
    }
   },
@@ -943,6 +1552,11 @@
     "status": "PASS",
     "value": 1.9698630136986301,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.6949891067538125,
+    "p10": null
    }
   },
   "Hp2|A-09|syn_per_pair.interneuron.to.pyramidal|netmorph": {
@@ -960,6 +1574,11 @@
     "status": "REPORT",
     "value": 7.472273567467653,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.274074074074074,
+    "p10": 1.0
    }
   },
   "Hp2|B-05|g_in.pyramidal.from.interneuron|netmorph": {
@@ -974,6 +1593,11 @@
     "p10": null
    },
    "A": {
+    "status": "n/a",
+    "value": null,
+    "p10": null
+   },
+   "B": {
     "status": "n/a",
     "value": null,
     "p10": null
@@ -994,6 +1618,11 @@
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
    }
   },
   "Hp2|A-03|length.axon.interneuron|w1": {
@@ -1011,6 +1640,11 @@
     "status": "PASS",
     "value": 52647.4085036429,
     "p10": 45233.63778369303
+   },
+   "B": {
+    "status": "PASS",
+    "value": 52153.2216993285,
+    "p10": 43422.53952690914
    }
   },
   "Hp2|A-05|length.dendrite.pyramidal|w1": {
@@ -1028,6 +1662,11 @@
     "status": "PASS",
     "value": 12032.67903833662,
     "p10": 8569.309941215884
+   },
+   "B": {
+    "status": "PASS",
+    "value": 12059.00183884934,
+    "p10": 8403.311046868172
    }
   },
   "Hp2|A-06|length.dendrite.interneuron|w1": {
@@ -1045,6 +1684,11 @@
     "status": "PASS",
     "value": 8430.0728287413,
     "p10": 5541.390802607708
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8987.530639310973,
+    "p10": 6715.8208207319485
    }
   },
   "Hp2|A-08|syn_per_pair.pyramidal.to.pyramidal|w1": {
@@ -1061,6 +1705,11 @@
    "A": {
     "status": "PASS",
     "value": 1.9979024646040902,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.8490480507706255,
     "p10": null
    }
   },
@@ -1079,6 +1728,11 @@
     "status": "PASS",
     "value": 1.9698630136986301,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.6949891067538125,
+    "p10": null
    }
   },
   "Hp2|A-09|syn_per_pair.interneuron.to.pyramidal|w1": {
@@ -1096,6 +1750,11 @@
     "status": "REPORT",
     "value": 7.472273567467653,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.274074074074074,
+    "p10": 1.0
    }
   },
   "Hp2|B-05|g_in.pyramidal.from.interneuron|w1": {
@@ -1113,6 +1772,11 @@
     "status": "PASS",
     "value": 101.06249397620559,
     "p10": 39.75999763011932
+   },
+   "B": {
+    "status": "PASS",
+    "value": 98.19999414682388,
+    "p10": 36.559997820854186
    }
   },
   "Hp2|A-01|proportion.interneuron|w1_default": {
@@ -1123,6 +1787,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -1139,6 +1808,11 @@
     "status": "PASS",
     "value": 52647.4085036429,
     "p10": 45233.63778369303
+   },
+   "B": {
+    "status": "PASS",
+    "value": 52153.2216993285,
+    "p10": 43422.53952690914
    }
   },
   "Hp2|A-05|length.dendrite.pyramidal|w1_default": {
@@ -1152,6 +1826,11 @@
     "status": "PASS",
     "value": 12032.67903833662,
     "p10": 8569.309941215884
+   },
+   "B": {
+    "status": "PASS",
+    "value": 12059.00183884934,
+    "p10": 8403.311046868172
    }
   },
   "Hp2|A-06|length.dendrite.interneuron|w1_default": {
@@ -1165,6 +1844,11 @@
     "status": "PASS",
     "value": 8430.0728287413,
     "p10": 5541.390802607708
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8987.530639310973,
+    "p10": 6715.8208207319485
    }
   },
   "Hp2|A-08|syn_per_pair.pyramidal.to.pyramidal|w1_default": {
@@ -1177,6 +1861,11 @@
    "A": {
     "status": "PASS",
     "value": 1.9979024646040902,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.8490480507706255,
     "p10": null
    }
   },
@@ -1191,6 +1880,11 @@
     "status": "PASS",
     "value": 1.9698630136986301,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.6949891067538125,
+    "p10": null
    }
   },
   "Hp2|A-09|syn_per_pair.interneuron.to.pyramidal|w1_default": {
@@ -1204,6 +1898,11 @@
     "status": "REPORT",
     "value": 7.472273567467653,
     "p10": 2.0
+   },
+   "B": {
+    "status": "REPORT",
+    "value": 7.274074074074074,
+    "p10": 1.0
    }
   },
   "Hp2|B-05|g_in.pyramidal.from.interneuron|w1_default": {
@@ -1217,6 +1916,11 @@
     "status": "PASS",
     "value": 101.06249397620559,
     "p10": 39.75999763011932
+   },
+   "B": {
+    "status": "PASS",
+    "value": 98.19999414682388,
+    "p10": 36.559997820854186
    }
   },
   "Hp3|A-01|proportion.interneuron|netmorph": {
@@ -1231,6 +1935,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -1251,6 +1960,11 @@
     "status": "PASS",
     "value": 49839.90535689865,
     "p10": 43146.356651408474
+   },
+   "B": {
+    "status": "PASS",
+    "value": 49839.90535689865,
+    "p10": 43146.356651408474
    }
   },
   "Hp3|A-05|length.dendrite.pyramidal|netmorph": {
@@ -1265,6 +1979,11 @@
     "p10": 8460.77402233923
    },
    "A": {
+    "status": "PASS",
+    "value": 12087.119198062775,
+    "p10": 8509.665940138324
+   },
+   "B": {
     "status": "PASS",
     "value": 12087.119198062775,
     "p10": 8509.665940138324
@@ -1285,6 +2004,11 @@
     "status": "PASS",
     "value": 8616.220763975327,
     "p10": 6327.022011261874
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8616.220763975327,
+    "p10": 6327.022011261874
    }
   },
   "Hp3|A-08|syn_per_pair.pyramidal.to.pyramidal|netmorph": {
@@ -1301,6 +2025,11 @@
    "A": {
     "status": "PASS",
     "value": 1.6378233719892952,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.6415514935354436,
     "p10": null
    }
   },
@@ -1319,6 +2048,11 @@
     "status": "PASS",
     "value": 2.4948453608247423,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.479591836734694,
+    "p10": null
    }
   },
   "Hp3|A-09|syn_per_pair.interneuron.to.pyramidal|netmorph": {
@@ -1333,6 +2067,11 @@
     "p10": 2.0
    },
    "A": {
+    "status": "REPORT",
+    "value": 6.995357474466109,
+    "p10": 1.0
+   },
+   "B": {
     "status": "REPORT",
     "value": 6.995357474466109,
     "p10": 1.0
@@ -1353,6 +2092,11 @@
     "status": "n/a",
     "value": null,
     "p10": null
+   },
+   "B": {
+    "status": "n/a",
+    "value": null,
+    "p10": null
    }
   },
   "Hp3|A-01|proportion.interneuron|w1": {
@@ -1367,6 +2111,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -1387,6 +2136,11 @@
     "status": "PASS",
     "value": 49839.9053708374,
     "p10": 43146.356546878655
+   },
+   "B": {
+    "status": "PASS",
+    "value": 49839.9053708374,
+    "p10": 43146.356546878655
    }
   },
   "Hp3|A-05|length.dendrite.pyramidal|w1": {
@@ -1401,6 +2155,11 @@
     "p10": 8460.773955523127
    },
    "A": {
+    "status": "PASS",
+    "value": 12087.119196000756,
+    "p10": 8509.665953111089
+   },
+   "B": {
     "status": "PASS",
     "value": 12087.119196000756,
     "p10": 8509.665953111089
@@ -1421,6 +2180,11 @@
     "status": "PASS",
     "value": 8616.22077752415,
     "p10": 6327.021997831006
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8616.22077752415,
+    "p10": 6327.021997831006
    }
   },
   "Hp3|A-08|syn_per_pair.pyramidal.to.pyramidal|w1": {
@@ -1437,6 +2201,11 @@
    "A": {
     "status": "PASS",
     "value": 1.6378233719892952,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.6415514935354436,
     "p10": null
    }
   },
@@ -1455,6 +2224,11 @@
     "status": "PASS",
     "value": 2.4948453608247423,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.479591836734694,
+    "p10": null
    }
   },
   "Hp3|A-09|syn_per_pair.interneuron.to.pyramidal|w1": {
@@ -1469,6 +2243,11 @@
     "p10": 2.0
    },
    "A": {
+    "status": "REPORT",
+    "value": 6.995357474466109,
+    "p10": 1.0
+   },
+   "B": {
     "status": "REPORT",
     "value": 6.995357474466109,
     "p10": 1.0
@@ -1489,6 +2268,11 @@
     "status": "PASS",
     "value": 94.17499438673258,
     "p10": 41.59999752044678
+   },
+   "B": {
+    "status": "PASS",
+    "value": 94.17499438673258,
+    "p10": 41.59999752044678
    }
   },
   "Hp3|A-01|proportion.interneuron|w1_default": {
@@ -1499,6 +2283,11 @@
     "p10": null
    },
    "A": {
+    "status": "PASS",
+    "value": 0.1232876712328767,
+    "p10": null
+   },
+   "B": {
     "status": "PASS",
     "value": 0.1232876712328767,
     "p10": null
@@ -1515,6 +2304,11 @@
     "status": "PASS",
     "value": 49839.9053708374,
     "p10": 43146.356546878655
+   },
+   "B": {
+    "status": "PASS",
+    "value": 49839.9053708374,
+    "p10": 43146.356546878655
    }
   },
   "Hp3|A-05|length.dendrite.pyramidal|w1_default": {
@@ -1525,6 +2319,11 @@
     "p10": 8460.773955523127
    },
    "A": {
+    "status": "PASS",
+    "value": 12087.119196000756,
+    "p10": 8509.665953111089
+   },
+   "B": {
     "status": "PASS",
     "value": 12087.119196000756,
     "p10": 8509.665953111089
@@ -1541,6 +2340,11 @@
     "status": "PASS",
     "value": 8616.22077752415,
     "p10": 6327.021997831006
+   },
+   "B": {
+    "status": "PASS",
+    "value": 8616.22077752415,
+    "p10": 6327.021997831006
    }
   },
   "Hp3|A-08|syn_per_pair.pyramidal.to.pyramidal|w1_default": {
@@ -1553,6 +2357,11 @@
    "A": {
     "status": "PASS",
     "value": 1.6378233719892952,
+    "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 1.6415514935354436,
     "p10": null
    }
   },
@@ -1567,6 +2376,11 @@
     "status": "PASS",
     "value": 2.4948453608247423,
     "p10": null
+   },
+   "B": {
+    "status": "PASS",
+    "value": 2.479591836734694,
+    "p10": null
    }
   },
   "Hp3|A-09|syn_per_pair.interneuron.to.pyramidal|w1_default": {
@@ -1577,6 +2391,11 @@
     "p10": 2.0
    },
    "A": {
+    "status": "REPORT",
+    "value": 6.995357474466109,
+    "p10": 1.0
+   },
+   "B": {
     "status": "REPORT",
     "value": 6.995357474466109,
     "p10": 1.0
@@ -1593,6 +2412,11 @@
     "status": "PASS",
     "value": 94.17499438673258,
     "p10": 41.59999752044678
+   },
+   "B": {
+    "status": "PASS",
+    "value": 94.17499438673258,
+    "p10": 41.59999752044678
    }
   }
  },
@@ -1600,6 +2424,45 @@
  "value_changes": [
   {
    "seed": "Hp1",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    54260.32169578317,
+    53625.802518061995
+   ],
+   "rel": -0.011693981124525559
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    11596.890988151361,
+    11680.690468584322
+   ],
+   "rel": 0.007226029848739599
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8589.49178402148,
+    8666.376015797905
+   ],
+   "rel": 0.00895096400458149
+  },
+  {
+   "seed": "Hp1",
    "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.pyramidal",
    "source": "netmorph",
@@ -1614,6 +2477,19 @@
   {
    "seed": "Hp1",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.7307692307692308,
+    1.954573357888275
+   ],
+   "rel": 0.12930905122433656
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "netmorph",
    "frm": "rescore",
@@ -1623,6 +2499,71 @@
     1.988135593220339
    ],
    "rel": 0.012110513748297068
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.988135593220339,
+    2.0848
+   ],
+   "rel": 0.04862063086104002
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.33826247689464,
+    7.388038942976356
+   ],
+   "rel": 0.006783140591992141
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    54260.32176693887,
+    53625.80254765346
+   ],
+   "rel": -0.011693981875205624
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    11596.89097768748,
+    11680.690469913614
+   ],
+   "rel": 0.007226030872184983
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8589.491797135917,
+    8666.376038003962
+   ],
+   "rel": 0.008950965049373597
   },
   {
    "seed": "Hp1",
@@ -1640,6 +2581,19 @@
   {
    "seed": "Hp1",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.7307692307692308,
+    1.954573357888275
+   ],
+   "rel": 0.12930905122433656
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1",
    "frm": "rescore",
@@ -1649,6 +2603,84 @@
     1.988135593220339
    ],
    "rel": 0.012110513748297068
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.988135593220339,
+    2.0848
+   ],
+   "rel": 0.04862063086104002
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.33826247689464,
+    7.388038942976356
+   ],
+   "rel": 0.006783140591992141
+  },
+  {
+   "seed": "Hp1",
+   "gate": "B-05",
+   "metric": "g_in.pyramidal.from.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    99.249994084239,
+    99.59999406337738
+   ],
+   "rel": 0.003526448362720403
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    54260.32176693887,
+    53625.80254765346
+   ],
+   "rel": -0.011693981875205624
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    11596.89097768748,
+    11680.690469913614
+   ],
+   "rel": 0.007226030872184983
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8589.491797135917,
+    8666.376038003962
+   ],
+   "rel": 0.008950965049373597
   },
   {
    "seed": "Hp1",
@@ -1666,6 +2698,19 @@
   {
    "seed": "Hp1",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.7307692307692308,
+    1.954573357888275
+   ],
+   "rel": 0.12930905122433656
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1_default",
    "frm": "rescore",
@@ -1675,6 +2720,45 @@
     1.988135593220339
    ],
    "rel": 0.012110513748297068
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.988135593220339,
+    2.0848
+   ],
+   "rel": 0.04862063086104002
+  },
+  {
+   "seed": "Hp1",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.33826247689464,
+    7.388038942976356
+   ],
+   "rel": 0.006783140591992141
+  },
+  {
+   "seed": "Hp1",
+   "gate": "B-05",
+   "metric": "g_in.pyramidal.from.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    99.249994084239,
+    99.59999406337738
+   ],
+   "rel": 0.003526448362720403
   },
   {
    "seed": "Hp2",
@@ -1691,6 +2775,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    52647.40851086569,
+    52153.22166417479
+   ],
+   "rel": -0.009386726919120942
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-05",
    "metric": "length.dendrite.pyramidal",
    "source": "netmorph",
@@ -1701,6 +2798,19 @@
     12032.679046721121
    ],
    "rel": -0.0021828328354117567
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    12032.679046721121,
+    12059.001831882044
+   ],
+   "rel": 0.0021876080180245104
   },
   {
    "seed": "Hp2",
@@ -1717,6 +2827,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8430.07283086269,
+    8987.530627641094
+   ],
+   "rel": 0.06612728121844198
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.pyramidal",
    "source": "netmorph",
@@ -1727,6 +2850,19 @@
     1.9979024646040902
    ],
    "rel": 0.0944175077043095
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9979024646040902,
+    1.8490480507706255
+   ],
+   "rel": -0.07450534571664491
   },
   {
    "seed": "Hp2",
@@ -1743,6 +2879,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9698630136986301,
+    2.6949891067538125
+   ],
+   "rel": 0.3681099081573596
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-09",
    "metric": "syn_per_pair.interneuron.to.pyramidal",
    "source": "netmorph",
@@ -1753,6 +2902,19 @@
     7.472273567467653
    ],
    "rel": 0.02724738452966719
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.472273567467653,
+    7.274074074074074
+   ],
+   "rel": -0.02652465700084757
   },
   {
    "seed": "Hp2",
@@ -1769,6 +2931,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    52647.4085036429,
+    52153.2216993285
+   ],
+   "rel": -0.009386726115497422
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-05",
    "metric": "length.dendrite.pyramidal",
    "source": "w1",
@@ -1782,6 +2957,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    12032.67903833662,
+    12059.00183884934
+   ],
+   "rel": 0.0021876092953908876
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-06",
    "metric": "length.dendrite.interneuron",
    "source": "w1",
@@ -1792,6 +2980,19 @@
     8430.0728287413
    ],
    "rel": -0.06202569236664212
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8430.0728287413,
+    8987.530639310973
+   ],
+   "rel": 0.06612728287104339
   },
   {
    "seed": "Hp2",
@@ -1809,6 +3010,19 @@
   {
    "seed": "Hp2",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9979024646040902,
+    1.8490480507706255
+   ],
+   "rel": -0.07450534571664491
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1",
    "frm": "rescore",
@@ -1818,6 +3032,19 @@
     1.9698630136986301
    ],
    "rel": -0.2896361093226172
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9698630136986301,
+    2.6949891067538125
+   ],
+   "rel": 0.3681099081573596
   },
   {
    "seed": "Hp2",
@@ -1834,6 +3061,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.472273567467653,
+    7.274074074074074
+   ],
+   "rel": -0.02652465700084757
+  },
+  {
+   "seed": "Hp2",
    "gate": "B-05",
    "metric": "g_in.pyramidal.from.interneuron",
    "source": "w1",
@@ -1844,6 +3084,19 @@
     101.06249397620559
    ],
    "rel": 0.02914969450101833
+  },
+  {
+   "seed": "Hp2",
+   "gate": "B-05",
+   "metric": "g_in.pyramidal.from.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    101.06249397620559,
+    98.19999414682388
+   ],
+   "rel": -0.028324056895485467
   },
   {
    "seed": "Hp2",
@@ -1860,6 +3113,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-03",
+   "metric": "length.axon.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    52647.4085036429,
+    52153.2216993285
+   ],
+   "rel": -0.009386726115497422
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-05",
    "metric": "length.dendrite.pyramidal",
    "source": "w1_default",
@@ -1873,6 +3139,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-05",
+   "metric": "length.dendrite.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    12032.67903833662,
+    12059.00183884934
+   ],
+   "rel": 0.0021876092953908876
+  },
+  {
+   "seed": "Hp2",
    "gate": "A-06",
    "metric": "length.dendrite.interneuron",
    "source": "w1_default",
@@ -1883,6 +3162,19 @@
     8430.0728287413
    ],
    "rel": -0.06202569236664212
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-06",
+   "metric": "length.dendrite.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    8430.0728287413,
+    8987.530639310973
+   ],
+   "rel": 0.06612728287104339
   },
   {
    "seed": "Hp2",
@@ -1900,6 +3192,19 @@
   {
    "seed": "Hp2",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9979024646040902,
+    1.8490480507706255
+   ],
+   "rel": -0.07450534571664491
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1_default",
    "frm": "rescore",
@@ -1909,6 +3214,19 @@
     1.9698630136986301
    ],
    "rel": -0.2896361093226172
+  },
+  {
+   "seed": "Hp2",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.9698630136986301,
+    2.6949891067538125
+   ],
+   "rel": 0.3681099081573596
   },
   {
    "seed": "Hp2",
@@ -1925,6 +3243,19 @@
   },
   {
    "seed": "Hp2",
+   "gate": "A-09",
+   "metric": "syn_per_pair.interneuron.to.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    7.472273567467653,
+    7.274074074074074
+   ],
+   "rel": -0.02652465700084757
+  },
+  {
+   "seed": "Hp2",
    "gate": "B-05",
    "metric": "g_in.pyramidal.from.interneuron",
    "source": "w1_default",
@@ -1935,6 +3266,19 @@
     101.06249397620559
    ],
    "rel": 0.02914969450101833
+  },
+  {
+   "seed": "Hp2",
+   "gate": "B-05",
+   "metric": "g_in.pyramidal.from.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    101.06249397620559,
+    98.19999414682388
+   ],
+   "rel": -0.028324056895485467
   },
   {
    "seed": "Hp3",
@@ -1991,6 +3335,19 @@
   {
    "seed": "Hp3",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.6378233719892952,
+    1.6415514935354436
+   ],
+   "rel": 0.002276265933133112
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "netmorph",
    "frm": "rescore",
@@ -2000,6 +3357,19 @@
     2.4948453608247423
    ],
    "rel": -0.12349888206549779
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "netmorph",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    2.4948453608247423,
+    2.479591836734694
+   ],
+   "rel": -0.006114015854275522
   },
   {
    "seed": "Hp3",
@@ -2069,6 +3439,19 @@
   {
    "seed": "Hp3",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.6378233719892952,
+    1.6415514935354436
+   ],
+   "rel": 0.002276265933133112
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1",
    "frm": "rescore",
@@ -2078,6 +3461,19 @@
     2.4948453608247423
    ],
    "rel": -0.12349888206549779
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    2.4948453608247423,
+    2.479591836734694
+   ],
+   "rel": -0.006114015854275522
   },
   {
    "seed": "Hp3",
@@ -2160,6 +3556,19 @@
   {
    "seed": "Hp3",
    "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.pyramidal",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    1.6378233719892952,
+    1.6415514935354436
+   ],
+   "rel": 0.002276265933133112
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
    "metric": "syn_per_pair.pyramidal.to.interneuron",
    "source": "w1_default",
    "frm": "rescore",
@@ -2169,6 +3578,19 @@
     2.4948453608247423
    ],
    "rel": -0.12349888206549779
+  },
+  {
+   "seed": "Hp3",
+   "gate": "A-08",
+   "metric": "syn_per_pair.pyramidal.to.interneuron",
+   "source": "w1_default",
+   "frm": "A",
+   "to": "B",
+   "values": [
+    2.4948453608247423,
+    2.479591836734694
+   ],
+   "rel": -0.006114015854275522
   },
   {
    "seed": "Hp3",
@@ -2296,6 +3718,56 @@
     "n": 146,
     "disagree_examples": [],
     "file_version": 0
+   }
+  },
+  "B": {
+   "Hp1": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
+   },
+   "Hp2": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
+   },
+   "Hp3": {
+    "source_default": "Netmorph neuron type stored in the NES model file (version 1) [metadata: no NES metadata beside the input]",
+    "metadata_result": "no NES metadata beside the input",
+    "ours_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "default_counts": {
+     "interneuron": 18,
+     "pyramidal": 128
+    },
+    "agree": 146,
+    "n": 146,
+    "disagree_examples": [],
+    "file_version": 1
    }
   }
  }

@@ -1,6 +1,6 @@
-# R1R results, part 1: rescore of R1 with the new realism tester, and arm A (regrow under John's account)
+# R1R results: rescore of R1 with the new realism tester (part 1), arm A regrow under John's account (part 1), arm B on the latest stack (part 2)
 
-w3:p8, 2026-12-20. Task r1-regrow-johnjose. Prereg `../PREREG_R1R.md`, frozen and committed (599ea8ab) before any run. Deviations: `../DEVIATIONS.md` R1R-1. Part 2 (arm B, latest stack) follows when job jmxw65uykvm ends.
+w3:p8, 2026-12-20. Task r1-regrow-johnjose. Prereg `../PREREG_R1R.md`, frozen and committed (599ea8ab) before any run. Deviations: `../DEVIATIONS.md` R1R-1. Part 2 (arm B, latest stack, job jmxw65uykvm) is §7–§11 below.
 
 **Summary.**
 - **New tester:** it changes nothing on the original R1 models. All values are identical, there are 0 verdict flips, and R1's D1 GO stands.
@@ -91,4 +91,137 @@ The Netmorph files were compared with their labels masked. The labels are memory
 ## 6. Cost (M unless marked)
 - **Job jmxw3vxohux:** 1732 s wall (rescore 137 s, arm A growth 1448 s, arm A scoring 138 s). NES CPU 5437 s plus API 161 s, about 1.56 core-h; tester about 0.08 core-h.
 - **Arm B build (E):** NES 6 min and API 3 min, `-j 16` on cores 48–63, at most about 2.4 core-h.
+- Logged in COST_LOG.csv.
+
+---
+
+# Part 2: arm B (a3 stack), 2026-12-20, job jmxw65uykvm
+
+**Summary (part 2).**
+- **Arm B ran clean:** 3/3 growths, w1 readback ok, rc 0. The files are version 1, with exactly half the neurite cylinders of a same-network version 0 file, and the cell types are read from the file (146/146 agree).
+- **0 verdict flips** in any column (old / rescore / A / B). Delays are 1.100 ms everywhere.
+- **No stack effect on any score.** All 92 value changes (46 rescore→A, 46 A→B) are growth nondeterminism. Where B regrew the same network family as an earlier column, the only changes are A-08 synapses per pair, by 0.2–2.8 %. That matches same-stack drift within a family (0.5–1.2 %, A vs R1 on Hp1). The length gates are identical despite the halved cylinders.
+- **New baseline networks** for R2 / O-1 / O-2 reruns: `R1RB-Hp{1,2,3}_w1-20261220-101830` (§10). B's Hp1 is a new network family; reruns on Hp1 change network as well as stack.
+
+## 7. Setup and run checks, arm B (M)
+- **Stack (a3):**
+  - NES 8d24c16a33a3f6202b0c407fb36028efddfd5365 (`wt/nes-master-r1r`);
+  - API 8c0cd092c0bd673612d559efafd7dbe07db20976 (`wt/api-master-r1r`);
+  - PythonClient 55dd018d78e3a8553f75618fb449b5e171683636 (`wt/pyclient-main-r1r`);
+  - tester BEC dd5b9179 (same as part 1);
+  - NetmorphCMake pin 4797b7b, the same as arm A.
+- **Instance:** own, on ports 8740–8744 and cores 48–55, with John's login. Frozen R1R scripts, run through `run_r1r_B.sh` (DEVIATIONS R1R-1). The instance was stopped at the end (NES 1350265 and API 1351194 terminated; ports 8740–8744 free).
+- **Run:** 3/3 growths done (Hp3 10:43:00, Hp2 10:43:20, Hp1 10:44:21; about 1450–1550 s each). 146 neurons. Live GABA route and offline W = 1 patch as in R1; w1 reload readback ok on 3/3.
+
+## 8. Table: old R1 / rescore / arm A / arm B (w1 typed run; Netmorph-folder values are the same wherever both exist; values to the tester's 4 significant figures, exact values in `compare.json`)
+The full table is in `compare_table.md` (all sources: Netmorph folder, w1 typed, w1 default types) and `compare.json`. All verdicts are PASS, except A-09, which is REPORT (no band) in every column.
+
+| seed | measure | old R1 | rescore | arm A | arm B |
+|---|---|---|---|---|---|
+| Hp1 | B-05 mean (p10), nS | 99.25 (33.9) | 99.25 (33.9) | 99.25 (33.9) | 99.60 (35.2) |
+| Hp1 | A-01 interneuron proportion | 0.1233 | 0.1233 | 0.1233 | 0.1233 |
+| Hp1 | A-03 axon length, interneuron (µm) | 54,260 | 54,260 | 54,260 | 53,626 |
+| Hp1 | A-05 dendrite length, pyramidal (µm) | 11,600 | 11,600 | 11,600 | 11,680 |
+| Hp1 | A-06 dendrite length, interneuron (µm) | 8,589 | 8,589 | 8,589 | 8,666 |
+| Hp1 | A-08 synapses per pair, P→P / P→I | 1.722 / 1.964 | 1.722 / 1.964 | 1.731 / 1.988 | 1.955 / 2.085 |
+| Hp1 | A-09 synapses per pair, I→P (REPORT) | 7.338 | 7.338 | 7.338 | 7.388 |
+| Hp2 | B-05 mean (p10), nS | 98.20 (36.6) | 98.20 (36.6) | 101.1 (39.8) | 98.20 (36.6) |
+| Hp2 | A-01 | 0.1233 | 0.1233 | 0.1233 | 0.1233 |
+| Hp2 | A-03 | 52,150 | 52,150 | 52,650 | 52,150 |
+| Hp2 | A-05 | 12,060 | 12,060 | 12,030 | 12,060 |
+| Hp2 | A-06 | 8,988 | 8,988 | 8,430 | 8,988 |
+| Hp2 | A-08 P→P / P→I | 1.826 / 2.773 | 1.826 / 2.773 | 1.998 / 1.970 | 1.849 / 2.695 |
+| Hp2 | A-09 | 7.274 | 7.274 | 7.472 | 7.274 |
+| Hp3 | B-05 mean (p10), nS | 99.45 (39.8) | 99.45 (39.8) | 94.17 (41.6) | 94.17 (41.6) |
+| Hp3 | A-01 | 0.1233 | 0.1233 | 0.1233 | 0.1233 |
+| Hp3 | A-03 | 50,400 | 50,400 | 49,840 | 49,840 |
+| Hp3 | A-05 | 12,440 | 12,440 | 12,090 | 12,090 |
+| Hp3 | A-06 | 8,692 | 8,692 | 8,616 | 8,616 |
+| Hp3 | A-08 P→P / P→I | 1.765 / 2.846 | 1.765 / 2.846 | 1.638 / 2.495 | 1.642 / 2.480 |
+| Hp3 | A-09 | 7.346 | 7.346 | 6.995 | 6.995 |
+| all | delays min–max, all pathways (ms) | 1.100–1.100 | 1.100–1.100 | 1.100–1.100 | 1.100–1.100 |
+| all | verdicts | all PASS | all PASS | all PASS | all PASS |
+
+**Model file facts (w1 models, M):**
+
+| seed | file version (flags) | cylinders R1 / A / B | B ÷ same-family partner | receptors R1 / A / B | neurons |
+|---|---|---|---|---|---|
+| Hp1 | v0 / v0 / v1 (grouped) | 1,822,902 / 1,822,902 / 913,261 | – (new family; ÷ A = 0.501) | 23,567 / 23,619 / 23,553 | 146 |
+| Hp2 | v0 / v0 / v1 (grouped) | 1,784,100 / 1,834,872 / 892,050 | ÷ R1 = **0.5000** exactly | 24,842 / 24,311 / 24,885 | 146 |
+| Hp3 | v0 / v0 / v1 (grouped) | 1,830,316 / 1,792,414 / 896,207 | ÷ A = **0.5000** exactly | 23,767 / 22,891 / 22,895 | 146 |
+
+Compartments = cylinders + 146 somata in every file. The neurite dedup in NES master halves the compartments exactly, and the tester's length gates come out identical: v0 files are read in "duplicated" geometry mode with axon/dendrite inferred, v1 files in "labelled" mode with axon/dendrite read from the compartment lists. A-03/A-05/A-06 agree to the printed digit within a family.
+
+## 9. Which of the 92 value changes are stack effects? (M; yardstick = A-vs-R1 spread)
+**Network families (M):** I compared the Netmorph outputs with the pointer labels masked (`\b1[34]\d{13}\b`; the labels are memory addresses).
+- **Hp1:** R1 = A (root nodes identical). **B is a third family**, different from the 2nd root node on.
+- **Hp2:** **B = R1** (root nodes identical; 13,570/16,854 bifurcation lines identical; drift from line 4424 on). A is another family.
+- **Hp3:** **B = A** (root nodes identical; 16,783/16,932 bifurcation lines identical; drift from line 4334 on). R1 is another family.
+
+So every seed has at least two families, and which one a growth lands in is not set by the stack: each stack produced both.
+
+**Classification of the w1 typed values** (13 per seed; mean and p10 counted separately):
+
+| comparison | stack | changed | largest change | class |
+|---|---|---|---|---|
+| A vs R1, Hp1 (same family) | same (ba758ff6a) | 2/13, A-08 only | +1.2 % (A-08 P→I) | within-family drift: the **yardstick** |
+| B vs R1, Hp2 (same family) | a2 → a3 | 2/13, A-08 only | −2.8 % (A-08 P→I) | within-family drift |
+| B vs A, Hp3 (same family) | a2 → a3 | 2/13, A-08 only | −0.6 % (A-08 P→I) | within-family drift |
+| A vs R1, Hp2 / Hp3 (family switch) | same | 12/13 each | −29 % (A-08 P→I, Hp2) | family switch |
+| B vs A, Hp1 / Hp2 (family switch) | a2 → a3 | 12/13 each | +37 % (A-08 P→I, Hp2) | family switch |
+
+(The A-09 p10 moves of ±50–100 % in family switches are integer steps, 1 ↔ 2 synapses.)
+
+**Result:**
+- **A→B, 46 changes:**
+  - Hp1, 20: family switch;
+  - Hp2, 20: family switch (B returns to R1's family);
+  - Hp3, 6: within-family drift, A-08 only, counted once in each of the three sources.
+- **Rescore→A, 46 changes:** all growth nondeterminism (part 1, §3).
+- **Stack effects on the scores: none detectable.** Same-family cross-stack changes are 0.2–2.8 %, only in A-08, and of the same kind and size as same-stack drift (0.5–1.2 %).
+  - Hp2's −2.8 % is above the single same-stack yardstick value. With one yardstick pair this is not evidence of a stack effect (E).
+  - The A-08 drift comes from the synapse step: within a family the `.synapses` files diverge from line about 8,400 (A vs R1, Hp1) to 15,900 (B vs R1, Hp2) on.
+- **Stack effects present, but only in the file:** format v1; exactly half the cylinders; cell types and axon/dendrite labels stored and read; receptors grouped (flags 1). Receptor counts stay one per Netmorph synapse (Netmorph `.synapses` lines − 1 header = receptors, on all six A/B files).
+
+## 10. New baseline networks for R2 / O-1 / O-2 reruns (M)
+In `/var/lib/BrainGenix/NES/johnjose/Models/`, each with a `.metadata.json` beside it:
+
+| seed | simulation model (GABA W = 1) | grown model (as saved by NES) | Netmorph output |
+|---|---|---|---|
+| Hp1 (seed of R1 Hp1) | `R1RB-Hp1_w1-20261220-101830` | `R1RB-Hp1-grown-20261220-101830` | `NetmorphOutput/c1f0788d-e79b-4445-8e51-8f1c247826c7/` |
+| Hp2 | `R1RB-Hp2_w1-20261220-101830` | `R1RB-Hp2-grown-20261220-101830` | `NetmorphOutput/7eac1030-cf65-40fe-89da-9ef6e643b29f/` |
+| Hp3 | `R1RB-Hp3_w1-20261220-101830` | `R1RB-Hp3-grown-20261220-101830` | `NetmorphOutput/bfc3f665-67cf-4c1b-9361-2221a93967d9/` |
+
+Notes for the reruns:
+- **Use the saved files, not the seeds.** A regrow will not reproduce them.
+- **Hp1 is a new network** (not R1's Hp1), so changes in R2/O-1 on Hp1 mix network and stack. Hp2 is R1's network family, and Hp3 is arm A's.
+- **Format:** the files are version 1. Read them with `a3_stack/tools/model_file.py` or the dd5b9179 tester.
+- **STDP:** the default is now Nearest; pass Legacy to compare with R0.
+- **Weights:** the w1 models were made with R1's offline weight patch. ModelSave now keeps edited weights; I did not test that here.
+
+## 11. Predictions, all (PREREG_R1R §4)
+
+| # | prediction | result (M) | verdict |
+|---|---|---|---|
+| R-1 | Netmorph-folder scores identical to old R1 | identical | hit |
+| R-2 | w1 typed identical; no flip | identical; 0 flips | hit |
+| R-3 | no types from metadata; inferred types agree 146/146 | none in metadata; 146/146 | hit |
+| R-4 | pyramidal/interneuron gates not evaluable in the default run | evaluated (profile maps exc/inh) | miss |
+| A-1 | 3/3 growths, w1 ok, files under johnjose | yes | hit |
+| A-2 | connectome identical to R1, 3/3 | differs on 3/3 | miss |
+| A-3 | tester identical given A-2 | condition failed | not scored |
+| B-1 | Netmorph files identical to A | growth nondeterministic | not testable (R1R-1) |
+| B-2 | pair table identical to A | growth nondeterministic | not testable (R1R-1) |
+| B-3 | v1 file, cylinders ÷ A in 0.45–0.55 | v1; 0.501 / 0.486 / 0.500 (0.5000 within a family) | hit |
+| B-4 | default types read from the file, 146/146; labels read | yes; "read from compartment lists" | hit |
+| B-5 | no verdict flip vs A | 0 flips | hit |
+| B-5 (values) | lengths move < 2 %; B-05, A-08 and A-09 unchanged (checked on the same-family pair, Hp3) | lengths, B-05 and A-09 identical; A-08 −0.6 / +0.2 % | lengths hit; A-08 miss (drift) |
+| D | delays 1.100 ms everywhere | yes, all four columns | hit |
+
+**Score:** 8 hits (R-1, R-2, R-3, A-1, B-3, B-4, B-5, D), 2 misses (R-4, A-2), 3 not scored (A-3, B-1, B-2). The B-5 value sub-clause is split.
+
+## 12. Cost, arm B (M unless marked)
+- **Job jmxw65uykvm:** 1697 s wall (start → end, all; growth and save 1608 s; scoring and compare 89 s). NES CPU 5665 s plus API 165 s, 1.62 core-h; tester about 0.08 core-h (E).
+- **Arm B build:** about 2.4 core-h at most (E), listed in part 1 and not in either row.
+- **R1R total:** about 3.3 core-h measured, plus the build (E 2.4). Prereg budget about 4 core-h.
 - Logged in COST_LOG.csv.
