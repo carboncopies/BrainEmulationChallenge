@@ -5,11 +5,11 @@ Every verdict comes from readback (GetConnectome, saved model file). Writes runs
 import sys, os, json, time, glob, shutil, struct
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack')      # nes_lib: new client + Credentials login
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')      # model_delays.REC (72-byte LIFCReceptorBase)
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc  # rt.io_nes (tester on main)
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack')      # nes_lib: new client + Credentials login
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools')      # model_delays.REC (72-byte LIFCReceptorBase)
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a4 (default from 2026-12-30; a3 before): rt.io_nes of rt_dir (BEC main 0a70345c); was wt/bec-autoassoc  # rt.io_nes (tester on main)
 import nes_lib as L
-sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM  # stored-item metadata, a4 only (no-op on a3)
+sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM; import netmorph_rules as NR  # a4: metadata; Netmorph rules (compat default, BGX_NETMORPH_RULES)
 import BrainGenix.NES as NES
 from model_delays import REC
 from rt import io_nes
@@ -92,7 +92,7 @@ def pairings(sim, pres, post, n=10, t0=20.0, gap=50.0, lag=5.0):
 
 # ---------------- grow ----------------
 sim1 = new_sim('r0-grow-' + stamp)
-model = open('/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke/nesvbp-xor-res-sep-targets').read()
+model, R['netmorph_rules'] = NR.apply(open('/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke/nesvbp-xor-res-sep-targets').read())
 t0 = time.time(); gr = sim1.Netmorph_RunAndWait(model, _NeuronClass='LIFC', **BM.kw('autoassoc-R0', 0, 'r0-xor', recipe_text=model, parameters=dict(stamp=stamp))); R['timing']['grow_s'] = round(time.time() - t0, 1)
 R['netmorph'] = {k: v for k, v in gr.items() if k != 'NetmorphOutputFiles'} if isinstance(gr, dict) else str(gr)
 assert isinstance(gr, dict) and gr.get('NetmorphStatus') == 'Done', 'growth failed: %s' % str(gr)[:300]

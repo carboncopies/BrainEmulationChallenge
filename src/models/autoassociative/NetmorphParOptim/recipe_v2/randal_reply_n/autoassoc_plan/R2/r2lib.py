@@ -1,7 +1,7 @@
 """R2 shared helpers (PREREG_R2.md, frozen 21c9cda9). Offline structure from the saved R1 weight-1 models; fatigue replay (DYN-04)."""
 import os, sys, json, struct, zlib, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); AP = os.path.dirname(H); RN = os.path.dirname(AP)
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a4 (default from 2026-12-30; a3 before): rt.io_nes of rt_dir (BEC main 0a70345c); was wt/bec-autoassoc
 from rt import io_nes
 from realism_tester import cell_types_from
 REC = io_nes.REC; FIELDS = ['SG', 'Sph', 'Cyl', 'Box', 'Comp', 'Rec', 'Neu', 'Reg', 'Circ']

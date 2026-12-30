@@ -1,5 +1,6 @@
 """Stored-item metadata for our runners (Randal's request of 2026-12-16; BEC doc/Working-with-stored-data.md). Added 2026-12-29.
-Only on stack a4: returns nothing unless BGX_STACK=a4 (set by a4_stack/env.sh), so a3 runs send exactly the same requests as before.
+Only on stack a4, the default from 2026-12-30: returns nothing when BGX_STACK names another stack (a3_stack/env.sh sets a3), so a3 runs send
+exactly the same requests as before. BGX_STACK unset = a4.
 
 Scheme (a4_stack/REPORT.md):
   batch      = experiment id, e.g. 'autoassoc-R1'
@@ -15,7 +16,7 @@ BASE_TAGS = ['john', 'autoassoc', 'stack-a4']
 
 
 def on():
-    return os.environ.get('BGX_STACK') == 'a4'
+    return os.environ.get('BGX_STACK', 'a4') == 'a4'
 
 
 def rules(recipe_text):

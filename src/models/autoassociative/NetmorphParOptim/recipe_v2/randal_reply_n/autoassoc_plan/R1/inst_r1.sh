@@ -4,10 +4,10 @@
 # Storage: NES.yaml is master's default with ONLY the port changed, so Output_BasePath stays /var/lib/BrainGenix/NES
 # (per-user folders). Auth: the API uses the shared /etc/BrainGenix/API users. make|start|stop|status
 # Never touches the c08/c12 instances, BrainGenix-NES/, wt/linefix-instance or rkoene's NES/API.
-d=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1/inst; cmd=$1; P=8730; CPUS=40-47  # R1 own instance (w3:p8); not 48-63 (jobs #08/#12)
-NB=${BGX_NES_BIN:-/home/johnjose/BrainGenix/wt/nes-master-r1r/Binaries}; AB=${BGX_API_BIN:-/home/johnjose/BrainGenix/wt/api-master-r1r/Binaries}  # stack a3 (2026-12-20); a2 was wt/*-master-a2
-# stack a3 (2026-12-20): binaries above are the a3 builds (BGX_NES_BIN/BGX_API_BIN of a3_stack/env.sh). An inst/ made before keeps its a2 symlinks:
-#   stop it, move it aside (mv inst inst_a2) and make again. Ports 8730-8734 are in use by R1R (w3:p8) on 2026-12-20: change P= first.
+d=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1/inst; cmd=$1; P=${P:-8730}; CPUS=${CPUS:-40-47}  # R1 own instance (w3:p8); not 48-63 (jobs #08/#12)
+NB=${BGX_NES_BIN:-/home/johnjose/BrainGenix/wt/nes-master-a4/Binaries}; AB=${BGX_API_BIN:-/home/johnjose/BrainGenix/wt/api-master-a4/Binaries}  # stack a4 (default from 2026-12-30); a3 was wt/*-master-r1r, a2 wt/*-master-a2
+# stack a4 (2026-12-30): binaries above are the a4 builds (BGX_NES_BIN/BGX_API_BIN of a4_stack/env.sh). start refuses an inst/ made
+#   for other binaries (all inst/ made before 2026-12-30 link a2): stop it, mv inst inst_a2, make again. P= and CPUS= override the port/cores.
 case $cmd in
 make) [ -d $d/nes ] && { echo exists; exit 1; }
   mkdir -p $d/nes $d/api
@@ -19,7 +19,8 @@ make) [ -d $d/nes ] && { echo exists; exit 1; }
     /^\[/{s=substr($0,2,length($0)-2)} /^Port=/{ if(s in map) $0="Port=" map[s] }
     s=="Network.Service" && /^Host=/{$0="Host=127.0.0.1"} /^Timeout_ms=/{$0="Timeout_ms=600000"} {print}' $AB/API.cfg > $d/api/API.cfg
   grep -n "Port=\|Host=\|Timeout_ms" $d/api/API.cfg; grep -E "Port|Output_BasePath" $d/nes/NES.yaml; echo made $d;;
-start) for p in $P $((P+1)) $((P+2)) $((P+3)) $((P+4)); do ss -ltn | grep -q ":$p " && { echo "port $p busy"; exit 1; }; done
+start) [ "$(readlink $d/nes/BrainGenix-NES)" = "$NB/BrainGenix-NES" ] || { echo "inst/ was made for another stack ($(readlink $d/nes/BrainGenix-NES)); stop it, mv inst inst_<old>, then make"; exit 1; }
+  for p in $P $((P+1)) $((P+2)) $((P+3)) $((P+4)); do ss -ltn | grep -q ":$p " && { echo "port $p busy"; exit 1; }; done
   ( cd $d/nes && setsid nohup nice -n 10 taskset -c $CPUS ./BrainGenix-NES >> $d/nes.log 2>&1 & ); sleep 8
   ( cd $d/api && setsid nohup ./BrainGenix-API >> $d/api.log 2>&1 & ); sleep 5
   ss -ltnp | grep ":$((P+2)) " | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2 > $d/nes.pid; ss -ltnp | grep ":$P " | grep -o 'pid=[0-9]*' | head -1 | cut -d= -f2 > $d/api.pid

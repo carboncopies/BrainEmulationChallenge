@@ -1,7 +1,7 @@
 # Stack a4: build, smoke growths against a3, and stored-item metadata (2026-12-29, w3:p4, task stack-a4-smoke)
 
-**a4 is NOT the default.** a3 (`a3_stack/env.sh`, `rt_dir.py`) stays the default until John chooses compat or the new defaults.
-Run a script on a4 by sourcing `a4_stack/env.sh` first.
+**a4 is THE DEFAULT from 2026-12-30** (John: "lets test on new stack"), with Netmorph compat rules for our autoassoc recipes; see the section
+"Default" at the end. (2026-12-29: built and smoke-tested, not yet the default.)
 
 ## Shas (read-only fetch at 21:4x PST, 2026-12-29)
 
@@ -121,3 +121,62 @@ Contacts by pathway (pairs / contacts):
 - `logs/build.log`, `logs/smoke.log`, `logs/grow_*.log`
 - `RANDAL_AUTOASSOC_RECIPE.md` (step 2)
 - **Stored items (johnjose):** Models `a4smoke-{compat-20261229-220014, new-20261229-220119, newfull-20261229-220329, compat-20261229-220704}` and their NetmorphOutput folders. They are small and can be deleted.
+
+## Default (2026-12-30, task stack-a4-default)
+
+No newer upstream commits at the fetch on 2026-12-30, so a4 is still NES eef6f1819 (Netmorph 2bba628), API 7f0133a44, PythonClient 1989c65 and BEC 0a70345c.
+Nothing was rebuilt; the a3 builds and `a3_stack/` stay runnable.
+
+### What now defaults to a4 (no env file needed)
+- **`rt_dir.py`** reads `REALISM_TESTER_DIR` from `a4_stack/env.sh`: `wt/bec-main-a4/src/components/realism_tester`. An explicit `REALISM_TESTER_DIR` still wins.
+- **Python runners:**
+  - `R0/r0.py`, `R1/r1.py`, `R1/r1_verify.py`, `R1/r1_score.py`, `R2/r2lib.py`, `R2/r2_sim.py` and `ampa_unitary/run_au.py` import `nes_lib` and `tools` from `a4_stack`.
+  - `nes_lib` loads PythonClient 1989c65, unless `BGX_PYCLIENT` is set.
+- **Shell runners:** `run_r1.sh`, `run_r1_finish.sh`, `run_r2.sh` and `run_all.sh` use `PY=${BGX_PY:-a4_stack/venv/bin/python}`.
+- **inst scripts** (`inst_r1.sh`, `inst_r2.sh`, `inst_au.sh`):
+  - They link `wt/nes-master-a4` and `wt/api-master-a4`, unless `BGX_NES_BIN`/`BGX_API_BIN` are set.
+  - `P=` and `CPUS=` override the port and cores (default 8730 and 40–47).
+  - `start` refuses an `inst/` linked to other binaries. All existing ones link a2: `inst_r1.sh stop; mv inst inst_a2; inst_r1.sh make`.
+- **`bgx_meta.py`:** metadata is on unless `BGX_STACK` names another stack.
+- **`netmorph_rules.py`** (new): R0 and R1 pass their recipe through `NR.apply(txt)`. The rules come from the argument, else `BGX_NETMORPH_RULES`, else `compat`.
+  - `compat` adds `netmorph_compat=2026.11;` (idempotent; refuses another compat value).
+  - `newdefaults` refuses a recipe with a compat line and removes `neurite_diameter_model=rall;`, which gives smoke variant (c).
+  - `asis` leaves the text unchanged. It is used automatically when `BGX_STACK` names another stack, so a3 runs grow exactly as before.
+  - R1 writes the text actually grown to `R1/models/<name>.netmorph`. R0 and R1 record `netmorph_rules` in their run JSON.
+
+### Checks (2026-12-30)
+- All 19 edited files pass py_compile or bash -n. The `netmorph_rules` self-check passes. It was also run on R1's H1 recipe: compat adds one compat line; newdefaults leaves 0 compat lines and 0 rall lines.
+- **Environment combinations:**
+  - Nothing set: compat, metadata on.
+  - `BGX_STACK=a3`: asis, metadata off.
+  - `BGX_NETMORPH_RULES=newdefaults`: newdefaults, metadata on.
+- **R1's import path with no environment:** nes_lib, model_file, bgx_meta and netmorph_rules come from a4_stack, the client from pyclient-1989c65, and `rt.io_nes` from `wt/bec-main-a4`. `rt_dir.py` prints the a4 tester.
+- **Live default path** (`smoke/default_check.py`, a4 instance 8760–8764, cores 32–39, johnjose):
+  - The a3 smoke recipe went through `NR.apply()` with no arguments or environment, so the compat line was appended at the end of the file.
+  - The grown model equals a3 per pair: 3,538 contacts, 380 pairs, 4,556 receptors, all delays 1.1 ms.
+  - The stored metadata is batch `a4-default-check`, tags `[john, autoassoc, stack-a4, compat]`.
+  - That makes three compat growths identical to a3.
+- **Realism tester dd5b9179 → 0a70345c** (only `stored_item.py`, `server/` install scripts, README and a test refactor; `rt/` and `profiles/` unchanged):
+  - Scored both ways on the a3 smoke Netmorph folder and on `R1RB-Hp1_w1-20261220-101830`.
+  - `results.json` is identical apart from `meta.seconds` and `profile_path`, so the scores of existing models don't change.
+  - 39/39 unit tests pass at 0a70345c.
+
+### What p8 (R1 + R2 on a4, compat) and p6 (new-defaults arm) should use
+- **Both:**
+  - Nothing to source: the runner defaults are a4. Or `source randal_dec15/a4_stack/env.sh` in a fresh shell; don't source a3's env first, because every value uses `${X:-default}`, so the first one sourced wins.
+  - The login is the saved johnjose credentials file. nes_lib removes BRAINGENIX_USER/PASSWORD.
+- **p8, R1/R2 with compat:** the defaults as they are (`BGX_NETMORPH_RULES` unset or `compat`).
+  - `R1/inst_r1.sh` and `R2/inst_r2.sh`: first `stop; mv inst inst_a2; make`.
+  - Both default to P=8730 and CPUS=40–47, so run them one at a time, or give one `P=8740 CPUS=48-55` (p8's cores 40–55).
+  - R1R's own scripts (`nes_lib_r1r.py`, `run_r1r*.sh`) are frozen and not switched; they keep naming their stacks.
+- **p6, new defaults:**
+  - `BGX_NETMORPH_RULES=newdefaults` for our recipes: no compat line and rall removed.
+  - `asis` for a recipe that sets its own rules, such as Randal's `src/models/autoassociative/nesvbp-autoassociative` at 0a70345c.
+  - Its own instance: a copy of `a4_stack/inst_a4.sh` with its own `d=`, `P=8770` and `CPUS=56-63`. Ports 8760–8764 are w3:p4's, 8730–8744 p8's, and 8790 is in use by someone else.
+  - Its own batch id, e.g. `autoassoc-ND`. bgx_meta tags the items `newdefaults` from the recipe text.
+- **Neither:** cores 32–39 or ports 8750–8764 (w3:p4), rkoene's or sbehera's NES.
+
+### Files changed for the default
+`rt_dir.py` (bec-netmorph); R0/r0.py, R1/r1.py, r1_verify.py, r1_score.py, inst_r1.sh, run_r1.sh, run_r1_finish.sh, R2/r2lib.py, r2_sim.py, inst_r2.sh, run_r2.sh,
+ampa_unitary/run_au.py, run_all.sh, inst_au.sh, DEVIATIONS.md (STACK-a4); a3_stack/env.sh (header: not the default), a4_stack/env.sh, bgx_meta.py,
+netmorph_rules.py (new), smoke/default_check.py (new). Pre-edit copies: /tmp/claude-1002/s/954227501576/scratchpad/a4def_before/.

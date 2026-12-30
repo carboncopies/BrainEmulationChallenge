@@ -7,12 +7,12 @@ Usage: r1.py <port> [seed ...]   (default all three). Writes runs/r1_<stamp>.jso
 import sys, os, json, time, glob, shutil, struct
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools')
 import nes_lib as L
-sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM  # stored-item metadata, a4 only (no-op on a3)
+sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM; import netmorph_rules as NR  # a4: metadata; Netmorph rules (compat default, BGX_NETMORPH_RULES)
 import BrainGenix.NES as NES
 from model_delays import REC
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a4 (default from 2026-12-30; a3 before): rt.io_nes of rt_dir (BEC main 0a70345c); was wt/bec-autoassoc
 from rt import io_nes
 
 port = int(sys.argv[1]); SEEDS = [int(s) for s in sys.argv[2:]] or [63121, 63122, 63123]
@@ -28,6 +28,7 @@ def modeltext(seed):
     src = os.path.join(RN, 'combo_h/grow/%s/design/sheets/effective/s0000.netmorph' % SRC[seed]); t = open(src).read()
     old = 'D_synmax.interneuron.pyramidal=0.15;'; assert t.count(old) == 1 and ('randomseed=%d;' % seed) in t
     t2 = t.replace(old, 'D_synmax.interneuron.pyramidal=0.40;')
+    t2, R['netmorph_rules'] = NR.apply(t2)   # a4 (2026-12-30): compat unless BGX_NETMORPH_RULES says otherwise
     p = os.path.join(H, 'models', '%s.netmorph' % NAME[seed]); open(p, 'w').write(t2); return t2, src, p
 
 def find_conn(x):

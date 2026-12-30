@@ -123,3 +123,31 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 - `o2/RESULTS_O2.md` line 3 cited PREREG_O2's sha as 2735328adc78, which is PREREG_R1's sha.
 - Correct: 74592f83c69c. `PREREG_O2.sha` and `FROZEN_O2.sha256` already gave this value and match the file (sha256 recomputed 2026-12-30).
 - Fixed in line 3, with an erratum line at the end of RESULTS_O2.md. Citation typo, no result affected.
+
+## STACK-a4 (2026-12-30, John; done by w3:p4): stack a3 → a4 for every netmorph/NES script from 2026-12-30; our autoassoc recipes grow with Netmorph compat rules by default
+- **Decision (John):** "lets test on new stack". The default is compat, for continuity; the new Netmorph defaults are used only when asked for explicitly.
+- **The new default stack, a4** (no newer upstream commits at the fetch on 2026-12-30):
+  - NES eef6f1819 (1.12.0), with Netmorph submodule 2bba628;
+  - API 7f0133a44;
+  - PythonClient 1989c65 (1.6.0);
+  - realism tester BEC main 0a70345c.
+  - Built by w3:p4 in `wt/nes-master-a4`, `wt/api-master-a4`, `wt/pyclient-main-a4`, `wt/bec-main-a4`. The a3 builds are kept (`wt/*-master-r1r`, `a3_stack/inst_a3.sh`).
+- **Set in:**
+  - `randal_dec15/a4_stack/env.sh` (with `BGX_NETMORPH_RULES=compat`), `rt_dir.py` (now reads a4's env.sh) and `bgx_meta.py` (metadata on unless BGX_STACK names another stack).
+  - Runner defaults: R0, R1, R1-verify, R1-score, R2 and ampa_unitary point at a4_stack (nes_lib, tools, venv); the R1, R2 and ampa_unitary inst scripts point at the a4 binaries.
+  - R0 and R1 pass their recipe text through `a4_stack/netmorph_rules.py`.
+- **Details:** `randal_dec15/a4_stack/REPORT.md` (sections "Smoke growths" and "Default").
+- **Runs before 2026-12-30 used a3 or a2.** Their results stay as they are, and frozen PREREGs are not edited. R1R names its own stacks and is not affected.
+- **Netmorph rules (new):**
+  - `compat` (the default) adds `netmorph_compat=2026.11;`. On the a3 smoke recipe this grows the identical network to a3 (380/380 pairs, three growths).
+  - `BGX_NETMORPH_RULES=newdefaults` drops the compat line and also removes `neurite_diameter_model=rall`, so that path_distance diameters and fibre avoidance apply.
+  - Keeping rall without compat is not offered: in the smoke test it gave +60% contacts from rall fibres up to 10 µm, under the surface rule.
+  - `asis` leaves the text unchanged. It is used automatically when `BGX_STACK=a3`.
+  - The recipe file R1 writes (`R1/models/*.netmorph`) is the text actually grown, compat line included.
+- **What changes for new runs, so that comparisons with a3 results are not mistaken for effects:**
+  - Cylinder radius is now half the Netmorph fibre diameter (NES conversion fix; it can't be turned off). Contacts and receptors are unchanged with compat, but realism-tester geometry measures (volume, density) change.
+  - Netmorph growth is about 3.7× faster.
+  - Stored items get metadata: batch, sample, tags `[john, autoassoc, stack-a4, compat|newdefaults]`.
+  - Growth nondeterminism (R1R-1) is not shown to be fixed. The 35-cell smoke recipe was identical in 3 of 3 growths, but the 146-cell H recipes grown 3 at a time may still differ. Compare those statistically, as R1R arm B did.
+- **Realism tester dd5b9179 → 0a70345c:** only adds `stored_item.py` (testing an item on an NES server), server install scripts and a test refactor; the scoring code (`rt/`) and the profiles are unchanged. Results on the a3 smoke Netmorph folder and on R1RB-Hp1_w1 are identical apart from run time and profile path. 39/39 unit tests pass.
+- **Instance folders:** every R1, R2 and ampa_unitary `inst/` made before 2026-12-30 links the a2 binaries. `start` now refuses it with a message (mv inst inst_a2, then make). `P=` and `CPUS=` override the port and cores (default 8730 and 40–47).

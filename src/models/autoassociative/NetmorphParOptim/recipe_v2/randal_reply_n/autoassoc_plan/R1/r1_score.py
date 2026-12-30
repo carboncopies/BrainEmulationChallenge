@@ -2,11 +2,11 @@
 Usage: r1_score.py runs/r1_<stamp>.json  -> tester/<Hpn>_{netmorph,w1}/ and runs/score_<stamp>.json; prints a summary."""
 import sys, os, json, struct, subprocess, numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; TD = MF.RTDIR   # stack a3: tester of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools'); import model_file as MF; TD = MF.RTDIR   # stack a4 (default from 2026-12-30; a3 before): tester of rt_dir (BEC main 0a70345c); was wt/bec-autoassoc
 sys.path.insert(0, TD)
 from rt import io_nes
 from realism_tester import cell_types_from
-PY = os.environ.get('BGX_PY', '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/venv/bin/python')   # stack a3 venv (PythonClient 55dd018)
+PY = os.environ.get('BGX_PY', '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/venv/bin/python')   # stack a4 venv (PythonClient 1989c65; default from 2026-12-30)
 STEP1 = os.path.join(RN, 'randal_dec6/STEP1_ASSUMPTIONS_v4.json')
 SCAN = {'Hp1': (99.8, 34.2, 7.38, 0.168), 'Hp2': (98.7, 36.6, 7.31, 0.168), 'Hp3': (94.8, 41.6, 7.04, 0.154)}   # PREREG section 4 (E): B-05 mean, p10, A-09 mean, share > 12
 HREF = {'Hp1': 'H1', 'Hp2': 'H2', 'Hp3': 'H3'}

@@ -7,11 +7,11 @@ Usage: r1_verify.py <port> runs/r1_<stamp>.json  -> runs/r1v_<stamp>.json and ru
 import sys, os, json, time, struct
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools')
 import nes_lib as L
 import BrainGenix.NES as NES
 from model_delays import REC
-sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a4 (default from 2026-12-30; a3 before): rt.io_nes of rt_dir (BEC main 0a70345c); was wt/bec-autoassoc
 from rt import io_nes
 CT = {1: 'AMPA', 2: 'GABA', 3: 'NMDA'}; FILE_NT = {0: 'AMPA', 1: 'GABA', 2: 'NMDA'}
 port, src = int(sys.argv[1]), sys.argv[2]; run = json.load(open(src)); stamp = run['stamp']
