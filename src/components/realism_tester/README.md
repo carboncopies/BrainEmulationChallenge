@@ -121,7 +121,7 @@ Definitions are in the docstring of `rt/extra.py`. In short:
 - pathways: a table of contacts per presynaptic -> postsynaptic type (share, connection probability, synapses per pair), marked against the profile's `"pathways": {"expected": [...]}`; `pathway.off_share` is the share of contacts on unlisted pathways.
 - reach (decision h / C-03): `targets_frac.<T>.to.<U>`, `conn_dist_ratio.<T>.to.<U>` with the full curve in `tables.conn_vs_distance`, `tip_path`, `tortuosity`, `half_length_radius`, and the per-cell radial profile in `tables.own_radial`.
 - pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Report-only until the even-spread reference is computed.
-- conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, from NES model files only.
+- conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, in nS, from NES model files only. Inhibitory conductance is positive too, also for SC models, which store it as a negative number.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:
@@ -174,7 +174,7 @@ What the demos show (CA3 profile; s66666 and s77777 give the same pattern; 10 pa
   - Model files saved before 2026-12-16 (version 0) store every neurite cylinder twice, and the dendrite and axon compartment lists are identical copies that both mix axon and dendrite. The tester uses one copy and infers axon or dendrite per neurite tree from synapse roles, plus the one-axon-per-cell rule. It agreed exactly with Netmorph on s66666/s77777, but a tree with no synapses on a cell without an identified axon stays "unclassified".
   - Version 0 files store no cell type names: they are inferred from the receptor type, or supplied with `--cell-types`. Version 1 files store the Netmorph type, label and region of each cell, and the parent of each segment (`seg_parent`).
   - The byte layout is in NES `Docs/SaveModel.md`. The struct sizes are those of the x86-64 NES build. `_check_layout` asserts them and will stop with a message if a future build changes them; a file with a newer format version than `io_nes.py` knows is refused.
-- **NetMorph input has no radii,** so no volume fraction is available, only length density.
+- **Fibre diameters in Netmorph output are not read,** so for Netmorph input no volume fraction is available, only length density. (The network viewer shows the diameters.)
 - **Volume:** without a declared region, cells per volume uses the convex hull of the somata, which underestimates the tissue volume.
 - **Literature:** every number is unverified and many come from CA1 or from models. Several CA3 rows are whole-cell quantities that a local patch cannot match (status info). The Drosophila and V1 profiles are empty stubs.
 - **Spherical range** is measured from the soma centre (Euclidean), not along the path.

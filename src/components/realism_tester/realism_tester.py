@@ -51,10 +51,19 @@ def notes_for(m, metrics, prof):
         n.append('NES model file stores every neurite cylinder twice (dendrite and axon compartment lists are identical copies holding both dendrites and axons); '
                  'the tester used one copy and inferred axon/dendrite per neurite tree from synapse roles (%d trees; %d set to dendrite by the one-axon-per-cell rule; %d trees with both pre- and postsynaptic sites; unclassified length %.1f%%).'
                  % (r.get('n_trees', 0), r.get('trees_set_to_dendrite_by_rule', 0), r.get('trees_with_both_pre_and_post_sites', 0), 100 * r.get('unclassified_length_frac', 0)))
-    if m.meta.get('input_format') == 'netmorph': n.append('NetMorph node files carry no radii: only length density is available (no volume fraction).')
+    if m.meta.get('input_format') == 'netmorph': n.append('The tester does not read the fibre diameters in Netmorph node files: only length density is available (no volume fraction). The network viewer shows the diameters.')
     for k, v in metrics.items():
         if k.startswith('ball_index.') and v.get('mean') and v['mean'] > 2: n.append('%s = %.1f: the neurite is %.1fx denser near the centre than near the rim (axon/dendrite ball).' % (k, v['mean'], v['mean']))
     return n
+
+def type_names(m, tmap):
+    """What the report calls each cell type, and what the model does: the network viewer names groups by region or by the model's own type."""
+    ct = np.array(m.cell_type); cr = m.meta.get('cell_regions'); cr = np.array(cr) if cr and len(cr) == m.n_cells and all(cr) else None
+    out = []
+    for t in m.types:
+        rg = sorted(set(cr[ct == t].tolist())) if cr is not None else []
+        out.append(dict(name=tmap[t], model_type=t, n=int((ct == t).sum()), regions=[r for r in rg if r != 'universal']))
+    return out
 
 def run_one(path, fmt, name, prof, args, outdir):
     t0 = time.time(); kind = detect(path, fmt)
@@ -99,7 +108,7 @@ def run_one(path, fmt, name, prof, args, outdir):
     notes = notes_for(m, pm, prof) + xnotes
     meta = dict(m.meta); meta['seconds'] = round(time.time() - t0, 1)
     print('%s: %s, %d cells, %d segments, %d contacts, %.0fs' % (name, kind, m.n_cells, len(m.seg_cell), len(m.syn_pre), time.time() - t0), flush=True)
-    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1, tables=tables,
+    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, type_names=type_names(m, tmap), metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1, tables=tables,
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):

@@ -188,7 +188,7 @@ class TestAdapters(unittest.TestCase):
             self.assertEqual(json.dumps(rz, sort_keys=True, default=str), json.dumps(r, sort_keys=True, default=str)); os.remove(q)
         os.remove(p)
 
-def write_nes_labelled(path, version=1, cut=0):
+def write_nes_labelled(path, version=1, cut=0, gaba=2.0):
     """synthetic LIFC model file as NES writes it from 2026-12-16 (Docs/SaveModel.md): each neurite segment once, in its cell's dendrite or
     axon list; two regions (PN: cells 0, 1; IN: cell 2) with their circuits; version 1 adds Netmorph index, label, type and parents."""
     N = 3; sg = []; sph = []; cyl = []; box = []; comp = []; lists = []; parents = []; seg_comp = {}
@@ -204,7 +204,7 @@ def write_nes_labelled(path, version=1, cut=0):
     recs = []
     for (pre, post, sgn) in SYN:
         ax = lists[pre][2][0]; de = lists[post][1][0]; bx = add_geo(3, box, (0, len(sg), 3, [1, 1, 1], [0.01] * 3, [0, 0, 0], 0))
-        recs.append((len(recs), bx, ax, de, 0, 1, 3, 2.0, 0.5, 1, 0, (0, 0, 0), 0, 0, 0, 0, 0, 0, 0 if sgn > 0 else 1))
+        recs.append((len(recs), bx, ax, de, 0, 1, 3, 2.0 if sgn > 0 else gaba, 0.5, 1, 0, (0, 0, 0), 0, 0, 0, 0, 0, 0, 0 if sgn > 0 else 1))
     flats = []
     for k, (s_, d, a) in enumerate(lists):
         name = ('PN-%d' % k if k < 2 else 'IN-0').encode() + b'\0'; off_s = 36 + 152 + len(name); off_d = off_s + 4 * len(s_); off_a = off_d + 4 * len(d)
@@ -252,6 +252,10 @@ class TestNesVersions(unittest.TestCase):
         self.assertEqual(m.meta['file_version'], 0); self.assertEqual(m.meta['cell_regions'], ['PN', 'PN', 'IN'])
         self.assertEqual(m.cell_type, ['excitatory', 'excitatory', 'inhibitory']); self.assertEqual(m.meta['cell_labels'], ['PN-0', 'PN-1', 'IN-0'])
         self.assertFalse(hasattr(m, 'seg_parent'))
+    def test_inhibitory_conductance_is_positive(self):
+        for gaba in (2.0, -2.0):   # as LIFC and SC files store it
+            write_nes_labelled(self.p, gaba=gaba); m = io_nes.load(self.p)
+            self.assertEqual(set(m.syn_g.tolist()), {1.0}); self.assertEqual(set(m.syn_sign.tolist()), {1, -1})
     def test_newer_version_and_truncated_file_are_refused(self):
         write_nes_labelled(self.p, version=2)
         with self.assertRaises(ValueError): io_nes.load(self.p)
