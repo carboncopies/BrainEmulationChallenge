@@ -19,10 +19,33 @@ CELL = dict(R_MOhm=25.0, C_pF=100.0)          # detector cell (D1); input/noise 
 AMPA = dict(E=0.0, rise=0.5, decay=3.0)
 
 
+def _login(host, port):
+    """Username and password at run time, in the order of PythonClient's Credentials.Lookup (newer clients):
+    1. BRAINGENIX_USER and BRAINGENIX_PASSWORD; 2. the credentials file (BRAINGENIX_CREDENTIALS, else
+    ~/.config/braingenix/credentials.json): the entry for host:port, else its default entry. Never printed."""
+    u, p = os.environ.get('BRAINGENIX_USER', ''), os.environ.get('BRAINGENIX_PASSWORD', '')
+    if u and p:
+        return u, p
+    path = os.path.expanduser(os.environ.get('BRAINGENIX_CREDENTIALS') or os.path.join(
+        os.environ.get('XDG_CONFIG_HOME') or os.path.join(os.path.expanduser('~'), '.config'), 'braingenix', 'credentials.json'))
+    try:
+        import json as _json
+        data = _json.load(open(path))
+    except (OSError, ValueError):
+        data = {}
+    servers = data.get('servers', {})
+    for key in ('%s:%d' % (host, int(port)), data.get('default')):
+        e = servers.get(key) if key else None
+        if e and e.get('username') and e.get('password'):
+            return e['username'], e['password']
+    raise SystemExit('No BrainGenix login: set BRAINGENIX_USER and BRAINGENIX_PASSWORD, or create %s '
+                     '(PythonClient/setup-credentials.sh)' % path)
+
+
 def connect():
     cfg = NES.Client.Configuration(); cfg.Mode = NES.Client.Modes.Remote; cfg.Host = 'localhost'; cfg.Port = A.port
     cfg.UseHTTPS = False; cfg.AuthenticationMethod = NES.Client.Authentication.Password
-    cfg.Username, cfg.Password = 'Admonishing', 'Instruction'
+    cfg.Username, cfg.Password = _login(cfg.Host, cfg.Port)   # run time: env, else credentials file
     c = NES.Client.Client(cfg); assert c.IsReady(), 'client not ready'; return c
 
 
