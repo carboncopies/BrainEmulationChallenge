@@ -159,3 +159,8 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
   - **Frozen file:** `run_r1a4.sh` sha256 4dd8d91c… → fde282ac… (`R1A4/FROZEN_R1A4.sha256`; the first freeze is kept as `FROZEN_R1A4_v1.sha256`). Nothing else changed, and no growth had run.
   - **Budget:** about 3 core-h more (E); the 15 core-h stop stays.
   - **Ports and cores** (p4, stack-a4-default, ba1ffee7): P=8740 (8740–8744), CPUS=48–55, in `R1A4/ports.env`.
+
+## ND-0 (2026-12-30, John): new-defaults arm on stack a4, preregistered as PREREG_ND
+- **Decision:** John chose to test on a4 (Randal's NES eef6f1819) and to run a new-defaults arm, separate from p8's compat reruns. Our R1 cell set (128 Pyr + 18 Int, seeds 63121–63123) is grown with Netmorph's 2026-12 defaults (surface D_synmax, path_distance, avoid_fibres) plus Randal's hexagonal wrap-around patch (BEC 0d675abf; `attraction_wraparound=In` set explicitly, since it is off by default).
+- **Status label:** the arm's D_synmax scan (Int→Pyr 0.1–0.4; Pyr→Pyr 1.0/0.3/0.1 added because 1.0 may break A-08), selection rules, hub metrics and verdicts are **John's proposal, not approved**. Pyr→Int and Int→Int 0.2 follow Randal's recipe (f7018bd0); that is not his approval of this arm.
+- **Recipe effect:** a new baseline; nothing here is compared as if it were the center-line networks. R1/R2/O-2 results are unchanged. Frozen: `ND/FROZEN_ND.sha256`.
