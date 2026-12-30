@@ -141,4 +141,7 @@ R2A4 is the R2 rerun on the a4 r1 networks, under PREREG_R1A4 §6.
 - Planner:
   - plan A: hash c7278d3ef1f21a47, 20 eligible targets, targets [21, 39, 56, 58, 71, 78, 88, 117];
   - plan B: seed cell 58, K = 30.
-- Results: see §6 when the job ends.
+- **Results (`../R2A4/R2A4_RESULTS.md`):**
+  - G_needed is 13.72 nS with GABA on and off, the same as R2.
+  - Part B event end is 9.3 ms with GABA on and 16.7 ms off (R2: 8.9 / 16.4).
+  - R2A4's own predictions: 9 hit, 1 miss.

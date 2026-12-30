@@ -190,3 +190,9 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
   - plan A hash c7278d3ef1f21a47: 20 eligible targets, targets [21, 39, 56, 58, 71, 78, 88, 117], 504 trials, 0 draw failures;
   - plan B hash ef3b158a710cde20: seed cell 58, K = 30.
   - The job re-derives both itself.
+
+## R1A4-3 (2026-12-31, w3:p8): R2A4 scoring notes and a post-hoc timing check
+- **R2-6 (PREREG_R1A4 §6, "fewer uncued members fire with GABA on"):** scored on the median share of uncued members firing, the statistic the analyzer reports and R2 used for P9. It is 43 % on and 43 % off, a tie, so it is scored a miss. The means (42.9 against 43.6 %) are reported next to it.
+- **PREREG_R2 P1–P9:** the copied analyzer re-scores them unchanged. They are reported for comparison only. R2A4's frozen predictions are R2-1 to R2-7.
+- **POSTHOC:** `R2A4/posthoc/onoff_timing.py` pairs every part A trial between the GABA on and off arms (target first-spike latency, interneuron spikes before the target). It ran on R2 and on R2A4 to explain why on − off = 0, and it changes no frozen result. It reproduces R2_RESULTS' validity figures for R2: 352 paired fired trials, latency difference 0.0 ms, 0 interneuron spikes before the target.
+- **Budget:** R2A4 took 50.4 min wall (6.7 core-h upper bound; NES CPU time 5.8 core-h). R1A4 + R2A4 come to 18.8 core-h against PREREG_R1A4 §5's 15. R2A4 ran on the hub's instruction (R1A4-2).
