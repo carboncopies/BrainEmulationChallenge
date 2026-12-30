@@ -196,3 +196,8 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 - **PREREG_R2 P1–P9:** the copied analyzer re-scores them unchanged. They are reported for comparison only. R2A4's frozen predictions are R2-1 to R2-7.
 - **POSTHOC:** `R2A4/posthoc/onoff_timing.py` pairs every part A trial between the GABA on and off arms (target first-spike latency, interneuron spikes before the target). It ran on R2 and on R2A4 to explain why on − off = 0, and it changes no frozen result. It reproduces R2_RESULTS' validity figures for R2: 352 paired fired trials, latency difference 0.0 ms, 0 interneuron spikes before the target.
 - **Budget:** R2A4 took 50.4 min wall (6.7 core-h upper bound; NES CPU time 5.8 core-h). R1A4 + R2A4 come to 18.8 core-h against PREREG_R1A4 §5's 15. R2A4 ran on the hub's instruction (R1A4-2).
+
+## HCAP-0 (2026-12-30, John approved option (a)): distinct-pattern capacity rule and H-cap on ND, preregistered as PREREG_HCAP
+- **Decision (John):** fix the O-2 capacity rule so a memory counts only if its stored pattern has Jaccard < 0.5 with every stored pattern (ND-1 threshold). Rerun the O-2 and ND sets as a regression check, and test H-cap offline on the ND networks at 13.72 and 14.7 nS.
+- **Implementation:** `HCAP/hcaplib.py`; o2lib and elib are not edited. Rule D is the primary rule. Rule D2 (seed disjointness dropped) was added by me after the feasibility diagnosis and is secondary.
+- **Labels:** cap arms and values, D2, verdict rules and predictions are **John's proposal, not approved**. Feasibility runs (6 seed-1 jobs) are disclosed in PREREG_HCAP §6. Frozen: `HCAP/FROZEN_HCAP.sha256`, PREREG sha 4b2d115c9f9b.
