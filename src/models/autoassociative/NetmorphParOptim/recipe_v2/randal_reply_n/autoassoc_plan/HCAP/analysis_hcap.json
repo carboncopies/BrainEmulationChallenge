@@ -1,0 +1,4868 @@
+{
+ "regression": {
+  "reg_o2|D": {
+   "n": 300,
+   "max": 1,
+   "n_over1": 0,
+   "over": [],
+   "n_cap1": 217,
+   "n_cap0": 83
+  },
+  "reg_o2|D2": {
+   "n": 300,
+   "max": 1,
+   "n_over1": 0,
+   "over": [],
+   "n_cap1": 217,
+   "n_cap0": 83
+  },
+  "reg_nd|D": {
+   "n": 180,
+   "max": 1,
+   "n_over1": 0,
+   "over": [],
+   "n_cap1": 166,
+   "n_cap0": 14
+  },
+  "reg_nd|D2": {
+   "n": 180,
+   "max": 1,
+   "n_over1": 0,
+   "over": [],
+   "n_cap1": 166,
+   "n_cap0": 14
+  }
+ },
+ "REG_PASS_D": true,
+ "REG_PASS_D2": true,
+ "arms": {
+  "13.72|none|None": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 248,
+     "seed_overlap": 202
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 450,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    305,
+    0,
+    147
+   ],
+   "best_single": [
+    72,
+    77,
+    66
+   ],
+   "n_single_attr": [
+    1,
+    0,
+    1
+   ],
+   "frac_E_removed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    2.95,
+    2.628,
+    2.798
+   ],
+   "in_median": [
+    115.64,
+    124.95,
+    115.64
+   ],
+   "in_max": [
+    588.0,
+    494.9,
+    391.02
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "13.72|load|100": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 259,
+     "pair_distinct": 0,
+     "pattern_distinct": 245,
+     "dup_skip": 159,
+     "seed_overlap": 308
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 247,
+     "pair_distinct": 0,
+     "pattern_distinct": 246,
+     "dup_skip": 366,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    508,
+    480,
+    530
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    5,
+    7,
+    5
+   ],
+   "frac_E_removed": [
+    0.452,
+    0.462,
+    0.354
+   ],
+   "p": [
+    0.266,
+    0.291,
+    0.274
+   ],
+   "spp": [
+    2.43,
+    2.302,
+    2.454
+   ],
+   "in_median": [
+    96.04,
+    97.02,
+    97.02
+   ],
+   "in_max": [
+    99.96,
+    99.96,
+    99.96
+   ],
+   "indeg_median": [
+    34.0,
+    37.0,
+    35.0
+   ]
+  },
+  "13.72|load|60": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 207,
+     "pair_distinct": 0,
+     "pattern_distinct": 89,
+     "dup_skip": 324,
+     "seed_overlap": 595
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 220,
+     "pair_distinct": 0,
+     "pattern_distinct": 151,
+     "dup_skip": 837,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    358,
+    237,
+    325
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    4,
+    4,
+    4
+   ],
+   "frac_E_removed": [
+    0.626,
+    0.647,
+    0.572
+   ],
+   "p": [
+    0.192,
+    0.199,
+    0.19
+   ],
+   "spp": [
+    2.298,
+    2.207,
+    2.336
+   ],
+   "in_median": [
+    57.82,
+    58.8,
+    58.8
+   ],
+   "in_max": [
+    59.78,
+    59.78,
+    59.78
+   ],
+   "indeg_median": [
+    25.0,
+    24.5,
+    25.0
+   ]
+  },
+  "13.72|load|40": {
+   "D": {
+    "cap_med": [
+     2,
+     1,
+     1
+    ],
+    "cap_max": [
+     3,
+     1,
+     2
+    ],
+    "cap_all": [
+     [
+      1,
+      2,
+      3
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 1,
+    "JE_max": [
+     0.047,
+     0.0,
+     0.036
+    ],
+    "union": [
+     63,
+     22,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 266
+    }
+   },
+   "D2": {
+    "cap_med": [
+     2,
+     1,
+     1
+    ],
+    "cap_max": [
+     3,
+     2,
+     2
+    ],
+    "cap_all": [
+     [
+      2,
+      2,
+      3
+     ],
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      2,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 1,
+    "JE_max": [
+     0.359,
+     0.297,
+     0.036
+    ],
+    "union": [
+     63,
+     22,
+     64
+    ],
+    "reasons": {
+     "checks": 44,
+     "pair_distinct": 0,
+     "pattern_distinct": 1,
+     "dup_skip": 172,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    53,
+    2,
+    19
+   ],
+   "best_single": [
+    25,
+    16,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    1,
+    2
+   ],
+   "frac_E_removed": [
+    0.746,
+    0.763,
+    0.714
+   ],
+   "p": [
+    0.135,
+    0.137,
+    0.133
+   ],
+   "spp": [
+    2.222,
+    2.16,
+    2.235
+   ],
+   "in_median": [
+    38.22,
+    38.22,
+    38.22
+   ],
+   "in_max": [
+    39.2,
+    39.2,
+    39.2
+   ],
+   "indeg_median": [
+    17.0,
+    17.0,
+    17.0
+   ]
+  },
+  "13.72|load|30": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    6,
+    5,
+    5
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.811,
+    0.822,
+    0.785
+   ],
+   "p": [
+    0.102,
+    0.104,
+    0.102
+   ],
+   "spp": [
+    2.183,
+    2.118,
+    2.19
+   ],
+   "in_median": [
+    28.42,
+    28.42,
+    28.42
+   ],
+   "in_max": [
+    29.4,
+    29.4,
+    29.4
+   ],
+   "indeg_median": [
+    13.0,
+    13.0,
+    13.0
+   ]
+  },
+  "13.72|indeg|32": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 256,
+     "pair_distinct": 0,
+     "pattern_distinct": 261,
+     "dup_skip": 484,
+     "seed_overlap": 609
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 255,
+     "pair_distinct": 0,
+     "pattern_distinct": 287,
+     "dup_skip": 964,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    418,
+    493,
+    454
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    3,
+    5
+   ],
+   "frac_E_removed": [
+    0.455,
+    0.538,
+    0.373
+   ],
+   "p": [
+    0.24,
+    0.236,
+    0.244
+   ],
+   "spp": [
+    2.681,
+    2.438,
+    2.677
+   ],
+   "in_median": [
+    69.58,
+    68.11,
+    72.52
+   ],
+   "in_max": [
+    274.4,
+    151.9,
+    239.12
+   ],
+   "indeg_median": [
+    32.0,
+    32.0,
+    32.0
+   ]
+  },
+  "13.72|indeg|24": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.026,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 156,
+     "pair_distinct": 0,
+     "pattern_distinct": 289,
+     "dup_skip": 393,
+     "seed_overlap": 884
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.026,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 156,
+     "pair_distinct": 0,
+     "pattern_distinct": 291,
+     "dup_skip": 1240,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    479,
+    349,
+    401
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    3,
+    5
+   ],
+   "frac_E_removed": [
+    0.582,
+    0.643,
+    0.518
+   ],
+   "p": [
+    0.187,
+    0.183,
+    0.187
+   ],
+   "spp": [
+    2.635,
+    2.431,
+    2.679
+   ],
+   "in_median": [
+    52.43,
+    53.41,
+    54.39
+   ],
+   "in_max": [
+    210.7,
+    122.5,
+    207.76
+   ],
+   "indeg_median": [
+    24.0,
+    24.0,
+    24.0
+   ]
+  },
+  "13.72|indeg|16": {
+   "D": {
+    "cap_med": [
+     2,
+     1,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 1,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     85,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 33,
+     "pair_distinct": 0,
+     "pattern_distinct": 6,
+     "dup_skip": 52,
+     "seed_overlap": 930
+    }
+   },
+   "D2": {
+    "cap_med": [
+     2,
+     1,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      2,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 1,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     85,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 74,
+     "pair_distinct": 16,
+     "pattern_distinct": 31,
+     "dup_skip": 864,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    234,
+    20,
+    127
+   ],
+   "best_single": [
+    64,
+    61,
+    64
+   ],
+   "n_single_attr": [
+    2,
+    2,
+    2
+   ],
+   "frac_E_removed": [
+    0.719,
+    0.759,
+    0.677
+   ],
+   "p": [
+    0.126,
+    0.124,
+    0.126
+   ],
+   "spp": [
+    2.637,
+    2.421,
+    2.673
+   ],
+   "in_median": [
+    34.3,
+    35.28,
+    35.28
+   ],
+   "in_max": [
+    150.92,
+    78.4,
+    119.56
+   ],
+   "indeg_median": [
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "13.72|indeg|12": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     34,
+     0,
+     28
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 128
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     34,
+     0,
+     28
+    ],
+    "reasons": {
+     "checks": 7,
+     "pair_distinct": 0,
+     "pattern_distinct": 8,
+     "dup_skip": 113,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    20,
+    0,
+    9
+   ],
+   "best_single": [
+    28,
+    7,
+    22
+   ],
+   "n_single_attr": [
+    2,
+    0,
+    1
+   ],
+   "frac_E_removed": [
+    0.789,
+    0.821,
+    0.762
+   ],
+   "p": [
+    0.094,
+    0.094,
+    0.094
+   ],
+   "spp": [
+    2.63,
+    2.389,
+    2.621
+   ],
+   "in_median": [
+    25.97,
+    25.48,
+    27.44
+   ],
+   "in_max": [
+    102.9,
+    65.66,
+    97.02
+   ],
+   "indeg_median": [
+    12.0,
+    12.0,
+    12.0
+   ]
+  },
+  "13.72|indeg|8": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    7,
+    4,
+    6
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.859,
+    0.88,
+    0.843
+   ],
+   "p": [
+    0.063,
+    0.063,
+    0.063
+   ],
+   "spp": [
+    2.633,
+    2.381,
+    2.602
+   ],
+   "in_median": [
+    17.15,
+    17.15,
+    18.13
+   ],
+   "in_max": [
+    74.48,
+    47.04,
+    60.76
+   ],
+   "indeg_median": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "13.72|outdeg|24": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 96,
+     "pair_distinct": 0,
+     "pattern_distinct": 122,
+     "dup_skip": 888,
+     "seed_overlap": 1431
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 96,
+     "pair_distinct": 0,
+     "pattern_distinct": 129,
+     "dup_skip": 2312,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    373,
+    431,
+    458
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    2,
+    1,
+    3
+   ],
+   "frac_E_removed": [
+    0.554,
+    0.621,
+    0.511
+   ],
+   "p": [
+    0.185,
+    0.187,
+    0.185
+   ],
+   "spp": [
+    2.838,
+    2.529,
+    2.757
+   ],
+   "in_median": [
+    51.45,
+    46.55,
+    52.92
+   ],
+   "in_max": [
+    259.7,
+    181.3,
+    212.66
+   ],
+   "indeg_median": [
+    25.0,
+    23.0,
+    24.0
+   ]
+  },
+  "13.72|outdeg|12": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     53,
+     0,
+     21
+    ],
+    "reasons": {
+     "checks": 2,
+     "pair_distinct": 1,
+     "pattern_distinct": 0,
+     "dup_skip": 9,
+     "seed_overlap": 310
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      1,
+      0
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.31,
+     0.0,
+     0.0
+    ],
+    "union": [
+     53,
+     0,
+     21
+    ],
+    "reasons": {
+     "checks": 56,
+     "pair_distinct": 1,
+     "pattern_distinct": 29,
+     "dup_skip": 230,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    142,
+    0,
+    1
+   ],
+   "best_single": [
+    50,
+    9,
+    17
+   ],
+   "n_single_attr": [
+    3,
+    0,
+    1
+   ],
+   "frac_E_removed": [
+    0.774,
+    0.81,
+    0.752
+   ],
+   "p": [
+    0.094,
+    0.094,
+    0.094
+   ],
+   "spp": [
+    2.822,
+    2.501,
+    2.744
+   ],
+   "in_median": [
+    25.48,
+    24.01,
+    26.46
+   ],
+   "in_max": [
+    165.62,
+    97.02,
+    125.44
+   ],
+   "indeg_median": [
+    12.0,
+    12.0,
+    11.5
+   ]
+  },
+  "13.72|spp|2": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 61,
+     "pair_distinct": 0,
+     "pattern_distinct": 34,
+     "dup_skip": 89,
+     "seed_overlap": 254
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 67,
+     "pair_distinct": 0,
+     "pattern_distinct": 34,
+     "dup_skip": 337,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    251,
+    276,
+    248
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    2,
+    2
+   ],
+   "frac_E_removed": [
+    0.454,
+    0.391,
+    0.43
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    1.611,
+    1.601,
+    1.594
+   ],
+   "in_median": [
+    77.42,
+    87.71,
+    77.42
+   ],
+   "in_max": [
+    163.66,
+    196.98,
+    150.92
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "13.72|spp|1": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    0,
+    0,
+    0
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.661,
+    0.62,
+    0.643
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "in_median": [
+    49.98,
+    60.76,
+    47.53
+   ],
+   "in_max": [
+    90.16,
+    105.84,
+    94.08
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "13.72|spp2_indeg|16": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    0,
+    1,
+    0
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.834,
+    0.845,
+    0.81
+   ],
+   "p": [
+    0.126,
+    0.124,
+    0.126
+   ],
+   "spp": [
+    1.561,
+    1.555,
+    1.569
+   ],
+   "in_median": [
+    24.5,
+    24.5,
+    24.5
+   ],
+   "in_max": [
+    31.36,
+    30.38,
+    30.38
+   ],
+   "indeg_median": [
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "13.72|spp2_load|60": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 72,
+     "pair_distinct": 0,
+     "pattern_distinct": 58,
+     "dup_skip": 60,
+     "seed_overlap": 250
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      2,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.266,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 72,
+     "pair_distinct": 0,
+     "pattern_distinct": 62,
+     "dup_skip": 304,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    41,
+    41,
+    84
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    1,
+    1,
+    3
+   ],
+   "frac_E_removed": [
+    0.642,
+    0.656,
+    0.578
+   ],
+   "p": [
+    0.271,
+    0.276,
+    0.28
+   ],
+   "spp": [
+    1.56,
+    1.548,
+    1.571
+   ],
+   "in_median": [
+    58.8,
+    58.8,
+    58.8
+   ],
+   "in_max": [
+    59.78,
+    59.78,
+    59.78
+   ],
+   "indeg_median": [
+    35.0,
+    37.0,
+    36.0
+   ]
+  },
+  "14.7|none|None": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 3,
+     "dup_skip": 288,
+     "seed_overlap": 248
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      0
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 3,
+     "dup_skip": 536,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    300,
+    0,
+    241
+   ],
+   "best_single": [
+    69,
+    73,
+    65
+   ],
+   "n_single_attr": [
+    1,
+    0,
+    2
+   ],
+   "frac_E_removed": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    2.95,
+    2.628,
+    2.798
+   ],
+   "in_median": [
+    115.64,
+    124.95,
+    115.64
+   ],
+   "in_max": [
+    588.0,
+    494.9,
+    391.02
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "14.7|load|100": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 253,
+     "pair_distinct": 0,
+     "pattern_distinct": 257,
+     "dup_skip": 79,
+     "seed_overlap": 368
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 251,
+     "pair_distinct": 0,
+     "pattern_distinct": 266,
+     "dup_skip": 343,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    486,
+    444,
+    506
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    5,
+    4,
+    4
+   ],
+   "frac_E_removed": [
+    0.452,
+    0.462,
+    0.354
+   ],
+   "p": [
+    0.266,
+    0.291,
+    0.274
+   ],
+   "spp": [
+    2.43,
+    2.302,
+    2.454
+   ],
+   "in_median": [
+    96.04,
+    97.02,
+    97.02
+   ],
+   "in_max": [
+    99.96,
+    99.96,
+    99.96
+   ],
+   "indeg_median": [
+    34.0,
+    37.0,
+    35.0
+   ]
+  },
+  "14.7|load|60": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 189,
+     "pair_distinct": 0,
+     "pattern_distinct": 42,
+     "dup_skip": 311,
+     "seed_overlap": 527
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 191,
+     "pair_distinct": 0,
+     "pattern_distinct": 47,
+     "dup_skip": 830,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    287,
+    156,
+    257
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    4,
+    2,
+    5
+   ],
+   "frac_E_removed": [
+    0.626,
+    0.647,
+    0.572
+   ],
+   "p": [
+    0.192,
+    0.199,
+    0.19
+   ],
+   "spp": [
+    2.298,
+    2.207,
+    2.336
+   ],
+   "in_median": [
+    57.82,
+    58.8,
+    58.8
+   ],
+   "in_max": [
+    59.78,
+    59.78,
+    59.78
+   ],
+   "indeg_median": [
+    25.0,
+    24.5,
+    25.0
+   ]
+  },
+  "14.7|load|40": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.029,
+     0.0,
+     0.0
+    ],
+    "union": [
+     34,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 41
+    }
+   },
+   "D2": {
+    "cap_med": [
+     2,
+     0,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     2
+    ],
+    "cap_all": [
+     [
+      2,
+      1,
+      2
+     ],
+     [
+      0,
+      1,
+      0
+     ],
+     [
+      1,
+      0,
+      2
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 1,
+    "JE_max": [
+     0.281,
+     0.0,
+     0.25
+    ],
+    "union": [
+     34,
+     0,
+     64
+    ],
+    "reasons": {
+     "checks": 9,
+     "pair_distinct": 0,
+     "pattern_distinct": 1,
+     "dup_skip": 29,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    7,
+    0,
+    5
+   ],
+   "best_single": [
+    18,
+    12,
+    64
+   ],
+   "n_single_attr": [
+    2,
+    0,
+    1
+   ],
+   "frac_E_removed": [
+    0.746,
+    0.763,
+    0.714
+   ],
+   "p": [
+    0.135,
+    0.137,
+    0.133
+   ],
+   "spp": [
+    2.222,
+    2.16,
+    2.235
+   ],
+   "in_median": [
+    38.22,
+    38.22,
+    38.22
+   ],
+   "in_max": [
+    39.2,
+    39.2,
+    39.2
+   ],
+   "indeg_median": [
+    17.0,
+    17.0,
+    17.0
+   ]
+  },
+  "14.7|load|30": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    5,
+    3,
+    5
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.811,
+    0.822,
+    0.785
+   ],
+   "p": [
+    0.102,
+    0.104,
+    0.102
+   ],
+   "spp": [
+    2.183,
+    2.118,
+    2.19
+   ],
+   "in_median": [
+    28.42,
+    28.42,
+    28.42
+   ],
+   "in_max": [
+    29.4,
+    29.4,
+    29.4
+   ],
+   "indeg_median": [
+    13.0,
+    13.0,
+    13.0
+   ]
+  },
+  "14.7|indeg|32": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 218,
+     "pair_distinct": 0,
+     "pattern_distinct": 205,
+     "dup_skip": 251,
+     "seed_overlap": 382
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 215,
+     "pair_distinct": 0,
+     "pattern_distinct": 209,
+     "dup_skip": 556,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    517,
+    464,
+    487
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    3,
+    4
+   ],
+   "frac_E_removed": [
+    0.455,
+    0.538,
+    0.373
+   ],
+   "p": [
+    0.24,
+    0.236,
+    0.244
+   ],
+   "spp": [
+    2.681,
+    2.438,
+    2.677
+   ],
+   "in_median": [
+    69.58,
+    68.11,
+    72.52
+   ],
+   "in_max": [
+    274.4,
+    151.9,
+    239.12
+   ],
+   "indeg_median": [
+    32.0,
+    32.0,
+    32.0
+   ]
+  },
+  "14.7|indeg|24": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.026,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 210,
+     "pair_distinct": 0,
+     "pattern_distinct": 220,
+     "dup_skip": 313,
+     "seed_overlap": 1031
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      2
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.026,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 185,
+     "pair_distinct": 0,
+     "pattern_distinct": 240,
+     "dup_skip": 1304,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    454,
+    277,
+    323
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    4,
+    3,
+    6
+   ],
+   "frac_E_removed": [
+    0.582,
+    0.643,
+    0.518
+   ],
+   "p": [
+    0.187,
+    0.183,
+    0.187
+   ],
+   "spp": [
+    2.635,
+    2.431,
+    2.679
+   ],
+   "in_median": [
+    52.43,
+    53.41,
+    54.39
+   ],
+   "in_max": [
+    210.7,
+    122.5,
+    207.76
+   ],
+   "indeg_median": [
+    24.0,
+    24.0,
+    24.0
+   ]
+  },
+  "14.7|indeg|16": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.036,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     17,
+     64
+    ],
+    "reasons": {
+     "checks": 33,
+     "pair_distinct": 0,
+     "pattern_distinct": 2,
+     "dup_skip": 17,
+     "seed_overlap": 685
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     2,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.036,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     17,
+     64
+    ],
+    "reasons": {
+     "checks": 53,
+     "pair_distinct": 0,
+     "pattern_distinct": 33,
+     "dup_skip": 634,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    179,
+    15,
+    114
+   ],
+   "best_single": [
+    64,
+    13,
+    64
+   ],
+   "n_single_attr": [
+    3,
+    1,
+    3
+   ],
+   "frac_E_removed": [
+    0.719,
+    0.759,
+    0.677
+   ],
+   "p": [
+    0.126,
+    0.124,
+    0.126
+   ],
+   "spp": [
+    2.637,
+    2.421,
+    2.673
+   ],
+   "in_median": [
+    34.3,
+    35.28,
+    35.28
+   ],
+   "in_max": [
+    150.92,
+    78.4,
+    119.56
+   ],
+   "indeg_median": [
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "14.7|indeg|12": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     22
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 47
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     1
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      1
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     22
+    ],
+    "reasons": {
+     "checks": 8,
+     "pair_distinct": 0,
+     "pattern_distinct": 1,
+     "dup_skip": 38,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    2
+   ],
+   "best_single": [
+    9,
+    7,
+    18
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    1
+   ],
+   "frac_E_removed": [
+    0.789,
+    0.821,
+    0.762
+   ],
+   "p": [
+    0.094,
+    0.094,
+    0.094
+   ],
+   "spp": [
+    2.63,
+    2.389,
+    2.621
+   ],
+   "in_median": [
+    25.97,
+    25.48,
+    27.44
+   ],
+   "in_max": [
+    102.9,
+    65.66,
+    97.02
+   ],
+   "indeg_median": [
+    12.0,
+    12.0,
+    12.0
+   ]
+  },
+  "14.7|indeg|8": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    7,
+    3,
+    5
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.859,
+    0.88,
+    0.843
+   ],
+   "p": [
+    0.063,
+    0.063,
+    0.063
+   ],
+   "spp": [
+    2.633,
+    2.381,
+    2.602
+   ],
+   "in_median": [
+    17.15,
+    17.15,
+    18.13
+   ],
+   "in_max": [
+    74.48,
+    47.04,
+    60.76
+   ],
+   "indeg_median": [
+    8.0,
+    8.0,
+    8.0
+   ]
+  },
+  "14.7|outdeg|24": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 133,
+     "pair_distinct": 0,
+     "pattern_distinct": 154,
+     "dup_skip": 473,
+     "seed_overlap": 1011
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 133,
+     "pair_distinct": 0,
+     "pattern_distinct": 155,
+     "dup_skip": 1483,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    455,
+    344,
+    494
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    2,
+    1,
+    3
+   ],
+   "frac_E_removed": [
+    0.554,
+    0.621,
+    0.511
+   ],
+   "p": [
+    0.185,
+    0.187,
+    0.185
+   ],
+   "spp": [
+    2.838,
+    2.529,
+    2.757
+   ],
+   "in_median": [
+    51.45,
+    46.55,
+    52.92
+   ],
+   "in_max": [
+    259.7,
+    181.3,
+    212.66
+   ],
+   "indeg_median": [
+    25.0,
+    23.0,
+    24.0
+   ]
+  },
+  "14.7|outdeg|12": {
+   "D": {
+    "cap_med": [
+     1,
+     0,
+     0
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     34,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 5,
+     "pair_distinct": 7,
+     "pattern_distinct": 2,
+     "dup_skip": 9,
+     "seed_overlap": 113
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     0,
+     0
+    ],
+    "cap_max": [
+     1,
+     0,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      0,
+      1
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      1,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     34,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 10,
+     "pair_distinct": 8,
+     "pattern_distinct": 4,
+     "dup_skip": 114,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    41,
+    0,
+    0
+   ],
+   "best_single": [
+    27,
+    7,
+    12
+   ],
+   "n_single_attr": [
+    2,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.774,
+    0.81,
+    0.752
+   ],
+   "p": [
+    0.094,
+    0.094,
+    0.094
+   ],
+   "spp": [
+    2.822,
+    2.501,
+    2.744
+   ],
+   "in_median": [
+    25.48,
+    24.01,
+    26.46
+   ],
+   "in_max": [
+    165.62,
+    97.02,
+    125.44
+   ],
+   "indeg_median": [
+    12.0,
+    12.0,
+    11.5
+   ]
+  },
+  "14.7|spp|2": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 69,
+     "pair_distinct": 0,
+     "pattern_distinct": 16,
+     "dup_skip": 84,
+     "seed_overlap": 258
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1
+     ],
+     [
+      1
+     ],
+     [
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 72,
+     "pair_distinct": 0,
+     "pattern_distinct": 16,
+     "dup_skip": 339,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    204,
+    256,
+    222
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    4,
+    2,
+    2
+   ],
+   "frac_E_removed": [
+    0.454,
+    0.391,
+    0.43
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    1.611,
+    1.601,
+    1.594
+   ],
+   "in_median": [
+    77.42,
+    87.71,
+    77.42
+   ],
+   "in_max": [
+    163.66,
+    196.98,
+    150.92
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "14.7|spp|1": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0
+     ],
+     [
+      0
+     ],
+     [
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    0,
+    0,
+    0
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.661,
+    0.62,
+    0.643
+   ],
+   "p": [
+    0.4,
+    0.474,
+    0.372
+   ],
+   "spp": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "in_median": [
+    49.98,
+    60.76,
+    47.53
+   ],
+   "in_max": [
+    90.16,
+    105.84,
+    94.08
+   ],
+   "indeg_median": [
+    51.0,
+    62.0,
+    48.5
+   ]
+  },
+  "14.7|spp2_indeg|16": {
+   "D": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "D2": {
+    "cap_med": [
+     0,
+     0,
+     0
+    ],
+    "cap_max": [
+     0,
+     0,
+     0
+    ],
+    "cap_all": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "holds": {
+     "1": false,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     0,
+     0,
+     0
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 0,
+     "dup_skip": 0,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    0,
+    0,
+    0
+   ],
+   "best_single": [
+    0,
+    1,
+    0
+   ],
+   "n_single_attr": [
+    0,
+    0,
+    0
+   ],
+   "frac_E_removed": [
+    0.834,
+    0.845,
+    0.81
+   ],
+   "p": [
+    0.126,
+    0.124,
+    0.126
+   ],
+   "spp": [
+    1.561,
+    1.555,
+    1.569
+   ],
+   "in_median": [
+    24.5,
+    24.5,
+    24.5
+   ],
+   "in_max": [
+    31.36,
+    30.38,
+    30.38
+   ],
+   "indeg_median": [
+    16.0,
+    16.0,
+    16.0
+   ]
+  },
+  "14.7|spp2_load|60": {
+   "D": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     1,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 9,
+     "dup_skip": 0,
+     "seed_overlap": 99
+    }
+   },
+   "D2": {
+    "cap_med": [
+     1,
+     1,
+     1
+    ],
+    "cap_max": [
+     1,
+     2,
+     1
+    ],
+    "cap_all": [
+     [
+      1,
+      1,
+      1
+     ],
+     [
+      1,
+      2,
+      1
+     ],
+     [
+      1,
+      1,
+      1
+     ]
+    ],
+    "holds": {
+     "1": true,
+     "2": false,
+     "3": false
+    },
+    "n_seeds_med2": 0,
+    "JE_max": [
+     0.0,
+     0.203,
+     0.0
+    ],
+    "union": [
+     64,
+     64,
+     64
+    ],
+    "reasons": {
+     "checks": 0,
+     "pair_distinct": 0,
+     "pattern_distinct": 9,
+     "dup_skip": 98,
+     "seed_overlap": 0
+    }
+   },
+   "n_single_pass": [
+    13,
+    15,
+    19
+   ],
+   "best_single": [
+    64,
+    64,
+    64
+   ],
+   "n_single_attr": [
+    1,
+    1,
+    2
+   ],
+   "frac_E_removed": [
+    0.642,
+    0.656,
+    0.578
+   ],
+   "p": [
+    0.271,
+    0.276,
+    0.28
+   ],
+   "spp": [
+    1.56,
+    1.548,
+    1.571
+   ],
+   "in_median": [
+    58.8,
+    58.8,
+    58.8
+   ],
+   "in_max": [
+    59.78,
+    59.78,
+    59.78
+   ],
+   "indeg_median": [
+    35.0,
+    37.0,
+    36.0
+   ]
+  }
+ },
+ "holdsP2": {
+  "D_1372": [],
+  "D_147": [],
+  "D2_1372": [],
+  "D2_147": []
+ },
+ "key": "no (E)",
+ "holdsP3": [],
+ "predictions": [
+  {
+   "name": "1 regression D: all 480 <= 1",
+   "p": 0.85,
+   "outcome": true
+  },
+  {
+   "name": "2 regression D2: all 480 <= 1",
+   "p": 0.65,
+   "outcome": true
+  },
+  {
+   "name": "3 D: some cap holds P=2 at 13.72",
+   "p": 0.4,
+   "outcome": false
+  },
+  {
+   "name": "4 key yes (D, both G)",
+   "p": 0.3,
+   "outcome": false
+  },
+  {
+   "name": "5 D2: some cap holds P=2 at 13.72",
+   "p": 0.5,
+   "outcome": false
+  },
+  {
+   "name": "6 some cap holds P=3 (D or D2) at 13.72",
+   "p": 0.15,
+   "outcome": false
+  },
+  {
+   "name": "7 spp 2 holds P=2 (D or D2) at 13.72",
+   "p": 0.15,
+   "outcome": false
+  },
+  {
+   "name": "8 indeg 16 holds P=2 under D at 13.72",
+   "p": 0.4,
+   "outcome": false
+  },
+  {
+   "name": "9 load 30 holds P=1 under D at 13.72",
+   "p": 0.55,
+   "outcome": false
+  },
+  {
+   "name": "10 none: D capacity 1 on >=2/3 seeds at both G",
+   "p": 0.85,
+   "outcome": true
+  },
+  {
+   "name": "11 run wall <= 75 min",
+   "p": 0.55,
+   "outcome": true
+  }
+ ],
+ "brier": 0.12522727272727271,
+ "hits": 9,
+ "secs": 2237.1677021980286
+}

@@ -229,3 +229,8 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 - **Metadata label error in the kept run:** `seq_repeat.py` took the first `randomseed=` of the recipe (20240628, line 393) as `sample`. Netmorph uses the last one, 63121 (line 520). The two saved SEQ models therefore carry `sample` 20240628 in their metadata.
   - The growth itself was unaffected: the recipe text is unchanged and its output is identical to R1A4 s1.
   - Fixed for future runs (the last assignment is used). The two stored items were not rewritten.
+
+## HCAP-2 (2026-12-30): analysis notes, no change to the frozen rules
+- `analyze_hcap.py` was written after the run, as PREREG_HCAP §9 says. It applies §5 and §7 only.
+- Scoring convention: a prediction at p = 0.5 counts as "predicted yes" (only P5 is affected; outcome ✘). Brier 0.125 does not depend on this.
+- POSTHOC, reported only: the job-by-job comparison of the regression with the frozen O-2 and ND runs, the count of single jobs with capacity ≥ 2, and the rejection-reason totals.
