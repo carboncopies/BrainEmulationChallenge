@@ -1,0 +1,337 @@
+{
+ "run": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/SEQ/runs/seq_Hp1_20261230-071914.json",
+ "recipe": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/s1/models/Hp1.netmorph",
+ "seed": 20240628,
+ "growth_order": "sequential",
+ "pairs": {
+  "copy1_vs_copy2": {
+   "netmorph": {
+    "rootnodes": {
+     "identical": true,
+     "n": [
+      1180,
+      1180
+     ],
+     "same_lines": 1180,
+     "first_diff": 1180
+    },
+    "bifurcationnodes": {
+     "identical": true,
+     "n": [
+      17309,
+      17309
+     ],
+     "same_lines": 17309,
+     "first_diff": 17309
+    },
+    "continuationnodes": {
+     "identical": true,
+     "n": [
+      875657,
+      875657
+     ],
+     "same_lines": 875657,
+     "first_diff": 875657
+    },
+    "growthcones": {
+     "identical": true,
+     "n": [
+      18488,
+      18488
+     ],
+     "same_lines": 18488,
+     "first_diff": 18488
+    },
+    "obliquenodes": {
+     "identical": true,
+     "n": [
+      469,
+      469
+     ],
+     "same_lines": 469,
+     "first_diff": 469
+    },
+    "tuftnodes": {
+     "identical": true,
+     "n": [
+      131,
+      131
+     ],
+     "same_lines": 131,
+     "first_diff": 131
+    },
+    "neurons": {
+     "identical": true,
+     "n": [
+      147,
+      147
+     ],
+     "same_lines": 147,
+     "first_diff": 147
+    },
+    "synapses": {
+     "identical": true,
+     "n": [
+      23484,
+      23484
+     ],
+     "same_lines": 23484,
+     "first_diff": 23484
+    }
+   },
+   "pair_table": {
+    "identical": true,
+    "pairs": [
+     4769,
+     4769
+    ],
+    "keys": [
+     6495,
+     6495
+    ],
+    "only_one": 0,
+    "same_key_diff": 0,
+    "receptors": [
+     23483,
+     23483
+    ],
+    "same_key_count_diff": 0,
+    "same_key_G_diff": 0
+   },
+   "digest_identical": true,
+   "counts": [
+    {
+     "SG": 932149,
+     "Sph": 146,
+     "Cyl": 911451,
+     "Box": 20552,
+     "Comp": 911597,
+     "Rec": 23483,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    {
+     "SG": 932149,
+     "Sph": 146,
+     "Cyl": 911451,
+     "Box": 20552,
+     "Comp": 911597,
+     "Rec": 23483,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    }
+   ],
+   "versions": [
+    1,
+    1
+   ],
+   "radius": {
+    "n_cyl": [
+     911451,
+     911451
+    ],
+    "median_R1": [
+     0.4046754240989685,
+     0.4046754240989685
+    ],
+    "p99_R1": [
+     3.4180809259414673,
+     3.4180809259414673
+    ],
+    "max_R1": [
+     151.5448760986328,
+     151.5448760986328
+    ],
+    "same_cylinder_positions": true,
+    "median_ratio_b_over_a": 1.0,
+    "per_cyl_ratio_R1": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "per_cyl_ratio_R0": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "zero_radius": [
+     0,
+     0
+    ],
+    "radii_identical": true
+   },
+   "grow_s": [
+    592.3,
+    550.4
+   ],
+   "identical": true
+  },
+  "copy1_vs_R1A4_s1": {
+   "netmorph": {
+    "rootnodes": {
+     "identical": true,
+     "n": [
+      1180,
+      1180
+     ],
+     "same_lines": 1180,
+     "first_diff": 1180
+    },
+    "bifurcationnodes": {
+     "identical": true,
+     "n": [
+      17309,
+      17309
+     ],
+     "same_lines": 17309,
+     "first_diff": 17309
+    },
+    "continuationnodes": {
+     "identical": true,
+     "n": [
+      875657,
+      875657
+     ],
+     "same_lines": 875657,
+     "first_diff": 875657
+    },
+    "growthcones": {
+     "identical": true,
+     "n": [
+      18488,
+      18488
+     ],
+     "same_lines": 18488,
+     "first_diff": 18488
+    },
+    "obliquenodes": {
+     "identical": true,
+     "n": [
+      469,
+      469
+     ],
+     "same_lines": 469,
+     "first_diff": 469
+    },
+    "tuftnodes": {
+     "identical": true,
+     "n": [
+      131,
+      131
+     ],
+     "same_lines": 131,
+     "first_diff": 131
+    },
+    "neurons": {
+     "identical": true,
+     "n": [
+      147,
+      147
+     ],
+     "same_lines": 147,
+     "first_diff": 147
+    },
+    "synapses": {
+     "identical": true,
+     "n": [
+      23484,
+      23484
+     ],
+     "same_lines": 23484,
+     "first_diff": 23484
+    }
+   },
+   "pair_table": {
+    "identical": true,
+    "pairs": [
+     4769,
+     4769
+    ],
+    "keys": [
+     6495,
+     6495
+    ],
+    "only_one": 0,
+    "same_key_diff": 0,
+    "receptors": [
+     23483,
+     23483
+    ],
+    "same_key_count_diff": 0,
+    "same_key_G_diff": 0
+   },
+   "digest_identical": true,
+   "counts": [
+    {
+     "SG": 932149,
+     "Sph": 146,
+     "Cyl": 911451,
+     "Box": 20552,
+     "Comp": 911597,
+     "Rec": 23483,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    },
+    {
+     "SG": 932149,
+     "Sph": 146,
+     "Cyl": 911451,
+     "Box": 20552,
+     "Comp": 911597,
+     "Rec": 23483,
+     "Neu": 146,
+     "Reg": 2,
+     "Circ": 2
+    }
+   ],
+   "versions": [
+    1,
+    1
+   ],
+   "radius": {
+    "n_cyl": [
+     911451,
+     911451
+    ],
+    "median_R1": [
+     0.4046754240989685,
+     0.4046754240989685
+    ],
+    "p99_R1": [
+     3.4180809259414673,
+     3.4180809259414673
+    ],
+    "max_R1": [
+     151.5448760986328,
+     151.5448760986328
+    ],
+    "same_cylinder_positions": true,
+    "median_ratio_b_over_a": 1.0,
+    "per_cyl_ratio_R1": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "per_cyl_ratio_R0": {
+     "min": 1.0,
+     "median": 1.0,
+     "max": 1.0
+    },
+    "zero_radius": [
+     0,
+     0
+    ],
+    "radii_identical": true
+   },
+   "grow_s": [
+    592.3,
+    666.6
+   ],
+   "identical": true
+  }
+ },
+ "all_identical": true
+}

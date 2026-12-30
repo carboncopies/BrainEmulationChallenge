@@ -1,0 +1,68 @@
+{
+ "stamp": "20261230-071914",
+ "port": 8740,
+ "recipe": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/s1/models/Hp1.netmorph",
+ "seed": 20240628,
+ "n": 2,
+ "growth_order": "sequential",
+ "rules": "compat",
+ "copies": {
+  "1": {
+   "name": "Hp1#1",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/fcc25193-2d0b-4313-8f1c-bbf6353c3e33/",
+   "start_err": 0,
+   "t_start": 1798643955.9339495,
+   "metadata_sent": {
+    "batch": "autoassoc-SEQ",
+    "sample": 20240628,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp1",
+     "stamp": "20261230-071914",
+     "copy": 1,
+     "stage": "netmorph",
+     "growth_order": "sequential"
+    }
+   },
+   "status": "Done",
+   "grow_s": 592.3,
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/SEQ-Hp1-1-grown-20261230-071914"
+  },
+  "2": {
+   "name": "Hp1#2",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/f95fb73d-da4a-47ff-bcc9-b4ac8ebeacbd/",
+   "start_err": 0,
+   "t_start": 1798644550.2948685,
+   "metadata_sent": {
+    "batch": "autoassoc-SEQ",
+    "sample": 20240628,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp1",
+     "stamp": "20261230-071914",
+     "copy": 2,
+     "stage": "netmorph",
+     "growth_order": "sequential"
+    }
+   },
+   "status": "Done",
+   "grow_s": 550.4,
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/SEQ-Hp1-2-grown-20261230-071914"
+  }
+ },
+ "status": {
+  "1": "Done",
+  "2": "Done"
+ },
+ "done": true
+}

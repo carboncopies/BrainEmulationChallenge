@@ -1,10 +1,12 @@
 """R1 (PREREG_R1.md, frozen 2735328adc78): grow H' = H + D_synmax.interneuron.pyramidal 0.40, seeds 63121-63123, on the new stack.
-Per seed: Netmorph growth (3 at once on one NES) -> completion checks -> ModelSave grown -> GABA weight 1:
+Per seed: Netmorph growth (one at a time on one NES, the standard since 2026-12-30: a4_stack/growth_order.py; the original R1 run of
+Dec 2026 grew 3 at once, now only with --concurrent-growth, which logs a nondeterministic warning) -> completion checks -> ModelSave grown -> GABA weight 1:
   live route from R0 (BatchSetPrePostStrength, Neurotransmitter='GABA', Conductance_nS = g_peak_sum), read back;
   SaveModel does not keep edited weights (R0 check iii FAIL), so the stored w1 model is R0's workaround: an offline-patched
   copy of the grown model (W = 1 on every GABA receptor), reloaded and read back (GABA groups all 1, AMPA/NMDA unchanged).
-Usage: r1.py <port> [seed ...]   (default all three). Writes runs/r1_<stamp>.json."""
+Usage: r1.py <port> [seed ...] [--concurrent-growth]   (default all three, sequential). Writes runs/r1_<stamp>.json."""
 import sys, os, json, time, glob, shutil, struct
+sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import growth_order as GO; ORDER = GO.choose(sys.argv)  # before argv is read
 import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
 sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools')
@@ -19,7 +21,7 @@ port = int(sys.argv[1]); SEEDS = [int(s) for s in sys.argv[2:]] or [63121, 63122
 NAME = {63121: 'Hp1', 63122: 'Hp2', 63123: 'Hp3'}; SRC = {63121: 'H1', 63122: 'H2', 63123: 'H3'}
 stamp = time.strftime('%Y%m%d-%H%M%S'); os.makedirs(os.path.join(H, 'runs'), exist_ok=True); os.makedirs(os.path.join(H, 'models'), exist_ok=True)
 OUT = os.path.join(H, 'runs', 'r1_%s.json' % stamp)
-R = dict(stamp=stamp, port=port, prereg='../PREREG_R1.md', seeds={}, timing={})
+R = dict(stamp=stamp, port=port, prereg='../PREREG_R1.md', seeds={}, timing={}, growth_order=ORDER)
 CT = {1: 'AMPA', 2: 'GABA', 3: 'NMDA'}; FILE_NT = {0: 'AMPA', 1: 'GABA', 2: 'NMDA'}  # connectome codes are 1-based (fixed after run 161104; R0 used the same)
 def dump(): json.dump(R, open(OUT, 'w'), indent=1, default=str)
 def log(*a): print(time.strftime('%H:%M:%S'), *a, flush=True)
@@ -77,21 +79,18 @@ def same_counts(path, C):
     return dict(equal=cnt == ref, n_keys_file=len(cnt), n_keys_conn=len(ref), unmapped=int((pre < 0).sum() + (post < 0).sum()))
 
 c = L.connect(port); sims = {}; RULES = {}
-for seed in SEEDS:
+def start(seed):
     txt, src, mp = modeltext(seed)
     sc = NES.Simulation.Configuration(); sc.Name = 'r1-grow-%s-%s' % (NAME[seed], stamp); sc.Seed = 0; sim = c.CreateSimulation(sc)
     sim.SetLIFCAbstractedFunctional(_AbstractedFunctional=True); sim.SetLIFCPreciseSpikeTimes(_UsePreciseSpikeTimes=True); sim.SetSTDP(_DoSTDP=False)  # as gen_mt2_p1000 (Dt 1.0, no -STDP)
     od, err = sim.Netmorph_Start(txt, _NeuronClass='LIFC', **BM.kw('autoassoc-R1', seed, NAME[seed], recipe_text=txt, parameters=dict(stamp=stamp, derived_from=src))); RULES[seed] = BM.rules(txt)
     R['seeds'][str(seed)] = dict(name=NAME[seed], modeltext=mp, derived_from=src, netmorph_dir=od, start_err=err, t_start=time.time())
-    sims[seed] = sim; log('started', NAME[seed], od, err)
-dump()
-pending = set(s for s in SEEDS if R['seeds'][str(s)]['start_err'] == 0)
-while pending:
-    time.sleep(20)
-    for seed in sorted(pending):
-        pct, st = sims[seed].Netmorph_GetStatus()
-        if st in ('Done',) or (isinstance(st, str) and ('Error' in st or 'Fail' in st)):
-            R['seeds'][str(seed)].update(status=st, grow_s=round(time.time() - R['seeds'][str(seed)]['t_start'], 1)); pending.discard(seed); log(NAME[seed], st); dump()
+    sims[seed] = sim; log('started', NAME[seed], od, err); dump(); return err == 0
+def poll(seed):
+    pct, st = sims[seed].Netmorph_GetStatus()
+    if not GO.finished(st): return None
+    R['seeds'][str(seed)].update(status=st, grow_s=round(time.time() - R['seeds'][str(seed)]['t_start'], 1)); log(NAME[seed], st); dump(); return st
+GO.run(SEEDS, start, poll, port, ORDER, interval=20, log=log); dump()
 for seed in SEEDS:
     S = R['seeds'][str(seed)]; nm = NAME[seed]
     if S.get('status') != 'Done': log(nm, 'growth not done:', S.get('status'), S.get('start_err')); continue

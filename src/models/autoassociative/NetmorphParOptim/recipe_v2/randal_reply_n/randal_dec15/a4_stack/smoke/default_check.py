@@ -4,11 +4,14 @@ import sys, os, json, time, glob, subprocess
 H = os.path.dirname(os.path.abspath(__file__)); A4 = os.path.dirname(H); sys.path.insert(0, A4)
 import nes_lib as L, bgx_meta as BM, netmorph_rules as NR
 import BrainGenix.NES as NES
+import growth_order as GO; GO.choose(sys.argv)   # sequential growth per NES (standard from 2026-12-30): lock per port; --concurrent-growth opts out
 port = int(sys.argv[1]); stamp = time.strftime('%Y%m%d-%H%M%S'); name = 'a4default-check-' + stamp
 txt, rules = NR.apply(open(os.path.join(A4, '..', 'a3_stack', 'smoke', 'nesvbp-xor-res-sep-targets')).read())
 res = dict(stamp=stamp, rules=rules, compat_at_end=txt.rstrip().endswith('netmorph_compat=2026.11;'), meta=BM.info('a4-default-check', 0, 'xor-res-sep-targets', recipe_text=txt))
 c = L.connect(port); sc = NES.Simulation.Configuration(); sc.Name = name; sc.Seed = 0; sim = c.CreateSimulation(sc)
-t0 = time.time(); r = sim.Netmorph_RunAndWait(txt, _NeuronClass='LIFC', **BM.kw('a4-default-check', 0, 'xor-res-sep-targets', recipe_text=txt)); res['grow_s'] = round(time.time() - t0, 1)
+t0 = time.time()
+with GO.nes_lock(port): r = sim.Netmorph_RunAndWait(txt, _NeuronClass='LIFC', **BM.kw('a4-default-check', 0, 'xor-res-sep-targets', recipe_text=txt))
+res['grow_s'] = round(time.time() - t0, 1)
 sim.ModelSave(name, **BM.kw('a4-default-check', 0, 'xor-res-sep-targets', recipe_text=txt))
 for _ in range(60):
     hits = glob.glob('/var/lib/BrainGenix/NES/*/Models/' + name)

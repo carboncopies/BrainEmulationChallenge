@@ -1,6 +1,6 @@
 # PROTOCOL: building an Atlas circuit by design, not by search
 
-**Version 2.0.1, 2026-12-15** (2.0.1 changes only the realism-tester path in steps 2, 3 and 6; see the changelog). **v2.0, 2026-12-13,** folds in the protocol feedback from the Atlas pilots c02 (Reichardt, `c02_reichardt/PROTOCOL_FEEDBACK_c02.md`, F1–F16) and c03 (Barlow–Levick, `c03_barlow_levick/PROTOCOL_FEEDBACK_c03.md`, G1–G10), plus the c03 strict cable builds (`c03_barlow_levick/cable/RESULT_strict*.md`). c01 (XOR) had no feedback file on 2026-12-13; it goes into v2.1. v1 (0.1, 2026-12-11) is kept unchanged as `PROTOCOL_v1.md`. Each v2 rule cites its source item in brackets, e.g. [c02 F11]. The changelog is at the end.
+**Version 2.0.2, 2026-12-30** (2.0.2 adds one step-6 rule, sequential Netmorph growth per NES instance; details in `PROTOCOL_ADDENDUM_2.0.2_sequential_growth.md`). **2.0.1, 2026-12-15,** changed only the realism-tester path in steps 2, 3 and 6; see the changelog. **v2.0, 2026-12-13,** folds in the protocol feedback from the Atlas pilots c02 (Reichardt, `c02_reichardt/PROTOCOL_FEEDBACK_c02.md`, F1–F16) and c03 (Barlow–Levick, `c03_barlow_levick/PROTOCOL_FEEDBACK_c03.md`, G1–G10), plus the c03 strict cable builds (`c03_barlow_levick/cable/RESULT_strict*.md`). c01 (XOR) had no feedback file on 2026-12-13; it goes into v2.1. v1 (0.1, 2026-12-11) is kept unchanged as `PROTOCOL_v1.md`. Each v2 rule cites its source item in brackets, e.g. [c02 F11]. The changelog is at the end.
 
 Version 0.1 was written from what we did on CA3 (Nov–Dec 2026), Pong, the double pendulum and the NetMorph head-to-head. No new runs were made for this document. Paths are absolute, or relative to `~/cos/netmorph_work/recipe_v2/randal_reply_n/` (shortened `RN/`). `RT/` is the realism tester on main of BrainEmulationChallenge, `src/components/realism_tester` (Randal, Dec 15: use the tester on main). Scripts find it through one setting: the environment variable `REALISM_TESTER_DIR`, else `RN/rt_dir.py` (default: the bec-netmorph worktree, which has origin/main merged). The old copy `RN/realism_tester/` holds only a pointer (`MOVED.md`).
 
@@ -206,6 +206,7 @@ Iterate between steps only with a new preregistration and a new version of the a
   - that every expected output file exists.
 
   Then score. nesfarm once reported "0 failed" while 6 batches were incomplete (Dec 8).
+- **One Netmorph growth at a time per NES instance** (2.0.2; `PROTOCOL_ADDENDUM_2.0.2_sequential_growth.md`). On stack a4, 3 growths at once on one NES did not repeat (0/3 seeds; R1A4), while growths one at a time were byte-identical (3/3, and 2/2 in the SEQ check). Launchers use `D15/a4_stack/growth_order.py`. Concurrent growth is opt-in only (`--concurrent-growth` or `BGX_GROWTH_ORDER=concurrent`); it logs a NONDETERMINISTIC warning and tags its saved items `nondeterministic`. Separate instances may still run in parallel.
 - **Only stop processes you started**, by their own pid or the instance's pid file. Check the pid's cwd before killing (`inst_c03.sh stop`).
 - **Cost:**
   - Growth time is about 0.106·N^2.14 s under load: 15–30 min for 116 cells contended, 7.7 h for 348 cells.
@@ -327,6 +328,7 @@ Per-circuit totals for the comparison:
 
 ## Changelog
 
+- **v2.0.2 (2026-12-30).** Step 6: one Netmorph growth at a time per NES instance is the default; concurrent growth is opt-in and tagged nondeterministic. Evidence: R1A4 (concurrent 0/3, sequential 3/3 identical) and the SEQ check (2/2). Details and tools are in `PROTOCOL_ADDENDUM_2.0.2_sequential_growth.md`. No other method change.
 - **v2.0.1 (2026-12-15).** Steps 2, 3 and 6 point to the realism tester on main (`RT/` = `src/components/realism_tester`), found through `REALISM_TESTER_DIR` or `RN/rt_dir.py`, per Randal's Dec 15 reply (A1). No method change.
 - **v2.0 (2026-12-13).**
   - **Added:**

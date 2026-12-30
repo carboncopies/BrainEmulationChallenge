@@ -7,6 +7,8 @@ Scheme (a4_stack/REPORT.md):
   sample     = integer: the Netmorph seed of the network (0 when there is none)
   tags       = ['john', 'autoassoc', 'stack-a4', 'compat' | 'newdefaults']   (the last only for Netmorph-grown items)
   parameters = {'network': <name>, ...}
+  growth     = from 2026-12-30, when the launcher used growth_order.choose(): parameters.growth_order = 'sequential' | 'concurrent',
+               and tag 'nondeterministic' for concurrent growth (growth_order.py; R1A4: concurrent growths do not repeat)
 
 Use: sim.Netmorph_Start(txt, _NeuronClass='LIFC', **BM.kw('autoassoc-R1', seed, 'Hp1', recipe_text=txt))
      sim.ModelSave(name, **BM.kw('autoassoc-R1', seed, 'Hp1', rules=BM.rules(txt)))"""
@@ -28,8 +30,14 @@ def info(batch, sample, network, recipe_text=None, rules_=None, parameters=None)
     if not on():
         return None
     r = rules_ if rules_ is not None else (rules(recipe_text) if recipe_text is not None else None)
-    return dict(batch=str(batch), sample=int(sample), tags=BASE_TAGS + ([r] if r else []),
-                parameters=dict(network=str(network), **(parameters or {})))
+    m = dict(batch=str(batch), sample=int(sample), tags=BASE_TAGS + ([r] if r else []),
+             parameters=dict(network=str(network), **(parameters or {})))
+    go = os.environ.get('BGX_GROWTH_ORDER')     # set by growth_order.choose() only, so scripts that do not use it send the same metadata as before
+    if go:
+        m['parameters'].setdefault('growth_order', go)
+        if go == 'concurrent':
+            m['tags'].append('nondeterministic')
+    return m
 
 
 def kw(batch, sample, network, recipe_text=None, rules=None, parameters=None):

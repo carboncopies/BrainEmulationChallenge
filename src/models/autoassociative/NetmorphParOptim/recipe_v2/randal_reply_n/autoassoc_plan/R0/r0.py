@@ -11,6 +11,7 @@ sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/tools
 import nes_lib as L
 sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM; import netmorph_rules as NR  # a4: metadata; Netmorph rules (compat default, BGX_NETMORPH_RULES)
 import BrainGenix.NES as NES
+import growth_order as GO; GO.choose(sys.argv)   # sequential growth per NES (standard from 2026-12-30): lock per port; --concurrent-growth opts out
 from model_delays import REC
 from rt import io_nes
 CT = {1: 'AMPA', 2: 'GABA', 3: 'NMDA'}; FILE_NT = {0: 'AMPA', 1: 'GABA', 2: 'NMDA'}
@@ -93,7 +94,9 @@ def pairings(sim, pres, post, n=10, t0=20.0, gap=50.0, lag=5.0):
 # ---------------- grow ----------------
 sim1 = new_sim('r0-grow-' + stamp)
 model, R['netmorph_rules'] = NR.apply(open('/home/johnjose/cos/netmorph_work/randal_dec15/a2_stack/smoke/nesvbp-xor-res-sep-targets').read())
-t0 = time.time(); gr = sim1.Netmorph_RunAndWait(model, _NeuronClass='LIFC', **BM.kw('autoassoc-R0', 0, 'r0-xor', recipe_text=model, parameters=dict(stamp=stamp))); R['timing']['grow_s'] = round(time.time() - t0, 1)
+t0 = time.time()
+with GO.nes_lock(port): gr = sim1.Netmorph_RunAndWait(model, _NeuronClass='LIFC', **BM.kw('autoassoc-R0', 0, 'r0-xor', recipe_text=model, parameters=dict(stamp=stamp)))
+R['timing']['grow_s'] = round(time.time() - t0, 1)
 R['netmorph'] = {k: v for k, v in gr.items() if k != 'NetmorphOutputFiles'} if isinstance(gr, dict) else str(gr)
 assert isinstance(gr, dict) and gr.get('NetmorphStatus') == 'Done', 'growth failed: %s' % str(gr)[:300]
 log('grown', R['netmorph']); dump()

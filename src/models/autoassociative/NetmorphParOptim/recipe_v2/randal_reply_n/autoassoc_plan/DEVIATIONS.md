@@ -201,3 +201,31 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 - **Decision (John):** fix the O-2 capacity rule so a memory counts only if its stored pattern has Jaccard < 0.5 with every stored pattern (ND-1 threshold). Rerun the O-2 and ND sets as a regression check, and test H-cap offline on the ND networks at 13.72 and 14.7 nS.
 - **Implementation:** `HCAP/hcaplib.py`; o2lib and elib are not edited. Rule D is the primary rule. Rule D2 (seed disjointness dropped) was added by me after the feasibility diagnosis and is secondary.
 - **Labels:** cap arms and values, D2, verdict rules and predictions are **John's proposal, not approved**. Feasibility runs (6 seed-1 jobs) are disclosed in PREREG_HCAP §6. Frozen: `HCAP/FROZEN_HCAP.sha256`, PREREG sha 4b2d115c9f9b.
+
+## HCAP-1 (2026-12-30, hub asked for a diagnosis): run restarted with one BLAS thread per worker
+- **Problem:** job jmyaa9u9ag0 completed 26 of 732 jobs in 3,144 s, about 24 h for the full run against an estimate of 50–70 min. Cause, measured:
+  - numpy's OpenBLAS (scipy-openblas 0.3.28) starts 8 threads per process inside the 8-core taskset;
+  - 8 Pool workers × 8 threads = 64 spinning threads on cores 56–63;
+  - every thread of a worker had burned 500–600 CPU-seconds;
+  - nothing else ran on 56–63, and the H-cap jobs were already ordered first.
+  - The smoke runs used a single process, which is why they took 21–42 s per job.
+- **Change:** the job was stopped (own PIDs; exit 143; 26 results in memory only, discarded). It was relaunched with `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1` in the job command.
+- **Unchanged:** no frozen file (FROZEN_HCAP.sha256 still checks), the arms, the job order (hcap, then reg_nd, then reg_o2), 8 workers, cores 56–63.
+- **Effect on results:** none expected. The same code and seeds run; only the BLAS thread count changes. The first attempt's log is kept as `HCAP/logs/run_hcap_attempt1.log`.
+
+## SEQ-1 (2026-12-30, w3:p8): sequential growth made the standard (John approved option (c)); repeatability check
+- **Decision (John, via the hub):** one Netmorph growth at a time per NES instance is the default. Concurrent growth is opt-in only, through `--concurrent-growth` or `BGX_GROWTH_ORDER=concurrent`. It logs a NONDETERMINISTIC warning and adds the metadata tag `nondeterministic` and `parameters.growth_order`. Basis: R1A4 concurrent 0/3 identical, sequential 3/3.
+- **Code:**
+  - New: `randal_dec15/a4_stack/growth_order.py`, with a per-port lock and an offline self-check.
+  - Changed: `bgx_meta.py` writes `growth_order` only when a launcher used `growth_order.choose()`, so other launchers' metadata is unchanged.
+  - Converted to the default: `R1/r1.py` (it grew 3 at once; the original R1 run of Dec 15 was concurrent). `R0/r0.py`, `a4_stack/smoke/grow.py` and `smoke/default_check.py` each make one growth; they now take the per-port lock.
+  - **Not edited:** the frozen launchers `R1R/r1r.py`, `R1A4/r1a4.py` and `ND/nd_grow.py`. Their sha files would no longer match. `r1a4.py` already requires an explicit order. `rt_dir.py` has no growth code.
+- **Repeatability check (`SEQ/`, not preregistered: a tooling check, not an experiment):** `run_seq.sh` grew `R1A4/s1/models/Hp1.netmorph` twice in a row on one fresh NES (ports 8740–8744, cores 48–55), as job jmyaa5ux7o3.
+  - Copy 1 = copy 2 = R1A4 s1 Hp1 (4769 pairs, 23483 receptors, all Netmorph files identical with labels masked). rc 0, `all_identical` True.
+  - Output: `SEQ/runs/seq_Hp1_20261230-071914_compare.json`.
+- **First attempt failed (job jmyaa4qete5, about 15 s, nothing grown):** `run_seq.sh`'s sha loop used `set --`, which replaced the script's arguments, so `seq_repeat.py` got a commit hash as the copy count. Also, `seq_compare.py` crashed when it had no run file.
+  - Fixed: the arguments are saved first, the sha loop uses `read -r`, and the compare step skips cleanly (exit 0) when there is no run file.
+  - Logs are in `SEQ/logs/failed_argv/`.
+- **Metadata label error in the kept run:** `seq_repeat.py` took the first `randomseed=` of the recipe (20240628, line 393) as `sample`. Netmorph uses the last one, 63121 (line 520). The two saved SEQ models therefore carry `sample` 20240628 in their metadata.
+  - The growth itself was unaffected: the recipe text is unchanged and its output is identical to R1A4 s1.
+  - Fixed for future runs (the last assignment is used). The two stored items were not rewritten.

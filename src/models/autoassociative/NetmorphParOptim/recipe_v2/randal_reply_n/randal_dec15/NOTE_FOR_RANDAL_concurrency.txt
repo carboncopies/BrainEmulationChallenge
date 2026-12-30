@@ -1,0 +1,14 @@
+DRAFT, NOT SENT. John decides whether and how to send this. Written 2026-12-30.
+
+Randal, an update on growth determinism, now on your a4 stack (NES eef6f1819, Netmorph 2bba628, with netmorph_compat=2026.11). In short: one growth at a time repeats exactly, and several growths at once on the same NES do not.
+
+We grew R1's three 146-cell networks (seeds 63121-63123) four times, each round on a fresh NES instance:
+- Concurrent (3 growths at once on one NES), two rounds: the networks differ on all 3 seeds (0/3 identical). Pairs: Hp1 4764 vs 4896, Hp2 4800 vs 4706, Hp3 4835 vs 4500.
+- Sequential (one growth at a time), two rounds: identical on all 3 seeds (3/3). Pairs: 4769 / 4921 / 4832. "Identical" means the same Netmorph output files (with the pointer-valued labels masked), pair table, receptors, and cylinder positions and radii.
+- A further check today: Hp1 grown twice in a row on one NES instance came out identical to each other and to the earlier sequential round (4769 pairs, 23483 receptors).
+
+So same seed + same recipe gives the same network when the growth has the NES to itself. That points to shared state between Netmorph growths running at the same time in one NES process (for example a shared random-number source or other static state). This is our reading; we haven't looked at the code.
+
+What we changed on our side: sequential growth is now our default. Concurrent growth needs an explicit flag, logs a "nondeterministic" warning and tags the saved items. This also updates our Dec 20 note: R1R grew its 3 networks at once on the older stacks, so the drift we reported there most likely came from concurrency too. We haven't retested the older stacks one growth at a time.
+
+Details: autoassoc_plan/R1A4/R1A4_RESULTS.md section 3 and autoassoc_plan/SEQ/ (local branch autoassoc-prep-2026-12-15). We can send the files or push the branch.
