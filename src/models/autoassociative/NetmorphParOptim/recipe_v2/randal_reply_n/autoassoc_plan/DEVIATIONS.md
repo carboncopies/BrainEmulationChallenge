@@ -118,3 +118,8 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
   - **B-5 values:** B-5 assumed that arm B regrows arm A's network, so its value sub-clause ("lengths move < 2 %; B-05, A-08 and A-09 unchanged") is scored only on the seed where B and A share a network family (Hp3), not on all three. On Hp1 and Hp2, B is in a different family from A, so value comparisons there measure family switches, not the stack. The verdict clause (no flips) is scored on all seeds, as preregistered.
   - **Stack effect yardstick:** "stack effect vs nondeterminism" is not in the prereg; it was asked for afterwards by the hub. It is judged against the same-stack, same-family spread (A vs R1, Hp1). This is post hoc, with n = 1 yardstick pair.
   - **Label mask:** for the family comparison, the Netmorph label mask was widened from `\b14\d{13}\b` (R1R-1) to `\b1[34]\d{13}\b`, because the a3 run's addresses start with 139…. The R1R-1 conclusions are unchanged.
+
+## O2-E2 (2026-12-30, index check): citation typo in RESULTS_O2.md; no result affected
+- `o2/RESULTS_O2.md` line 3 cited PREREG_O2's sha as 2735328adc78, which is PREREG_R1's sha.
+- Correct: 74592f83c69c. `PREREG_O2.sha` and `FROZEN_O2.sha256` already gave this value and match the file (sha256 recomputed 2026-12-30).
+- Fixed in line 3, with an erratum line at the end of RESULTS_O2.md. Citation typo, no result affected.

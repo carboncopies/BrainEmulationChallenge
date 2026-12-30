@@ -1,6 +1,6 @@
 # O-2 results: offline multi-memory estimate, P = 1, 3 and 5, with the H-cap arms (2026-12-15)
 
-Scored against the frozen `PREREG_O2.md` (sha 2735328adc78, frozen 19:26:27Z, commit 21c9cda9).
+Scored against the frozen `PREREG_O2.md` (sha 74592f83c69c, frozen 19:26:27Z, commit 21c9cda9).
 
 What this is and isn't:
 - Offline only: no NES, nothing emailed or pushed.
@@ -104,3 +104,5 @@ Full table (every arm × condition): `tables_o2.md`.
 - `analyze_o2.py` → `analysis_o2.json` and `tables_o2.md`;
 - `posthoc_second.py` → `posthoc_second.json`;
 - `DEVIATIONS.md`.
+
+**Erratum (2026-12-30):** line 3 first cited PREREG_O2's sha as 2735328adc78, which is PREREG_R1's sha. The correct sha is 74592f83c69c, matching `PREREG_O2.sha` and `FROZEN_O2.sha256`. This was a citation typo only: the frozen file, the scoring and every result are unchanged (DEVIATIONS O2-E2).
