@@ -97,7 +97,7 @@ def load(path):
     meta = dict(input_format='netmorph', path=os.path.abspath(path), files=sorted(os.path.basename(x) for x in glob.glob(os.path.join(path, '*_net.txt.*'))),
                 compressed=sorted(os.path.basename(x) for x in glob.glob(os.path.join(path, '*.zst')) + glob.glob(os.path.join(path, '*.gz')) if os.path.basename(strip(x)) not in os.listdir(path)),
                 synapse_lines=n_lines, contact_rule='one contact per AMPAR or GABAR line (NMDAR lines duplicate AMPAR contacts)',
-                radii='not in NetMorph node files: volume fraction not computed (length density only)', cell_labels=labels, cell_regions=regions,
+                radii='fibre diameters in the Netmorph node files are not read by this tester: volume fraction not computed (length density only)', cell_labels=labels, cell_regions=regions,
                 axon_dendrite_labels='from NetMorph node files (exact)')
     M = Model(types, soma, srad, seg_cell, seg_kind, p0, p1, None, pre, post, np.array(xyz).reshape(-1, 3), sign, read_region(path), meta)
     M.syn_post_path, M.meta['syn_path_note'] = _post_path(pos, par, piece, ppiece, M.syn_xyz)

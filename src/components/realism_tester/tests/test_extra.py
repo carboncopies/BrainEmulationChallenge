@@ -35,6 +35,12 @@ class TestExtra(unittest.TestCase):
         # contacts without autapses: exc->exc 3 (0->1 x2, 1->0), exc->inh 1, inh->exc 4 -> off-pathway share 4/8
         self.assertAlmostEqual(r['pathway.off_share']['mean'], 0.5)
         rows = {(x['pre'], x['post']): x for x in t['pathways']}; self.assertEqual(rows[('inh', 'exc')]['contacts'], 4); self.assertFalse(rows[('inh', 'exc')]['expected'])
+    def test_type_names_say_what_the_model_calls_them(self):
+        from realism_tester import type_names
+        m = tiny(); tmap = {'exc': 'pyramidal', 'inh': 'inh'}
+        self.assertEqual(type_names(m, tmap), [dict(name='pyramidal', model_type='exc', n=2, regions=[]), dict(name='inh', model_type='inh', n=1, regions=[])])
+        m.meta['cell_regions'] = ['In', 'In', 'In_int']
+        self.assertEqual([t['regions'] for t in type_names(m, tmap)], [['In'], ['In_int']])
     def test_targets_frac(self):
         r, _, _ = extra.compute(self.m, self.G)
         # exc cells: 0 -> {1}, 1 -> {0}: each contacts 1 of the 1 other exc cell

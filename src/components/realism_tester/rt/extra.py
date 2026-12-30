@@ -22,7 +22,7 @@ Metrics (distributions are summarised like rt/stats.py: n, mean, median, sd, min
   ball_index (replaced)            with several distinct regions, the centre/rim ball index of a type is taken around its own (home) region
   pathway.off_share                share of all contacts on pathways the profile does not list as expected (profile "pathways": {"expected"})
   g_in.<T>.from.<U>, g_exc.<T>, g_inh.<T>
-                                   per cell: summed conductance x weight of incoming contacts (from U / excitatory / inhibitory), as stored in
+                                   per cell: summed conductance x weight of incoming contacts (from U / excitatory / inhibitory), from
                                    the NES model file (NES input only; Netmorph output has no conductances). Basis for B-05 (Dec 11).
 Tables (results.json 'tables'): pathways (contacts, share, connection probability, synapses per pair, expected), conn_vs_distance, own_radial."""
 import numpy as np
@@ -157,5 +157,6 @@ def compute(m, G, expected_pathways=None, tmap=None, raw=None):
                 v = per_cell(sel); res['%s.%s' % (nm, t)] = summ(v); keep('%s.%s' % (nm, t), v)
             for u in T:
                 v = per_cell(post & np.isin(m.syn_pre, of[u])); res['g_in.%s.from.%s' % (t, u)] = summ(v); keep('g_in.%s.from.%s' % (t, u), v)
-        notes.append('g_in / g_exc / g_inh: conductance x weight of each contact as stored in the NES model file (units as NES stores them)')
+        notes.append('g_in / g_exc / g_inh: conductance x weight of each contact in the NES model file, summed per cell, in nS and positive for inhibitory contacts too. '
+                     'The network viewer shows the same per contact, not per cell')
     return res, tables, notes

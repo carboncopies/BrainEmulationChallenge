@@ -218,7 +218,9 @@ def load(path, cell_types=None, one_axon_per_cell=True):
     sxyz = box['C'][sg['Idx'][rec['Shape'][keep]].astype(np.int64)] if h['Box'] else np.zeros((keep.sum(), 3))
     assert (pre >= 0).all() and (post >= 0).all()
     sign = np.where(nt == 1, -1, 1)
-    syn_g = (rec['G'][keep] * rec['W'][keep]).astype(float)   # (added 2026-12-11) conductance x weight per contact, as stored
+    # (added 2026-12-11) conductance x weight per contact. SC files store the conductance of GABA as a negative number, LIFC files as a
+    # positive one: taken as positive here, as the network viewer does. syn_sign tells excitatory from inhibitory.
+    syn_g = (np.abs(rec['G'][keep]) * rec['W'][keep]).astype(float)
     # re-label trees in duplicated mode
     relabel = None
     if mode != 'labelled':
