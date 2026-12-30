@@ -151,3 +151,11 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
   - Growth nondeterminism (R1R-1) is not shown to be fixed. The 35-cell smoke recipe was identical in 3 of 3 growths, but the 146-cell H recipes grown 3 at a time may still differ. Compare those statistically, as R1R arm B did.
 - **Realism tester dd5b9179 → 0a70345c:** only adds `stored_item.py` (testing an item on an NES server), server install scripts and a test refactor; the scoring code (`rt/`) and the profiles are unchanged. Results on the a3 smoke Netmorph folder and on R1RB-Hp1_w1 are identical apart from run time and profile path. 39/39 unit tests pass.
 - **Instance folders:** every R1, R2 and ampa_unitary `inst/` made before 2026-12-30 links the a2 binaries. `start` now refuses it with a message (mv inst inst_a2, then make). `P=` and `CPUS=` override the port and cores (default 8730 and 40–47).
+- **R1A4-1 (2026-12-30, w3:p8): both determinism tests always run (hub, from p5's upstream audit).**
+  - **Background:** Randal's partial determinism fix in Netmorph 1cedafd (attractors iterated in creation order) is in a4. His determinism.md says Netmorph inside NES is not checked, and R1R drifted with 3 concurrent growths in one NES.
+  - **Change:** PREREG_R1A4 §3 step 5 ran the sequential rounds only if r1 ≠ r2. Now s1 and s2 (one growth at a time, each round on a fresh NES) always run after r1 and r2 (3 concurrent growths, each round on a fresh NES).
+    - Comparisons: `det r1 r2` (concurrent twice), `det s1 s2` (each seed grown alone twice) and `det r1 s1`. Each masks the pointer labels and compares all 8 Netmorph files, the pair tables, the receptor digests and the cylinders.
+  - **Scoring:** D-1 is unchanged. D-2 (55 %) was conditional on D-1 failing. It is now also reported when D-1 holds, but it scores only under its original condition. The sequential result is reported on its own line.
+  - **Frozen file:** `run_r1a4.sh` sha256 4dd8d91c… → fde282ac… (`R1A4/FROZEN_R1A4.sha256`; the first freeze is kept as `FROZEN_R1A4_v1.sha256`). Nothing else changed, and no growth had run.
+  - **Budget:** about 3 core-h more (E); the 15 core-h stop stays.
+  - **Ports and cores** (p4, stack-a4-default, ba1ffee7): P=8740 (8740–8744), CPUS=48–55, in `R1A4/ports.env`.

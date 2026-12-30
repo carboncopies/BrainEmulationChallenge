@@ -1,7 +1,7 @@
 #!/bin/bash
 # R1A4 job (PREREG_R1A4.md): stack a4 + netmorph_compat=2026.11, John's login, own instance (ports/cores from ports.env, assigned by p4).
 # r1 (3 concurrent growths, fresh NES) -> r2 (same, fresh NES) -> score r1, r2 (tester BEC 0a70345c) -> det r1 r2
-# -> only if r1 != r2: s1, s2 (one growth at a time, fresh NES each) and det s1 s2, det r1 s1 -> final compare vs a3 (R1RB arm B).
+# -> s1, s2 (one growth at a time, fresh NES each; unconditional since DEVIATIONS R1A4-1) and det s1 s2, det r1 s1 -> final compare vs a3 (R1RB arm B).
 set -u; D=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4; cd $D
 A4=/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack; WT=/home/johnjose/BrainGenix/wt
 sha256sum -c FROZEN_R1A4.sha256 || { echo "FROZEN_R1A4 hash mismatch"; exit 3; }
@@ -22,11 +22,9 @@ round r1 concurrent; rc1=$?
 round r2 concurrent; rc2=$?
 score r1; score r2
 $PY -I $D/r1a4_compare.py det r1 r2; rcd=$?; echo "det r1 r2 rc $rcd"
-if [ $rcd -eq 6 ]; then
-  round s1 sequential; round s2 sequential
-  $PY -I $D/r1a4_compare.py det s1 s2; echo "det s1 s2 rc $?"
-  $PY -I $D/r1a4_compare.py det r1 s1; echo "det r1 s1 rc $?"
-fi
+round s1 sequential; round s2 sequential   # DEVIATIONS R1A4-1: both determinism tests always (p5 audit: Netmorph 1cedafd, NES not checked upstream)
+$PY -I $D/r1a4_compare.py det s1 s2; rcs=$?; echo "det s1 s2 rc $rcs"
+$PY -I $D/r1a4_compare.py det r1 s1; echo "det r1 s1 rc $?"
 $PY -I $D/r1a4_compare.py final; rcf=$?
 date +%s > logs/t_end; trap - EXIT
-echo "rc_r1 $rc1 rc_r2 $rc2 rc_det $rcd rc_final $rcf"
+echo "rc_r1 $rc1 rc_r2 $rc2 rc_det_conc $rcd rc_det_seq $rcs rc_final $rcf"
