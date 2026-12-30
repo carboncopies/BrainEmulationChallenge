@@ -5,6 +5,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack')
 import nes_lib as L
+sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM  # stored-item metadata, a4 only (no-op on a3)
 import BrainGenix.NES as NES
 
 port, outdir = int(sys.argv[1]), sys.argv[2]; os.makedirs(outdir, exist_ok=True)
@@ -78,7 +79,7 @@ for x in info:
     i10 = int(np.argmax(m & (dv >= 0.1 * A))); i90 = int(np.argmax(m & (dv >= 0.9 * A))); tail = np.where(dv[k:] <= A / np.e)[0]
     x.update(base_mV=base, amp_mV=A, t_peak_from_spike_ms=float(tt[k] - T_SPIKE), rise10_90_ms=float(tt[i90] - tt[i10]),
              decay_1e_ms=float(tt[k + tail[0]] - tt[k]) if tail.size else None, post_spikes=spikes(x['post']), pre_spikes=spikes(x['pre']))
-name = 'au-unitary-' + stamp; ms = sim.ModelSave(name)
+name = 'au-unitary-' + stamp; ms = sim.ModelSave(name, **BM.kw('ampa-unitary', 0, 'au-unitary', parameters=dict(stamp=stamp)))
 hits = []
 for _ in range(60):
     hits = glob.glob('/var/lib/BrainGenix/NES/*/Models/' + name)

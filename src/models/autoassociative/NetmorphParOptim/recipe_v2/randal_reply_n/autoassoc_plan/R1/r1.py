@@ -9,6 +9,7 @@ import numpy as np
 H = os.path.dirname(os.path.abspath(__file__)); RN = H.split('/randal_reply_n/')[0] + '/randal_reply_n'
 sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack'); sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools')
 import nes_lib as L
+sys.path.append('/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack'); import bgx_meta as BM  # stored-item metadata, a4 only (no-op on a3)
 import BrainGenix.NES as NES
 from model_delays import REC
 sys.path.insert(0, '/home/johnjose/cos/netmorph_work/randal_dec15/a3_stack/tools'); import model_file as MF; sys.path.insert(0, MF.RTDIR)  # stack a3: rt.io_nes of rt_dir (BEC main dd5b9179); was wt/bec-autoassoc
@@ -74,12 +75,12 @@ def same_counts(path, C):
     ref = {k: sum(x[2] for x in v) for k, v in C.items()}
     return dict(equal=cnt == ref, n_keys_file=len(cnt), n_keys_conn=len(ref), unmapped=int((pre < 0).sum() + (post < 0).sum()))
 
-c = L.connect(port); sims = {}
+c = L.connect(port); sims = {}; RULES = {}
 for seed in SEEDS:
     txt, src, mp = modeltext(seed)
     sc = NES.Simulation.Configuration(); sc.Name = 'r1-grow-%s-%s' % (NAME[seed], stamp); sc.Seed = 0; sim = c.CreateSimulation(sc)
     sim.SetLIFCAbstractedFunctional(_AbstractedFunctional=True); sim.SetLIFCPreciseSpikeTimes(_UsePreciseSpikeTimes=True); sim.SetSTDP(_DoSTDP=False)  # as gen_mt2_p1000 (Dt 1.0, no -STDP)
-    od, err = sim.Netmorph_Start(txt, _NeuronClass='LIFC')
+    od, err = sim.Netmorph_Start(txt, _NeuronClass='LIFC', **BM.kw('autoassoc-R1', seed, NAME[seed], recipe_text=txt, parameters=dict(stamp=stamp, derived_from=src))); RULES[seed] = BM.rules(txt)
     R['seeds'][str(seed)] = dict(name=NAME[seed], modeltext=mp, derived_from=src, netmorph_dir=od, start_err=err, t_start=time.time())
     sims[seed] = sim; log('started', NAME[seed], od, err)
 dump()
@@ -99,7 +100,7 @@ for seed in SEEDS:
         C0, n_neu = conn(sim)
         S['completion'] = dict(synapses_file=syn[0] if syn else None, synapses_bytes=os.path.getsize(syn[0]) if syn else 0,
                                neurons_file=neu[0] if neu else None, n_neurons_connectome=n_neu)
-        gname = '%s-grown-%s' % (nm, stamp); sim.ModelSave(gname); gp = model_path(gname); S['model_grown'] = gp
+        gname = '%s-grown-%s' % (nm, stamp); sim.ModelSave(gname, **BM.kw('autoassoc-R1', seed, nm, rules=RULES[seed], parameters=dict(stamp=stamp, stage='grown'))); gp = model_path(gname); S['model_grown'] = gp
         _, _, _, _, n_file = recs(gp); S['completion']['n_neurons_model'] = n_file
         S['completion']['ok'] = bool(syn and S['completion']['synapses_bytes'] > 0 and n_neu == 146 and n_file == 146)
         S['mapping_check_grown'] = same_counts(gp, C0)

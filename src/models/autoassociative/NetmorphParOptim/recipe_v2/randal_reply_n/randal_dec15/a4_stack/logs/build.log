@@ -1,0 +1,1221 @@
+== NES Tue Dec 29 09:46:18 PM PST 2026
+eef6f18191d64e77948c187746b7d66cdfaca976
+Cloning into '/home/johnjose/BrainGenix/wt/nes-master-a4/ThirdParty/vcpkg'...
+Submodule path 'ThirdParty/vcpkg': checked out '77df67cfff9c12ccfdb52284e07c87c75092f723'
+Cloning into '/home/johnjose/BrainGenix/wt/nes-master-a4/ThirdParty/NetmorphCMake'...
+warning: redirecting to https://gitlab.braingenix.org/carboncopies/BrainGenix/NetmorphCMake.git/
+Submodule path 'ThirdParty/NetmorphCMake': checked out '2bba628348bf89687167ed1065d68ac6d9ef0568'
+ 2bba628348bf89687167ed1065d68ac6d9ef0568 ThirdParty/NetmorphCMake (v2026.12.0)
+ 77df67cfff9c12ccfdb52284e07c87c75092f723 ThirdParty/vcpkg (2026.03.18-241-g77df67cfff)
+[BG BUILD HELPER] - Entering Root Repo Directory
+[BG BUILD HELPER] - Building in user-specified Release mode.
+[BG BUILD HELPER] - Checking If Binary Exists
+[BG BUILD HELPER] - No Binaries To Clean
+grep: Build/BuildType: No such file or directory
+[BG BUILD HELPER] - Build Type Mismatch, Cleaning First
+[BG BUILD HELPER] - Checking If Build Directory Already Exists
+[BG BUILD HELPER] - Creating Build Directory
+[BG BUILD HELPER] - Entering Build Directory
+[BG BUILD HELPER] - Configuring Build Files
+-- Bootstrapping vcpkg before install
+-- Bootstrapping vcpkg before install - done
+-- Running vcpkg install
+A suitable version of cmake was not found (required v3.31.10).
+Downloading https://github.com/Kitware/CMake/releases/download/v3.31.10/cmake-3.31.10-linux-x86_64.tar.gz -> cmake-3.31.10-linux-x86_64.tar.gz
+Successfully downloaded cmake-3.31.10-linux-x86_64.tar.gz
+Extracting cmake...
+Detecting compiler hash for triplet x64-linux...
+Compiler found: /usr/bin/c++
+The following packages will be built and installed:
+    bg-common-logger:x64-linux@0.0.1 -- /home/johnjose/BrainGenix/wt/nes-master-a4/Overlays/BG-Logger
+  * bzip2[core,tool]:x64-linux@1.0.8#6
+    cpp-base64:x64-linux@V2.rc.08
+    glm:x64-linux@1.0.3
+  * glslang:x64-linux@16.2.0
+    gtest:x64-linux@1.17.0#2
+    gzip-hpp:x64-linux@0.1.0#2
+  * libiconv:x64-linux@1.18#3
+  * liblzma:x64-linux@5.8.3
+    libnoise:x64-linux@1.0.0#3
+  * libuuid:x64-linux@1.0.3#16
+  * libxau:x64-linux@1.0.12#1
+  * libxdmcp:x64-linux@1.1.5#1
+  * libxml2[core,iconv,tools,zlib]:x64-linux@2.15.2
+  * libxslt[core,profiler,thread,tools]:x64-linux@1.1.45
+    nlohmann-json:x64-linux@3.12.0#2
+  * pthread:x64-linux@3.0.0#2
+  * pthread-stubs:x64-linux@0.5#1
+  * pthreads:x64-linux@3.0.0#14
+    rpclib:x64-linux@2.3.0#2
+    stb:x64-linux@2024-07-29#1
+    stduuid[core,system-gen]:x64-linux@1.2.3
+  * vcpkg-cmake:x64-linux@2024-04-23
+  * vcpkg-cmake-config:x64-linux@2024-05-23
+  * vcpkg-cmake-get-vars:x64-linux@2025-05-29
+  * vcpkg-make:x64-linux@2026-01-01
+  * vcpkg-tool-meson:x64-linux@1.9.0#4
+    vsg:x64-linux@1.1.13#1
+  * vulkan:x64-linux@2023-12-17
+  * vulkan-headers:x64-linux@1.4.341.0
+  * vulkan-loader:x64-linux@1.4.341.0
+  * xcb:x64-linux@1.14#4
+  * xcb-proto:x64-linux@1.14.1#3
+  * xcb-util-m4:x64-linux@2022-07-01
+  * xorg-macros:x64-linux@1.20.2#1
+  * xproto:x64-linux@2021.5
+    yaml-cpp:x64-linux@0.9.0
+  * zlib:x64-linux@1.3.1
+Additional packages (*) will be modified to complete this operation.
+Restored 38 package(s) from /home/johnjose/.cache/vcpkg/archives in 3.7 s. Use --debug to see more details.
+Installing 1/38 vcpkg-cmake-config:x64-linux@2024-05-23...
+vcpkg-cmake-config:x64-linux@2024-05-23 package ABI: 94cf576f6ffed18b24e2b24e80ecf9b5f173d19b7ed410f154f31495efc74181
+Elapsed time to handle vcpkg-cmake-config:x64-linux: 3.69 ms
+Installing 2/38 vcpkg-cmake:x64-linux@2024-04-23...
+vcpkg-cmake:x64-linux@2024-04-23 package ABI: 08f289aca73cf03510b2004756f4be1ce7417e28ef0e03d13e192cfffa783f98
+Elapsed time to handle vcpkg-cmake:x64-linux: 3.19 ms
+Installing 3/38 yaml-cpp:x64-linux@0.9.0...
+yaml-cpp:x64-linux@0.9.0 package ABI: 8e6936121c4358db161f4c3f8fcc211e27ef4da8b52d0b0cebc678d23509d8de
+Elapsed time to handle yaml-cpp:x64-linux: 4.88 ms
+Installing 4/38 gtest:x64-linux@1.17.0#2...
+gtest:x64-linux@1.17.0#2 package ABI: 85a5297f4a1aec9d73ed2cd6029759526c37c1367940d1c515e84f643d123ece
+Elapsed time to handle gtest:x64-linux: 6.32 ms
+Installing 5/38 bg-common-logger:x64-linux@0.0.1...
+bg-common-logger:x64-linux@0.0.1 package ABI: d06c61e173af19400916fe7c5cd950d48e3be0d5fde9b519314040b012669215
+Elapsed time to handle bg-common-logger:x64-linux: 5.57 ms
+Installing 6/38 cpp-base64:x64-linux@V2.rc.08...
+cpp-base64:x64-linux@V2.rc.08 package ABI: fa707e3c3523b43523508238ce79a11566439c15ce6c2848ebdf570b95976fb7
+Elapsed time to handle cpp-base64:x64-linux: 4.54 ms
+Installing 7/38 glm:x64-linux@1.0.3...
+glm:x64-linux@1.0.3 package ABI: fa2a5e67f57b19e04f5ac0a299ca2e29ce79a7329d691c6887a02ee07354301b
+Elapsed time to handle glm:x64-linux: 28 ms
+Installing 8/38 zlib:x64-linux@1.3.1...
+zlib:x64-linux@1.3.1 package ABI: 12413ce4f78ad65652fd31252688eb13002182d5c548791c4ccb37df304e07cd
+Elapsed time to handle zlib:x64-linux: 4.62 ms
+Installing 9/38 gzip-hpp:x64-linux@0.1.0#2...
+gzip-hpp:x64-linux@0.1.0#2 package ABI: bc3a007e0cb6c1dabb5d7a198062483eceb8e4f266a37a6e049e4a6f1fb0dfa2
+Elapsed time to handle gzip-hpp:x64-linux: 5.94 ms
+Installing 10/38 libnoise:x64-linux@1.0.0#3...
+libnoise:x64-linux@1.0.0#3 package ABI: bc1ae606455819b8bb94e176c25bea8d8c9c1dca866953a25a0d1181a145fb89
+Elapsed time to handle libnoise:x64-linux: 7.27 ms
+Installing 11/38 nlohmann-json:x64-linux@3.12.0#2...
+nlohmann-json:x64-linux@3.12.0#2 package ABI: ff6b4e240213d38f3f7d2a13b1d6039c0d6e739c6ac1e7d46e4d597dfb618504
+Elapsed time to handle nlohmann-json:x64-linux: 7.57 ms
+Installing 12/38 rpclib:x64-linux@2.3.0#2...
+rpclib:x64-linux@2.3.0#2 package ABI: 61b70d1b6e1c4031e5250d7f56b260b4019b0d5d8018962e7a0d51cb9a3a6527
+Elapsed time to handle rpclib:x64-linux: 37.8 ms
+Installing 13/38 stb:x64-linux@2024-07-29#1...
+stb:x64-linux@2024-07-29#1 package ABI: d6a93e03b18a4ef6255fdcda77023170988871467318bc16d701f75284d18c96
+Elapsed time to handle stb:x64-linux: 5.07 ms
+Installing 14/38 libuuid:x64-linux@1.0.3#16...
+libuuid:x64-linux@1.0.3#16 package ABI: 979ead92e33ceafbf2c328f6792df0c22f004ac47728065460f6dcdbe6670cee
+Elapsed time to handle libuuid:x64-linux: 11.4 ms
+Installing 15/38 stduuid[core,system-gen]:x64-linux@1.2.3...
+stduuid[core,system-gen]:x64-linux@1.2.3 package ABI: c1be9740991eccd7e1e6f00b96a8a90b677a8155cc561f0e81e8ca32e374c062
+Elapsed time to handle stduuid:x64-linux: 12.7 ms
+Installing 16/38 vcpkg-cmake-get-vars:x64-linux@2025-05-29...
+vcpkg-cmake-get-vars:x64-linux@2025-05-29 package ABI: cb4d6c5f4c63a05d05b3add82f4a9341ffcbc95a376abdacbf2ee57a4fe52591
+Elapsed time to handle vcpkg-cmake-get-vars:x64-linux: 12.2 ms
+Installing 17/38 vcpkg-make:x64-linux@2026-01-01...
+vcpkg-make:x64-linux@2026-01-01 package ABI: 1a694b667b6872f3c83ecae93697f307cab09aca96468f6e3518c4a0f0c8873e
+Elapsed time to handle vcpkg-make:x64-linux: 8.57 ms
+Installing 18/38 xorg-macros:x64-linux@1.20.2#1...
+xorg-macros:x64-linux@1.20.2#1 package ABI: 82ffd2021c3abf67fdde680b541fec8517b20dd7a1a2dbd7e488c5a34ac6f3eb
+Elapsed time to handle xorg-macros:x64-linux: 7.52 ms
+Installing 19/38 vcpkg-tool-meson:x64-linux@1.9.0#4...
+vcpkg-tool-meson:x64-linux@1.9.0#4 package ABI: 530276f2a8e1480fed1deddc302d7242d19f5f33e203ce86490651a5c74132c3
+Elapsed time to handle vcpkg-tool-meson:x64-linux: 9.83 ms
+Installing 20/38 libiconv:x64-linux@1.18#3...
+libiconv:x64-linux@1.18#3 package ABI: d2ccce1c7c35d2e5a5a5b39f3d7765931b2c247a98767185617d4c913bec5f2e
+Elapsed time to handle libiconv:x64-linux: 8.64 ms
+Installing 21/38 libxml2[core,iconv,tools,zlib]:x64-linux@2.15.2...
+libxml2[core,iconv,tools,zlib]:x64-linux@2.15.2 package ABI: 1ddae0797e8cb0d522d77caefe45d296cd40e6fb354bd128fab70d5dc503dae2
+Elapsed time to handle libxml2:x64-linux: 11.4 ms
+Installing 22/38 libxslt[core,profiler,thread,tools]:x64-linux@1.1.45...
+libxslt[core,profiler,thread,tools]:x64-linux@1.1.45 package ABI: 8265aafc1855d66706155ed3d86ba8cb1748e818803c473683e9f423acef54cc
+Elapsed time to handle libxslt:x64-linux: 12.3 ms
+Installing 23/38 xproto:x64-linux@2021.5...
+xproto:x64-linux@2021.5 package ABI: 0eb299a0eb13dab1abc5cbc6cbd2d386b31c6841d3b41f448679580b5755d8e9
+Elapsed time to handle xproto:x64-linux: 6.44 ms
+Installing 24/38 xcb-util-m4:x64-linux@2022-07-01...
+xcb-util-m4:x64-linux@2022-07-01 package ABI: 7ced18f1945a51ba82a2a6fd9289359f6cc87364e2ded73bfb0a9aab6b93ef68
+Elapsed time to handle xcb-util-m4:x64-linux: 8.01 ms
+Installing 25/38 bzip2[core,tool]:x64-linux@1.0.8#6...
+bzip2[core,tool]:x64-linux@1.0.8#6 package ABI: 450d4a8cf30831691b79da3aca1c29596a1ad40a59996c1f7d084276a2d2e70e
+Elapsed time to handle bzip2:x64-linux: 9.15 ms
+Installing 26/38 xcb-proto:x64-linux@1.14.1#3...
+xcb-proto:x64-linux@1.14.1#3 package ABI: 2fdb6784066d47baf2b777fd908c922099556c9fcc5491af0ac2eaac69a45c5c
+Elapsed time to handle xcb-proto:x64-linux: 6.2 ms
+Installing 27/38 pthreads:x64-linux@3.0.0#14...
+pthreads:x64-linux@3.0.0#14 package ABI: 52f2c96e075a1ffc37e844137680340b0bc2c2264734fff518b40b7b9d225dae
+Elapsed time to handle pthreads:x64-linux: 7.42 ms
+Installing 28/38 pthread:x64-linux@3.0.0#2...
+pthread:x64-linux@3.0.0#2 package ABI: c5276a12017fb67450057ad420d62ba5ed00ef7fc3a483cafcae1579414201e3
+Elapsed time to handle pthread:x64-linux: 7.19 ms
+Installing 29/38 pthread-stubs:x64-linux@0.5#1...
+pthread-stubs:x64-linux@0.5#1 package ABI: 8cc698f93f88975f90f465ea070a5201d4270fcd2bcd5883ca2fb49240578a95
+Elapsed time to handle pthread-stubs:x64-linux: 8.6 ms
+Installing 30/38 liblzma:x64-linux@5.8.3...
+liblzma:x64-linux@5.8.3 package ABI: 477258e7320b318f9f3f60335e84dc0fee4ef8d57178422479235f3bd191b2d3
+Elapsed time to handle liblzma:x64-linux: 9.65 ms
+Installing 31/38 libxdmcp:x64-linux@1.1.5#1...
+libxdmcp:x64-linux@1.1.5#1 package ABI: 220b25e2a36d3bfcad9259ba82a48750cd3d49c7e81486da34b448d8a5d05fac
+Elapsed time to handle libxdmcp:x64-linux: 7.57 ms
+Installing 32/38 libxau:x64-linux@1.0.12#1...
+libxau:x64-linux@1.0.12#1 package ABI: 5632bc8a65b8df2b599231f9cbad8de98828e46e5e1d4bf0641c5d4288fe1e61
+Elapsed time to handle libxau:x64-linux: 7.68 ms
+Installing 33/38 xcb:x64-linux@1.14#4...
+xcb:x64-linux@1.14#4 package ABI: 8e6d536f784097b7754857caed5428c02e2a60f16bd0ae8f98f8586627d22577
+Elapsed time to handle xcb:x64-linux: 7.77 ms
+Installing 34/38 vulkan-headers:x64-linux@1.4.341.0...
+vulkan-headers:x64-linux@1.4.341.0 package ABI: 19732c794a868c5be62fa6bc27c28f7040ee19ebd2670db1f7186c66f1f1fa74
+Elapsed time to handle vulkan-headers:x64-linux: 12.1 ms
+Installing 35/38 vulkan-loader:x64-linux@1.4.341.0...
+vulkan-loader:x64-linux@1.4.341.0 package ABI: 3e45bf9abf50b7b87c15fa71c044167f1e55e1028a5af47658b694748dd1b9a8
+Elapsed time to handle vulkan-loader:x64-linux: 9.48 ms
+Installing 36/38 vulkan:x64-linux@2023-12-17...
+vulkan:x64-linux@2023-12-17 package ABI: 84287b2ab3824f09fd32249801b43129a1343775ed5998a33b9abb6ab22b3f68
+Elapsed time to handle vulkan:x64-linux: 8.49 ms
+Installing 37/38 glslang:x64-linux@16.2.0...
+glslang:x64-linux@16.2.0 package ABI: 1d19234fbb3ac2cc73ccbc2bcf953e7bce977e593f7902e6544ac208575f64cb
+Elapsed time to handle glslang:x64-linux: 10.5 ms
+Installing 38/38 vsg:x64-linux@1.1.13#1...
+vsg:x64-linux@1.1.13#1 package ABI: 7e83daaa1e3fd8d2ae525dce9f725b2cf1b97f63f27a2ffbd60be334ce216f15
+Elapsed time to handle vsg:x64-linux: 22.8 ms
+Installed contents are licensed to you by owners. Microsoft is not responsible for, nor does it grant any licenses to, third-party packages.
+Some packages did not declare an SPDX license. Check the `copyright` file for each package for more information about their licensing.
+Packages installed in this vcpkg installation declare the following licenses:
+(Apache-2.0 OR MIT)
+(MIT OR CC-PDDC)
+Apache-2.0
+BSD-3-Clause
+GPL-3.0-or-later
+LGPL-2.1
+MIT
+MIT-open-group
+X11-distribute-modifications-variant
+Zlib
+bzip2-1.0.6
+yaml-cpp provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(yaml-cpp CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE yaml-cpp::yaml-cpp)
+
+yaml-cpp provides pkg-config modules:
+
+  # A YAML parser and emitter for C++
+  yaml-cpp
+
+The package gtest is compatible with built-in CMake targets:
+
+    enable_testing()
+    
+    find_package(GTest CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE GTest::gtest GTest::gtest_main GTest::gmock GTest::gmock_main)
+    
+    add_test(AllTestsInMain main)
+
+bg-common-logger provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(bg-common-logger CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE bg-common-logger)
+
+cpp-base64 is header-only and can be used from CMake via:
+
+  find_path(CPP_BASE64_INCLUDE_DIRS "cpp-base64/base64.cpp")
+  target_include_directories(main PRIVATE ${CPP_BASE64_INCLUDE_DIRS})
+
+The package glm provides CMake targets:
+
+    find_package(glm CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE glm::glm)
+
+    # Or use the header-only version
+    find_package(glm CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE glm::glm-header-only)
+
+gzip-hpp is header-only and can be used from CMake via:
+
+  find_path(GZIP_HPP_INCLUDE_DIRS "gzip/compress.hpp")
+  target_include_directories(main PRIVATE ${GZIP_HPP_INCLUDE_DIRS})
+
+libnoise provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(unofficial-noise CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE unofficial::noise::noise-static)
+
+  find_package(unofficial-noiseutils CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE unofficial::noiseutils::noiseutils-static)
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+rpclib provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(rpclib CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE rpclib::rpc)
+
+rpclib provides pkg-config modules:
+
+  # rpclib is a msgpack-rpc library written using modern C++
+  rpclib
+
+The package stb provides CMake targets:
+
+    find_package(Stb REQUIRED)
+    target_include_directories(main PRIVATE ${Stb_INCLUDE_DIR})
+stduuid provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(stduuid CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE stduuid)
+
+vsg provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(vsg CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE vsg::vsg)
+
+All requested installations completed successfully in: 379 ms
+-- Running vcpkg install - done
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+[1;35m[BG Build System][m [32mSetting Binary Directories[m
+[1;35m[BG Build System][m [1;32mFinished Setting Binary Directories[m
+-- Finding nlohmann_json Package
+-- Found nlohmann_json: /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.12.0") 
+-- Finding rpclib Package
+-- Finding system pthreads lib
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Finding system base64 lib
+-- Finding system zlib lib
+-- Found ZLIB: optimized;/home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/lib/libz.a;debug;/home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/debug/lib/libz.a (found version "1.3.1") 
+-- Finding system gzip-hpp lib
+-- Setting Up yaml-cpp Library
+-- Setting Up Vulkan Scene Graph Library
+-- Found Vulkan: /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/lib/libvulkan.so (found suitable version "1.4.341", minimum required is "1.1.70.0")  missing components: glslc glslangValidator
+-- Reading 'vsg_...' macros from /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/share/vsg/vsgMacros.cmake - look there for documentation
+-- Setting Up STB Library
+-- Found Stb: /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/include  
+-- Setting Up LibNoies Library
+-- Setting Up UUID Library
+-- Performing Test FIND_AVX_20
+-- Performing Test FIND_AVX_20 - Success
+-- Performing Test FIND_AVX_10
+-- Performing Test FIND_AVX_10 - Success
+-- Find CPU supports  -mavx2 -mavx.
+-- Found AVX Extensions
+-- Finding bg-common-logger Package
+[1;35m[BG Build System][m [32mSetting Binary Directories[m
+[1;35m[BG Build System][m [1;32mFinished Setting Binary Directories[m
+-- Finding gtest Package
+[1;35m[BG Build System][m [32mConfiguring Versioning System[m
+ -- NES version 1.12.0-2-geef6f1819, Netmorph version v2026.12.0
+ -- Configuring File Version.h.in
+ -- Adding Version Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Versioning System[m
+[1;35m[BG Build System][m [32mConfiguring Platform Info[m
+ -- Detecting Platform Information
+ -- Configuring File CompilePlatformInfo.h.in
+ -- Adding CompilePlatformInfo Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Platform Info[m
+[1;35m[BG Build System][m [32mConfiguring Timestamp Info[m
+ -- Detecting Timestamp Information
+ -- Configuring File CompileTimeStamp.h.in
+ -- Adding Timestamp Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Timestamp Info[m
+-- AVX2 Extensions Will Be Used
+-- Enabling Debug Symbols
+-- Testing enabled. Building test binaries ...
+-- Install Prefix Set To '/etc/BrainGenix/NES'
+-- Executable Will Be Installed To '/usr/bin'
+-- Installing Unit File To '/etc/systemd/system'
+-- Configuring done
+CMake Warning (dev) at Build/vcpkg_installed/x64-linux/share/bg-common-logger/bg-common-logger-config.cmake:55 (set_target_properties):
+  The library that is being linked to, yaml-cpp, is marked as being
+  deprecated by the owner.  The message provided by the developer is:
+
+  The target yaml-cpp is deprecated and will be removed in version 0.10.0.
+  Use the yaml-cpp::yaml-cpp target instead.
+
+Call Stack (most recent call first):
+  ThirdParty/vcpkg/scripts/buildsystems/vcpkg.cmake:908 (_find_package)
+  CMakeLists.txt:111 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at Build/vcpkg_installed/x64-linux/share/bg-common-logger/bg-common-logger-config.cmake:55 (set_target_properties):
+  The library that is being linked to, yaml-cpp, is marked as being
+  deprecated by the owner.  The message provided by the developer is:
+
+  The target yaml-cpp is deprecated and will be removed in version 0.10.0.
+  Use the yaml-cpp::yaml-cpp target instead.
+
+Call Stack (most recent call first):
+  ThirdParty/vcpkg/scripts/buildsystems/vcpkg.cmake:908 (_find_package)
+  CMakeLists.txt:111 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Generating done
+-- Build files have been written to: /home/johnjose/BrainGenix/wt/nes-master-a4/Build
+[BG BUILD HELPER] - Saving Build Type Configuration Of Release
+[BG BUILD HELPER] - Building, Please Wait. This may take some time
+[  0%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphDIL2AL.dir/dil2al/regex-gnu.cc.o
+[  1%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphDIL2AL.dir/dil2al/BigRegex.cc.o
+[  1%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphDIL2AL.dir/dil2al/BigString.cc.o
+[  1%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/Interface.cpp.o
+[  1%] Building CXX object Source/Info/Static/CompilePlatformInfo/CMakeFiles/CompilePlatformInfo.dir/CompilePlatformInfo.cpp.o
+[  1%] Building CXX object Source/Info/Static/CompileTimeStamp/CMakeFiles/CompileTimeStamp.dir/CompileTimeStamp.cpp.o
+[  1%] Building CXX object Source/Info/Static/VersioningSystem/CMakeFiles/VersioningSystem.dir/Version.cpp.o
+[  1%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphGeometry.dir/geometry/Point2D.cc.o
+[  2%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/libCompileTimeStamp.a
+[  2%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/libCompilePlatformInfo.a
+[  2%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/libVersioningSystem.a
+[  2%] Built target CompilePlatformInfo
+[  2%] Built target VersioningSystem
+[  2%] Built target CompileTimeStamp
+[  3%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphGeometry.dir/geometry/Point3D.cc.o
+[  3%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/State/Scene.cpp.o
+[  3%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphGeometry.dir/geometry/Vector2D.cc.o
+[  3%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphGeometry.dir/geometry/Vector3D.cc.o
+[  4%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/State/RenderData.cpp.o
+[  4%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/EncoderPool/Image.cpp.o
+[  4%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/EncoderPool/EncoderPool.cpp.o
+[  5%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/ThirdParty/NetmorphCMake/Binaries/libNetmorphGeometry.a
+[  5%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Manager.cpp.o
+[  5%] Built target NetmorphGeometry
+[  6%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/GeometryBuilder.cpp.o
+[  6%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/CameraHelpers.cpp.o
+[  6%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/ThirdParty/NetmorphCMake/Binaries/libNetmorphDIL2AL.a
+[  6%] Built target NetmorphDIL2AL
+[  7%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Include/Base.cpp.o
+[  7%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/OffscreenRenderHelpers.cpp.o
+[  8%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Primitive/Cube.cpp.o
+[  8%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Include/Netmorph.cpp.o
+/home/johnjose/BrainGenix/wt/nes-master-a4/Source/Renderer/BG/Renderer/SceneGraph/GeometryBuilder.cpp: In member function ‘bool BG::NES::Renderer::GeometryBuilder::ShaderHandler(BG::NES::Renderer::Shaders::Shader*)’:
+/home/johnjose/BrainGenix/wt/nes-master-a4/Source/Renderer/BG/Renderer/SceneGraph/GeometryBuilder.cpp:32:89: warning: ‘vsg::DescriptorBinding& vsg::ShaderSet::getUniformBinding(const std::string&)’ is deprecated: use getDescriptorBinding(..) [-Wdeprecated-declarations]
+   32 |         vsg::DescriptorBinding& MaterialBinding = Builder_->shaderSet->getUniformBinding("material");
+      |                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+In file included from /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/include/vsg/nodes/TileDatabase.h:21,
+                 from /home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/include/vsg/all.h:85,
+                 from /home/johnjose/BrainGenix/wt/nes-master-a4/Source/Renderer/BG/Renderer/SceneGraph/GeometryBuilder.h:41,
+                 from /home/johnjose/BrainGenix/wt/nes-master-a4/Source/Renderer/BG/Renderer/SceneGraph/GeometryBuilder.cpp:1:
+/home/johnjose/BrainGenix/wt/nes-master-a4/Build/vcpkg_installed/x64-linux/include/vsg/utils/ShaderSet.h:161:75: note: declared here
+  161 |         [[deprecated("use getDescriptorBinding(..)")]] DescriptorBinding& getUniformBinding(const std::string& name) { return getDescriptorBinding(name); }
+      |                                                                           ^~~~~~~~~~~~~~~~~
+[  8%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Primitive/Sphere.cpp.o
+[  8%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Primitive/Cylinder.cpp.o
+[  8%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/common_entry.cc.o
+[  8%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Shader/Shader.cpp.o
+[  9%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/SceneGraph/Shader/Phong.cpp.o
+[  9%] Building CXX object Source/Renderer/CMakeFiles/NESRenderer.dir/BG/Renderer/Math/MathHelpers.cpp.o
+[  9%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/axon_direction_model.cc.o
+[ 10%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/BigRegex.cc.o
+[ 10%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/BigString.cc.o
+[ 10%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/branching_models.cc.o
+[ 11%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Catacomb_Object.cc.o
+[ 11%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Color_Table.cc.o
+[ 11%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Command_Line_Parameters.cc.o
+[ 11%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Command.cc.o
+[ 12%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Connection_Statistics.cc.o
+[ 12%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/connection.cc.o
+[ 12%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/dendritic_growth_model.cc.o
+[ 12%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/diagnostic.cc.o
+[ 13%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/environment_physics.cc.o
+[ 13%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/event.cc.o
+[ 13%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/fibre_structure.cc.o
+[ 14%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/fibre_elongation_model.cc.o
+[ 14%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Fig_Object.cc.o
+[ 14%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/libNESRenderer.a
+[ 14%] Built target NESRenderer
+[ 14%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/file.cc.o
+[ 14%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/generic_synapse.cc.o
+[ 15%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/global.cc.o
+[ 15%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/IFactivity.cc.o
+[ 15%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/mtprng.cc.o
+[ 16%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Network_Generated_Statistics.cc.o
+[ 16%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Network_Statistics.cc.o
+[ 16%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/network.cc.o
+[ 16%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/neurite_diameter_model.cc.o
+[ 17%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/fibre_avoidance.cc.o
+[ 17%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/neuron.cc.o
+[ 17%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/prepost_structure.cc.o
+[ 18%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Results.cc.o
+[ 18%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Sampled_Output.cc.o
+[ 18%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/slice.cc.o
+[ 18%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Spatial_Presentation.cc.o
+[ 19%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Spatial_Segment_Subset.cc.o
+[ 19%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/spatial.cc.o
+[ 19%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/state_storable.cc.o
+[ 20%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/StringList.cc.o
+[ 20%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/synapse_formation_model.cc.o
+[ 20%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/synapse_structure.cc.o
+[ 20%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/synapse.cc.o
+[ 21%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/turning_models.cc.o
+[ 21%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Txt_Object.cc.o
+[ 21%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Vector2D.cc.o
+[ 22%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/Vector3D.cc.o
+[ 22%] Building CXX object ThirdParty/NetmorphCMake/Source/CMakeFiles/NetmorphCMake.dir/VRML_Object.cc.o
+[ 22%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/ThirdParty/NetmorphCMake/Binaries/libNetmorphCMake.a
+[ 22%] Built target NetmorphCMake
+[ 22%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Config/ConfigurationManager.cpp.o
+[ 23%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Config/Config.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/RPCManager.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Config/ConfigFileParser.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/RPCHandlerHelper.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Config/ConfigDefaults.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/APIStatusCode.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Main.cpp.o
+[ 24%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/StaticRoutes.cpp.o
+[ 25%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/SafeClient.cpp.o
+[ 25%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/RPC/ManagerTaskData.cpp.o
+[ 25%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/RPC/SimulationRPCInterface.cpp.o
+[ 26%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/RPC/GeometryRPCInterface.cpp.o
+[ 26%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/RPC/ModelRPCInterface.cpp.o
+[ 26%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Engine.cpp.o
+[ 26%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/EngineController.cpp.o
+[ 26%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Config/ConfigurationManager.cpp.o
+[ 27%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/Geometry.cpp.o
+[ 27%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/Sphere.cpp.o
+[ 27%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/Cylinder.cpp.o
+[ 27%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Config/ConfigFileParser.cpp.o
+[ 28%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/Box.cpp.o
+[ 28%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/VecTools.cpp.o
+[ 28%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Geometries/Wedge.cpp.o
+[ 28%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Distributions/TruncNorm.cpp.o
+[ 29%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Distributions/Distribution.cpp.o
+[ 29%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Receptors/Receptor.cpp.o
+[ 29%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Distributions/Generic.cpp.o
+[ 30%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Receptors/AMPAReceptor.cpp.o
+[ 30%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Receptors/NMDAReceptor.cpp.o
+[ 31%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Config/Config.cpp.o
+[ 31%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/Simulation.cpp.o
+[ 31%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Config/ConfigDefaults.cpp.o
+[ 31%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/RPCManager.cpp.o
+[ 31%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/BoundingBox.cpp.o
+[ 32%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/BS.cpp.o
+[ 32%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/SC.cpp.o
+[ 32%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/LIFC.cpp.o
+[ 33%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/Staple.cpp.o
+[ 33%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/Receptor.cpp.o
+[ 33%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/PatchClampDAC.cpp.o
+[ 33%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/PatchClampADC.cpp.o
+[ 34%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/SignalFunctions.cpp.o
+[ 34%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/Neuron.cpp.o
+[ 34%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/NeuralCircuit.cpp.o
+[ 34%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/RecordingElectrode.cpp.o
+[ 35%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/CalciumImaging.cpp.o
+[ 35%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Structs/SynTrQuantalRelease.cpp.o
+[ 35%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Updaters/Staple.cpp.o
+[ 36%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Updaters/Receptor.cpp.o
+[ 36%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Updaters/PatchClampDAC.cpp.o
+[ 36%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/Updaters/PatchClampADC.cpp.o
+[ 36%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/BallAndStick/BSNeuron.cpp.o
+[ 37%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/BallAndStick/BSAlignedNC.cpp.o
+[ 37%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/BallAndStick/BSMorphology.cpp.o
+[ 37%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/BallAndStick/BSAlignedBrainRegion.cpp.o
+[ 38%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/BallAndStick/BSAlignedNCRandomUniform.cpp.o
+[ 38%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/SimpleCompartmental/SCNeuron.cpp.o
+[ 38%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Simulator/LIFCompartmental/LIFCNeuron.cpp.o
+[ 38%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/JSONHelpers.cpp.o
+[ 38%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/RPCHandlerHelper.cpp.o
+[ 39%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/LogLogo.cpp.o
+[ 39%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/StoragePaths.cpp.o
+[ 39%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/Blender.cpp.o
+[ 40%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/Metadata.cpp.o
+[ 40%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Util/SHA256.cpp.o
+[ 40%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Management/ManagementRPCInterface.cpp.o
+[ 40%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Management/StorageRPCInterface.cpp.o
+[ 41%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Profiling/ProfilingManager.cpp.o
+[ 41%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Netmorph/NetmorphParameters.cpp.o
+[ 41%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Netmorph/NetmorphRPCInterface.cpp.o
+[ 42%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Netmorph/NetmorphManagerThread.cpp.o
+[ 42%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/VSDARPCInterface.cpp.o
+[ 43%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/APIStatusCode.cpp.o
+[ 43%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/StaticRoutes.cpp.o
+[ 43%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/ManagerTaskData.cpp.o
+[ 44%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/RPC/SafeClient.cpp.o
+[ 44%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/RenderPool.cpp.o
+[ 44%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/RPCRoutes/EM.cpp.o
+[ 45%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/RPCRoutes/Ca.cpp.o
+[ 45%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/EMRenderer.cpp.o
+[ 45%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/EMSubRegion.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/VoxelArrayGenerator.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/TearGenerator.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/VoxelArrayRenderer.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/LegacySliceGenerator.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/RPC/SimulationRPCInterface.cpp.o
+[ 47%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/Structs/MicroscopeParameters.cpp.o
+[ 47%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/Structs/VoxelArray.cpp.o
+[ 47%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/Structs/VSDAData.cpp.o
+[ 48%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/Structs/SubRegion.cpp.o
+[ 48%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 48%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/Image.cpp.o
+[ 48%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/ProcessingTask.cpp.o
+[ 49%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/SegmentationCompression.cpp.o
+[ 49%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/seung_compress_segmentation.cc.o
+[ 49%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ArrayGeneratorPool/ArrayGeneratorPool.cpp.o
+[ 49%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ArrayGeneratorPool/Task.cpp.o
+[ 50%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/VoxelSubsystem/ShapeToVoxel/ShapeToVoxel.cpp.o
+[ 50%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/NeuroglancerConversionPool/NeuroglancerConverter.cpp.o
+[ 50%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/NeuroglancerConversionPool/IgneousPipeline.cpp.o
+[ 51%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/ConversionPool.cpp.o
+[ 51%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/Image.cpp.o
+[ 51%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/ProcessingTask.cpp.o
+[ 51%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/MeshGenerator/MarchingCubes.cpp.o
+[ 52%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/MeshGenerator/MeshCombiner.cpp.o
+[ 52%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/MeshGenerator/MeshGeneratorPool.cpp.o
+[ 52%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/EM/MeshGenerator/MeshingStage.cpp.o
+[ 53%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Common/Structs/ScanRegion.cpp.o
+[ 53%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Common/Structs/WorldInfo.cpp.o
+[ 53%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/DebugHelpers/MeshBuilder.cpp.o
+[ 53%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/DebugHelpers/MeshConversionHelpers.cpp.o
+[ 54%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/CaRenderer.cpp.o
+[ 54%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/CaSubRegionRenderer.cpp.o
+[ 54%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/CaVoxelArrayGenerator.cpp.o
+[ 55%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/CaVoxelArrayRenderer.cpp.o
+[ 55%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/Structs/CaMicroscopeParameters.cpp.o
+[ 55%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/Structs/CaVoxelArray.cpp.o
+[ 55%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/Structs/CaData.cpp.o
+[ 56%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/Structs/CaSubRegion.cpp.o
+[ 56%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 56%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/Image.cpp.o
+[ 57%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/ProcessingTask.cpp.o
+[ 57%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ArrayGeneratorPool/ArrayGeneratorPool.cpp.o
+[ 57%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ArrayGeneratorPool/Task.cpp.o
+[ 57%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ShapeToVoxel/ShapeToVoxel.cpp.o
+[ 58%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/VSDA/Ca/VoxelSubsystem/ShapeToVoxel/CalciumConcentration.cpp.o
+[ 58%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/RPC/GeometryRPCInterface.cpp.o
+[ 58%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/VisualizerRPCInterface.cpp.o
+[ 58%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/Visualizer.cpp.o
+[ 59%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/MeshRenderer.cpp.o
+[ 59%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/MeshBuilder.cpp.o
+[ 59%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/VisualizerParameters.cpp.o
+[ 59%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/VisualizerPool.cpp.o
+[ 60%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/ImageProcessorPool/Image.cpp.o
+[ 60%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 60%] Building CXX object Source/Core/CMakeFiles/braingenix_nes.dir/Visualizer/ImageProcessorPool/ProcessingTask.cpp.o
+[ 60%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/RPC/ModelRPCInterface.cpp.o
+[ 61%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Engine.cpp.o
+[ 61%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/EngineController.cpp.o
+[ 61%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/Geometry.cpp.o
+[ 62%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/Sphere.cpp.o
+[ 62%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/Cylinder.cpp.o
+[ 62%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/Box.cpp.o
+[ 62%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/VecTools.cpp.o
+[ 63%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Geometries/Wedge.cpp.o
+[ 63%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Distributions/TruncNorm.cpp.o
+[ 63%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Distributions/Distribution.cpp.o
+[ 64%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Distributions/Generic.cpp.o
+[ 64%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Receptors/Receptor.cpp.o
+[ 64%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Receptors/AMPAReceptor.cpp.o
+[ 64%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Receptors/NMDAReceptor.cpp.o
+[ 65%] Linking CXX static library /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/libbraingenix_nes.a
+[ 66%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/Simulation.cpp.o
+[ 66%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/BoundingBox.cpp.o
+[ 66%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/BS.cpp.o
+[ 67%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/SC.cpp.o
+[ 67%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/LIFC.cpp.o
+[ 67%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/Staple.cpp.o
+[ 67%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/Receptor.cpp.o
+[ 68%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/PatchClampDAC.cpp.o
+[ 68%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/PatchClampADC.cpp.o
+[ 68%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/SignalFunctions.cpp.o
+[ 69%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/Neuron.cpp.o
+[ 69%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/NeuralCircuit.cpp.o
+[ 69%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/RecordingElectrode.cpp.o
+[ 69%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/CalciumImaging.cpp.o
+[ 69%] Built target braingenix_nes
+[ 69%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Geometries/Box.test.cpp.o
+[ 70%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Geometries/Cylinder.test.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Structs/SynTrQuantalRelease.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Updaters/Staple.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Updaters/Receptor.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Updaters/PatchClampDAC.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Geometries/Sphere.test.cpp.o
+[ 72%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/Updaters/PatchClampADC.cpp.o
+[ 72%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Geometries/VecTools.test.cpp.o
+[ 72%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/BallAndStick/BSNeuron.cpp.o
+[ 72%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/BallAndStick/BSAlignedNC.cpp.o
+[ 73%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/BallAndStick/BSMorphology.cpp.o
+[ 73%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/BallAndStick/BSAlignedBrainRegion.cpp.o
+[ 74%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Distributions/TruncNorm.test.cpp.o
+[ 74%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/BallAndStick/BSAlignedNCRandomUniform.cpp.o
+[ 74%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/SimpleCompartmental/SCNeuron.cpp.o
+[ 75%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Simulator/LIFCompartmental/LIFCNeuron.cpp.o
+[ 75%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/BallAndStick/BSNeuron.test.cpp.o
+[ 75%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/JSONHelpers.cpp.o
+[ 75%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/LogLogo.cpp.o
+[ 76%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/StoragePaths.cpp.o
+[ 76%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/Blender.cpp.o
+[ 76%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/Metadata.cpp.o
+[ 76%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Util/SHA256.cpp.o
+[ 77%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Management/ManagementRPCInterface.cpp.o
+[ 77%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Management/StorageRPCInterface.cpp.o
+[ 77%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Profiling/ProfilingManager.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Netmorph/NetmorphParameters.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/BallAndStick/BSAlignedNC.test.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Netmorph/NetmorphRPCInterface.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Netmorph/NetmorphManagerThread.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/VSDARPCInterface.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/BallAndStick/BSAlignedNCRandomUniform.test.cpp.o
+[ 79%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/RenderPool.cpp.o
+[ 80%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/BallAndStick/BSMorphology.test.cpp.o
+[ 80%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/RPCRoutes/EM.cpp.o
+[ 80%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/RPCRoutes/Ca.cpp.o
+[ 80%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Receptors/NMDAReceptor.test.cpp.o
+[ 81%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/EMRenderer.cpp.o
+[ 81%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/EMSubRegion.cpp.o
+[ 81%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/VoxelArrayGenerator.cpp.o
+[ 81%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/TearGenerator.cpp.o
+[ 81%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/SimulationReceptorStrength.test.cpp.o
+[ 82%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/VoxelArrayRenderer.cpp.o
+[ 82%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/LegacySliceGenerator.cpp.o
+[ 82%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/Structs/MicroscopeParameters.cpp.o
+[ 83%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/Structs/VoxelArray.cpp.o
+[ 83%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/Structs/VSDAData.cpp.o
+[ 83%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/Structs/SubRegion.cpp.o
+[ 83%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 84%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/Image.cpp.o
+[ 84%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/ProcessingTask.cpp.o
+[ 84%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/SegmentationCompression.cpp.o
+[ 85%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ImageProcessorPool/seung_compress_segmentation.cc.o
+[ 85%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ArrayGeneratorPool/ArrayGeneratorPool.cpp.o
+[ 85%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ArrayGeneratorPool/Task.cpp.o
+[ 85%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/VoxelSubsystem/ShapeToVoxel/ShapeToVoxel.cpp.o
+[ 86%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/NeuroglancerConversionPool/NeuroglancerConverter.cpp.o
+[ 86%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/NeuroglancerConversionPool/IgneousPipeline.cpp.o
+[ 86%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/ConversionPool.cpp.o
+[ 86%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/Image.cpp.o
+[ 87%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/NeuroglancerConversionPool/ConversionPool/ProcessingTask.cpp.o
+[ 87%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/MeshGenerator/MarchingCubes.cpp.o
+[ 87%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/SimulationNetmorphReceptor.test.cpp.o
+[ 87%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/MeshGenerator/MeshCombiner.cpp.o
+[ 88%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/MeshGenerator/MeshGeneratorPool.cpp.o
+[ 88%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/EM/MeshGenerator/MeshingStage.cpp.o
+[ 88%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Common/Structs/ScanRegion.cpp.o
+[ 88%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Common/Structs/WorldInfo.cpp.o
+[ 88%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/DebugHelpers/MeshConversionHelpers.cpp.o
+[ 89%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/DebugHelpers/MeshBuilder.cpp.o
+[ 89%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/CaRenderer.cpp.o
+[ 90%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/CaSubRegionRenderer.cpp.o
+[ 90%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/CaVoxelArrayGenerator.cpp.o
+[ 90%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/CaVoxelArrayRenderer.cpp.o
+[ 90%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/Structs/CaMicroscopeParameters.cpp.o
+[ 91%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/Structs/CaVoxelArray.cpp.o
+[ 92%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Receptors/AMPAReceptor.test.cpp.o
+[ 92%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/Structs/CaData.cpp.o
+[ 92%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/Structs/CaSubRegion.cpp.o
+[ 93%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 93%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/Image.cpp.o
+[ 93%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Receptors/Receptor.test.cpp.o
+[ 93%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ImageProcessorPool/ProcessingTask.cpp.o
+[ 93%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ArrayGeneratorPool/ArrayGeneratorPool.cpp.o
+[ 94%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ArrayGeneratorPool/Task.cpp.o
+[ 94%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ShapeToVoxel/ShapeToVoxel.cpp.o
+[ 94%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/VSDA/Ca/VoxelSubsystem/ShapeToVoxel/CalciumConcentration.cpp.o
+[ 95%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/VisualizerRPCInterface.cpp.o
+[ 95%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/Visualizer.cpp.o
+[ 95%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/MeshRenderer.cpp.o
+[ 95%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/MeshBuilder.cpp.o
+[ 95%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/SignalFunctions.test.cpp.o
+[ 96%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/VisualizerParameters.cpp.o
+[ 96%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/VisualizerPool.cpp.o
+[ 96%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/ImageProcessorPool/Image.cpp.o
+[ 97%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/ImageProcessorPool/ImageProcessorPool.cpp.o
+[ 98%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/ModelSave.test.cpp.o
+[ 98%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.dir/Visualizer/ImageProcessorPool/ProcessingTask.cpp.o
+[ 98%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/ModelFormat.test.cpp.o
+[ 98%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/LIFCompartmental/LIFCNeuron.test.cpp.o
+[ 98%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/STDP.test.cpp.o
+[ 99%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Netmorph/NetmorphConversion.test.cpp.o
+[ 99%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Util/Metadata.test.cpp.o
+[ 99%] Building CXX object Source/Core/CMakeFiles/BrainGenix-NES.test.dir/Simulator/Structs/SynTrQuantalRelease.test.cpp.o
+[ 99%] Linking CXX executable /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/BrainGenix-NES
+[ 99%] Built target BrainGenix-NES
+[100%] Linking CXX executable /home/johnjose/BrainGenix/wt/nes-master-a4/Binaries/BrainGenix-NES.test
+[100%] Built target BrainGenix-NES.test
+-rwxr-xr-x 1 johnjose johnjose 119196952 Dec 29 21:52 ../Binaries/BrainGenix-NES
+== API Tue Dec 29 09:53:10 PM PST 2026
+7f0133a44e9c6eef4940a485b40224d9947868f3
+Cloning into '/home/johnjose/BrainGenix/wt/api-master-a4/ThirdParty/vcpkg'...
+Submodule path 'ThirdParty/vcpkg': checked out 'ad3bae57455a3c3ce528fcd47d8e8027d0498add'
+[BG BUILD HELPER] - Entering Root Repo Directory
+[BG BUILD HELPER] - Building in Release mode with 8 jobs.
+[BG BUILD HELPER] - Checking If Binary Exists
+[BG BUILD HELPER] - No Binaries To Clean
+grep: Build/BuildType: No such file or directory
+[BG BUILD HELPER] - Build Type Mismatch, Cleaning First
+[BG BUILD HELPER] - Checking If Build Directory Already Exists
+[BG BUILD HELPER] - Creating Build Directory
+[BG BUILD HELPER] - Entering Build Directory
+[BG BUILD HELPER] - Configuring Build Files
+-- Detected Python executable: /home/johnjose/BrainGenix/wt/api-master-a4/venv/bin/python
+-- Detected Python libraries: /home/johnjose/BrainGenix/wt/api-master-a4/venv/lib/libpython3.11.so
+-- Detected Python include directories: /home/johnjose/BrainGenix/wt/api-master-a4/venv/include/python3.11
+-- Source venv path: /home/johnjose/BrainGenix/wt/api-master-a4/venv
+-- Destination Binaries path: /home/johnjose/BrainGenix/wt/api-master-a4/Binaries/
+-- Bootstrapping vcpkg before install
+-- Bootstrapping vcpkg before install - done
+-- Running vcpkg install
+A suitable version of cmake was not found (required v3.29.0) Downloading portable cmake 3.29.0...
+Downloading cmake...
+https://github.com/Kitware/CMake/releases/download/v3.29.0/cmake-3.29.0-linux-x86_64.tar.gz->/home/johnjose/BrainGenix/wt/api-master-a4/ThirdParty/vcpkg/downloads/cmake-3.29.0-linux-x86_64.tar.gz
+Extracting cmake...
+Detecting compiler hash for triplet x64-linux...
+Compiler found: /usr/bin/c++
+The following packages will be built and installed:
+  * asio[core,openssl]:x64-linux@1.29.0
+    bg-common-logger:x64-linux@0.0.1 -- /home/johnjose/BrainGenix/wt/api-master-a4/Overlays/BG-Logger
+  * boost-any:x64-linux@1.84.0
+  * boost-assert:x64-linux@1.84.0
+  * boost-bind:x64-linux@1.84.0
+  * boost-build:x64-linux@1.84.0
+  * boost-concept-check:x64-linux@1.84.0
+  * boost-config:x64-linux@1.84.0
+  * boost-container:x64-linux@1.84.0
+  * boost-container-hash:x64-linux@1.84.0
+  * boost-conversion:x64-linux@1.84.0
+  * boost-core:x64-linux@1.84.0
+  * boost-describe:x64-linux@1.84.0
+  * boost-detail:x64-linux@1.84.0
+  * boost-function:x64-linux@1.84.0
+  * boost-function-types:x64-linux@1.84.0
+  * boost-functional:x64-linux@1.84.0
+  * boost-fusion:x64-linux@1.84.0
+  * boost-integer:x64-linux@1.84.0
+  * boost-intrusive:x64-linux@1.84.0
+  * boost-io:x64-linux@1.84.0
+  * boost-iterator:x64-linux@1.84.0
+  * boost-lexical-cast:x64-linux@1.84.0
+  * boost-modular-build-helper:x64-linux@1.84.0#3
+  * boost-move:x64-linux@1.84.0
+  * boost-mp11:x64-linux@1.84.0
+  * boost-mpl:x64-linux@1.84.0
+  * boost-numeric-conversion:x64-linux@1.84.0
+  * boost-optional:x64-linux@1.84.0
+  * boost-predef:x64-linux@1.84.0
+  * boost-preprocessor:x64-linux@1.84.0
+    boost-program-options:x64-linux@1.84.0
+  * boost-smart-ptr:x64-linux@1.84.0
+  * boost-static-assert:x64-linux@1.84.0
+  * boost-throw-exception:x64-linux@1.84.0
+  * boost-tokenizer:x64-linux@1.84.0
+  * boost-tuple:x64-linux@1.84.0
+  * boost-type-index:x64-linux@1.84.0
+  * boost-type-traits:x64-linux@1.84.0
+  * boost-typeof:x64-linux@1.84.0
+  * boost-uninstall:x64-linux@1.84.0
+  * boost-utility:x64-linux@1.84.0
+  * boost-vcpkg-helpers:x64-linux@1.84.0
+    cpp-base64:x64-linux@V2.rc.08
+  * fmt:x64-linux@10.2.1#2
+  * gtest:x64-linux@1.14.0#1
+    libmariadb[core,openssl,ssl]:x64-linux@3.3.1#3
+    nlohmann-json:x64-linux@3.11.3
+    oatpp:x64-linux@1.3.0#2
+    oatpp-openssl:x64-linux@1.3.0
+  * openssl:x64-linux@3.2.1#2
+    restbed[core,openssl]:x64-linux@4.8#3
+    rpclib:x64-linux@2.3.0#2
+    spdlog:x64-linux@1.13.0#1
+  * vcpkg-cmake:x64-linux@2023-05-04
+  * vcpkg-cmake-config:x64-linux@2022-02-06#1
+  * vcpkg-cmake-get-vars:x64-linux@2023-12-31
+    yaml-cpp:x64-linux@0.8.0#1
+  * zlib:x64-linux@1.3.1
+Additional packages (*) will be modified to complete this operation.
+Restored 59 package(s) from /home/johnjose/.cache/vcpkg/archives in 1.5 s. Use --debug to see more details.
+Installing 1/59 vcpkg-cmake-config:x64-linux@2022-02-06#1...
+Elapsed time to handle vcpkg-cmake-config:x64-linux: 1.69 ms
+vcpkg-cmake-config:x64-linux package ABI: 25ddf6243298f7d4d260759e73a682f51f7dab6d0941032b6dccd9fc3be769d8
+Installing 2/59 vcpkg-cmake:x64-linux@2023-05-04...
+Elapsed time to handle vcpkg-cmake:x64-linux: 1.68 ms
+vcpkg-cmake:x64-linux package ABI: 8c0ebc1afab562ba4b84c84dd6cbcb26674e5f3f2e3fbb092d7e5e0c2973af7b
+Installing 3/59 yaml-cpp:x64-linux@0.8.0#1...
+Elapsed time to handle yaml-cpp:x64-linux: 5.04 ms
+yaml-cpp:x64-linux package ABI: f2b02cde35ac8138c4b98bfc425962de74bb1617de47cca1c7f45313b3c94d99
+Installing 4/59 gtest:x64-linux@1.14.0#1...
+Elapsed time to handle gtest:x64-linux: 6.77 ms
+gtest:x64-linux package ABI: bcb8679af0b64f29486e7e6ab9303d6259744b906700be44a7eeb66831ffef35
+Installing 5/59 bg-common-logger:x64-linux@0.0.1...
+Elapsed time to handle bg-common-logger:x64-linux: 2.42 ms
+bg-common-logger:x64-linux package ABI: b4d7a121f8d7e0b4e7e8ecf18971b4ddd44e3de4297151b89d1e5a41ac06ce7d
+Installing 6/59 boost-uninstall:x64-linux@1.84.0...
+Elapsed time to handle boost-uninstall:x64-linux: 1.67 ms
+boost-uninstall:x64-linux package ABI: fa02c345e4c39d3b391dc23fe9d051d70ad4080bf5f0df81b0b969f822237488
+Installing 7/59 boost-vcpkg-helpers:x64-linux@1.84.0...
+Elapsed time to handle boost-vcpkg-helpers:x64-linux: 1.43 ms
+boost-vcpkg-helpers:x64-linux package ABI: 45f2636cba3a5154941a33275910a684d28b73f1baebda5663c189fbbe81ba9c
+Installing 8/59 boost-config:x64-linux@1.84.0...
+Elapsed time to handle boost-config:x64-linux: 14.7 ms
+boost-config:x64-linux package ABI: 606cb0d5263d34f7922589e570ee3792fcbfc893dc27b573c714a1fbec1ccb38
+Installing 9/59 boost-static-assert:x64-linux@1.84.0...
+Elapsed time to handle boost-static-assert:x64-linux: 1.9 ms
+boost-static-assert:x64-linux package ABI: e940d1589db29581ae8d1b7a195d3523ea80e747b17258b2fefcf8bb066ddb05
+Installing 10/59 boost-type-traits:x64-linux@1.84.0...
+Elapsed time to handle boost-type-traits:x64-linux: 12.7 ms
+boost-type-traits:x64-linux package ABI: f715290f68d978293686e4734513e6cccd488a026f4702b5471ed5d42147fc15
+Installing 11/59 boost-assert:x64-linux@1.84.0...
+Elapsed time to handle boost-assert:x64-linux: 2.37 ms
+boost-assert:x64-linux package ABI: 4ad538572493b225121fd84b758b5d9f17b0b24fec13d05198d26067e0f15f7a
+Installing 12/59 boost-throw-exception:x64-linux@1.84.0...
+Elapsed time to handle boost-throw-exception:x64-linux: 2.85 ms
+boost-throw-exception:x64-linux package ABI: 5874e4df834167a152eefe4061e9c107608ebe2d87ccc187bc49b413c06cfa1d
+Installing 13/59 boost-preprocessor:x64-linux@1.84.0...
+Elapsed time to handle boost-preprocessor:x64-linux: 28.6 ms
+boost-preprocessor:x64-linux package ABI: 6c5572de845a90bb34b6ca75926931121809c0d895dd660e45ed574ee5ee4898
+Installing 14/59 boost-io:x64-linux@1.84.0...
+Elapsed time to handle boost-io:x64-linux: 3.93 ms
+boost-io:x64-linux package ABI: bcc1389f3345025008f6b46564c8be0a6433981e5a3beef21582f340b8d678f1
+Installing 15/59 boost-core:x64-linux@1.84.0...
+Elapsed time to handle boost-core:x64-linux: 7.21 ms
+boost-core:x64-linux package ABI: 3d61d91af3133cfa487f5f5370f7b0846f6765d65cf374f070681e5a5d4fb677
+Installing 16/59 boost-utility:x64-linux@1.84.0...
+Elapsed time to handle boost-utility:x64-linux: 4.6 ms
+boost-utility:x64-linux package ABI: 448771df4e9830a145f778cc29b90a44b3e80619468082e56c94b10ef23e40ab
+Installing 17/59 boost-move:x64-linux@1.84.0...
+Elapsed time to handle boost-move:x64-linux: 5.58 ms
+boost-move:x64-linux package ABI: 81a6a5e8f46ca1acff3ad893bba4e9d8fb916db8713fa1a02d97dc1a74f4f902
+Installing 18/59 boost-smart-ptr:x64-linux@1.84.0...
+Elapsed time to handle boost-smart-ptr:x64-linux: 8.57 ms
+boost-smart-ptr:x64-linux package ABI: 00facac2070021d4ac1e0c39b6b36f012b2a9de40192385a8825fed421045093
+Installing 19/59 boost-predef:x64-linux@1.84.0...
+Elapsed time to handle boost-predef:x64-linux: 13.4 ms
+boost-predef:x64-linux package ABI: 9c7cc419033f1adc22ce7d16ead84efa6fb05030ae2101a7a6b0b39226788f0f
+Installing 20/59 boost-detail:x64-linux@1.84.0...
+Elapsed time to handle boost-detail:x64-linux: 4.87 ms
+boost-detail:x64-linux package ABI: f4969209fde83ba7d32c3b50c51cba83ec61b89d2676e6f76ebc3ec4e3cdf79c
+Installing 21/59 boost-optional:x64-linux@1.84.0...
+Elapsed time to handle boost-optional:x64-linux: 5.26 ms
+boost-optional:x64-linux package ABI: 7a8bca82c156e4949f26d21e04ced8132d9a6e82c514023e3f1b40a36c20af50
+Installing 22/59 boost-mpl:x64-linux@1.84.0...
+Elapsed time to handle boost-mpl:x64-linux: 63 ms
+boost-mpl:x64-linux package ABI: 8dc9f3c3fbc76116319bf208ad6a4546afc2b5881212da409e9cb07dc33b9d65
+Installing 23/59 boost-typeof:x64-linux@1.84.0...
+Elapsed time to handle boost-typeof:x64-linux: 6.96 ms
+boost-typeof:x64-linux package ABI: 689ce536ac83ef76887f2868f397f0f5a76396563d30914871823f8aec3e4dd1
+Installing 24/59 boost-tuple:x64-linux@1.84.0...
+Elapsed time to handle boost-tuple:x64-linux: 6.83 ms
+boost-tuple:x64-linux package ABI: d6cb42130d7ec9307f0bc4fa0529a68ec82931f617701d8e63fae41e94c5a35a
+Installing 25/59 boost-function-types:x64-linux@1.84.0...
+Elapsed time to handle boost-function-types:x64-linux: 10.3 ms
+boost-function-types:x64-linux package ABI: 46a7b9d57bbcc20756dfddfe7169fdda2825731d72efe1e31a94b8f7bc1dda06
+Installing 26/59 boost-bind:x64-linux@1.84.0...
+Elapsed time to handle boost-bind:x64-linux: 6.69 ms
+boost-bind:x64-linux package ABI: ade13b78049fde5876e1076c093047001018ffcc3410fa027468dec2ad0ea9ac
+Installing 27/59 boost-function:x64-linux@1.84.0...
+Elapsed time to handle boost-function:x64-linux: 8.37 ms
+boost-function:x64-linux package ABI: f461853ba33b250f3baeb1b028b3e5138c7c69ec7d367c396e49d3071041471c
+Installing 28/59 boost-functional:x64-linux@1.84.0...
+Elapsed time to handle boost-functional:x64-linux: 6.66 ms
+boost-functional:x64-linux package ABI: f236866fa84acfa0aefd1569efba0ae5fe6fff515e8060b4257bd2420b43a282
+Installing 29/59 boost-mp11:x64-linux@1.84.0...
+Elapsed time to handle boost-mp11:x64-linux: 8.1 ms
+boost-mp11:x64-linux package ABI: 6c23f2df3fc594f9f3dec940567e712355eba0ac05a81f5bec8ce3fce21e2994
+Installing 30/59 boost-describe:x64-linux@1.84.0...
+Elapsed time to handle boost-describe:x64-linux: 7.04 ms
+boost-describe:x64-linux package ABI: 7ebb5892a85a8e34e9e7895fd39de7e123dcb1f71693b6741f8d7365c0cd3d05
+Installing 31/59 boost-container-hash:x64-linux@1.84.0...
+Elapsed time to handle boost-container-hash:x64-linux: 7.44 ms
+boost-container-hash:x64-linux package ABI: 056c589d554f018067768817d600d6d6bab1c33fd29cacd1e6910be5690a15ed
+Installing 32/59 boost-fusion:x64-linux@1.84.0...
+Elapsed time to handle boost-fusion:x64-linux: 69.6 ms
+boost-fusion:x64-linux package ABI: 5022ed53bec88e556c402addd07314c02cc96ad74feec24799bc672c297ca295
+Installing 33/59 boost-concept-check:x64-linux@1.84.0...
+Elapsed time to handle boost-concept-check:x64-linux: 9.01 ms
+boost-concept-check:x64-linux package ABI: f27e0861462a47c4241828c78cc291c10debda93a8bfa1355df026154350f4ba
+Installing 34/59 boost-iterator:x64-linux@1.84.0...
+Elapsed time to handle boost-iterator:x64-linux: 10.8 ms
+boost-iterator:x64-linux package ABI: f2ea265b96baa1033adef262618bc8bd4fa38179a804415bf2867a459bdc3f65
+Installing 35/59 boost-tokenizer:x64-linux@1.84.0...
+Elapsed time to handle boost-tokenizer:x64-linux: 7.88 ms
+boost-tokenizer:x64-linux package ABI: 4a4b57c3473f0f4d6f9f5bfb3e1f06627e980a9f84e13944a3170560f9bcde86
+Installing 36/59 vcpkg-cmake-get-vars:x64-linux@2023-12-31...
+Elapsed time to handle vcpkg-cmake-get-vars:x64-linux: 7.89 ms
+vcpkg-cmake-get-vars:x64-linux package ABI: c7a151554221e31c7c612b87983a25b5f637af91e9a3bdcd781d2b78e12117a8
+Installing 37/59 boost-modular-build-helper:x64-linux@1.84.0#3...
+Elapsed time to handle boost-modular-build-helper:x64-linux: 8.39 ms
+boost-modular-build-helper:x64-linux package ABI: afcd776fd69ab835a68941140a12edc0013d9ad8faab7659d3ae79bc4ae5b5e3
+Installing 38/59 boost-conversion:x64-linux@1.84.0...
+Elapsed time to handle boost-conversion:x64-linux: 9.35 ms
+boost-conversion:x64-linux package ABI: 95864da51658467de146160201701e69a124441eb5b9be6b22c3f908980682e0
+Installing 39/59 boost-numeric-conversion:x64-linux@1.84.0...
+Elapsed time to handle boost-numeric-conversion:x64-linux: 9.84 ms
+boost-numeric-conversion:x64-linux package ABI: 770c66fad827fb82cb97c0ca1f2f51541ba35052c00ebc70c4c20312a56a2622
+Installing 40/59 boost-integer:x64-linux@1.84.0...
+Elapsed time to handle boost-integer:x64-linux: 8.93 ms
+boost-integer:x64-linux package ABI: 94996f7fd26f429f46006f78257f710d457b00cab6b0e62844696ec68a9b3271
+Installing 41/59 boost-intrusive:x64-linux@1.84.0...
+Elapsed time to handle boost-intrusive:x64-linux: 13 ms
+boost-intrusive:x64-linux package ABI: fe341f13fc097379fa3746d8c8693786b183b4e9667ffe879a0101c2e9631d6e
+Installing 42/59 boost-build:x64-linux@1.84.0...
+Elapsed time to handle boost-build:x64-linux: 66.6 ms
+boost-build:x64-linux package ABI: a7208f4e3ff7a174f98bc82f8b7fff209fbd0abde762db089bed452a8f0606bc
+Installing 43/59 boost-container:x64-linux@1.84.0...
+Elapsed time to handle boost-container:x64-linux: 14.9 ms
+boost-container:x64-linux package ABI: 6924ffa344be7cd019f70ae86567670466276b2ad5fbc579fe8194969f007f49
+Installing 44/59 boost-lexical-cast:x64-linux@1.84.0...
+Elapsed time to handle boost-lexical-cast:x64-linux: 10.2 ms
+boost-lexical-cast:x64-linux package ABI: cb11e1b5527f26ab2be6af006c3a20fea76c8ac35c65f785f47c1a7f309a3d0c
+Installing 45/59 boost-type-index:x64-linux@1.84.0...
+Elapsed time to handle boost-type-index:x64-linux: 10.5 ms
+boost-type-index:x64-linux package ABI: 0fd9b0a9c806ea69475011be61e3ba2cce00b3678863fc11c25fbdc6e0e96dbb
+Installing 46/59 boost-any:x64-linux@1.84.0...
+Elapsed time to handle boost-any:x64-linux: 10 ms
+boost-any:x64-linux package ABI: 93c2154e3b8a6b287a47a985789ef337ac7a550aabbb0130ff204752e94922be
+Installing 47/59 boost-program-options:x64-linux@1.84.0...
+Elapsed time to handle boost-program-options:x64-linux: 11.4 ms
+boost-program-options:x64-linux package ABI: 54f5d170cac373e0abe8da465baa3fcd59c306c77df0fa8e4514ee4f3d6f1c7e
+Installing 48/59 cpp-base64:x64-linux@V2.rc.08...
+Elapsed time to handle cpp-base64:x64-linux: 9.56 ms
+cpp-base64:x64-linux package ABI: dd92d95694c81920ab7413ade9103cc172fbcfec5485389fb05eaadcd17bfe76
+Installing 49/59 openssl:x64-linux@3.2.1#2...
+Elapsed time to handle openssl:x64-linux: 18.7 ms
+openssl:x64-linux package ABI: 05bfe502d484d05f8075a96fc55d7504a5df465c65b242f1e4d9b54984a4f8c1
+Installing 50/59 zlib:x64-linux@1.3.1...
+Elapsed time to handle zlib:x64-linux: 11.1 ms
+zlib:x64-linux package ABI: b10e43669f61cde7463c3b7d9e5fdb09c951f18457f0e8f5c10e6a94c34c99a0
+Installing 51/59 libmariadb[core,openssl,ssl]:x64-linux@3.3.1#3...
+Elapsed time to handle libmariadb:x64-linux: 25.5 ms
+libmariadb:x64-linux package ABI: 7b7b5d6797084e396b8eed1625ac270323a25a8c23a0e749b902145db9b6a427
+Installing 52/59 nlohmann-json:x64-linux@3.11.3...
+Elapsed time to handle nlohmann-json:x64-linux: 14.8 ms
+nlohmann-json:x64-linux package ABI: bb61a17e766d505c1ace021bb73fedb78a938ed337ef0ca122473552960bf711
+Installing 53/59 oatpp:x64-linux@1.3.0#2...
+Elapsed time to handle oatpp:x64-linux: 28.9 ms
+oatpp:x64-linux package ABI: cc965f2d45013ff54b7124fb5218601fcefc52541586c7114e0940fa019f9904
+Installing 54/59 oatpp-openssl:x64-linux@1.3.0...
+Elapsed time to handle oatpp-openssl:x64-linux: 13.2 ms
+oatpp-openssl:x64-linux package ABI: 06e401b337a67dbf57932471dad434642b8a374e2bb5906f918406a815b38705
+Installing 55/59 asio[core,openssl]:x64-linux@1.29.0...
+Elapsed time to handle asio:x64-linux: 47.7 ms
+asio:x64-linux package ABI: ac43bfd98a7c3beb0f67599cbf48c975e3cf815cd3e120adf1c413cbd5d9cd35
+Installing 56/59 restbed[core,openssl]:x64-linux@4.8#3...
+Elapsed time to handle restbed:x64-linux: 15.4 ms
+restbed:x64-linux package ABI: 700c46b280d1c0e56f4543c869178dee693270440e0c93d2d5308384841f03c1
+Installing 57/59 rpclib:x64-linux@2.3.0#2...
+Elapsed time to handle rpclib:x64-linux: 39.5 ms
+rpclib:x64-linux package ABI: df81fa2195891a2fff623772988e5c34cf98da1bb59bbac3f595fafc1a28412f
+Installing 58/59 fmt:x64-linux@10.2.1#2...
+Elapsed time to handle fmt:x64-linux: 9.78 ms
+fmt:x64-linux package ABI: 54b96461ac164d38028873ead95f489fde93e926363c2ecd690172266a9ba1f5
+Installing 59/59 spdlog:x64-linux@1.13.0#1...
+Elapsed time to handle spdlog:x64-linux: 12.6 ms
+spdlog:x64-linux package ABI: 974c24def5a9b47700a8f99ee3f37504b34076075aa4d9aae061e6b713d38a88
+Total install time: 797 ms
+yaml-cpp provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(yaml-cpp CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE yaml-cpp::yaml-cpp)
+
+yaml-cpp provides pkg-config modules:
+
+    # A YAML parser and emitter for C++
+    yaml-cpp
+
+bg-common-logger provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(bg-common-logger CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE bg-common-logger)
+
+The package boost is compatible with built-in CMake targets:
+
+    find_package(Boost REQUIRED [COMPONENTS <libs>...])
+    target_link_libraries(main PRIVATE Boost::boost Boost::<lib1> Boost::<lib2> ...)
+
+cpp-base64 is header-only and can be used from CMake via:
+
+    find_path(CPP_BASE64_INCLUDE_DIRS "cpp-base64/base64.cpp")
+    target_include_directories(main PRIVATE ${CPP_BASE64_INCLUDE_DIRS})
+
+libmariadb provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(unofficial-libmariadb CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE unofficial::libmariadb)
+
+libmariadb provides pkg-config modules:
+
+    # MariaDB Connector/C dynamic library
+    libmariadb
+
+The package nlohmann-json provides CMake targets:
+
+    find_package(nlohmann_json CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE nlohmann_json::nlohmann_json)
+
+The package nlohmann-json can be configured to not provide implicit conversions via a custom triplet file:
+
+    set(nlohmann-json_IMPLICIT_CONVERSIONS OFF)
+
+For more information, see the docs here:
+    
+    https://json.nlohmann.me/api/macros/json_use_implicit_conversions/
+
+oatpp provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(oatpp CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE oatpp::oatpp oatpp::oatpp-test)
+
+oatpp-openssl provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(oatpp-openssl CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE oatpp::oatpp-openssl)
+
+restbed provides CMake targets:
+
+    find_package(unofficial-restbed CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE unofficial::restbed::restbed)
+
+rpclib provides CMake targets:
+
+  # this is heuristically generated, and may not be correct
+  find_package(rpclib CONFIG REQUIRED)
+  target_link_libraries(main PRIVATE rpclib::rpc)
+
+rpclib provides pkg-config modules:
+
+    # rpclib is a msgpack-rpc library written using modern C++
+    rpclib
+
+The package spdlog provides CMake targets:
+
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog)
+
+    # Or use the header-only version
+    find_package(spdlog CONFIG REQUIRED)
+    target_link_libraries(main PRIVATE spdlog::spdlog_header_only)
+
+-- Running vcpkg install - done
+-- The CXX compiler identification is GNU 12.2.0
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Finding bg-common-logger Package
+-- Setting Up yaml-cpp Library
+-- Finding restbed Package
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- Found OpenSSL: /home/johnjose/BrainGenix/wt/api-master-a4/Build/vcpkg_installed/x64-linux/lib/libcrypto.a (found version "3.2.1")  
+-- Finding oatpp Package
+-- Finding oatpp-openssl Package
+-- Finding nlohmann_json Package
+-- Found nlohmann_json: /home/johnjose/BrainGenix/wt/api-master-a4/Build/vcpkg_installed/x64-linux/share/nlohmann_json/nlohmann_jsonConfig.cmake (found version "3.11.3") 
+-- Finding boost Package
+-- Found Boost: /home/johnjose/BrainGenix/wt/api-master-a4/Build/vcpkg_installed/x64-linux/include (found version "1.84.0") found components: program_options 
+-- Finding rpclib Package
+-- Finding spdlog Package
+-- Finding libmariadb Package
+-- Found ZLIB: optimized;/home/johnjose/BrainGenix/wt/api-master-a4/Build/vcpkg_installed/x64-linux/lib/libz.a;debug;/home/johnjose/BrainGenix/wt/api-master-a4/Build/vcpkg_installed/x64-linux/debug/lib/libz.a (found version "1.3.1") 
+[1;35m[BG Build System][m [32mSetting Binary Directories[m
+[1;35m[BG Build System][m [1;32mFinished Setting Binary Directories[m
+[1;35m[BG Build System][m [32mConfiguring Versioning System[m
+ -- Configuring File Version.h.in
+ -- Adding Version Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Versioning System[m
+[1;35m[BG Build System][m [32mConfiguring Platform Info[m
+ -- Detecting Platform Information
+ -- Configuring File CompilePlatformInfo.h.in
+ -- Adding CompilePlatformInfo Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Platform Info[m
+[1;35m[BG Build System][m [32mConfiguring Timestamp Info[m
+ -- Detecting Timestamp Information
+ -- Configuring File CompileTimeStamp.h.in
+ -- Adding Timestamp Header Target
+[1;35m[BG Build System][m [1;32mFinished Configuring Timestamp Info[m
+[1;35m[BG Build System][m [36mConfiguring Linux Bundle System[m
+[1;35m[BG Build System][m [1;36mFinished Configuring Linux Bundle System[m
+-- Install Prefix Set To '/etc/BrainGenix/API'
+-- Executable Will Be Installed To '/usr/bin'
+-- Adding Configuration File To /etc/BrainGenix/API/API.cfg
+-- Installing Unit File To '/etc/systemd/system'
+-- Configuring done
+CMake Warning (dev) at Build/vcpkg_installed/x64-linux/share/bg-common-logger/bg-common-logger-config.cmake:55 (set_target_properties):
+  The library that is being linked to, yaml-cpp, is marked as being
+  deprecated by the owner.  The message provided by the developer is:
+
+  The target yaml-cpp is deprecated and will be removed in version 0.10.0.
+  Use the yaml-cpp::yaml-cpp target instead.
+
+Call Stack (most recent call first):
+  ThirdParty/vcpkg/scripts/buildsystems/vcpkg.cmake:859 (_find_package)
+  CMakeLists.txt:107 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+CMake Warning (dev) at Build/vcpkg_installed/x64-linux/share/bg-common-logger/bg-common-logger-config.cmake:55 (set_target_properties):
+  The library that is being linked to, yaml-cpp, is marked as being
+  deprecated by the owner.  The message provided by the developer is:
+
+  The target yaml-cpp is deprecated and will be removed in version 0.10.0.
+  Use the yaml-cpp::yaml-cpp target instead.
+
+Call Stack (most recent call first):
+  ThirdParty/vcpkg/scripts/buildsystems/vcpkg.cmake:859 (_find_package)
+  CMakeLists.txt:107 (find_package)
+This warning is for project developers.  Use -Wno-dev to suppress it.
+
+-- Generating done
+-- Build files have been written to: /home/johnjose/BrainGenix/wt/api-master-a4/Build
+[BG BUILD HELPER] - Saving Build Type Configuration Of Release
+[BG BUILD HELPER] - Building, Please Wait. This may take some time
+[  3%] Building CXX object Source/Interface/Configuration/CompilePlatformInfo/CMakeFiles/CompilePlatformInfo.dir/CompilePlatformInfo.cpp.o
+[  7%] Building CXX object Source/Interface/Configuration/CompileTimeStamp/CMakeFiles/CompileTimeStamp.dir/CompileTimeStamp.cpp.o
+[ 10%] Building CXX object Source/Interface/Configuration/VersioningSystem/CMakeFiles/VersioningSystem.dir/Version.cpp.o
+[ 17%] Linking CXX static library /home/johnjose/BrainGenix/wt/api-master-a4/Binaries/lib/libCompilePlatformInfo.a
+[ 17%] Linking CXX static library /home/johnjose/BrainGenix/wt/api-master-a4/Binaries/lib/libCompileTimeStamp.a
+[ 21%] Linking CXX static library /home/johnjose/BrainGenix/wt/api-master-a4/Binaries/lib/libVersioningSystem.a
+[ 21%] Built target CompilePlatformInfo
+[ 21%] Built target VersioningSystem
+[ 21%] Built target CompileTimeStamp
+[ 28%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Config/ConfigFileParser.cpp.o
+[ 28%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Config/ConfigurationManager.cpp.o
+[ 35%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Config/Config.cpp.o
+[ 35%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Config/ConfigDefaults.cpp.o
+[ 39%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Main.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Server/Server.cpp.o
+[ 46%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Config/ArgumentParser.cpp.o
+[ 50%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Cluster/VSDA/VSDAConnectionManager.cpp.o
+[ 53%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Cluster/BidirectionalRPC.cpp.o
+[ 57%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Database/DBManager.cpp.o
+[ 60%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/ClientManager.cpp.o
+[ 64%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/RPCManager.cpp.o
+[ 67%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/StaticRoutes.cpp.o
+[ 71%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/ManagerTaskData.cpp.o
+[ 75%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/RouteAndHandler.cpp.o
+[ 78%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/APIStatusCode.cpp.o
+[ 82%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/RPC/RPCHandlerHelper.cpp.o
+[ 85%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Util/Types.cpp.o
+[ 89%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Util/ParamCheck.cpp.o
+[ 92%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Util/RestbedHelpers.cpp.o
+[ 96%] Building CXX object Source/Core/CMakeFiles/BrainGenix-API.dir/Util/RPCHelpers.cpp.o
+[100%] Linking CXX executable /home/johnjose/BrainGenix/wt/api-master-a4/Binaries/BrainGenix-API
+[100%] Built target BrainGenix-API
+-rwxr-xr-x 1 johnjose johnjose 17719096 Dec 29 21:54 ../Binaries/BrainGenix-API
+== done rc=0 Tue Dec 29 09:54:44 PM PST 2026

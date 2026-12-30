@@ -1,0 +1,30 @@
+2:Port=8760
+3:Host=127.0.0.1
+10:Port=8761
+11:Host=localhost
+14:Port=8762
+15:Host=localhost
+16:Timeout_ms=600000
+19:Port=8763
+20:Host=localhost
+21:Timeout_ms=600000
+24:Port=8764
+Network_NES_API_Port: 8762
+Output_BasePath: /var/lib/BrainGenix/NES
+made /home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/inst
+NES 3650040 API 3650936
+== compat Tue Dec 29 10:00:13 PM PST 2026
+compat exit 0
+ "model_path": "/var/lib/BrainGenix/NES/johnjose/Models/a4smoke-compat-20261229-220014",
+ "stats": "/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/smoke/runs/stats_compat.json"
+}
+== new Tue Dec 29 10:01:17 PM PST 2026
+new exit 0
+ "model_path": "/var/lib/BrainGenix/NES/johnjose/Models/a4smoke-new-20261229-220119",
+ "stats": "/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/smoke/runs/stats_new.json"
+}
+stopped api 3650936
+Terminated
+stopped nes 3650040
+Terminated
+== done rc=0 Tue Dec 29 10:02:21 PM PST 2026

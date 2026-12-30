@@ -1,0 +1,34 @@
+a4 smoke vs a3 (recipe: a3_stack/smoke nesvbp-xor-res-sep-targets, LIFC, Seed 0, user johnjose). a3 = NES 8d24c16a3; a4 = NES eef6f1819 / Netmorph 2bba628.
+(a) compat = + netmorph_compat=2026.11; (b) new = recipe as is (rall kept: surface synapse rule, no avoidance); (c) newfull = rall removed (path_distance + avoid_fibres + surface rule)
+
+                             a3                       compat                   new                      newfull                 
+grow wall s                  231.3                    61.6                     59.0                     97.7                    
+neurons                      35                       35                       35                       35                      
+compartments                 253374                   253374                   253374                   332019                  
+  dendrite / axon            174460 / 78879           174460 / 78879           174460 / 78879           235456 / 96528          
+neurite length um            1283316                  1283316                  1283316                  1656898                 
+radius median/p99/max um     0.807 / 6.78 / 10.00     0.404 / 3.39 / 5.00      0.404 / 3.39 / 5.00      0.293 / 0.57 / 1.77     
+receptors                    4556                     4556                     7510                     7442                    
+  NT0 / NT1 / NT2            1399 / 2139 / 1018       1399 / 2139 / 1018       2389 / 3278 / 1843       2334 / 3280 / 1828      
+delays ms                    {'1.1': 4556}            {'1.1': 4556}            {'1.1': 7510}            {'1.1': 7442}           
+contacts                     3538                     3538                     5667                     5614                    
+connected pairs              380                      380                      444                      425                     
+contacts/pair mean/med/max   9.31 / 5 / 160           9.31 / 5 / 160           12.76 / 6 / 242          13.21 / 6 / 289         
+
+pathway (pairs / contacts)
+Int>Int                      4 / 4                    4 / 4                    22 / 63                  9 / 12                  
+Int>PyrMid                   100 / 2135               100 / 2135               100 / 3214               100 / 3268              
+Int>PyrOut                   0 / 0                    0 / 0                    1 / 1                    0 / 0                   
+PyrIn>Int                    66 / 257                 66 / 257                 72 / 363                 72 / 286                
+PyrIn>PyrIn                  47 / 129                 47 / 129                 59 / 271                 52 / 251                
+PyrIn>PyrMid                 47 / 189                 47 / 189                 52 / 267                 64 / 540                
+PyrMid>PyrMid                46 / 106                 46 / 106                 68 / 236                 58 / 322                
+PyrMid>PyrOut                50 / 430                 50 / 430                 50 / 698                 50 / 516                
+PyrOut>PyrOut                20 / 288                 20 / 288                 20 / 554                 20 / 419                
+
+per pair a3 vs compat: union 380, identical 380, only a3 0, only compat 0, receptors identical per pair 380/380
+
+per pair a3 vs new: union 444, identical 70, only a3 0, only new 64, receptors identical per pair 59/444
+
+per pair a3 vs newfull: union 489, identical 39, only a3 64, only newfull 109, receptors identical per pair 27/489
+(a) repeat 2026-12-29 22:07 with metadata: per-pair contacts and receptors identical to a3 again (2nd compat run)
