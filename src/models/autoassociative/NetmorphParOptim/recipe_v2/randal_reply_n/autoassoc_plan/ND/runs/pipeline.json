@@ -1,0 +1,83 @@
+{
+ "final": {
+  "63121": [
+   "s1-ip0.2-pp0.03",
+   "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/94ec1adf-e80a-4430-afec-9282f0f39bd0/"
+  ],
+  "63122": [
+   "s2-ip0.2-pp0.03",
+   "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/d4d10a22-3646-4668-9ae3-22112639f6c1/"
+  ],
+  "63123": [
+   "s3-ip0.2-pp0.03",
+   "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/b9f46b38-0d0e-409f-9af3-436254c7ab17/"
+  ]
+ },
+ "decision": {
+  "ip": 0.2,
+  "pp": 0.03,
+  "fallback": [],
+  "labels": [
+   "A-08 PP FAIL at PP*"
+  ],
+  "ip_rows": [
+   [
+    0.1,
+    80.71249518916011,
+    6.512355017650025
+   ],
+   [
+    0.15,
+    96.42499425262213,
+    7.496598639455782
+   ],
+   [
+    0.2,
+    109.16874349303544,
+    8.317619047619047
+   ],
+   [
+    0.3,
+    134.69374197162688,
+    10.376023110255176
+   ],
+   [
+    0.4,
+    150.04999105632305,
+    11.22393641888733
+   ]
+  ],
+  "pp_rows": [
+   [
+    0.03,
+    2.9501461763348207
+   ],
+   [
+    0.1,
+    4.250709438618137
+   ],
+   [
+    0.3,
+    7.228921282798834
+   ],
+   [
+    1.0,
+    10.216107871720117
+   ]
+  ]
+ },
+ "scores": [
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/ND/runs/score_p1.json",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/ND/runs/score_fb.json",
+  "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/ND/runs/score_p2.json"
+ ],
+ "timing": {
+  "grow_p1_0": 1671.3577527999878,
+  "score_p1_0": 300.8388202190399,
+  "grow_fb_0": 1327.4052276611328,
+  "score_fb_0": 33.215721130371094,
+  "grow_p2_0": 1442.2129809856415,
+  "score_p2_0": 106.42142462730408,
+  "final": 568.6117041110992
+ }
+}

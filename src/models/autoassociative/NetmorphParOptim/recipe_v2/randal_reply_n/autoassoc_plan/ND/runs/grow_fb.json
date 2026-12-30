@@ -1,0 +1,60 @@
+{
+ "stamp": "20261229-230452",
+ "port": 8770,
+ "prereg": "PREREG_ND.md",
+ "growths": {
+  "s1-ip0.1-pp0.03-fb": {
+   "seed": 63121,
+   "ip": 0.1,
+   "pp": 0.03,
+   "rules": "newdefaults",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/ND/models/s1-ip0.1-pp0.03-fb-20261229-230452.netmorph",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H1/design/sheets/effective/s0000.netmorph",
+   "metadata": {
+    "metadata": {
+     "batch": "autoassoc-ND",
+     "sample": 63121,
+     "tags": [
+      "john",
+      "autoassoc",
+      "stack-a4",
+      "newdefaults"
+     ],
+     "parameters": {
+      "network": "s1-ip0.1-pp0.03-fb",
+      "stamp": "20261229-230452",
+      "ip": 0.1,
+      "pp": 0.03,
+      "derived_from": "combo_h/grow/H1/design/sheets/effective/s0000.netmorph"
+     }
+    }
+   },
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/54c713d7-bd63-4430-b1d6-3de77b51d8c8/",
+   "start_err": 0,
+   "t_start": 1798614293.2646167,
+   "status": "Done",
+   "grow_s": 1323.0,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/54c713d7-bd63-4430-b1d6-3de77b51d8c8/202612292304_net.txt.synapses",
+    "synapses_bytes": 10297960,
+    "n_neurons_file": 146,
+    "n_neurons_model": 146,
+    "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/ND-s1-ip0.1-pp0.03-fb-20261229-230452",
+    "warnings_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/54c713d7-bd63-4430-b1d6-3de77b51d8c8/202612292304_warnings",
+    "warnings_on_our_lines": [],
+    "ok": true
+   },
+   "model_w1": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/ND/models/ND-s1-ip0.1-pp0.03-fb-20261229-230452_w1",
+   "w1": {
+    "gaba_set": 17997,
+    "gaba_W": [
+     1.0
+    ],
+    "other_W": [
+     0.20000000298023224
+    ]
+   }
+  }
+ },
+ "done": true
+}
