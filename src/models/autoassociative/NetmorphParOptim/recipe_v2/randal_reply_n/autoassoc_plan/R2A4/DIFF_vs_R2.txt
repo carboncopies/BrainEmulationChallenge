@@ -1,0 +1,55 @@
+--- R2/r2lib.py	2026-12-29 22:22:11.931501366 -0800
++++ R2A4/r2lib.py	2026-12-30 00:31:59.052578179 -0800
+@@ -5,7 +5,7 @@
+ from rt import io_nes
+ from realism_tester import cell_types_from
+ REC = io_nes.REC; FIELDS = ['SG', 'Sph', 'Cyl', 'Box', 'Comp', 'Rec', 'Neu', 'Reg', 'Circ']
+-R1RUN = os.path.join(AP, 'R1/runs/r1_20261215-161104_fixed.json')
++R1RUN = os.path.join(AP, 'R1A4/r1/runs/r1a4_r1_20261229-222644.json')  # R2A4 (PREREG_R1A4 s6): stack a4 r1 networks R1A4r1-Hp{1,2,3}_w1-20261229-222644
+ FAT_THR, FAT_REC_MS = 300.0, 1000.0
+ rs_of = lambda s: np.random.RandomState(zlib.crc32(s.encode()) & 0x7fffffff)
+ 
+--- R2/inst_r2.sh	2026-12-29 22:20:40.679179177 -0800
++++ R2A4/inst_r2.sh	2026-12-30 00:31:59.052578179 -0800
+@@ -4,7 +4,7 @@
+ # Storage: NES.yaml is master's default with ONLY the port changed, so Output_BasePath stays /var/lib/BrainGenix/NES
+ # (per-user folders). Auth: the API uses the shared /etc/BrainGenix/API users. make|start|stop|status
+ # Never touches the c08/c12 instances, BrainGenix-NES/, wt/linefix-instance or rkoene's NES/API.
+-d=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R2/inst; cmd=$1; P=${P:-8730}; CPUS=${CPUS:-40-47}  # R2 own instance (w3:p8); not 48-63 (jobs #08/#12)
++d=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R2A4/inst; cmd=$1; P=${P:?}; CPUS=${CPUS:?}  # R2A4 own instance (w3:p8): P=8740 CPUS=48-55 from ../R1A4/ports.env
+ NB=${BGX_NES_BIN:-/home/johnjose/BrainGenix/wt/nes-master-a4/Binaries}; AB=${BGX_API_BIN:-/home/johnjose/BrainGenix/wt/api-master-a4/Binaries}  # stack a4 (default from 2026-12-30); a3 was wt/*-master-r1r, a2 wt/*-master-a2
+ # stack a4 (2026-12-30): binaries above are the a4 builds (BGX_NES_BIN/BGX_API_BIN of a4_stack/env.sh). start refuses an inst/ made
+ #   for other binaries (all inst/ made before 2026-12-30 link a2): stop it, mv inst inst_a2, make again. P= and CPUS= override the port/cores.
+--- R2/run_r2.sh	2026-12-29 22:20:40.675179162 -0800
++++ R2A4/run_r2.sh	2026-12-30 00:32:22.472619103 -0800
+@@ -1,17 +1,22 @@
+ #!/bin/bash
+-# R2 (PREREG_R2): own instance 8730-8734, NES on cores 40-47; John's saved login (no login in the environment).
++# R2A4 (PREREG_R1A4 s6 = PREREG_R2 + R2-1 + R2-1b on the a4 r1 networks): own instance 8740-8744, NES on cores 48-55; John's saved login (no login in the environment).
+ # pilots (3 sims in parallel) -> DYN-04 spacing -> main sims (up to 7 in parallel, each reloads the R1 weight-1 model) -> stop -> analysis.
+-set -u; D=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R2; cd $D
++set -u; D=/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R2A4; cd $D; source ../R1A4/ports.env; export P CPUS
+ PY=${BGX_PY:-/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/venv/bin/python}; PAR=${PAR:-7}
++A4=/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack; WT=/home/johnjose/BrainGenix/wt   # R2A4: stack a4 pinned as in PREREG_R1A4 s2
++source $A4/env.sh; export BGX_NES_BIN=$WT/nes-master-a4/Binaries BGX_API_BIN=$WT/api-master-a4/Binaries BGX_PYCLIENT=$A4/src/pyclient-1989c65 BGX_STACK=a4 BGX_STACK_DIR=$A4 BGX_PY=$A4/venv/bin/python
++for x in "nes-master-a4 eef6f1819" "api-master-a4 7f0133a44" "bec-main-a4 0a70345c"; do set -- $x; h=$(git -C $WT/$1 rev-parse HEAD); case $h in $2*) echo "sha ok $1 $h";; *) echo "sha MISMATCH $1 $h (prereg $2)"; exit 3;; esac; done
++echo "P=$P CPUS=$CPUS"
+ unset BRAINGENIX_USER BRAINGENIX_PASSWORD
+ trap "$D/inst_r2.sh stop" EXIT
+-( cd ../.. && sha256sum -c autoassoc_plan/FROZEN_R2.sha256 ) || { echo "FROZEN_R2 hash mismatch"; exit 3; }
++( cd ../.. && sha256sum -c autoassoc_plan/R2A4/FROZEN_R2A4.sha256 ) || { echo "FROZEN_R2A4 hash mismatch"; exit 3; }
+ [ -d $D/inst/nes ] || $D/inst_r2.sh make || exit 2
+ $D/inst_r2.sh start || exit 2
+ date +%s > logs/t_start
+ run1() { n=$(basename $1 .json); out=$($PY -c "import json,sys;print(json.load(open(sys.argv[1]))['out'])" $1); [ -f $out ] && { echo "skip $n (done)"; return 0; }
+-         taskset -c 40-47 nice -n 10 $PY -I $D/r2_sim.py 8730 $1 > logs/$n.log 2>&1; echo "$n rc $?"; }
+-export -f run1; export D PY
++         taskset -c $CPUS nice -n 10 $PY -I $D/r2_sim.py $P $1 > logs/$n.log 2>&1; echo "$n rc $?"; }
++export -f run1; export D PY P CPUS
++$PY -I $D/r2_plan.py pilot; rc=$?; [ $rc -ne 0 ] && { echo "pilot planner rc $rc"; exit $rc; }   # R2 ran this step by hand before its job
+ ls specs/pilot_*.json | xargs -P 3 -I{} bash -c 'run1 {}'
+ date +%s > logs/t_pilot_end
+ $PY -I $D/r2_plan.py main; rc=$?; [ $rc -ne 0 ] && { echo "planner rc $rc: stopping before main"; exit $rc; }
+r2_plan.py identical to R2
+r2_sim.py identical to R2
+r2_analyze.py identical to R2

@@ -1,0 +1,1075 @@
+{
+ "arm": "r1",
+ "mode": "concurrent",
+ "stamp": "20261229-222644",
+ "port": 8740,
+ "prereg": "../PREREG_R1A4.md",
+ "pyclient": "/home/johnjose/cos/netmorph_work/randal_dec15/a4_stack/src/pyclient-1989c65",
+ "stack": {
+  "BGX_STACK": "a4",
+  "nes_bin": "/home/johnjose/BrainGenix/wt/nes-master-a4/Binaries",
+  "api_bin": "/home/johnjose/BrainGenix/wt/api-master-a4/Binaries"
+ },
+ "seeds": {
+  "63121": {
+   "name": "Hp1",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1/models/Hp1.netmorph",
+   "modeltext_sha256": "157c6d78bd7b72e611154641780d00b641a165da4b78359df2449e44ee92da97",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H1/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/919e6eba-4c98-468f-8712-113f302eba84/",
+   "start_err": 0,
+   "t_start": 1798612005.8341367,
+   "rules": "compat",
+   "metadata_sent": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63121,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp1",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "netmorph",
+     "derived_from": "R1 Hp1"
+    }
+   },
+   "status": "Done",
+   "grow_s": 710.2,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/919e6eba-4c98-468f-8712-113f302eba84/202612292226_net.txt.synapses",
+    "synapses_bytes": 3825169,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/919e6eba-4c98-468f-8712-113f302eba84/202612292226_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp1-grown-20261229-222644",
+   "metadata_sent_grown": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63121,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp1",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "grown",
+     "netmorph_output": "919e6eba-4c98-468f-8712-113f302eba84"
+    }
+   },
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6488,
+    "n_keys_conn": 6488,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2453,
+     "values": {
+      "0.2": 2453
+     }
+    },
+    "GABA": {
+     "n_groups": 2311,
+     "values": {
+      "0.2": 2311
+     }
+    },
+    "NMDA": {
+     "n_groups": 1724,
+     "values": {
+      "0.2": 1724
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 575, 'StatusCode': 0}",
+    "s": 0.13,
+    "gaba_after": {
+     "n_groups": 2311,
+     "values": {
+      "1.0": 2311
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp1_w1-20261229-222644",
+   "patch": {
+    "gaba_receptors_set_w1": 16141,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2311,
+     "values": {
+      "1.0": 2311
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6488,
+     "n_keys_conn": 6488,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   },
+   "metadata_readback": {
+    "NetmorphOutput": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "simulation": "52cc07a4-b2fe-432d-afa5-984e4a4acc84",
+      "simulation_name": "r1a4-r1-grow-Hp1-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:26:45Z",
+      "created_by": "johnjose",
+      "file_count": 14,
+      "files": [
+       {
+        "bytes": 7783,
+        "name": "202612292226_.nibr.clp",
+        "sha256": "a26df5dbc5893c11b0c624f424195586fc09fe13065b53ff7e72bc1aaebf1d72"
+       },
+       {
+        "bytes": 1876813,
+        "name": "202612292226_net.txt.bifurcationnodes",
+        "sha256": "fa551b693c2c7942f8fdea7bab6c8d77b807e6576f274fe2d1fe2e5b34825353"
+       },
+       {
+        "bytes": 95476007,
+        "name": "202612292226_net.txt.continuationnodes",
+        "sha256": "a29ff0c629282a8d142b660209d15de482f7cd602b29bd9ac7cc93f576efed47"
+       },
+       {
+        "bytes": 2021782,
+        "name": "202612292226_net.txt.growthcones",
+        "sha256": "d5b8c17313cc6e074911851d94dec0071e82f2e9aff6fb3867132483e82d0c0b"
+       },
+       {
+        "bytes": 3432,
+        "name": "202612292226_net.txt.header",
+        "sha256": "8158fd9b893130c11aeb8e4522518f1f6a478bf117b08e93c3df8d1bcef8ccaa"
+       },
+       {
+        "bytes": 11192,
+        "name": "202612292226_net.txt.neurons",
+        "sha256": "231d88546c672e4c9dd0b8825467a47193ff7cda27f18a8192b080397e1a21c9"
+       },
+       {
+        "bytes": 7509,
+        "name": "202612292226_net.txt.obliquenodes",
+        "sha256": "3679b0235304a2ee2212f865d9a120066aecc2980fedb61dd283849f5f00399b"
+       },
+       {
+        "bytes": 106354,
+        "name": "202612292226_net.txt.rootnodes",
+        "sha256": "34fb88bef8a2e304cd5bc579a7b87f9be776649d84325a24fa58e12e6d2f6c31"
+       },
+       {
+        "bytes": 3825169,
+        "name": "202612292226_net.txt.synapses",
+        "sha256": "18d4f1d09a548684db4f45007eaacccaf6c7833f16202872627d297a3c2cbc5d"
+       },
+       {
+        "bytes": 2101,
+        "name": "202612292226_net.txt.tuftnodes",
+        "sha256": "6ee5fab59c02838efc2bffd2b773df2b44a17d885943f1d87e6dc9fb214ab30d"
+       },
+       {
+        "bytes": 1210778,
+        "name": "202612292226_report",
+        "sha256": "3c4059a29fcc026888e1c5844f50f2da5c17443100445df5c4f5f0c09389449b"
+       },
+       {
+        "bytes": 648190,
+        "name": "202612292226_stats.m",
+        "sha256": "1d74ed2a4e89ea27ed53c97009a152c5e3a6d279d7aedffe5207f5c56398c182"
+       },
+       {
+        "bytes": 145,
+        "name": "202612292226_warnings",
+        "sha256": "df553da8afa053667380b83dcb4399ab186be97a14b0949201ce9208da27050a"
+       },
+       {
+        "bytes": 18702,
+        "name": "model.netmorph",
+        "sha256": "157c6d78bd7b72e611154641780d00b641a165da4b78359df2449e44ee92da97"
+       }
+      ],
+      "finished": "2026-12-30T06:38:34Z",
+      "id": "919e6eba-4c98-468f-8712-113f302eba84",
+      "kind": "NetmorphOutput",
+      "model_sha256": "157c6d78bd7b72e611154641780d00b641a165da4b78359df2449e44ee92da97",
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "outcome": "Done",
+      "owner": "johnjose",
+      "random_seed": 63121,
+      "regions": {
+       "In": 128,
+       "In_int": 18
+      },
+      "run_time_s": 709.2,
+      "total_bytes": 105215957
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1 Hp1",
+       "mode": "concurrent",
+       "network": "Hp1",
+       "round": "r1",
+       "stage": "netmorph",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63121,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "netmorph_output": "919e6eba-4c98-468f-8712-113f302eba84",
+      "simulation": "52cc07a4-b2fe-432d-afa5-984e4a4acc84",
+      "simulation_name": "r1a4-r1-grow-Hp1-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:38:36Z",
+      "created_by": "johnjose",
+      "file_count": 1,
+      "files": [
+       {
+        "bytes": 112602864,
+        "name": "R1A4r1-Hp1-grown-20261229-222644",
+        "sha256": "09090891340dc614dcec2305a920a0f318043289796eb68f037e20d5c908e580"
+       }
+      ],
+      "id": "R1A4r1-Hp1-grown-20261229-222644",
+      "kind": "Model",
+      "model_format": 1,
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "owner": "johnjose",
+      "total_bytes": 112602864
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "mode": "concurrent",
+       "netmorph_output": "919e6eba-4c98-468f-8712-113f302eba84",
+       "network": "Hp1",
+       "round": "r1",
+       "stage": "grown",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63121,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model_w1_set": {
+     "changes": [
+      {
+       "what": "user fields set: batch, parameters, sample, tags",
+       "when": "2026-12-30T06:38:41Z",
+       "who": "johnjose"
+      }
+     ],
+     "client": {},
+     "format": 1,
+     "links": {},
+     "nes": {
+      "id": "R1A4r1-Hp1_w1-20261229-222644",
+      "kind": "Model",
+      "owner": "johnjose",
+      "partial": true
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1A4r1-Hp1-grown-20261229-222644",
+       "mode": "concurrent",
+       "network": "Hp1",
+       "patch": "offline W=1 where NT==GABA",
+       "round": "r1",
+       "stage": "w1",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63121,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    }
+   },
+   "metadata_ok": true
+  },
+  "63122": {
+   "name": "Hp2",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1/models/Hp2.netmorph",
+   "modeltext_sha256": "c009ebada2a5c49abde1a72d569c350b99cc3c0ccff3a2a663d1f7cb5b1876ce",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H2/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/2fb20333-3b4b-49ec-8d2b-5ba150cfe53f/",
+   "start_err": 0,
+   "t_start": 1798612005.887473,
+   "rules": "compat",
+   "metadata_sent": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63122,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp2",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "netmorph",
+     "derived_from": "R1 Hp2"
+    }
+   },
+   "status": "Done",
+   "grow_s": 684.9,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/2fb20333-3b4b-49ec-8d2b-5ba150cfe53f/202612292226_net.txt.synapses",
+    "synapses_bytes": 3972389,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/2fb20333-3b4b-49ec-8d2b-5ba150cfe53f/202612292226_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp2-grown-20261229-222644",
+   "metadata_sent_grown": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63122,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp2",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "grown",
+     "netmorph_output": "2fb20333-3b4b-49ec-8d2b-5ba150cfe53f"
+    }
+   },
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6825,
+    "n_keys_conn": 6825,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2521,
+     "values": {
+      "0.2": 2521
+     }
+    },
+    "GABA": {
+     "n_groups": 2279,
+     "values": {
+      "0.2": 2279
+     }
+    },
+    "NMDA": {
+     "n_groups": 2025,
+     "values": {
+      "0.2": 2025
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 1598, 'StatusCode': 0}",
+    "s": 0.14,
+    "gaba_after": {
+     "n_groups": 2279,
+     "values": {
+      "1.0": 2279
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp2_w1-20261229-222644",
+   "patch": {
+    "gaba_receptors_set_w1": 16052,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2279,
+     "values": {
+      "1.0": 2279
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6825,
+     "n_keys_conn": 6825,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   },
+   "metadata_readback": {
+    "NetmorphOutput": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "simulation": "1bcf1454-b4cb-43ec-b92b-98fda6e09617",
+      "simulation_name": "r1a4-r1-grow-Hp2-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:26:45Z",
+      "created_by": "johnjose",
+      "file_count": 14,
+      "files": [
+       {
+        "bytes": 7783,
+        "name": "202612292226_.nibr.clp",
+        "sha256": "d1e0bda625beb337ecb80be2b092c7bc97baaae7d16bc2c2b0223a579d88d966"
+       },
+       {
+        "bytes": 1830107,
+        "name": "202612292226_net.txt.bifurcationnodes",
+        "sha256": "49d3eb98eb73e5c485b64f458065a6968d701836bb5952f4fa21537646481529"
+       },
+       {
+        "bytes": 94006894,
+        "name": "202612292226_net.txt.continuationnodes",
+        "sha256": "71b31c7c4fc9ae4dd494290fcc3ed67ab47645d746a32991bcea87d32d692da8"
+       },
+       {
+        "bytes": 1975215,
+        "name": "202612292226_net.txt.growthcones",
+        "sha256": "ca76490e0e9b948d44b1a187ec06ce3dbcdf74b47dcdc5823037d4131aca037f"
+       },
+       {
+        "bytes": 3432,
+        "name": "202612292226_net.txt.header",
+        "sha256": "e8bae2597d797a3006897305c58cba166c4d824601590ae336d6620ed16cf363"
+       },
+       {
+        "bytes": 11198,
+        "name": "202612292226_net.txt.neurons",
+        "sha256": "b2aa49cf19cf0bb1849bd591df53f1be99a573007a991db68fd2cf5893fb4c60"
+       },
+       {
+        "bytes": 7301,
+        "name": "202612292226_net.txt.obliquenodes",
+        "sha256": "697c549ecda044361571fcc721491118cd9e8d24f993dc2427d75e876d99acbb"
+       },
+       {
+        "bytes": 106729,
+        "name": "202612292226_net.txt.rootnodes",
+        "sha256": "1dcac7ae32c863ba6b54efacb2f2b36419856bd71feb1d45ae546fb523f4e489"
+       },
+       {
+        "bytes": 3972389,
+        "name": "202612292226_net.txt.synapses",
+        "sha256": "64c5aa2f2d0fdf66014250d05f13433a17db1286549c8ef8872d18759afd198f"
+       },
+       {
+        "bytes": 2069,
+        "name": "202612292226_net.txt.tuftnodes",
+        "sha256": "4f105411bbaffce69c080a01c61abd82dd89049caeba0f35f92c726f1f32b237"
+       },
+       {
+        "bytes": 1211812,
+        "name": "202612292226_report",
+        "sha256": "bf77fd02ab0171e0f6565a1e8bfacfe2b9da2f801b29bd6f62cbeca685879cda"
+       },
+       {
+        "bytes": 648054,
+        "name": "202612292226_stats.m",
+        "sha256": "31951eec33840292c359b278565a1fb17760c0b02dab300deaec97e12a315e3e"
+       },
+       {
+        "bytes": 145,
+        "name": "202612292226_warnings",
+        "sha256": "df553da8afa053667380b83dcb4399ab186be97a14b0949201ce9208da27050a"
+       },
+       {
+        "bytes": 18702,
+        "name": "model.netmorph",
+        "sha256": "c009ebada2a5c49abde1a72d569c350b99cc3c0ccff3a2a663d1f7cb5b1876ce"
+       }
+      ],
+      "finished": "2026-12-30T06:38:06Z",
+      "id": "2fb20333-3b4b-49ec-8d2b-5ba150cfe53f",
+      "kind": "NetmorphOutput",
+      "model_sha256": "c009ebada2a5c49abde1a72d569c350b99cc3c0ccff3a2a663d1f7cb5b1876ce",
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "outcome": "Done",
+      "owner": "johnjose",
+      "random_seed": 63122,
+      "regions": {
+       "In": 128,
+       "In_int": 18
+      },
+      "run_time_s": 680.7,
+      "total_bytes": 103801830
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1 Hp2",
+       "mode": "concurrent",
+       "network": "Hp2",
+       "round": "r1",
+       "stage": "netmorph",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63122,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "netmorph_output": "2fb20333-3b4b-49ec-8d2b-5ba150cfe53f",
+      "simulation": "1bcf1454-b4cb-43ec-b92b-98fda6e09617",
+      "simulation_name": "r1a4-r1-grow-Hp2-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:38:42Z",
+      "created_by": "johnjose",
+      "file_count": 1,
+      "files": [
+       {
+        "bytes": 110837832,
+        "name": "R1A4r1-Hp2-grown-20261229-222644",
+        "sha256": "657f8a40a692cf20441cf8cffbe8edb70a30f842eb0679d73142534a785a3876"
+       }
+      ],
+      "id": "R1A4r1-Hp2-grown-20261229-222644",
+      "kind": "Model",
+      "model_format": 1,
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "owner": "johnjose",
+      "total_bytes": 110837832
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "mode": "concurrent",
+       "netmorph_output": "2fb20333-3b4b-49ec-8d2b-5ba150cfe53f",
+       "network": "Hp2",
+       "round": "r1",
+       "stage": "grown",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63122,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model_w1_set": {
+     "changes": [
+      {
+       "what": "user fields set: batch, parameters, sample, tags",
+       "when": "2026-12-30T06:38:46Z",
+       "who": "johnjose"
+      }
+     ],
+     "client": {},
+     "format": 1,
+     "links": {},
+     "nes": {
+      "id": "R1A4r1-Hp2_w1-20261229-222644",
+      "kind": "Model",
+      "owner": "johnjose",
+      "partial": true
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1A4r1-Hp2-grown-20261229-222644",
+       "mode": "concurrent",
+       "network": "Hp2",
+       "patch": "offline W=1 where NT==GABA",
+       "round": "r1",
+       "stage": "w1",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63122,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    }
+   },
+   "metadata_ok": true
+  },
+  "63123": {
+   "name": "Hp3",
+   "modeltext": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1/models/Hp3.netmorph",
+   "modeltext_sha256": "42ca14761e46c7dc035689db278097945768d01037a34c02b30b83647df5c1b1",
+   "derived_from": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/combo_h/grow/H3/design/sheets/effective/s0000.netmorph",
+   "netmorph_dir": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/5fb66342-57de-43dc-9260-6c2ef2bff920/",
+   "start_err": 0,
+   "t_start": 1798612005.9335701,
+   "rules": "compat",
+   "metadata_sent": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63123,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp3",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "netmorph",
+     "derived_from": "R1 Hp3"
+    }
+   },
+   "status": "Done",
+   "grow_s": 700.1,
+   "completion": {
+    "synapses_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/5fb66342-57de-43dc-9260-6c2ef2bff920/202612292226_net.txt.synapses",
+    "synapses_bytes": 3735457,
+    "neurons_file": "/var/lib/BrainGenix/NES/johnjose/NetmorphOutput/5fb66342-57de-43dc-9260-6c2ef2bff920/202612292226_net.txt.neurons",
+    "n_neurons_connectome": 146,
+    "n_neurons_model": 146,
+    "ok": true
+   },
+   "model_grown": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp3-grown-20261229-222644",
+   "metadata_sent_grown": {
+    "batch": "autoassoc-R1A4",
+    "sample": 63123,
+    "tags": [
+     "john",
+     "autoassoc",
+     "stack-a4",
+     "compat"
+    ],
+    "parameters": {
+     "network": "Hp3",
+     "stamp": "20261229-222644",
+     "round": "r1",
+     "mode": "concurrent",
+     "stage": "grown",
+     "netmorph_output": "5fb66342-57de-43dc-9260-6c2ef2bff920"
+    }
+   },
+   "mapping_check_grown": {
+    "equal": true,
+    "n_keys_file": 6939,
+    "n_keys_conn": 6939,
+    "unmapped": 0,
+    "file_version": 1
+   },
+   "weights_grown": {
+    "AMPA": {
+     "n_groups": 2580,
+     "values": {
+      "0.2": 2580
+     }
+    },
+    "GABA": {
+     "n_groups": 2255,
+     "values": {
+      "0.2": 2255
+     }
+    },
+    "NMDA": {
+     "n_groups": 2104,
+     "values": {
+      "0.2": 2104
+     }
+    }
+   },
+   "live_route": {
+    "route": "BatchSetPrePostStrength(GABA, g_peak_sum) [R0 check i]",
+    "response": "{'ReqID': 2576, 'StatusCode': 0}",
+    "s": 0.11,
+    "gaba_after": {
+     "n_groups": 2255,
+     "values": {
+      "1.0": 2255
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true
+   },
+   "model_w1": "/var/lib/BrainGenix/NES/johnjose/Models/R1A4r1-Hp3_w1-20261229-222644",
+   "patch": {
+    "gaba_receptors_set_w1": 15215,
+    "route": "offline patch of saved copy, W=1 where NT==GABA (as R1)"
+   },
+   "w1_readback": {
+    "gaba": {
+     "n_groups": 2255,
+     "values": {
+      "1.0": 2255
+     }
+    },
+    "ampa_unchanged": true,
+    "nmda_unchanged": true,
+    "gaba_gpeak_unchanged": true,
+    "mapping": {
+     "equal": true,
+     "n_keys_file": 6939,
+     "n_keys_conn": 6939,
+     "unmapped": 0,
+     "file_version": 1
+    },
+    "ok": true
+   },
+   "metadata_readback": {
+    "NetmorphOutput": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "simulation": "a5315123-58a2-47b8-8cd3-dbf4186e90c8",
+      "simulation_name": "r1a4-r1-grow-Hp3-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:26:45Z",
+      "created_by": "johnjose",
+      "file_count": 14,
+      "files": [
+       {
+        "bytes": 7783,
+        "name": "202612292226_.nibr.clp",
+        "sha256": "c8c94e75702e7f62482624687c61b78f65b76e418f499708be95d49eb35a4eac"
+       },
+       {
+        "bytes": 1834696,
+        "name": "202612292226_net.txt.bifurcationnodes",
+        "sha256": "6dc150b194bf9c8894ea6b7be0d8eed36e1d1c06aea5df0852fcdf54e9430a1e"
+       },
+       {
+        "bytes": 93838668,
+        "name": "202612292226_net.txt.continuationnodes",
+        "sha256": "a36288fb7bf5ab7b87dedf39bf9edd5760fc7c2e8bb53f746e59241e3ec6687e"
+       },
+       {
+        "bytes": 1976204,
+        "name": "202612292226_net.txt.growthcones",
+        "sha256": "6a70f5d570209381ad8c916e4c3017165d53425bd0eec4b6ad22ae391392cdba"
+       },
+       {
+        "bytes": 3432,
+        "name": "202612292226_net.txt.header",
+        "sha256": "9e2b373eec35c7e9d191e2070987e05b00a3a35eeaf3c961c199bb2d4a8d4eec"
+       },
+       {
+        "bytes": 11185,
+        "name": "202612292226_net.txt.neurons",
+        "sha256": "e9e4c77d6578dc17c408bf67216ac22d790fa876456ba3f52c12f88aee6533f9"
+       },
+       {
+        "bytes": 7285,
+        "name": "202612292226_net.txt.obliquenodes",
+        "sha256": "5d7b28b64131d8c8d37416195326a5b94cbf212ba6a869109dda93317352db1b"
+       },
+       {
+        "bytes": 105297,
+        "name": "202612292226_net.txt.rootnodes",
+        "sha256": "8d0459a01bd4a59a5831b94cce87ca071b7fc79884076ee68ce8cef38332fc33"
+       },
+       {
+        "bytes": 3735457,
+        "name": "202612292226_net.txt.synapses",
+        "sha256": "b1dd715bfe73d35d3b9fb8f16f70ec2682cd8f6e7c2e66f57453dac43dd8dfca"
+       },
+       {
+        "bytes": 2117,
+        "name": "202612292226_net.txt.tuftnodes",
+        "sha256": "7423d4f379a30d36beccc691dffd62d91b82ec73f63700f025171523c64dc2c0"
+       },
+       {
+        "bytes": 1213434,
+        "name": "202612292226_report",
+        "sha256": "744e545bdcd68bede818a9b1b7173238fdd745a95a660076b667d80707c69e6a"
+       },
+       {
+        "bytes": 647672,
+        "name": "202612292226_stats.m",
+        "sha256": "417bb7fc00b05210ce141df2492d4fb1794ba5640e08e02c2a5dcb220a8232d9"
+       },
+       {
+        "bytes": 145,
+        "name": "202612292226_warnings",
+        "sha256": "df553da8afa053667380b83dcb4399ab186be97a14b0949201ce9208da27050a"
+       },
+       {
+        "bytes": 18702,
+        "name": "model.netmorph",
+        "sha256": "42ca14761e46c7dc035689db278097945768d01037a34c02b30b83647df5c1b1"
+       }
+      ],
+      "finished": "2026-12-30T06:38:23Z",
+      "id": "5fb66342-57de-43dc-9260-6c2ef2bff920",
+      "kind": "NetmorphOutput",
+      "model_sha256": "42ca14761e46c7dc035689db278097945768d01037a34c02b30b83647df5c1b1",
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "outcome": "Done",
+      "owner": "johnjose",
+      "random_seed": 63123,
+      "regions": {
+       "In": 128,
+       "In_int": 18
+      },
+      "run_time_s": 698.0,
+      "total_bytes": 103402077
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1 Hp3",
+       "mode": "concurrent",
+       "network": "Hp3",
+       "round": "r1",
+       "stage": "netmorph",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63123,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model": {
+     "changes": [],
+     "client": {
+      "arguments": [
+       "r1",
+       "8740",
+       "concurrent"
+      ],
+      "client_version": "unknown",
+      "host": "ccfbgworkserver01",
+      "os_user": "johnjose",
+      "python": "3.11.2",
+      "script": "/home/johnjose/cos/netmorph_work/recipe_v2/randal_reply_n/autoassoc_plan/R1A4/r1a4.py",
+      "session_started": "2026-12-30T06:26:44Z"
+     },
+     "format": 1,
+     "links": {
+      "netmorph_output": "5fb66342-57de-43dc-9260-6c2ef2bff920",
+      "simulation": "a5315123-58a2-47b8-8cd3-dbf4186e90c8",
+      "simulation_name": "r1a4-r1-grow-Hp3-20261229-222644"
+     },
+     "nes": {
+      "created": "2026-12-30T06:38:48Z",
+      "created_by": "johnjose",
+      "file_count": 1,
+      "files": [
+       {
+        "bytes": 110669304,
+        "name": "R1A4r1-Hp3-grown-20261229-222644",
+        "sha256": "d99c2bb582e9a6d378fdb0a281c04efc6c0cad791a8a117ff41f2fd7f0b5074c"
+       }
+      ],
+      "id": "R1A4r1-Hp3-grown-20261229-222644",
+      "kind": "Model",
+      "model_format": 1,
+      "nes_version": "1.12.0-2-geef6f1819",
+      "netmorph_version": "v2026.12.0",
+      "neuron_class": "LIFC",
+      "owner": "johnjose",
+      "total_bytes": 110669304
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "mode": "concurrent",
+       "netmorph_output": "5fb66342-57de-43dc-9260-6c2ef2bff920",
+       "network": "Hp3",
+       "round": "r1",
+       "stage": "grown",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63123,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    },
+    "Model_w1_set": {
+     "changes": [
+      {
+       "what": "user fields set: batch, parameters, sample, tags",
+       "when": "2026-12-30T06:38:51Z",
+       "who": "johnjose"
+      }
+     ],
+     "client": {},
+     "format": 1,
+     "links": {},
+     "nes": {
+      "id": "R1A4r1-Hp3_w1-20261229-222644",
+      "kind": "Model",
+      "owner": "johnjose",
+      "partial": true
+     },
+     "user": {
+      "batch": "autoassoc-R1A4",
+      "parameters": {
+       "derived_from": "R1A4r1-Hp3-grown-20261229-222644",
+       "mode": "concurrent",
+       "network": "Hp3",
+       "patch": "offline W=1 where NT==GABA",
+       "round": "r1",
+       "stage": "w1",
+       "stamp": "20261229-222644"
+      },
+      "sample": 63123,
+      "tags": [
+       "john",
+       "autoassoc",
+       "stack-a4",
+       "compat"
+      ]
+     }
+    }
+   },
+   "metadata_ok": true
+  }
+ },
+ "done": true
+}

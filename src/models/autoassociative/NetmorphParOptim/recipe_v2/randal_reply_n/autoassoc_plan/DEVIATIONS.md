@@ -173,3 +173,20 @@ Append-only. Each entry gives the date, who decided, what changed, and why.
 ## ND-2 (2026-12-30): selection used the repeat growth's values for IP 0.1 / PP 1.0
 - `nd_select` keyed its rows by D, so the repeat growth (B-05 80.7 nS, Pyr→Pyr spp 10.22) replaced the primary one (89.2, 13.48) for IP 0.1 / PP 1.0. Neither choice changes: IP\* = 0.2 (109 nS, closest to 112) and PP 1.0 fails A-08 either way. Prediction 4a is scored on the primary growth (89.2 → ✘); the repeat's value is noted.
 - Growth on NES with avoid_fibres is not repeatable: 10 growths of seed 63121 gave 8 distinct node sets. So the phase-1 arms differ in growth, not only in detection (§2.2's premise failed; P2 and P3 were scored ✘ as predicted at 40 %).
+
+## R1A4-2 (2026-12-30, w3:p8): R2A4 setup, and the R1A4 budget overrun
+- **Budget (§5):** R1A4 took 1.515 h wall (22:26:30–23:57:24 PST). The upper bound is 8 cores × wall = 12.1 core-h, against about 6 planned (3 for r1 + r2 + scoring, plus 3 from R1A4-1).
+  - The sequential rounds cost more than expected: s1 31.6 min, s2 30.0 min, against 12.4 / 12.5 min for r1 / r2.
+  - With R2A4 (R2 took 5.6 core-h) the projection is about 17.7 core-h, over the 15 core-h stop.
+  - R2A4 runs because the hub asked for it after seeing the R1A4 result (follow-up of 2026-12-30). It is not a §5 decision of mine. The overrun is reported in the report and in COST_LOG.
+- **R2A4 scripts** (PREREG_R1A4 §6): R2's six scripts at ba1ffee7 were copied to `R2A4/` under their own names. The diff against R2 (committed with the freeze) changes only these:
+  - `r2lib.py` R1RUN → `R1A4/r1/runs/r1a4_r1_20261229-222644.json` (networks `R1A4r1-Hp{1,2,3}_w1-20261229-222644`);
+  - `inst_r2.sh` folder → `R2A4/inst`, with `P=${P:?}` and `CPUS=${CPUS:?}`;
+  - `run_r2.sh`:
+    - folder → `R2A4`, ports and cores from `../R1A4/ports.env` (8740 / 48–55), frozen file → `R2A4/FROZEN_R2A4.sha256`;
+    - the a4 stack is pinned (env.sh plus the three worktree sha checks of PREREG_R1A4 §2);
+    - **one step added:** `r2_plan.py pilot` now runs inside the job. R2 ran it by hand before its job. The planner code is unchanged.
+- **Dry check (before the freeze, output kept in scratch only):** the pilot planner on the a4 networks gives:
+  - plan A hash c7278d3ef1f21a47: 20 eligible targets, targets [21, 39, 56, 58, 71, 78, 88, 117], 504 trials, 0 draw failures;
+  - plan B hash ef3b158a710cde20: seed cell 58, K = 30.
+  - The job re-derives both itself.
