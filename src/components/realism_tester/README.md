@@ -76,8 +76,8 @@ Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback.
 command `braingenix-realism-test`:
 
 ```
-cd ~/src/BrainEmulationChallenge && git fetch --tags
-sudo src/components/realism_tester/server/InstallOnServer.sh --version <release tag>
+git clone --depth 1 --branch <release tag> https://gitlab.braingenix.org/carboncopies/virtual-brain/BrainEmulationChallenge.git ~/bec-install
+sudo ~/bec-install/src/components/realism_tester/server/InstallOnServer.sh --version <release tag>
 braingenix-realism-test --profiles
 braingenix-realism-test --kind Model --owner <owner> --profile ca3_verified <model name> > report.tar.gz
 ```

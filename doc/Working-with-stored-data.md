@@ -9,10 +9,15 @@ the results.
 
 This guide shows how to use that from a script. You need:
 
-- PythonClient 1.5.1 or later, as pinned by an up-to-date BrainEmulationChallenge.
+- PythonClient 1.6.0 or later, as pinned by an up-to-date BrainEmulationChallenge.
   Update with `git pull` and `git submodule update --init PythonClient`.
-- A server running NES 1.9.1 or later. PythonClient 1.5 refuses to work with
-  an NES older than 1.9.
+- A server running NES 1.12.0 or later. On NES 1.9.1 to 1.11.0 most of this works
+  too; what needs 1.12.0 is marked. PythonClient refuses to work with an NES older
+  than 1.9.
+
+To look at stored data without a script, use the
+[BrainGenix-Manager](https://gitlab.braingenix.org/carboncopies/BrainGenix-Manager/-/blob/master/docs/USER_GUIDE.md):
+see section 10.
 
 The full reference, with every field and route, is
 [`Docs/Metadata.md` in BrainGenix-NES](https://gitlab.braingenix.org/carboncopies/BrainGenix-NES/-/blob/master/Docs/Metadata.md).
@@ -75,7 +80,9 @@ You don't have to do anything for this. For every item, NES writes:
 - **links:** what it came from. A save or model links to its simulation and
   its Netmorph output; a simulation loaded from a save or model links back to
   it; renders and Neuroglancer datasets link to their simulation and Netmorph
-  output.
+  output. From NES 1.12.0 the links also have the simulation's name (the `Name` in
+  your simulation configuration, so choose one that says what it is) and the
+  checksum of the save or model that was loaded.
 
 PythonClient adds the **client** part: your script's path and arguments, its
 git commit and whether it had uncommitted changes, the PythonClient version,
@@ -106,7 +113,7 @@ Results you compute later can be added afterwards, to an item you own:
 
 ```python
 ClientInstance.Storage_SetMetadata("NetmorphOutput", output_id,
-                                   usable_PNKC=683, drivable_PNKC=38)
+                                   results={"usable_PNKC": 683, "drivable_PNKC": 38})
 ClientInstance.Storage_SetMetadata("NetmorphOutput", output_id, remove=["description"])
 ```
 
@@ -118,8 +125,13 @@ Good fields to use:
 | `sample` | the sample number within the batch |
 | `tags` | a list of words to find items by (must be a list of strings) |
 | `description` | one line a person can read |
-| results | your scores, e.g. `usable_conns2`, under names of your choice |
+| `parameters` | what this sample was made with, as `{name: value}` |
+| `results` | your scores, as `{name: value}` |
 | `cell_types` | the cell type of each region or neuron (see below) |
+
+Other names are fine too. The BrainGenix-Manager shows a batch as a table, with
+a column for each parameter and result. `Storage_SetMetadata` replaces a whole
+field, so give all of `results` when you change it.
 
 Keep it small: the whole `user` section may be at most 64 KB. Put data in
 files and results and labels in metadata.
@@ -134,10 +146,17 @@ info["cell_types"] = {"by": "region", "map": {"PN": "PN", "KC": "KC", "MBON": "M
 
 When your regions are already named after the types, let NES fill this in:
 `Netmorph_RunAndWait(..., cell_types_from_regions=True)`. A model saved from
-the simulation keeps the map. The realism tester (BrainEmulationChallenge
-1.7.0) uses it for Netmorph outputs, so you no longer need its `--cell-types`
-or `--types-from region` options there. For saved NES models it will once it
-can read the current model file format.
+the simulation keeps the map. The realism tester uses it, for Netmorph outputs and
+for models, so you don't need its `--cell-types` or `--types-from region` options.
+The BrainGenix-Manager also uses it to choose the tester's profile. That matters
+most when the region names say little, such as `In` in the autoassociative
+networks:
+
+```python
+info["cell_types"] = {"by": "region", "map": {"In": "pyramidal", "In_int": "interneuron"}}
+```
+
+(Map by region only when each region holds one type; otherwise map by neuron.)
 
 ## 6. Finding stored data
 
@@ -152,7 +171,7 @@ kept   = ClientInstance.Storage_List(do_not_delete=True)
 family = ClientInstance.Storage_List(simulation=sim_uuid)   # everything one simulation made
 
 meta = ClientInstance.Storage_GetMetadata("NetmorphOutput", output_id)
-print(meta["nes"]["outcome"], meta["user"].get("usable_conns2"))
+print(meta["nes"]["outcome"], meta["user"].get("results"))
 ```
 
 In BG_API scripts the same calls are `bg_api.BGNES_list_stored(...)`,
@@ -173,8 +192,17 @@ In BG_API scripts the same calls are `bg_api.BGNES_list_stored(...)`,
   `/var/lib/BrainGenix/NES/<owner>/NetmorphOutput/<output_id>/`, **but please
   don't change anything there.**
 - **A save or a model,** yours or a colleague's: load it by name, as before
-  (`Simulation/Load`, `bg_api.BGNES_load(save_name)`, `MySim.ModelLoad(name)`).
-  NES looks in your own folder first, then in everyone's.
+  (`ClientInstance.LoadSimulation(save_name)`, `bg_api.BGNES_load(save_name)`,
+  `MySim.ModelLoad(name)`). NES takes your own one if you have it, else the only one
+  there is. When several colleagues have a model of that name, NES 1.12.0 gives an
+  error that names them, and you say whose you mean:
+
+  ```python
+  MySim.ModelLoad("mb-grown", owner="<colleague>")
+  ```
+
+  `Storage_GetMetadata`, `Storage_SetDoNotDelete` and `Storage_GetNeuroglancerURL`
+  take `owner=` too, and `Storage_SetMetadata` takes `item_owner=`.
 - **A Neuroglancer dataset,** any time, also long after its simulation is
   gone and after NES restarts:
 
@@ -199,6 +227,11 @@ ClientInstance.Storage_SetDoNotDelete("NetmorphOutput", output_id, False)   # cl
 
 - NES never deletes stored data by itself. The mark is a promise that
   clean-up tools keep: they skip marked items and report them as kept.
+- **A marked model can't be saved over** (NES 1.12.0): `ModelSave` with its name
+  fails and says why. A model without the mark is replaced without a question. So
+  save over a model as often as you like while developing it, and mark it once it is
+  worth keeping. Anything that loaded an earlier version can be recognized by the
+  checksum in its links.
 - Only the owner or an admin can set or clear a mark. Every change is
   recorded with who, when and why.
 - The 700 mushroom-body and 700 Phase 0 outputs behind our optimization
@@ -242,12 +275,13 @@ for sample, radius in enumerate([400, 500, 600]):
 
     # 2. Score it, and add the score to the same Netmorph output.
     score = count_usable_connections(MySim)
-    Client.Storage_SetMetadata("NetmorphOutput", MySim.NetmorphOutputID, usable_PNKC=score)
+    info["results"] = {"usable_PNKC": score}
+    Client.Storage_SetMetadata("NetmorphOutput", MySim.NetmorphOutputID, results=info["results"])
 
     # 3. Keep the grown network as a model, so that it never has to be grown
     #    again. NES links the model to its Netmorph output, and the model keeps
     #    the cell types.
-    MySim.ModelSave(f"{BATCH}-{sample}", metadata=dict(info, usable_PNKC=score))
+    MySim.ModelSave(f"{BATCH}-{sample}", metadata=info)
 ```
 
 **At the end of the batch:** find the best model, and mark it and the
@@ -255,7 +289,7 @@ Netmorph output it came from, so that clean-ups keep them.
 
 ```python
 models = Client.Storage_List("Model", tag="radius-scan")
-best = max(models, key=lambda m: Client.Storage_GetMetadata("Model", m["ID"])["user"]["usable_PNKC"])
+best = max(models, key=lambda m: Client.Storage_GetMetadata("Model", m["ID"])["user"]["results"]["usable_PNKC"])
 Client.Storage_SetDoNotDelete("Model", best["ID"], True, reason="best of the radius scan")
 Client.Storage_SetDoNotDelete("NetmorphOutput", best["Links"]["netmorph_output"], True,
                               reason="grown network of the best radius-scan model")
@@ -291,26 +325,70 @@ everything = Client.Storage_List(simulation=MySim.SimulationUUID)    # all one s
 url = Client.Storage_GetNeuroglancerURL(dataset)                     # also after NES restarts
 ```
 
-## 10. ExpsDB files and metadata
+## 10. Seeing it in the BrainGenix-Manager
 
-Our batch scripts keep ExpsDB JSON files of what they ran. They can go on
-doing that, but the metadata is the better place for what came from what,
-because it travels with the data and everyone can read it through the API. Pass
-the batch, sample, parameters and results with `metadata=`, and both stay in
-step. The BrainGenix Manager will use the metadata to show stored experiments
-as a tree of what was made from what.
+The [BrainGenix-Manager](https://gitlab.braingenix.org/carboncopies/BrainGenix-Manager)
+is a small program that you run on your own computer. It shows the stored data and
+its metadata in your browser:
 
-## 11. Quick reference
+- **a tree** of what was made from what: a Netmorph output, the simulation it was
+  grown into, the models, saves, renders and datasets that simulation made, and the
+  simulations that loaded those later;
+- **a table of each batch**, with the parameters and results of its samples, to
+  sort and to export as CSV;
+- **an item's metadata**, where you can edit the description, batch, sample, tags and
+  cell types, and set do-not-delete marks;
+- **three applications to open items in:** the Network Viewer (a grown network in
+  3D), Neuroglancer (EM data) and the Realism Tester (a network compared with
+  measured values).
+
+What it shows is what your script stored, so `batch`, `sample`, `parameters`,
+`results` and good simulation names pay off there.
+
+## 11. ExpsDB files
+
+Many of our scripts keep an `ExpsDB.json` file of what they ran. Metadata can hold
+all of that, travels with the data, and everyone can read it, so **new scripts don't
+need an ExpsDB file.** The existing scripts still do, until they are changed:
+
+- Most of them don't pass `metadata=` yet, so their batch, sample, parameters and
+  results are only in the ExpsDB file. The autoassociative `gen_autonm_labels.py`
+  does pass it, and is a good example to copy.
+- The acquisition scripts of `xor_scnm`, `xor_lifcnm`, `full_adder_lifc` and
+  `autoassociative` read `IOIDs` (which neurons are the inputs and outputs) from it.
+  In a new script, store them with the tuned model instead:
+
+  ```python
+  MySim.ModelSave(tuned_name, metadata={"IOIDs": {"InA": [27], "InB": [25, 30], "Out": [4]}})
+  # later, in the acquisition script
+  IOIDs = ClientInstance.Storage_GetMetadata("Model", tuned_name)["user"]["IOIDs"]
+  ```
+
+Three things to know when you leave ExpsDB out:
+
+- NES doesn't record the settings of an EM or calcium run (resolution, slice
+  thickness, artifacts). Add them yourself, with `Storage_SetMetadata` on the
+  `NeuroglancerDataset` or `Renders` item.
+- A run that fails before NES has made anything leaves no item, so no metadata. Let
+  your script log such errors.
+- Metadata describes an item as it is now, not its history. It goes when the item is
+  deleted. A model saved over keeps its earlier fields, with new values for those you
+  give again, so give (or remove) every field that no longer fits, such as `results`.
+  Mark what your results depend on, and keep a table of published results in git (the
+  BrainGenix-Manager's CSV export gives you one).
+
+## 12. Quick reference
 
 | To | PythonClient (`ClientInstance` = `NES.Client.Client`) | BG_API |
 | --- | --- | --- |
 | add fields when making an item | `metadata=` on `Netmorph_Start`, `Netmorph_RunAndWait`, `ModelSave`, `SaveSimulation` | `BGNES_save(metadata=...)` |
 | types from region names | `cell_types_from_regions=True` on `Netmorph_Start` / `Netmorph_RunAndWait` | |
 | list stored items | `Storage_List(kind, owner, do_not_delete, tag, simulation)` | `BGNES_list_stored(...)` |
-| read an item's metadata | `Storage_GetMetadata(kind, id)` | `BGNES_get_metadata(...)` |
-| change or remove your fields | `Storage_SetMetadata(kind, id, remove=[...], **fields)` | `BGNES_set_metadata(...)` |
-| keep an item | `Storage_SetDoNotDelete(kind, id, value, reason)` | `BGNES_set_do_not_delete(...)` |
-| open a stored dataset | `Storage_GetNeuroglancerURL(id)` | `BGNES_get_neuroglancer_url(id)` |
+| read an item's metadata | `Storage_GetMetadata(kind, id, owner)` | `BGNES_get_metadata(...)` |
+| change or remove your fields | `Storage_SetMetadata(kind, id, remove=[...], item_owner=..., **fields)` | `BGNES_set_metadata(...)` |
+| keep an item | `Storage_SetDoNotDelete(kind, id, value, reason, owner)` | `BGNES_set_do_not_delete(...)` |
+| load a colleague's model or save | `MySim.ModelLoad(name, owner=...)`, `LoadSimulation(name, owner=...)` | `BGNES_load(name, owner=...)` |
+| open a stored dataset | `Storage_GetNeuroglancerURL(id, owner=...)` | `BGNES_get_neuroglancer_url(id)` |
 | Netmorph output files | `Netmorph_ListOutputs(owner)`, `Netmorph_ListOutputFiles(id)`, `Netmorph_GetOutputFile(id, name)` | |
 
 A request NES refuses (a malformed field, or changing someone else's item)
