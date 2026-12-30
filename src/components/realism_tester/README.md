@@ -24,6 +24,9 @@ python3 realism_tester.py --model /var/lib/BrainGenix/NES/Admonishing/NetmorphOu
 - A run takes from a few seconds to about half a minute, and under 1 GB of memory, for networks of 30-360 cells.
 - Open `<out>/report.html` in a browser; it is one self-contained file (copy it to your laptop if needed). `summary.txt` is the same comparison as plain text, `results.json` holds everything for scripts.
 
+**From BrainGenix-Manager.** Select a Netmorph output or a model on the Experiments page and click **Test realism**: the test runs on the NES server
+and the report opens in your browser. See "On an NES server" below for what that needs.
+
 **Reading the report.** Each reference row gets a status:
 - **pass**: the model value is inside the reference range (or within the stated tolerance of the reference value);
 - **flag**: outside it. A flag is not necessarily a defect: a scaled-down model can differ on purpose, and that should be declared with a reason;
@@ -66,7 +69,24 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--volume-um3 V` sets the model volume directly.
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; there are 14 tests on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; the tests run on a tiny synthetic model, and also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+
+## On an NES server
+`server/InstallOnServer.sh` installs a release of the tester on the machine that holds the NES storage, with its own Python environment, and the
+command `braingenix-realism-test`:
+
+```
+cd ~/src/BrainEmulationChallenge && git fetch --tags
+sudo src/components/realism_tester/server/InstallOnServer.sh --version <release tag>
+braingenix-realism-test --profiles
+braingenix-realism-test --kind Model --owner <owner> --profile ca3_verified <model name> > report.tar.gz
+```
+
+The command (`stored_item.py`) takes the kind (`NetmorphOutput` or `Model`), owner and ID of a stored item, no paths. It only reads the storage: the
+report is made in a temporary folder and goes to stdout as a `.tar.gz` with `report.html`, `summary.txt`, `results.json` and `run.json` (what was
+tested, with which release and profile); the grids are left out. BrainGenix-Manager runs it over SSH. For a model whose metadata links to a stored
+Netmorph output, it takes the model volume from that output's region (`--region-from`); without one, the convex hull of the somata is used, as always.
+`--profiles` lists the profiles as JSON; a profile with a `_verified` copy is left out.
 
 ## Outputs (in `--out`)
 | file | content |

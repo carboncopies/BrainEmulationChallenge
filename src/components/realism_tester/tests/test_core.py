@@ -98,29 +98,33 @@ class TestProfileDefault(unittest.TestCase):
         self.assertEqual(compare.verification_counts(compare.load_profile('ca3'))['verified'], 0)
         self.assertIn('verified', compare.verification_text(compare.load_profile('ca3_verified')))
 
+def write_netmorph(d):
+    """The tiny model as a Netmorph output folder d."""
+    labs = ['100', '101', '102']
+    with open(os.path.join(d, 'x_net.txt.neurons'), 'w') as f:
+        f.write('# header\n'); [f.write('%d,%s,%s,In,%g,%g,%g,5\n' % (i, labs[i], {'exc': 'pyramidal', 'inh': 'interneuron'}[TYPES[i]], *SOMA[i])) for i in range(3)]
+    # node files: one root node per segment chain start; nodes keyed by coordinates
+    nodes = {}; rows = {'rootnodes': [], 'continuationnodes': []}; nid = [0]
+    def node(cell, kind, p, parent):
+        key = (cell, kind, tuple(p))
+        if key in nodes: return nodes[key]
+        nid[0] += 1; nodes[key] = nid[0]
+        if parent is None: rows['rootnodes'].append('%d,1,%s,%g,%g,%g,%s,0\n' % (nid[0], kind, *p, labs[cell]))
+        else: rows['continuationnodes'].append('%d,1,%s,%g,%g,%g,%s,%d,0\n' % (nid[0], kind, *p, labs[cell], parent))
+        return nid[0]
+    for c, k, p0, p1 in SEGS:
+        kn = 'axon' if k == AXON else 'dendrite'; a = nodes.get((c, kn, tuple(p0))) or node(c, kn, p0, None); node(c, kn, p1, a)
+    for ext, r in rows.items(): open(os.path.join(d, 'x_net.txt.' + ext), 'w').write('# h\n' + ''.join(r))
+    with open(os.path.join(d, 'x_net.txt.synapses'), 'w') as f:
+        f.write('# h\n')
+        for i, (a, b, s) in enumerate(SYN):
+            f.write('%d,%s,1,1,1,1,1,1,0,0,%s,%s,0,BASAL\n' % (i, 'AMPAR' if s > 0 else 'GABAR', labs[a], labs[b]))
+            if s > 0: f.write('%d,NMDAR,1,1,1,1,1,1,0,0,%s,%s,0,BASAL\n' % (i, labs[a], labs[b]))
+    open(os.path.join(d, 'x_.nibr.clp'), 'w').write('regions=In;\nIn.shape=disc;\nIn.centerZ=0;\nIn.shape.radius=100;\nIn.shape.thickness=10;\n')
+
 class TestAdapters(unittest.TestCase):
     def test_netmorph_roundtrip(self):
-        d = tempfile.mkdtemp(); labs = ['100', '101', '102']; m = tiny()
-        with open(os.path.join(d, 'x_net.txt.neurons'), 'w') as f:
-            f.write('# header\n'); [f.write('%d,%s,%s,In,%g,%g,%g,5\n' % (i, labs[i], {'exc': 'pyramidal', 'inh': 'interneuron'}[TYPES[i]], *SOMA[i])) for i in range(3)]
-        # node files: one root node per segment chain start; nodes keyed by coordinates
-        nodes = {}; rows = {'rootnodes': [], 'continuationnodes': []}; nid = [0]
-        def node(cell, kind, p, parent):
-            key = (cell, kind, tuple(p))
-            if key in nodes: return nodes[key]
-            nid[0] += 1; nodes[key] = nid[0]
-            if parent is None: rows['rootnodes'].append('%d,1,%s,%g,%g,%g,%s,0\n' % (nid[0], kind, *p, labs[cell]))
-            else: rows['continuationnodes'].append('%d,1,%s,%g,%g,%g,%s,%d,0\n' % (nid[0], kind, *p, labs[cell], parent))
-            return nid[0]
-        for c, k, p0, p1 in SEGS:
-            kn = 'axon' if k == AXON else 'dendrite'; a = nodes.get((c, kn, tuple(p0))) or node(c, kn, p0, None); node(c, kn, p1, a)
-        for ext, r in rows.items(): open(os.path.join(d, 'x_net.txt.' + ext), 'w').write('# h\n' + ''.join(r))
-        with open(os.path.join(d, 'x_net.txt.synapses'), 'w') as f:
-            f.write('# h\n')
-            for i, (a, b, s) in enumerate(SYN):
-                f.write('%d,%s,1,1,1,1,1,1,0,0,%s,%s,0,BASAL\n' % (i, 'AMPAR' if s > 0 else 'GABAR', labs[a], labs[b]))
-                if s > 0: f.write('%d,NMDAR,1,1,1,1,1,1,0,0,%s,%s,0,BASAL\n' % (i, labs[a], labs[b]))
-        open(os.path.join(d, 'x_.nibr.clp'), 'w').write('regions=In;\nIn.shape=disc;\nIn.centerZ=0;\nIn.shape.radius=100;\nIn.shape.thickness=10;\n')
+        d = tempfile.mkdtemp(); write_netmorph(d)
         self.assertTrue(io_netmorph.is_netmorph_dir(d)); n = io_netmorph.load(d)
         self.assertEqual(len(n.syn_pre), len(SYN)); self.assertAlmostEqual(n.region['volume_um3'], np.pi * 100 ** 2 * 10)
         r, _ = stats.compute(n); self.assertAlmostEqual(r['length.axon.pyramidal']['mean'], 45); self.assertAlmostEqual(r['targets.interneuron']['mean'], 2)

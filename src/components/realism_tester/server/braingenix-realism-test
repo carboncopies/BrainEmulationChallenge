@@ -1,0 +1,17 @@
+#!/bin/sh
+# braingenix-realism-test: run the realism tester on an item stored on this NES
+# server and send the report (a .tar.gz with report.html) to stdout.
+#
+#   braingenix-realism-test --kind NetmorphOutput|Model --owner <owner> --profile <profile> <ID> > report.tar.gz
+#   braingenix-realism-test --profiles
+#   braingenix-realism-test --version
+#
+# Installed by server/InstallOnServer.sh of the realism tester (Brain Emulation
+# Challenge, src/components/realism_tester), which fills in where it is
+# installed and where NES stores its data. It takes only names of stored items,
+# no paths, and only reads them, so other tools may run it for a user:
+# BrainGenix Manager does so over SSH.
+set -eu
+DIR='@DIR@'
+NES_STORAGE='@NES_STORAGE@'
+exec "$DIR/venv/bin/python" "$DIR/stored_item.py" --base "$NES_STORAGE" "$@"
