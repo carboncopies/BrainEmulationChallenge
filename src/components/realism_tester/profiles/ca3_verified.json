@@ -905,6 +905,78 @@
    "quote": "\"The largest number of synapses (about 12,000) on the dendrites of CA3 pyramidal cells is, however, provided by the axon collaterals of CA3 cells themselves.\"",
    "comparable": false,
    "notes": "Whole-cell recurrent input, mostly from cells outside a local patch (not like-for-like). The primary (Amaral 1990) was not opened. The \"4000\" lower figure in some notes could not be verified."
+  },
+  {
+   "metric": "pileup_crowding.axon.pyramidal",
+   "stat": "mean",
+   "range": [
+    null,
+    1.5
+   ],
+   "unit": "x even spread",
+   "reference": "No literature value. Stated assumption (Randal, decision (i), Dec 6 2026): real neuropil is roughly even sideways across a patch this small. The reference is computed for each model from its own arbors, evenly spread (rt/evenspread.py).",
+   "source_tissue": "design check, not tissue",
+   "evidence": "DESIGN CHECK; limit 1.5 decided by Randal 2026-12-31. On 11 networks: dendrites 0.94-1.06, axons without a ball 0.96-1.28, a network with known clumps 1.76-1.93, balled-up axons 2.8-49",
+   "verified": false,
+   "derived_estimate": true,
+   "old_index": null,
+   "status": "NEW",
+   "evidence_level": "DESIGN",
+   "species": "n/a"
+  },
+  {
+   "metric": "pileup_crowding.dendrite.pyramidal",
+   "stat": "mean",
+   "range": [
+    null,
+    1.5
+   ],
+   "unit": "x even spread",
+   "reference": "No literature value. Stated assumption (Randal, decision (i), Dec 6 2026): real neuropil is roughly even sideways across a patch this small. The reference is computed for each model from its own arbors, evenly spread (rt/evenspread.py).",
+   "source_tissue": "design check, not tissue",
+   "evidence": "DESIGN CHECK; limit 1.5 decided by Randal 2026-12-31. On 11 networks: dendrites 0.94-1.06, axons without a ball 0.96-1.28, a network with known clumps 1.76-1.93, balled-up axons 2.8-49",
+   "verified": false,
+   "derived_estimate": true,
+   "old_index": null,
+   "status": "NEW",
+   "evidence_level": "DESIGN",
+   "species": "n/a"
+  },
+  {
+   "metric": "pileup_crowding.axon.interneuron",
+   "stat": "mean",
+   "range": [
+    null,
+    1.5
+   ],
+   "unit": "x even spread",
+   "reference": "No literature value. Stated assumption (Randal, decision (i), Dec 6 2026): real neuropil is roughly even sideways across a patch this small. The reference is computed for each model from its own arbors, evenly spread (rt/evenspread.py).",
+   "source_tissue": "design check, not tissue",
+   "evidence": "DESIGN CHECK; limit 1.5 decided by Randal 2026-12-31. On 11 networks: dendrites 0.94-1.06, axons without a ball 0.96-1.28, a network with known clumps 1.76-1.93, balled-up axons 2.8-49",
+   "verified": false,
+   "derived_estimate": true,
+   "old_index": null,
+   "status": "NEW",
+   "evidence_level": "DESIGN",
+   "species": "n/a"
+  },
+  {
+   "metric": "pileup_crowding.dendrite.interneuron",
+   "stat": "mean",
+   "range": [
+    null,
+    1.5
+   ],
+   "unit": "x even spread",
+   "reference": "No literature value. Stated assumption (Randal, decision (i), Dec 6 2026): real neuropil is roughly even sideways across a patch this small. The reference is computed for each model from its own arbors, evenly spread (rt/evenspread.py).",
+   "source_tissue": "design check, not tissue",
+   "evidence": "DESIGN CHECK; limit 1.5 decided by Randal 2026-12-31. On 11 networks: dendrites 0.94-1.06, axons without a ball 0.96-1.28, a network with known clumps 1.76-1.93, balled-up axons 2.8-49",
+   "verified": false,
+   "derived_estimate": true,
+   "old_index": null,
+   "status": "NEW",
+   "evidence_level": "DESIGN",
+   "species": "n/a"
   }
  ],
  "pathways": {

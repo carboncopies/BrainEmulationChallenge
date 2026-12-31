@@ -3,7 +3,7 @@
 
 usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
-                         [--voxel 20] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
+                         [--voxel 20] [--even-draws 10] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
   Cell types: --cell-types, then --types-from, then the cell_types NES stores with the input (metadata.json, NES 1.9.0+;
            --no-metadata ignores it), then the profile's type_source, then what the input file gives.
   --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
@@ -14,7 +14,7 @@ Outputs in --out: report.html (self-contained), results.json, summary.txt, grids
 Reads model files only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM
+from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM, evenspread as ES
 
 def resolve(spec, fmt):
     if textio.existing(spec): return os.path.abspath(textio.existing(spec))
@@ -91,6 +91,7 @@ def run_one(path, fmt, name, prof, args, outdir):
         metrics['ball_index.%s' % k] = stats.single(v, note)
     X, tables, xnotes = EX.compute(m, G, (prof.get('pathways') or {}).get('expected'), tmap={t: prof['type_map'].get(t, t) for t in m.types}, raw=raw)
     metrics.update(X)
+    E, enotes = ES.compute(m, metrics, voxel=args.voxel, draws=args.even_draws); metrics.update(E); xnotes = xnotes + enotes   # (added 2026-12-31)
     pm, tmap = CP.rename_types(metrics, prof['type_map'], m.types)
     rows = CP.compare(pm, prof)
     s1 = None
@@ -132,6 +133,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('--model', action='append', required=True); ap.add_argument('--name', action='append'); ap.add_argument('--profile', default='ca3_verified', help='profile name or path (default ca3_verified; the old ca3 profile is entirely unverified)')
     ap.add_argument('--out', required=True); ap.add_argument('--format', default='auto', choices=['auto', 'netmorph', 'nes']); ap.add_argument('--voxel', type=float, default=20.0)
+    ap.add_argument('--even-draws', type=int, default=ES.DRAWS, help='draws for the even-spread reference of the pile-up measures (default %d; 0 turns it off)' % ES.DRAWS)
     ap.add_argument('--cell-types'); ap.add_argument('--types-from', choices=['netmorph', 'region'], help='where cell types come from in Netmorph input: the type column (default) or the region label (default taken from the profile\'s type_source)'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
     ap.add_argument('--no-metadata', action='store_true', help='ignore cell_types in the NES metadata stored with the input (NES 1.9.0+)')
     ap.add_argument('--step1', help='versioned STEP1_ASSUMPTIONS_vN.json to evaluate against (targets read from the file)')

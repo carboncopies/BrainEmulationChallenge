@@ -17,29 +17,44 @@ def _disc(kv, r, src):
     if shape == 'disc':
         rad = float(kv[r + '.shape.radius']); th = float(kv[r + '.shape.thickness'])
         return dict(name=r, shape='disc', center=c, radius=rad, thickness=th, volume_um3=float(np.pi * rad ** 2 * th), source=src)
+    if shape == 'hexagon':   # (added 2026-12-31) Netmorph's radius is center to corner; here 'radius' is that of the disc with the same area
+        cr = float(kv[r + '.shape.radius']); th = float(kv[r + '.shape.thickness']); area = 1.5 * 3 ** 0.5 * cr ** 2
+        return dict(name=r, shape='hexagon', center=c, radius=float((area / np.pi) ** 0.5), corner_radius=cr, thickness=th, volume_um3=float(area * th), source=src,
+                    note='radius = disc of the same area; corner_radius = center to corner, as in the Netmorph file')
     return dict(name=r, shape=shape or 'unknown', center=c, source=src, note='shape not converted to a volume')
 
+def key(d): return (d.get('shape', 'disc'), tuple(d['center']), d['radius'], d['thickness'])
+
+def outer_radius(d): return d.get('corner_radius') or d['radius']
+
+def in_outline(d, x, y):
+    """True where (x, y) lies inside the outline of a disc or hexagon region (hexagon: corners at +y and -y, as Netmorph places it)."""
+    x = np.abs(np.asarray(x, float) - d['center'][0]); y = np.abs(np.asarray(y, float) - d['center'][1])
+    if d.get('shape') == 'hexagon':
+        half = 0.5 * 3 ** 0.5 * d['corner_radius']; return (x <= half) & (0.5 * x + 0.5 * 3 ** 0.5 * y <= half)
+    return x ** 2 + y ** 2 <= d['radius'] ** 2
+
 def union_volume(discs, step=None):
-    """Volume of the union of z-aligned discs (cylinders), um^3: exact when they don't overlap or are identical, else counted on a grid."""
+    """Volume of the union of z-aligned discs and hexagons, um^3: exact when they don't overlap or are identical, else counted on a grid."""
     if len(discs) == 1: return discs[0]['volume_um3']
-    keys = {(tuple(d['center']), d['radius'], d['thickness']) for d in discs}
+    keys = {key(d) for d in discs}
     if len(keys) == 1: return discs[0]['volume_um3']
     def apart(a, b):
         dz = abs(a['center'][2] - b['center'][2]) >= (a['thickness'] + b['thickness']) / 2
-        dr = np.hypot(a['center'][0] - b['center'][0], a['center'][1] - b['center'][1]) >= a['radius'] + b['radius']
+        dr = np.hypot(a['center'][0] - b['center'][0], a['center'][1] - b['center'][1]) >= outer_radius(a) + outer_radius(b)
         return dz or dr
     if all(apart(a, b) for i, a in enumerate(discs) for b in discs[i + 1:]): return float(sum(d['volume_um3'] for d in discs))
-    lo = np.array([min(d['center'][k] - (d['radius'] if k < 2 else d['thickness'] / 2) for d in discs) for k in range(3)])
-    hi = np.array([max(d['center'][k] + (d['radius'] if k < 2 else d['thickness'] / 2) for d in discs) for k in range(3)])
+    lo = np.array([min(d['center'][k] - (outer_radius(d) if k < 2 else d['thickness'] / 2) for d in discs) for k in range(3)])
+    hi = np.array([max(d['center'][k] + (outer_radius(d) if k < 2 else d['thickness'] / 2) for d in discs) for k in range(3)])
     step = step or float(max(1.0, (hi - lo).max() / 200)); ax = [np.arange(lo[k] + step / 2, hi[k], step) for k in range(3)]
     X, Y = np.meshgrid(ax[0], ax[1], indexing='ij'); inside = np.zeros((len(ax[0]), len(ax[1]), len(ax[2])), bool)
     for d in discs:
-        xy = (X - d['center'][0]) ** 2 + (Y - d['center'][1]) ** 2 <= d['radius'] ** 2; z = np.abs(ax[2] - d['center'][2]) <= d['thickness'] / 2
+        xy = in_outline(d, X, Y); z = np.abs(ax[2] - d['center'][2]) <= d['thickness'] / 2
         inside |= xy[:, :, None] & z[None, None, :]
     return float(inside.sum() * step ** 3)
 
 def read_region(path):
-    """Region geometry from the Netmorph command file (*.nibr.clp); only the 'disc' shape is converted to a volume.
+    """Region geometry from the Netmorph command file (*.nibr.clp); the 'disc' and 'hexagon' shapes are converted to a volume.
     Netmorph lists regions separated by spaces (regions=PN KC MBON APL); commas are accepted too. With several regions the result has
     shape 'regions', a list 'regions' (one disc each) and the volume of their union; when all regions are the same disc (as in V2T140's
     In and In_int) it also keeps that disc's centre, radius and thickness."""
@@ -55,11 +70,11 @@ def read_region(path):
     if len(regs) == 1: return _disc(kv, regs[0], src)
     discs = [_disc(kv, r, src) for r in regs]
     out = dict(name=' '.join(regs), shape='regions', regions=discs, source=src)
-    if all(d['shape'] == 'disc' for d in discs):
-        out['volume_um3'] = union_volume(discs); out['note'] = 'volume of the union of %d discs' % len(discs)
-        if len({(tuple(d['center']), d['radius'], d['thickness']) for d in discs}) == 1:
-            out.update(center=discs[0]['center'], radius=discs[0]['radius'], thickness=discs[0]['thickness'], note='%d identical discs' % len(discs))
-    else: out['note'] = 'not every region is a disc; volume not computed'
+    if all(d['shape'] in ('disc', 'hexagon') for d in discs):
+        out['volume_um3'] = union_volume(discs); out['note'] = 'volume of the union of %d regions' % len(discs)
+        if len({key(d) for d in discs}) == 1:
+            out.update(center=discs[0]['center'], radius=discs[0]['radius'], thickness=discs[0]['thickness'], note='%d identical regions' % len(discs))
+    else: out['note'] = 'not every region is a disc or hexagon; volume not computed'
     return out
 
 def load(path):
