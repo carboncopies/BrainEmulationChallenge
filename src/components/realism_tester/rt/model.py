@@ -15,6 +15,8 @@ Model fields
   meta       : dict, provenance and notes (shown in the report)
 Optional, set by an adapter when the input has the neurite trees
   syn_post_path : (Y,) float, path distance along the postsynaptic neurite from its root node to each contact, um (NaN = unknown)
+  syn_pre_path : (Y,) float, the same along the presynaptic axon (NES version 1 only)
+  syn_delay  : (Y,) float, onset delay of each contact, ms (NES model files of LIFC neurons only)
   tips       : dict of arrays, one entry per neurite tip: cell, kind, path (um from the root node), euclid (um from the soma centre)
   seg_parent : (S,) int, segment each segment grows from, -1 = soma or not known (NES version 1 only)
 """

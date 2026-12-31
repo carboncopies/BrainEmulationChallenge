@@ -85,6 +85,12 @@ def _sc_receptors(r):
     out['NT'] = np.where(np.char.startswith(names, 'AMPA'), 0, np.where(np.char.startswith(names, 'GABA'), 1, np.where(np.char.startswith(names, 'NMDA'), 2, -1)))
     return out
 
+def _nmda_other_delay(rec):
+    """How many NMDA receptors have another onset delay than an AMPA receptor at the same synapse (same compartments and same shape)."""
+    at = lambda r: zip(r['Src'].tolist(), r['Dst'].tolist(), r['Shape'].tolist())
+    ampa = dict(zip(at(rec[rec['NT'] == 0]), rec['Delay'][rec['NT'] == 0].tolist())); q = rec[rec['NT'] == 2]
+    return sum(1 for k, d in zip(at(q), q['Delay'].tolist()) if k in ampa and abs(ampa[k] - d) > 1e-3)
+
 def _arr(mm, off, dt, n):
     return np.frombuffer(mm[off:off + dt.itemsize * n], dtype=dt), off + dt.itemsize * n
 
@@ -177,9 +183,9 @@ def tree_paths(parent, known_root, length):
         path[m], up[m] = path[m] + path[up[m]], up[up[m]]
     raise ValueError('NES model file: the stored parents of the neurite segments form a loop')
 
-def _add_paths(M, dst, soma_cid, seg_cid, parents, n_comp):
-    """syn_post_path and tips (as io_netmorph gives them) from the parent compartments stored in a version 1 file.
-    dst: postsynaptic compartment of each contact. The file keeps the middle of each synapse (halfway between axon and dendrite), Netmorph's
+def _add_paths(M, dst, soma_cid, seg_cid, parents, n_comp, src=None):
+    """syn_post_path and tips (as io_netmorph gives them) from the parent compartments stored in a version 1 file; with src also syn_pre_path.
+    dst, src: postsynaptic and presynaptic compartment of each contact. The file keeps the middle of each synapse (halfway between axon and dendrite), Netmorph's
     output the point on the dendrite: the nearest point of the postsynaptic segment to the middle gives that point back."""
     pos_of = np.full(n_comp, -1, np.int64); pos_of[seg_cid] = np.arange(len(seg_cid))
     is_soma = np.zeros(n_comp, bool); is_soma[soma_cid] = True
@@ -189,9 +195,12 @@ def _add_paths(M, dst, soma_cid, seg_cid, parents, n_comp):
     n_unknown = int((~known).sum())
     if not known.any():
         M.meta['syn_path_note'] = 'path distances not computed: the file stores no parents for the neurite segments (neurons not built by Netmorph)'; return
-    s = pos_of[dst]; on = s >= 0; out = np.where(is_soma[dst], 0.0, np.nan); s = s[on]
-    a = M.p0[s]; v = M.p1[s] - a; t = ((M.syn_xyz[on] - a) * v).sum(1) / np.maximum(L[s] ** 2, 1e-12)
-    out[on] = path[s] - L[s] * (1 - np.clip(t, 0, 1)); M.syn_post_path = out
+    def to_contact(cid):   # path from the root node to the point of the compartment nearest to the contact
+        s = pos_of[cid]; on = s >= 0; out = np.where(is_soma[cid], 0.0, np.nan); s = s[on]
+        a = M.p0[s]; v = M.p1[s] - a; t = ((M.syn_xyz[on] - a) * v).sum(1) / np.maximum(L[s] ** 2, 1e-12)
+        out[on] = path[s] - L[s] * (1 - np.clip(t, 0, 1)); return out
+    M.syn_post_path = out = to_contact(dst)
+    if src is not None: M.syn_pre_path = to_contact(src)   # (added 2026-12-31) along the axon, for the onset delays
     M.meta['syn_path_note'] = 'path distance from the neurite root node (soma stub not counted), from the segment parents stored in the NES model file; unknown for %d of %d contacts' % (int(np.isnan(out).sum()), len(out))
     if n_unknown: M.meta['syn_path_note'] += '; %d of %d neurite segments have no stored tree and are left out' % (n_unknown, len(path))
     tip = known.copy(); tip[M.seg_parent[M.seg_parent >= 0]] = False; c = M.seg_cell[tip]
@@ -308,5 +317,7 @@ def load(path, cell_types=None, one_axon_per_cell=True):
                 axon_dendrite_labels='read from compartment lists' if mode == 'labelled' else 'inferred per neurite tree from synapse roles (file stores neurites twice without axon/dendrite labels)' + ('; synapse-free trees of a cell with a known axon set to dendrite (one axon per cell)' if one_axon_per_cell else ''))
     M = Model(types, soma, soma_r, seg_cell, seg_kind, P0, P1, R, pre, post, sxyz, sign, None, meta)
     M.syn_g = syn_g
-    if v1 is not None: _add_paths(M, rec['Dst'][keep], np.concatenate([nr['soma'] for nr in nl]), seg_cid, v1['parents'], h['Comp'])
+    if cls == LIFC:   # (added 2026-12-31) onset delay of each contact, ms; SC files have none
+        M.syn_delay = rec['Delay'][keep].astype(float); M.meta['nmda_other_delay'] = _nmda_other_delay(rec)
+    if v1 is not None: _add_paths(M, rec['Dst'][keep], np.concatenate([nr['soma'] for nr in nl]), seg_cid, v1['parents'], h['Comp'], src=rec['Src'][keep])
     return M
