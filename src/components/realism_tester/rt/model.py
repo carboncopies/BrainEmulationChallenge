@@ -13,6 +13,10 @@ Model fields
   syn_sign   : (Y,) int, +1 excitatory (AMPA/NMDA), -1 inhibitory (GABA), 0 unknown
   region     : dict or None, e.g. {'shape': 'disc', 'center': [x,y,z], 'radius': r, 'thickness': t, 'volume_um3': v, 'source': '...'}
   meta       : dict, provenance and notes (shown in the report)
+Optional, set by an adapter when the input has the neurite trees
+  syn_post_path : (Y,) float, path distance along the postsynaptic neurite from its root node to each contact, um (NaN = unknown)
+  tips       : dict of arrays, one entry per neurite tip: cell, kind, path (um from the root node), euclid (um from the soma centre)
+  seg_parent : (S,) int, segment each segment grows from, -1 = soma or not known (NES version 1 only)
 """
 import numpy as np
 AXON, DEND, UNCL = 0, 1, 2

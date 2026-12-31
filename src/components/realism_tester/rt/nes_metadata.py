@@ -7,9 +7,10 @@ model. Its user section may hold the experimenter's cell types,
 keyed by Netmorph region name or by Netmorph neuron label. Netmorph runs started
 with CellTypesFromRegions fill it from the region names, and models inherit it.
 
-For a NES model with types by region, each cell's region comes from the Netmorph
-output it was converted from (links.netmorph_output), found in the same NES
-storage (<base>/<owner>/NetmorphOutput/<id>/)."""
+With types by region, each cell's region comes from the input itself (Netmorph
+output, or the region records of a NES model). Only a NES model without them
+takes the regions from the Netmorph output it was converted from
+(links.netmorph_output), in the same NES storage (<base>/<owner>/NetmorphOutput/<id>/)."""
 import glob, json, os
 from . import textio
 
