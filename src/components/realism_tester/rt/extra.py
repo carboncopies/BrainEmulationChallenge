@@ -19,6 +19,7 @@ Metrics (distributions are summarised like rt/stats.py: n, mean, median, sd, min
   pileup_cv.<K>.<T>                coefficient of variation of that length density across the footprint voxels
   pileup_clusters.<K>.<T>          number of separate dense clusters: connected groups (26-neighbour) of at least 3 voxels whose density is
                                    above 5x the type's mean density over its footprint; pileup_cluster_share = share of the length inside them
+  pileup_crowding, pileup_cv_even, pileup_top10_even: comparison with the same arbors evenly spread, see rt/evenspread.py
   ball_index (replaced)            with several distinct regions, the centre/rim ball index of a type is taken around its own (home) region
   pathway.off_share                share of all contacts on pathways the profile does not list as expected (profile "pathways": {"expected"})
   g_in.<T>.from.<U>, g_exc.<T>, g_inh.<T>
@@ -35,7 +36,7 @@ MIN_CLUSTER_VOXELS = 3; CLUSTER_FACTOR = 5.0; DIST_BIN = 50.0; SHELL = 25.0
 def _home_regions(m):
     reg = m.region or {}; cr = m.meta.get('cell_regions')
     if reg.get('shape') != 'regions' or not cr or len(cr) != m.n_cells: return None
-    discs = {d['name']: d for d in reg.get('regions', []) if d.get('shape') == 'disc'}
+    discs = {d['name']: d for d in reg.get('regions', []) if d.get('shape') in ('disc', 'hexagon')}
     ct = np.array(m.cell_type); out = {}
     for t in m.types:
         names, counts = np.unique(np.array(cr)[ct == t], return_counts=True)
@@ -43,7 +44,14 @@ def _home_regions(m):
     return out
 
 def _distinct(reg):
-    return reg and reg.get('shape') == 'regions' and len({(tuple(d['center']), d.get('radius'), d.get('thickness')) for d in reg.get('regions', [])}) > 1
+    return reg and reg.get('shape') == 'regions' and len({(d.get('shape'), tuple(d['center']), d.get('radius'), d.get('thickness')) for d in reg.get('regions', [])}) > 1
+
+def pileup(g):
+    """(share of length in the densest 10 % of the occupied voxels, coefficient of variation over them, number of occupied voxels, density of the
+    voxel an average um of neurite lies in = sum(v^2) / sum(v))"""
+    v = np.asarray(g, float).ravel(); v = v[v > 0]
+    k = max(1, int(np.ceil(0.1 * len(v)))); top = np.partition(v, len(v) - k)[-k:]
+    return float(top.sum() / v.sum()), float(v.std() / v.mean()), len(v), float((v ** 2).sum() / v.sum())
 
 def compute(m, G, expected_pathways=None, tmap=None, raw=None):
     tmap = tmap or {}; P = lambda t: tmap.get(t, t)
@@ -121,11 +129,10 @@ def compute(m, G, expected_pathways=None, tmap=None, raw=None):
             for t in T:
                 g = G.get('%s_length.%s' % (KIND_NAMES[k], t))
                 if g is None or g.sum() <= 0: continue
-                dom = g > 0; nd = int(dom.sum())
-                v = g[dom].astype(float); tot_l = v.sum(); top = np.sort(v)[::-1][:max(1, int(np.ceil(0.1 * nd)))]
+                dom = g > 0; v = g[dom].astype(float); top10, cv, nd, _dens = pileup(g)
                 key = '%s.%s' % (KIND_NAMES[k], t)
-                res['pileup_top10.' + key] = single(float(top.sum() / tot_l), 'share of length in the densest 10%% of the %d voxels this neurite occupies' % nd)
-                res['pileup_cv.' + key] = single(float(v.std() / v.mean()))
+                res['pileup_top10.' + key] = single(top10, 'share of length in the densest 10%% of the %d voxels this neurite occupies' % nd)
+                res['pileup_cv.' + key] = single(cv)
                 if ndimage is not None:
                     hot = (g > CLUSTER_FACTOR * v.mean()) & dom
                     lab, n = ndimage.label(hot, structure=np.ones((3, 3, 3)))

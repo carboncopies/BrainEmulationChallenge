@@ -38,8 +38,7 @@ Rows say whether their reference was verified in the primary paper. The pathway 
 types and marks pathways the profile does not expect.
 
 **Current limits** (Dec 11 2026): the CA3 profile is well filled; the mushroom body profile is mostly empty (most rows show "unknown") and
-V1 is partly filled. Preparing a profile for each example, with a reason for every value, is the next step for the team. The report tabs do
-not yet explain each measure next to its result, and the pathway table and distance curves are only in `summary.txt` / `results.json`.
+V1 is partly filled. Preparing a profile for each example, with a reason for every value, is the next step for the team.
 NES model files saved before 2026-12-16 (file version 0) store every neurite twice and lose the axon/dendrite labels; the tester then
 infers them, so prefer the Netmorph folder where both exist. Files from NES with format version 1 store each neurite once with its label,
 and the Netmorph label, type and region of every cell. Optional: `--step1 FILE` evaluates a model against a versioned step-1 assumptions
@@ -58,9 +57,10 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 
   You can repeat `--model`; the report then has a model selector.
 - `--format auto|netmorph|nes`: `auto` detects the format, a folder with `*_net.txt.neurons` means NetMorph, and a file with a valid NES saver header means NES. For an alias that has both forms, `auto` picks NetMorph.
-- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (46 entries, 32 verified, 14 unverified); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
+- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (50 entries, 32 verified, 18 unverified; 4 of those are the pile-up design check, for which there is no literature); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
 - `--name LABEL` (one per `--model`) labels each model in the report.
 - `--voxel 20` sets the heat-map voxel size in µm.
+- `--even-draws 10` (added 2026-12-31) sets how often the even spread of the arbors is drawn for `pileup_crowding` (below); `0` turns it off. It takes 0.2 to 3 s per model.
 - `--region disc:cx,cy,cz,R,T` or `--region-from <NetMorph folder>` sets the model volume and centre. NES files carry no region geometry, so without this option the convex hull of the somata is used.
 - `--cell-types FILE|NETMORPH_DIR` supplies type names. NES files of version 1 store the Netmorph type of each cell, which is then the default; for older NES files they are inferred from the outgoing receptor type.
 - `--types-from netmorph|region` (added 2026-12-11): in Netmorph input, take each cell's type from the neuron file's type column (default) or from its region label. A profile can set this with `"type_source": "region"`; the mushroom body profile does, because there every cell grows from the pyramidal or interneuron template and the real type (PN, KC, MBON, APL) is the region.
@@ -91,7 +91,7 @@ Netmorph output, it takes the model volume from that output's region (`--region-
 ## Outputs (in `--out`)
 | file | content |
 |---|---|
-| `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Tabs: checks vs literature (status, evidence, reference, tissue, comments); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
+| `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Every part says what was measured and how to read it (texts in `rt/explain.py`). Tabs: checks vs literature (status, evidence, reference, tissue, comments); pathways (contacts per pathway, marked against the profile's expected ones, and connection probability against distance); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; pile-ups against an even spread; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
 | `results.json` | Every metric with all statistics, every literature comparison with its status, and the model metadata. |
 | `summary.txt` | Plain-text table of the literature comparisons. |
 | `grids/<model>/*.npy`, `grids.json` | Full-precision float32 grids (nx, ny, nz) with their origin, voxel size and units. There are length densities per kind × type, soma and synapse densities, and, for NES input, volume fractions. |
@@ -120,8 +120,13 @@ Definitions are in the docstring of `rt/extra.py`. In short:
 - several regions: Netmorph's space-separated region list is read; the model volume is the union of the region discs, and `cells_per_volume.<T>` uses the region(s) where type T sits. Each type's ball index is taken around its own region when regions differ.
 - pathways: a table of contacts per presynaptic -> postsynaptic type (share, connection probability, synapses per pair), marked against the profile's `"pathways": {"expected": [...]}`; `pathway.off_share` is the share of contacts on unlisted pathways.
 - reach (decision h / C-03): `targets_frac.<T>.to.<U>`, `conn_dist_ratio.<T>.to.<U>` with the full curve in `tables.conn_vs_distance`, `tip_path`, `tortuosity` (these two, and `syn_path_from_soma`, need the neurite trees: Netmorph output, or a NES model file of version 1 grown by Netmorph), `half_length_radius`, and the per-cell radial profile in `tables.own_radial`.
-- pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Report-only until the even-spread reference is computed.
+- pile-ups (decision i / A-04): `pileup_top10`, `pileup_cv`, `pileup_clusters`, `pileup_cluster_share`, taken from the heat map within each type's own footprint. Each depends on the number of cells and the region, so they are for reading, not for a gate.
+- pile-ups against an even spread (added 2026-12-31, `rt/evenspread.py`): `pileup_crowding.<K>.<T>` is how dense the place is where an average µm of the neurite lies, divided by the same when the model's own arbors are each turned by a random angle and put on cells spread evenly over the same region (mean of `--even-draws` draws; the same seed every time, so results repeat). 1 = no pile-up. The geometry is in the reference, so one fixed limit works for every model: gate it with a profile entry or a step-1 `tester` item such as `{"metric": "pileup_crowding.axon.pyramidal", "stat": "mean", "range": [null, 1.5]}`. On 11 networks dendrites (which nothing attracts) gave 0.94-1.06, axons without a ball 0.96-1.28, a network with known clumps 1.76-1.93, balled-up axons 2.8-49. An arbor coiled up on itself is not seen (see `tortuosity`); types with one cell get no value. `pileup_cv_even` and `pileup_top10_even` give the older measures for the even spread.
 - conductance (B-05, Dec 11): `g_in.<T>.from.<U>`, `g_exc.<T>`, `g_inh.<T>`: summed conductance x weight of incoming contacts per cell, in nS, from NES model files only. Inhibitory conductance is positive too, also for SC models, which store it as a negative number.
+
+Adding a measure: also add its explanation to `rt/explain.py`; `tests/test_report.py` fails without one.
+
+Regions: Netmorph's `disc` and (since 2026-12-31) `hexagon` shapes are read. A hexagon's `radius` in the results is that of the disc with the same area; `corner_radius` is Netmorph's own. Before, a hexagon model got the outline of its somata as volume, so its `cells_per_volume` was too high. Other shapes still do.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:

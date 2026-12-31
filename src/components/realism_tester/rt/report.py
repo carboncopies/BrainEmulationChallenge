@@ -17,9 +17,10 @@ def dequantise(d, shape):
     return v.reshape(shape[2], shape[1], shape[0]).transpose(2, 1, 0)
 
 from .compare import verification_counts, verification_text
+from . import explain
 
 def write(path, models, profile, generated):
-    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), verification=verification_counts(profile), verification_text=verification_text(profile), species=profile.get('species'), tissue=profile.get('tissue')), models=models)
+    payload = dict(generated=generated, profile=dict(name=profile['name'], description=profile.get('description', ''), path=profile.get('_path'), verification=verification_counts(profile), verification_text=verification_text(profile), species=profile.get('species'), tissue=profile.get('tissue'), pathways=profile.get('pathways')), explain=explain.payload(), models=models)
     data = json.dumps(payload, separators=(',', ':'), default=lambda o: None).replace('</', '<\\/')
     open(path, 'w').write(PAGE.replace('/*DATA*/null', data))
 
@@ -44,52 +45,84 @@ th{font-weight:600;color:var(--mut);position:sticky;top:0;background:var(--card)
 .grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}canvas{width:100%;height:auto;border:1px solid var(--line);border-radius:6px;background:#000;image-rendering:pixelated}
 .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:6px 0}label{white-space:nowrap}input[type=range]{width:160px}
 .sum span{margin-right:14px}pre{white-space:pre-wrap;word-break:break-word;font-size:12px}.small{font-size:12px}
-#rad{background:var(--card)}
+#rad{background:var(--card);image-rendering:auto}
+.exp{max-width:100ch;margin:4px 0 8px}.exp b{font-weight:600}
+.panels{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}.panels .card{margin:0}.panels svg{width:100%;height:auto;display:block}
+.panels text{font-size:11px;fill:var(--mut)}.panels .bar{fill:var(--acc)}.panels .few{opacity:.35}.panels .hit{fill:transparent}.panels .hit:hover{fill:var(--mut);fill-opacity:.12}
+#tip{position:fixed;pointer-events:none;background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;box-shadow:0 2px 8px rgba(0,0,0,.2);z-index:9}
+tr.fam th{background:var(--bg);color:var(--fg);position:static;padding-top:12px}tr.fam .exp{font-weight:400}tr.sel td{font-weight:600}
 </style></head><body>
 <header><h1>Realism tester</h1><label>Model <select id="msel"></select></label><span class="badge" id="vbadge" style="font-weight:600"></span><span class="mut small" id="hdr"></span></header>
 <main>
 <nav id="tabs"></nav>
-<section id="t_checks"></section><section id="t_heat" hidden></section><section id="t_radial" hidden></section><section id="t_all" hidden></section><section id="t_model" hidden></section>
-</main>
+<section id="t_checks"></section><section id="t_paths" hidden></section><section id="t_heat" hidden></section><section id="t_radial" hidden></section><section id="t_all" hidden></section><section id="t_model" hidden></section>
+</main><div id="tip" hidden></div>
 <script>
 const DATA=/*DATA*/null;
 const $=s=>document.querySelector(s), esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 function fmt(x){if(x==null||Number.isNaN(x))return '–';const a=Math.abs(x);if(a===0)return '0';if(a>=1e5||a<1e-3)return x.toExponential(2);if(a>=100)return x.toFixed(0);if(a>=10)return x.toFixed(1);return x.toFixed(3)}
-const TABS=[['checks','Checks vs literature'],['heat','3D heat map'],['radial','Radial profile'],['all','All metrics'],['model','Model']];
+const TABS=[['checks','Checks vs literature'],['paths','Pathways'],['heat','3D heat map'],['radial','Radial profile'],['all','All metrics'],['model','Model']];
 let M=null, cache={};
 function tabs(){const n=$('#tabs');n.innerHTML='';TABS.forEach(([k,l],i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(k);b.id='b_'+k;n.appendChild(b)});show('checks')}
 function show(k){TABS.forEach(([t])=>{$('#t_'+t).hidden=t!==k;$('#b_'+t).classList.toggle('on',t===k)});if(k==='heat')drawHeat();if(k==='radial')drawRadial()}
-const GROUPS=[['Cell-type proportions','proportion'],['Cells per volume / density per type','cells_per_volume'],['Total dendrite length per cell','length.dendrite'],['Total axon length per cell','length.axon'],
- ['Spherical range of dendrites (max reach per cell)','reach_max.dendrite'],['Spherical range of axons (max reach per cell)','reach_max.axon'],['Mean distance of dendrite from soma','reach_mean.dendrite'],['Mean distance of axon from soma','reach_mean.axon'],
- ['Target cells per cell (total, per target type)','targets'],['Source cells per cell (total, per source type)','sources'],['Connection probability','conn_prob'],['Synapses on axons (outgoing contacts per cell)','syn_axon'],
- ['Synapses on dendrites (incoming contacts per cell)','syn_dendrite'],['Contacts per connected pair','syn_per_pair'],['Heat map: centre / rim density (axon ball index)','ball_index']];
-function lit(r){if(r.range){const[a,b]=r.range;return (a==null?'≥?':fmt(a))+' – '+(b==null?'∞':fmt(b))}if(r.value!=null)return fmt(r.value)+(r.sd!=null?' ± '+fmt(r.sd):'');return 'TODO'}
+const EX=DATA.explain,FAM=EX.families;
+const inFam=(k,f)=>k===f||k.startsWith(f+'.');
+function famOf(k){let b=null;FAM.forEach(f=>{if(inFam(k,f.id)&&(!b||f.id.length>b.id.length))b=f});return b}
+const exp=t=>`<p class="exp small">${esc(t)}</p>`;
+const expF=f=>`<p class="exp small"><b>Measured:</b> ${esc(f.what)} <b>Reading it:</b> ${esc(f.read)}</p>`;
+function lit(r){if(r.range){const[a,b]=r.range;return a==null?'≤ '+fmt(b):b==null?'≥ '+fmt(a):fmt(a)+' – '+fmt(b)}if(r.value!=null)return fmt(r.value)+(r.sd!=null?' ± '+fmt(r.sd):'');return 'TODO'}
 function typeNames(){return (M.type_names||[]).map(t=>{const a=[t.n+(t.n===1?' cell':' cells')];if(t.model_type!==t.name)a.push('"'+t.model_type+'" in the model');
  const r=t.regions.filter(x=>x!==t.model_type);if(r.length)a.push((r.length>1?'regions ':'region ')+r.join(', '));return `<b>${esc(t.name)}</b> (${esc(a.join('; '))})`}).join(', ')}
 function checks(){
  const C=M.comparisons, cnt={};C.forEach(r=>cnt[r.status]=(cnt[r.status]||0)+1);
- let h=`<div class="card sum"><b>Profile ${esc(DATA.profile.name)}</b> <span class="mut">${esc(DATA.profile.description)}</span><div class="row">`+['pass','flag','unknown','info','n/a'].map(s=>`<span class="badge ${s=='n/a'?'na':s}">${s} ${cnt[s]||0}</span>`).join(' ')+`</div>
+ let h=exp(EX.tabs.checks)+`<div class="card sum"><b>Profile ${esc(DATA.profile.name)}</b> <span class="mut">${esc(DATA.profile.description)}</span><div class="row">`+['pass','flag','unknown','info','n/a'].map(s=>`<span class="badge ${s=='n/a'?'na':s}">${s} ${cnt[s]||0}</span>`).join(' ')+`</div>
  <div class="small">Cell types here: ${typeNames()}. <span class="mut">The network viewer shows the model's own names.</span></div>
  <div class="small mut">pass = inside the literature range (or within ${M.defaults.sd_k} SD, or within ±${M.defaults.tolerance_rel*100}% of a single value); flag = outside; unknown = no literature number yet (TODO); info = not like-for-like (e.g. whole-cell axon vs a local patch); n/a = the model has no such metric. Verification status of this profile: ${esc(DATA.profile.verification_text)}. Check the evidence column per row.</div></div>`;
- for(const[title,pre] of GROUPS){
-  const keys=Object.keys(M.metrics).filter(k=>k===pre||k.startsWith(pre+'.')).filter(k=>!(pre==='targets'||pre==='sources'||pre==='syn_axon'||pre==='syn_dendrite')||true);
-  if(!keys.length&&!C.some(r=>r.metric.startsWith(pre)))continue;
-  h+=`<h2>${esc(title)}</h2>`;const cm=M.comments[pre];if(cm)h+=`<p class="mut small">${esc(cm)}</p>`;
+ const fams=FAM.slice(),other=C.filter(r=>!famOf(r.metric));if(other.length)fams.push({id:null,title:'Other entries in the profile',what:'Numbers this profile gives for scale.',read:'The tester has no such measure for a model.',always:true});
+ for(const f of fams){const pre=f.id,mine=k=>{const g=famOf(k);return pre===null?!g:!!g&&g.id===pre},own=C.filter(r=>mine(r.metric));
+  const keys=pre===null?[]:Object.keys(M.metrics).filter(mine);
+  if(!own.length&&!(f.always&&keys.length))continue;
+  h+=`<h2>${esc(f.title)}</h2>`+expF(f);const cm=M.comments[pre];if(cm)h+=`<p class="exp mut small"><b>This profile:</b> ${esc(cm)}</p>`;
   h+=`<div class="tw"><table><tr><th>metric</th><th>n</th><th>mean</th><th>median</th><th>min – max</th><th>literature</th><th>status</th><th>evidence / reference / tissue</th><th>comment</th></tr>`;
   for(const k of keys){const m=M.metrics[k], rows=C.filter(r=>r.metric===k);
    const base=`<td>${esc(k)}${m.note?'<div class="small mut">'+esc(m.note)+'</div>':''}</td><td class="n">${m.n??''}</td><td class="n">${fmt(m.mean)}</td><td class="n">${fmt(m.median)}</td><td class="n">${fmt(m.min)} – ${fmt(m.max)}</td>`;
    if(!rows.length){h+=`<tr>${base}<td class="mut">–</td><td><span class="badge unknown">unknown</span></td><td class="mut small">no entry in profile</td><td class="small">${esc(M.comments[k]||'')}</td></tr>`;continue}
    rows.forEach((r,i)=>{h+=`<tr>${i?'<td></td><td></td><td></td><td></td><td></td>':base}<td class="n">${lit(r)} <span class="mut">${esc(r.unit||'')}</span>${r.stat!=='mean'?' ('+esc(r.stat)+')':''}</td><td><span class="badge ${r.status=='n/a'?'na':r.status}">${r.status}</span>${r.derived_estimate?'<div class="small mut">derived estimate</div>':''}</td>
    <td class="small"><b>${r.verified?'verified':'unverified'}</b> · ${esc(r.evidence)}<br>${esc(r.reference)}<br><span class="mut">${esc(r.source_tissue)}</span></td><td class="small">${esc(r.comment||M.comments[k]||'')}</td></tr>`})}
-  C.filter(r=>r.metric.startsWith(pre)&&!M.metrics[r.metric]).forEach(r=>{h+=`<tr><td>${esc(r.metric)}</td><td></td><td class="n">–</td><td class="n">–</td><td></td><td class="n">${lit(r)}</td><td><span class="badge ${r.status=='n/a'?'na':r.status}">${r.status}</span></td><td class="small">${esc(r.evidence)}<br>${esc(r.reference)}</td><td class="small">model has no such metric</td></tr>`});
+  own.filter(r=>!M.metrics[r.metric]).forEach(r=>{h+=`<tr><td>${esc(r.metric)}</td><td></td><td class="n">–</td><td class="n">–</td><td></td><td class="n">${lit(r)}</td><td><span class="badge ${r.status=='n/a'?'na':r.status}">${r.status}</span></td><td class="small">${esc(r.evidence)}<br>${esc(r.reference)}</td><td class="small">model has no such metric</td></tr>`});
   h+='</table></div>'}
  $('#t_checks').innerHTML=h}
-function allm(){let h='<h2>All computed metrics</h2><p class="mut small">Type names are the profile\'s (model names mapped by the profile type_map: '+esc(JSON.stringify(M.type_map))+').</p><div class="tw"><table><tr><th>metric</th><th>n</th><th>mean</th><th>median</th><th>sd</th><th>min</th><th>p10</th><th>p90</th><th>max</th><th>note</th></tr>';
- for(const k of Object.keys(M.metrics).sort()){const m=M.metrics[k];h+=`<tr><td>${esc(k)}</td><td class="n">${m.n??''}</td>`+['mean','median','sd','min','p10','p90','max'].map(s=>`<td class="n">${fmt(m[s])}</td>`).join('')+`<td class="small mut">${esc(m.note||'')}</td></tr>`}
+function allm(){let h='<h2>All computed metrics</h2>'+exp(EX.tabs.all)+'<p class="mut small">Type names are the profile\'s (model names mapped by the profile type_map: '+esc(JSON.stringify(M.type_map))+').</p><div class="tw"><table><tr><th>metric</th><th>n</th><th>mean</th><th>median</th><th>sd</th><th>min</th><th>p10</th><th>p90</th><th>max</th><th>note</th></tr>';
+ const keys=Object.keys(M.metrics).sort(),row=k=>{const m=M.metrics[k];return `<tr><td>${esc(k)}</td><td class="n">${m.n??''}</td>`+['mean','median','sd','min','p10','p90','max'].map(s=>`<td class="n">${fmt(m[s])}</td>`).join('')+`<td class="small mut">${esc(m.note||'')}</td></tr>`};
+ FAM.concat([null]).forEach(f=>{const ks=keys.filter(k=>{const g=famOf(k);return f?!!g&&g.id===f.id:!g});if(!ks.length)return;
+  h+=`<tr class="fam"><th colspan="10">${f?esc(f.title)+expF(f):'Not explained yet'}</th></tr>`+ks.map(row).join('')});
  $('#t_all').innerHTML=h+'</table></div>'}
-function modelTab(){const mt=M.meta;let h=`<h2>Model</h2><div class="card"><table>`;
+// ---------- pathways
+const DBIN=50,FEW=10,pct=x=>x?(x<.001?'< 0.1':(100*x).toFixed(1))+'%':'0%';
+function pathsTab(){const T=M.tables||{},P=T.pathways||[],D=T.conn_vs_distance||{},pp=DATA.profile.pathways||{},why=pp.reasons||{};
+ let h='<h2>Pathways</h2>'+exp(EX.tabs.paths);const off=M.metrics['pathway.off_share'];
+ h+='<h3>Contacts per pathway</h3>'+exp(EX.tabs.pathway_table);
+ if(off)h+=`<p class="exp small"><b>${pct(off.mean)} of all contacts</b> are on pathways this profile does not list as expected.${pp.status?' <span class="mut">Status of that list: '+esc(pp.status)+'</span>':''}</p>`;
+ else h+='<p class="exp small">This profile has no list of expected pathways.</p>';
+ h+='<div class="tw"><table><tr><th>pathway</th><th>contacts</th><th>share</th><th>connection probability</th><th>contacts per pair</th><th>expected</th><th>why expected</th></tr>'+P.map(r=>{const k=r.pre+'->'+r.post;
+  return `<tr><td>${esc(r.pre)} → ${esc(r.post)}</td><td class="n">${r.contacts}</td><td class="n">${pct(r.share)}</td><td class="n">${fmt(r.conn_prob)}</td><td class="n">${r.syn_per_pair_median==null?'–':+r.syn_per_pair_median.toFixed(1)}</td><td>${r.expected==null?'–':r.expected?'yes':r.contacts?'<b class="flag">no</b>':'no'}</td><td class="small mut">${r.expected?esc(why[k]||''):''}</td></tr>`}).join('')+'</table></div>';
+ const ks=P.filter(r=>r.contacts).map(r=>r.pre+'->'+r.post).filter(k=>D[k]);
+ h+='<h3>Connection probability against distance</h3>'+exp(EX.tabs.distance);
+ if(!ks.length)h+='<p class="mut small">No pairs to show.</p>';
+ let top=0;ks.forEach(k=>D[k].p.forEach((p,i)=>{if(p!=null&&D[k].pairs[i]>=FEW)top=Math.max(top,p)}));top=[.05,.1,.2,.4,.6,.8,1].find(x=>x>=top)||1;const xm=Math.max(DBIN,...ks.map(k=>D[k].edges_um[D[k].edges_um.length-1]));
+ h+='<div class="panels">'+ks.map(k=>`<div class="card"><b class="small">${esc(k.replace('->',' → '))}</b>${panel(D[k],P.find(r=>r.pre+'->'+r.post===k),top,xm)}</div>`).join('')+'</div>';
+ h+='<details><summary class="small">The same numbers as a table</summary><div class="tw"><table><tr><th>pathway</th><th>distance (µm)</th><th>pairs</th><th>connected</th><th>probability</th></tr>'+ks.map(k=>D[k].pairs.map((n,i)=>n?`<tr><td>${esc(k.replace('->',' → '))}</td><td class="n">${D[k].edges_um[i]} – ${D[k].edges_um[i+1]}</td><td class="n">${n}</td><td class="n">${D[k].connected[i]}</td><td class="n">${fmt(D[k].p[i])}</td></tr>`:'').join('')).join('')+'</table></div></details>';
+ $('#t_paths').innerHTML=h;const tip=$('#tip');$('#t_paths').querySelectorAll('.hit').forEach(e=>{e.onmousemove=v=>{tip.textContent=e.dataset.t;tip.hidden=false;tip.style.left=Math.min(v.clientX+12,innerWidth-tip.offsetWidth-8)+'px';tip.style.top=(v.clientY+14)+'px'};e.onmouseleave=()=>tip.hidden=true})}
+function panel(d,r,top,xm){const W=300,H=170,l=34,b=30,t=8,rr=6,X=x=>l+x/xm*(W-l-rr),Y=p=>H-b-Math.min(p,top)/top*(H-b-t);let s=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="connection probability against soma distance">`;
+ [0,.5,1].forEach(f=>{s+=`<line x1="${l}" x2="${W-rr}" y1="${Y(f*top)}" y2="${Y(f*top)}" stroke="var(--line)"/><text x="${l-4}" y="${Y(f*top)+4}" text-anchor="end">${+(f*top).toFixed(3)}</text>`});
+ d.pairs.forEach((n,i)=>{const x0=X(d.edges_um[i]),x1=X(d.edges_um[i+1]),p=d.p[i];if(p!=null){const y=Y(p),w=Math.max(1,x1-x0-2),q=Math.min(3,w/2,H-b-y);if(p>0)s+=`<path class="bar${n<FEW?' few':''}" d="M${x0+1} ${H-b}V${y+q}q0 ${-q} ${q} ${-q}h${w-2*q}q${q} 0 ${q} ${q}V${H-b}z"/>`}
+  s+=`<rect class="hit" x="${x0}" y="${t}" width="${x1-x0}" height="${H-b-t}" data-t="${d.edges_um[i]} – ${d.edges_um[i+1]} µm: ${n?`${d.connected[i]} of ${n} pairs connected (${(100*p).toFixed(0)}%)`:'no pairs'}"/>`});
+ if(r)s+=`<line x1="${l}" x2="${W-rr}" y1="${Y(r.conn_prob)}" y2="${Y(r.conn_prob)}" stroke="var(--fg)" stroke-dasharray="4 4" pointer-events="none"/>`;
+ const st=xm>1200?400:xm>600?200:xm>250?100:50;for(let x=0;x<=xm;x+=st)s+=`<text x="${X(x)}" y="${H-b+13}" text-anchor="${X(x)>W-14?'end':'middle'}">${x}</text>`;
+ return s+`<text x="${(l+W)/2}" y="${H-3}" text-anchor="middle">distance between somata (µm)</text></svg>`}
+function modelTab(){const mt=M.meta;let h=`<h2>Model</h2>${exp(EX.tabs.model)}<div class="card"><table>`;
  const rows=[['name',M.name],['input format',mt.input_format],['path',mt.path],['cells',JSON.stringify(M.info.types)],['volume',fmt(M.info.volume_um3)+' um³ — '+M.info.volume_source],['region',JSON.stringify(M.region)],['neurite segments',M.info.n_segments],['synaptic contacts',M.info.n_contacts+' ('+(mt.contact_rule||'')+')'],['autapse contacts',M.info.n_autapse_contacts],['axon/dendrite labels',mt.axon_dendrite_labels],['radii',mt.radii],['cell types',mt.cell_type_source||'from input'],['grid',`${M.grid.shape.join(' × ')} voxels of ${M.grid.voxel_um} um, origin ${M.grid.origin_um.map(fmt).join(', ')}`],['length check (um)',JSON.stringify(M.grid.length_check_um)]];
- rows.forEach(([a,b])=>h+=`<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`);h+='</table></div>';
+ rows.forEach(([a,b])=>h+=`<tr><th>${esc(a)}</th><td style="overflow-wrap:anywhere">${esc(b)}</td><td class="small mut" style="min-width:260px">${esc(EX.model[a]||'')}</td></tr>`);h+='</table></div>';
  if(M.notes&&M.notes.length)h+='<h3>Notes</h3><ul>'+M.notes.map(n=>'<li>'+esc(n)+'</li>').join('')+'</ul>';
  h+='<h3>Raw metadata</h3><pre class="card">'+esc(JSON.stringify(Object.assign({},mt,{cell_labels:(mt.cell_labels||[]).length+' labels'}),null,1))+'</pre>';$('#t_model').innerHTML=h}
 // ---------- heat map
@@ -98,23 +131,26 @@ function cmap(t){t=Math.max(0,Math.min(1,t));const x=t*4,i=Math.min(3,Math.floor
 function grid(key){const id=M.name+'|'+key;if(cache[id])return cache[id];const g=M.grids[key];const bin=atob(g.b64),n=bin.length,v=new Float32Array(n),L=Math.log(g.vmax/g.vmin||1);
  for(let i=0;i<n;i++){const q=bin.charCodeAt(i);v[i]=q?g.vmin*Math.exp((q-1)/254*L):0}return cache[id]={v,vmin:g.vmin,vmax:g.vmax,unit:g.unit}}
 function heatUI(){const keys=Object.keys(M.grids);const S=M.grid.shape;
- let h=`<h2>3D density heat map</h2><p class="mut small">Neurite length density per ${M.grid.voxel_um} um voxel (km/mm³ = um of neurite per um³); soma and synapse grids in counts/mm³. Each view is one slice, ${M.grid.voxel_um} um thick, starting at the region centre. (The side and top views in the network viewer add up all fibre along the line of sight instead.) Pick a grid, then move the slice sliders; "View" crops to the region (R = region radius). "Max projection" collapses the third axis. The 3D view shows voxels above the threshold; drag to rotate.</p>
+ let h=`<h2>3D density heat map</h2>${exp(EX.tabs.heat)}<p class="mut small">Voxels are ${M.grid.voxel_um} um wide. Each view is one slice, ${M.grid.voxel_um} um thick, starting at the region centre. (The side and top views in the network viewer add up all fibre along the line of sight instead.) Pick a grid, then move the slice sliders; "View" crops to the region (R = region radius). "Max projection" collapses the third axis. The 3D view shows voxels above the threshold; drag to rotate.</p>
  <div class="row"><label>Grid <select id="gsel">${keys.map(k=>`<option ${k==='axon_length.all'?'selected':''}>${k}</option>`).join('')}</select></label>
- <label>Scale <select id="gsc"><option value="log">log</option><option value="lin">linear</option></select></label><label>View <select id="gview"><option value="3">region ±3R</option><option value="1.5">region ±1.5R</option><option value="0">whole grid</option></select></label><label><input type="checkbox" id="gmip"> max projection</label><span id="gleg" class="small mut"></span></div>
+ <label>Scale <select id="gsc"><option value="log">log</option><option value="lin">linear</option></select></label><label>View <select id="gview"><option value="3">region ±3R</option><option value="1.5">region ±1.5R</option><option value="0">whole grid</option></select></label><label><input type="checkbox" id="gmip"> max projection</label><span id="gleg" class="small mut"></span></div><p class="exp small" id="gexp"></p>
  <div class="row"><label>z (XY) <input type="range" id="sz" min="0" max="${S[2]-1}"></label><label>y (XZ) <input type="range" id="sy" min="0" max="${S[1]-1}"></label><label>x (YZ) <input type="range" id="sx" min="0" max="${S[0]-1}"></label><span id="spos" class="small mut"></span></div>
- <div class="grid3"><div><div class="small">XY (top view)</div><canvas id="cxy"></canvas></div><div><div class="small">XZ (side view)</div><canvas id="cxz"></canvas></div><div><div class="small">YZ (side view)</div><canvas id="cyz"></canvas></div></div>
- <h3>3D view</h3><div class="row"><label>threshold (fraction of max, log scale) <input type="range" id="thr" min="0" max="100" value="35"></label><span class="small mut" id="npts"></span></div><canvas id="c3d" width="640" height="480" style="max-width:640px;cursor:grab"></canvas>`;
+ <div class="grid3"><div><div class="small">XY (top view): a slice at one depth z</div><canvas id="cxy"></canvas></div><div><div class="small">XZ (side view): a slice at one y, depth upwards</div><canvas id="cxz"></canvas></div><div><div class="small">YZ (side view): a slice at one x, depth upwards</div><canvas id="cyz"></canvas></div></div>
+ <h3>Pile-ups against an even spread</h3>${exp(EX.tabs.heat_pile)}<div class="tw" id="gpile"></div>
+ <h3>3D view</h3>${exp(EX.tabs.heat_3d)}<div class="row"><label>threshold (fraction of max, log scale) <input type="range" id="thr" min="0" max="100" value="35"></label><span class="small mut" id="npts"></span></div><canvas id="c3d" width="640" height="480" style="max-width:640px;cursor:grab"></canvas>`;
  $('#t_heat').innerHTML=h;const cu=M.radial.centre_um,C=(i)=>Math.max(0,Math.min(S[i]-1,Math.floor((cu[i]-M.grid.origin_um[i])/M.grid.voxel_um)));$('#sz').value=C(2);$('#sy').value=C(1);$('#sx').value=C(0);
  ['gsel','gsc','gmip','sz','sy','sx','gview'].forEach(i=>$('#'+i).oninput=drawHeat);$('#thr').oninput=draw3d;let drag=null;const c=$('#c3d');
  c.onmousedown=e=>drag=[e.clientX,e.clientY];window.onmouseup=()=>drag=null;c.onmousemove=e=>{if(!drag)return;rot[0]+=(e.clientX-drag[0])*0.01;rot[1]+=(e.clientY-drag[1])*0.01;drag=[e.clientX,e.clientY];draw3d()}}
 let rot=[0.6,-0.9];
+function pileTable(key){const m=M.metrics,ks=Object.keys(m).filter(k=>k.startsWith('pileup_cv.')).map(k=>k.slice(10)),v=(p,k)=>(m[p+'.'+k]||{}).mean,rg=e=>e?`${fmt(e.mean)} <span class="mut">(${fmt(e.min)} – ${fmt(e.max)})</span>`:'–',g=key.replace('_length.','.');
+ return '<table><tr><th>neurite</th><th>crowding</th><th>unevenness</th><th>even</th><th>densest tenth</th><th>even</th><th>dense clusters</th><th>length in them</th><th>crowding from</th></tr>'+ks.map(k=>`<tr${k===g?' class="sel"':''}><td>${esc(k)}</td><td class="n"><b>${fmt(v('pileup_crowding',k))}</b></td><td class="n">${fmt(v('pileup_cv',k))}</td><td class="n">${rg(m['pileup_cv_even.'+k])}</td><td class="n">${fmt(v('pileup_top10',k))}</td><td class="n">${rg(m['pileup_top10_even.'+k])}</td><td class="n">${v('pileup_clusters',k)??'–'}</td><td class="n">${fmt(v('pileup_cluster_share',k))}</td><td class="small mut">${esc((m['pileup_crowding.'+k]||{}).note||'no even spread: fewer than 2 cells, or turned off')}</td></tr>`).join('')+'</table>'}
 function val2t(v,g,lg){if(v<=0)return -1;return lg?Math.log(v/g.vmin)/Math.log(g.vmax/g.vmin):v/g.vmax}
 function slice(cv,W,H,get,g,lg,sx,sy){cv.width=W;cv.height=H;const ctx=cv.getContext('2d'),im=ctx.createImageData(W,H);
  for(let j=0;j<H;j++)for(let i=0;i<W;i++){const v=get(i,H-1-j),t=val2t(v,g,lg),o=4*(j*W+i);if(t<0){im.data[o]=0;im.data[o+1]=0;im.data[o+2]=0}else{const c=cmap(t);im.data[o]=c[0];im.data[o+1]=c[1];im.data[o+2]=c[2]}im.data[o+3]=255}
  ctx.putImageData(im,0,0);cv.style.aspectRatio=W+'/'+H}
 function crop(){const S=M.grid.shape,f=+$('#gview').value,o=M.grid.origin_um,vx=M.grid.voxel_um,c=M.radial.centre_um,R=M.radial.R_um;
  return [0,1,2].map(a=>{if(!f)return[0,S[a]];const lo=Math.max(0,Math.floor((c[a]-f*R-o[a])/vx)),hi=Math.min(S[a],Math.ceil((c[a]+f*R-o[a])/vx));return hi>lo?[lo,hi]:[0,S[a]]})}
-function drawHeat(){if(!$('#gsel'))heatUI();const key=$('#gsel').value,g=grid(key),S=M.grid.shape,[nx,ny,nz]=S,lg=$('#gsc').value==='log',mip=$('#gmip').checked,v=g.v;
+function drawHeat(){if(!$('#gsel'))heatUI();const key=$('#gsel').value;$('#gexp').textContent=(EX.grids[key.split('.')[0]]||'')+' Shown now: '+(key.endsWith('.all')?'all cells.':'only cells of type '+key.split('.').slice(1).join('.')+'.');$('#gpile').innerHTML=pileTable(key);const g=grid(key),S=M.grid.shape,[nx,ny,nz]=S,lg=$('#gsc').value==='log',mip=$('#gmip').checked,v=g.v;
  const ix=(x,y,z)=>x+nx*(y+ny*z),z0=+$('#sz').value,y0=+$('#sy').value,x0=+$('#sx').value,o=M.grid.origin_um,vx=M.grid.voxel_um;
  const mx=(f,a,b)=>{let m=0;for(let k=a;k<b;k++){const q=f(k);if(q>m)m=q}return m};const [[xa,xb],[ya,yb],[za,zb]]=crop();
  slice($('#cxy'),xb-xa,yb-ya,(i,j)=>mip?mx(k=>v[ix(xa+i,ya+j,k)],za,zb):v[ix(xa+i,ya+j,z0)],g,lg);slice($('#cxz'),xb-xa,zb-za,(i,j)=>mip?mx(k=>v[ix(xa+i,k,za+j)],ya,yb):v[ix(xa+i,y0,za+j)],g,lg);slice($('#cyz'),yb-ya,zb-za,(i,j)=>mip?mx(k=>v[ix(k,ya+i,za+j)],xa,xb):v[ix(x0,ya+i,za+j)],g,lg);
@@ -127,11 +163,11 @@ function draw3d(){const c=$('#c3d');if(!c)return;const key=$('#gsel').value,g=gr
  $('#npts').textContent=pts.length+' voxels shown'}
 // ---------- radial
 function radialUI(){const P=M.radial,keys=Object.keys(P.series);
- let h=`<h2>Radial profile</h2><p class="mut small">Neurite length density against the cylindrical distance r from the centre (${esc(P.centre_source)}; centre ${P.centre_um.map(fmt).join(', ')} um, R = ${fmt(P.R_um)} um). "Slab" counts only neurite within ±${fmt(P.slab_half_thickness_um)} um of the centre plane (km/mm³); "column" integrates over all z (um per um² of annulus). A peak at small r that falls towards the rim is the axon ball. Dashed lines: R/3, 2R/3, R.</p>
+ let h=`<h2>Radial profile</h2>${exp(EX.tabs.radial)}<p class="mut small">Neurite length density against the cylindrical distance r from the centre (${esc(P.centre_source)}; centre ${P.centre_um.map(fmt).join(', ')} um, R = ${fmt(P.R_um)} um). "Slab" counts only neurite within ±${fmt(P.slab_half_thickness_um)} um of the centre plane (km/mm³); "column" integrates over all z (um per um² of annulus). A peak at small r that falls towards the rim is the axon ball. Dashed lines: R/3, 2R/3, R.</p>
  <div class="row"><label>Mode <select id="rmode"><option value="slab_km_per_mm3">slab (km/mm³)</option><option value="column_um_per_um2">column (um/um²)</option></select></label><label><input type="checkbox" id="rlog"> log y</label></div>
  <div class="row small">${keys.map((k,i)=>`<label><input type="checkbox" class="rk" value="${k}" ${k.endsWith('.all')?'':'checked'}> ${k}</label>`).join(' ')}</div>
  <canvas id="rad" width="900" height="420" style="background:var(--card)"></canvas>
- <h3>Ball index (centre density / rim density, slab)</h3><table style="max-width:600px"><tr><th>series</th><th>ball index</th></tr>${keys.map(k=>`<tr><td>${k}</td><td class="n">${fmt(P.ball_index[k])}</td></tr>`).join('')}</table>`;
+ <h3>Ball index (centre density / rim density, slab)</h3>${exp(EX.tabs.ball)}<table style="max-width:600px"><tr><th>series</th><th>ball index</th><th>measured</th></tr>${keys.map(k=>{const b=M.metrics['ball_index.'+k];return `<tr><td>${k}</td><td class="n">${fmt(b?b.mean:P.ball_index[k])}</td><td class="small mut">${esc(b&&b.note||'')}</td></tr>`}).join('')}</table>`;
  $('#t_radial').innerHTML=h;['rmode','rlog'].forEach(i=>$('#'+i).oninput=drawRadial);document.querySelectorAll('.rk').forEach(e=>e.oninput=drawRadial)}
 const PAL=['#2f6fb0','#d1603d','#3a9a5b','#8a5fc0','#b58b00','#c23b7a','#4aa3b5','#777'];
 function drawRadial(){if(!$('#rad'))radialUI();const P=M.radial,c=$('#rad'),ctx=c.getContext('2d'),mode=$('#rmode').value,lg=$('#rlog').checked,E=P.r_edges_um,mid=E.slice(0,-1).map((e,i)=>(e+E[i+1])/2);
@@ -145,7 +181,7 @@ function drawRadial(){if(!$('#rad'))radialUI();const P=M.radial,c=$('#rad'),ctx=
  ctx.setLineDash([4,4]);[P.R_um/3,2*P.R_um/3,P.R_um].forEach(x=>{ctx.beginPath();ctx.moveTo(X(x),t);ctx.lineTo(X(x),H-b);ctx.stroke()});ctx.setLineDash([]);
  sel.forEach((k,i)=>{ctx.strokeStyle=PAL[i%PAL.length];ctx.lineWidth=2;ctx.beginPath();P.series[k][mode].forEach((v,j)=>{const x=X(mid[j]),y=Y(v);j?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();ctx.fillStyle=PAL[i%PAL.length];ctx.fillText(k,W-r-170,t+14+14*i)});ctx.lineWidth=1}
 function load(i){M=DATA.models[i];$('#vbadge').textContent='profile '+DATA.profile.name+': '+DATA.profile.verification.verified+' verified / '+DATA.profile.verification.unverified+' unverified';$('#vbadge').title=DATA.profile.verification_text;$('#hdr').textContent=`profile ${DATA.profile.name} · generated ${DATA.generated} · ${M.meta.input_format} · ${M.meta.path}`;
- ['t_heat','t_radial'].forEach(t=>$('#'+t).innerHTML='');checks();allm();modelTab();const vis=TABS.find(([k])=>!$('#t_'+k).hidden);show(vis?vis[0]:'checks')}
+ ['t_heat','t_radial'].forEach(t=>$('#'+t).innerHTML='');checks();pathsTab();allm();modelTab();const vis=TABS.find(([k])=>!$('#t_'+k).hidden);show(vis?vis[0]:'checks')}
 DATA.models.forEach((m,i)=>{const o=document.createElement('option');o.value=i;o.textContent=m.name;$('#msel').appendChild(o)});$('#msel').onchange=e=>load(+e.target.value);
 const HP=new URLSearchParams(location.hash.slice(1));const m0=Math.min(+(HP.get('model')||0),DATA.models.length-1);$('#msel').value=m0;tabs();load(m0);if(HP.get('tab'))show(HP.get('tab'));
 document.title='Realism tester: '+DATA.models.map(m=>m.name).join(', ');
