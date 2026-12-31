@@ -56,6 +56,11 @@ TABS = {
  'heat_3d': 'All voxels above the threshold, seen from the side; drag to turn. The brighter, the denser. Raise the threshold to see only the densest places: one lump in the middle is a ball, several lumps are separate pile-ups.',
  'radial': 'How dense the neurite is at each distance from the centre of the region, all cells of a type together.',
  'ball': 'Density in the inner third of the radius divided by the density in the outer third, in the slab. About 1 = as dense in the centre as at the rim; far above 1 = balled up in the centre; 1e9 = nothing at the rim. A small region gives up to about 2 without any pile-up, because fewer cells reach the rim.',
+ 'dynamics': 'What the cells do in a simulation, measured from recorded spikes. It is filled only when such a recording is found; all other tabs are about structure. The tester has no targets for dynamics yet, so it does not judge them. Only trials that come with the experimenter\'s own criteria get a verdict.',
+ 'dyn_activity': 'All spikes in the recording, by type of cell. The rate is averaged over all cells of the type and the whole run, stimulation included.',
+ 'dyn_recall': 'Each row is one kind of cue in one recording. full, p75, p50, p25 = that share of the memory is made to fire; p1 = a single member; unrel = cells outside the memory; blank = no cue. "cue 4 of 8" = 4 of the 8 cells of the memory. Rows with the same cue are next to each other, so runs with inhibition (GABA) on and off compare directly.',
+ 'dyn_background': 'Spikes of principal cells more than 500 ms after any cue. Without background input in the run this is 0 unless the network keeps itself active, so it then says nothing about spontaneous activity.',
+ 'dyn_score': 'The stimulation trials scored against the criteria the experimenter stored with them. These are the experimenter\'s own targets, not those of the tester\'s profile.',
  'all': 'Every number the tester computed, also those the profile has nothing to compare with. n = how many cells, pairs or contacts; sd = standard deviation; p10 and p90 = the values that 10% and 90% of them stay below. Measures with n = 1 are one number for the whole model.',
  'model': 'Which model was tested, how the tester read it, and what it had to assume. Check this first when a result looks odd.',
 }
@@ -76,6 +81,21 @@ MODEL_ROWS = {
  'length check (um)': 'Total length in the model and in the heat map; they should be the same.',
 }
 
+# (added 2026-12-31) the dynamic measures (rt/dynamics.py): id there, column title, what was measured, how to read it
+DYNAMICS = [
+ ('recall_fraction', 'Recalled', 'Of the members of the memory that were not in the cue, the share that fires within 50 ms after the cue. Members are the principal cells that spiked while the memory was encoded.', 'Only 100% is completion. Less is a partial recall; whether that is of use to a circuit downstream is not judged.'),
+ ('core', 'Core / sometimes / never', 'Of the members tested: how many were retrieved in at least 80% of the events in which they were not in the cue, how many in fewer, and how many never.', 'The core is the memory this cue really brings back. Many "sometimes" means the recall depends on which cells are in the cue.'),
+ ('latency_ms', 'First spike after', 'For each event, the median time from the cue to the first spike of the retrieved members, in ms; the median over the events is shown.', 'A few ms: recall in one or two steps from cell to cell.'),
+ ('latency_sd_ms', 'Spread', 'For each event, the standard deviation of those first-spike times, in ms; the median over the events is shown.', 'A wide spread means recall unfolds step by step, so inhibition may cut off the late members.'),
+ ('spikes_per_member', 'Spikes per member', 'The number of spikes of each member that fires in the 50 ms, cued ones too; the median.', '1 = single spikes.'),
+ ('burst_fraction', 'Bursts', 'Of the members that fire, the share with two spikes less than 6 ms apart.', 'Real CA3 cells do burst; a reference value has still to be chosen.'),
+ ('duration_ms', 'Duration', 'Time from the cue to the last spike of any principal cell within 500 ms, in ms: the median and the longest.', 'Recall should end by itself, quickly. A value near 500 ms, or near the time to the next cue, means it does not.'),
+ ('late_spikes', 'Late spikes', 'Spikes of principal cells from 100 ms to 2.5 s after the cue, all events together. The next cue ends the count.', '0 = the activity has ended. A dash means the cues follow each other too quickly to tell.'),
+ ('inhibition_delay_ms', 'Interneurons after', 'Time from the first spike of a retrieved member to the next spike of an interneuron, in ms; the median.', 'Shorter than the spread of the recall means inhibition arrives while recall is still going on.'),
+ ('spurious', 'Spurious cells', 'Principal cells that fire within 50 ms although they are neither in the cue nor in the memory, all events together.', '0 = the recall stays within the memory.'),
+ ('spikes_per_cue_spike', 'Spikes per cue spike', 'Only for cues of cells outside the memory: spikes of the other principal cells divided by the spikes of the cue cells.', 'Below 1 = activity that starts outside the memory does not spread.'),
+]
+
 def family(metric):
     """The explained family a metric id belongs to (longest match), or None."""
     best = None
@@ -84,4 +104,4 @@ def family(metric):
     return best
 
 def payload():
-    return dict(families=[dict(id=i, title=t, what=w, read=r, always=a) for i, t, w, r, a in FAMILIES], tabs=TABS, grids=GRIDS, model=MODEL_ROWS)
+    return dict(families=[dict(id=i, title=t, what=w, read=r, always=a) for i, t, w, r, a in FAMILIES], tabs=TABS, grids=GRIDS, model=MODEL_ROWS, dynamics=[dict(id=i, title=t, what=w, read=r) for i, t, w, r in DYNAMICS])
