@@ -57,7 +57,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 
   You can repeat `--model`; the report then has a model selector.
 - `--format auto|netmorph|nes`: `auto` detects the format, a folder with `*_net.txt.neurons` means NetMorph, and a file with a valid NES saver header means NES. For an alias that has both forms, `auto` picks NetMorph.
-- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (50 entries, 32 verified, 18 unverified; 4 of those are the pile-up design check, for which there is no literature); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
+- `--profile ca3_verified (default) | ca3 | drosophila_mushroom_body | v1 | path/to/profile.json`. The default is `ca3_verified` (67 entries, 47 verified, 20 unverified; 4 of those are the pile-up design check, for which there is no literature); the old `ca3` has no verified entry. The profile name and its verified/unverified counts are printed on stdout, in `summary.txt` and `results.json`, and shown in the HTML header.
 - `--name LABEL` (one per `--model`) labels each model in the report.
 - `--voxel 20` sets the heat-map voxel size in µm.
 - `--even-draws 10` (added 2026-12-31) sets how often the even spread of the arbors is drawn for `pileup_crowding` (below); `0` turns it off. It takes 0.2 to 3 s per model.
