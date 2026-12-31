@@ -4,17 +4,20 @@
 usage: realism_tester.py --model <path-or-id> [--model ...] --profile ca3_verified --out report/ [--format auto|netmorph|nes] [--name LABEL ...]
                          [--region disc:cx,cy,cz,R,T | --region-from NETMORPH_DIR]
                          [--voxel 20] [--even-draws 10] [--cell-types FILE|NETMORPH_DIR] [--no-one-axon-rule] [--volume-um3 V] [--step1 STEP1_ASSUMPTIONS_vN.json]
+                         [--recording FILE_OR_FOLDER ...] [--no-recordings]
   Cell types: --cell-types, then --types-from, then the cell_types NES stores with the input (metadata.json, NES 1.9.0+;
            --no-metadata ignores it), then the profile's type_source, then what the input file gives.
   --step1  (added 2026-12-07) also evaluate every model against a versioned step-1 file (targets read from the file, never set here);
            writes step1.txt and a 'step1' block per model in results.json, both naming the file version.
+  --recording  (added 2026-12-31) spike data of the model, for the dynamic measures (formats: rt/recordings.py). Without it, a model in an NES storage is
+           measured with the recordings whose metadata links them to it; --no-recordings turns that off. No spike data = no dynamic measures.
   --model  a Netmorph output folder (plain, or files compressed one by one to <name>.zst or .gz), a NES saved model file (plain, .zst or .gz), or an id resolved through roots.json (alias, Netmorph uuid or NES model name).
            With an alias that has both forms, --format picks one (auto = netmorph).
 Outputs in --out: report.html (self-contained), results.json, summary.txt, grids/<name>/<grid>.npy + grids.json, radial.json.
-Reads model files only (read-only); no NES API, no simulation."""
+Reads model files and recordings only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM, evenspread as ES
+from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM, evenspread as ES, recordings as RC, dynamics as DY
 
 def resolve(spec, fmt):
     if textio.existing(spec): return os.path.abspath(textio.existing(spec))
@@ -65,6 +68,19 @@ def type_names(m, tmap):
         out.append(dict(name=tmap[t], model_type=t, n=int((ct == t).sum()), regions=[r for r in rg if r != 'universal']))
     return out
 
+def dynamics_for(m, path, args, tmap):
+    """(added 2026-12-31) The dynamic measures, from the spike data that is found. Nothing is measured and nothing fails when there is none."""
+    if args.no_recordings: return dict(status='turned off (--no-recordings)', recordings=[], notes=[])
+    given = args.recording or []; found, notes = ([(p, None) for p in given], []) if given else RC.in_storage(path); out = []
+    for p, why in found:
+        rs, n = RC.read(p); notes += n
+        if not rs: notes.append('No spike data in a format the tester knows in %s.' % p)
+        for r in rs:
+            if why: r.notes.append(why)
+            try: out.append(dict(DY.measure(r, [tmap[t] for t in m.cell_type]), source=p))
+            except (KeyError, TypeError, ValueError, IndexError, AttributeError) as e: notes.append('Recording %s could not be measured: %s: %s' % (r.name, type(e).__name__, e))   # the structure report must not suffer
+    return dict(status='%d recording%s' % (len(out), '' if len(out) == 1 else 's') if out else 'n/a: no spike data found', recordings=out, notes=notes)
+
 def run_one(path, fmt, name, prof, args, outdir):
     t0 = time.time(); kind = detect(path, fmt)
     if kind == 'netmorph': m = io_netmorph.load(path)
@@ -107,9 +123,10 @@ def run_one(path, fmt, name, prof, args, outdir):
     emb = {k: dict(RP.quantise(g), unit=gmeta['units'][k]) for k, g in G.items() if '_volfrac.' not in k and not (k.startswith('soma.') and not k.endswith('.all'))}
     comments = dict(prof.get('comments', {}))
     notes = notes_for(m, pm, prof) + xnotes
+    dyn = dynamics_for(m, path, args, tmap)
     meta = dict(m.meta); meta['seconds'] = round(time.time() - t0, 1)
     print('%s: %s, %d cells, %d segments, %d contacts, %.0fs' % (name, kind, m.n_cells, len(m.seg_cell), len(m.syn_pre), time.time() - t0), flush=True)
-    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, type_names=type_names(m, tmap), metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1, tables=tables,
+    return dict(name=name, meta=meta, info=info, region=m.region, type_map=tmap, type_names=type_names(m, tmap), metrics=pm, comparisons=rows, comments=comments, notes=notes, step1=s1, tables=tables, dynamics=dyn,
                 defaults=dict(dict(tolerance_rel=0.5, sd_k=2.0), **prof['defaults']), grid=gmeta, grids=emb, radial=prof_r)
 
 def summary_text(models, prof):
@@ -127,6 +144,8 @@ def summary_text(models, prof):
             out += ['', 'pathways (contacts by presynaptic -> postsynaptic type; expected = listed in the profile)', '%-40s %9s %7s %9s %9s %s' % ('pathway', 'contacts', 'share', 'conn_prob', 'syn/pair', 'expected')]
             for r in pw:
                 out.append('%-40s %9d %7.3f %9.3f %9s %s' % ('%s -> %s' % (r['pre'], r['post']), r['contacts'], r['share'], r['conn_prob'], '-' if r['syn_per_pair_median'] is None else '%g' % r['syn_per_pair_median'], {True: 'yes', False: 'NO', None: '-'}[r['expected']]))
+        dy = M['dynamics']; out += ['', 'dynamic measures (report only, no targets): ' + dy['status']] + ['NOTE ' + n for n in dy['notes']]
+        for r in dy['recordings']: out += DY.text(r)
     return '\n'.join(out) + '\n'
 
 def main(argv=None):
@@ -137,7 +156,12 @@ def main(argv=None):
     ap.add_argument('--cell-types'); ap.add_argument('--types-from', choices=['netmorph', 'region'], help='where cell types come from in Netmorph input: the type column (default) or the region label (default taken from the profile\'s type_source)'); ap.add_argument('--region', help='disc:cx,cy,cz,radius,thickness (um)'); ap.add_argument('--region-from', help='NetMorph output folder whose .nibr.clp region to use'); ap.add_argument('--no-one-axon-rule', action='store_true'); ap.add_argument('--volume-um3', type=float)
     ap.add_argument('--no-metadata', action='store_true', help='ignore cell_types in the NES metadata stored with the input (NES 1.9.0+)')
     ap.add_argument('--step1', help='versioned STEP1_ASSUMPTIONS_vN.json to evaluate against (targets read from the file)')
+    ap.add_argument('--recording', action='append', help='spike data of the model: a file, or a folder (looked through 3 levels deep). Repeat for several; only with one --model')
+    ap.add_argument('--no-recordings', action='store_true', help='do not look for recordings of the model in the NES storage')
     args = ap.parse_args(argv)
+    if args.recording and len(args.model) > 1: ap.error('--recording goes with one --model')
+    for p in args.recording or []:
+        if not os.path.exists(p): ap.error('no such recording: %s' % p)
     args.step1_doc = S1.load(args.step1) if args.step1 else None
     if args.step1_doc: print('step-1 file: %s' % S1.header(args.step1_doc))
     prof = CP.load_profile(args.profile); print('profile %s: %s (%s)' % (prof['name'], CP.verification_text(prof), prof['_path'])); os.makedirs(args.out, exist_ok=True); models = []

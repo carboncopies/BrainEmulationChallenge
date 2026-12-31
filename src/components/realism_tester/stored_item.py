@@ -12,7 +12,8 @@ The .tar.gz holds report.html, summary.txt, results.json and run.json (what was 
 The tester's own text goes to stderr, and its last line says what went wrong when the exit status isn't 0.
 
 A NES model file doesn't tell the region it was grown in. When the model's metadata links to a Netmorph output that is still stored, that
-output's region is used (--region-from), so the densities of a model and of its Netmorph output compare."""
+output's region is used (--region-from), so the densities of a model and of its Netmorph output compare. Recordings of spikes that link to the
+item are measured too (rt/recordings.py); run.json names them."""
 import argparse, contextlib, io, json, os, re, sys, tarfile, tempfile, time
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 from rt import compare as CP, nes_metadata as NM, textio
@@ -71,9 +72,10 @@ def main(argv=None, stdout=None):
     with tempfile.TemporaryDirectory(prefix='realism-test-') as tmp:
         a = tester_arguments(path, args.kind, args.id, args.profile, tmp)
         with contextlib.redirect_stdout(sys.stderr): RT.main(a)
+        with open(os.path.join(tmp, 'results.json')) as f: recs = sorted({r['source'] for r in json.load(f)['models'][0]['dynamics']['recordings']})
         with open(os.path.join(tmp, 'run.json'), 'w') as f:
             json.dump(dict(kind=args.kind, owner=args.owner, id=args.id, profile=args.profile, tester_version=version(), path=path,
-                           region_from=a[a.index('--region-from') + 1] if '--region-from' in a else None,
+                           region_from=a[a.index('--region-from') + 1] if '--region-from' in a else None, recordings=recs,
                            finished=time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())), f, indent=1)
         with tarfile.open(fileobj=stdout, mode='w|gz') as t:
             for name in FILES + ('run.json',): t.add(os.path.join(tmp, name), arcname=name)

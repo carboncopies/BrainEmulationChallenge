@@ -67,9 +67,10 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - Cell types stored with the data (added 2026-12-16): NES 1.9.0 keeps metadata beside every stored item (`metadata.json` in a Netmorph output folder, `<model>.metadata.json` beside a NES model; see NES `Docs/Metadata.md`). When its `user.cell_types` is set, `{"by": "region" | "neuron", "map": {name: type}}`, the tester uses it unless `--cell-types` or `--types-from` is given; `--no-metadata` ignores it. With types by region, each cell's region is read from the input itself; only a NES model that stores no regions takes them from the Netmorph output it links to (`links.netmorph_output`) in the same NES storage. `results.json` names the source in `cell_type_source`. Scripts can set the map with PythonClient 1.5.0 (`metadata={"cell_types": ...}` or `cell_types_from_regions=True` on a Netmorph run).
 - `--no-one-axon-rule` turns off a rule for NES input only: by default, synapse-free neurite trees of a cell whose axon is already known count as dendrite.
 - `--volume-um3 V` sets the model volume directly.
+- `--recording FILE_OR_FOLDER` (added 2026-12-31) gives spike data of the model for the dynamic measures; with one `--model`, repeat for several recordings. `--no-recordings` turns off the search for them in the NES storage. See "Dynamic measures".
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; the tests run on a tiny synthetic model, and also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## On an NES server
 `server/InstallOnServer.sh` installs a release of the tester on the machine that holds the NES storage, with its own Python environment, and the
@@ -84,14 +85,14 @@ braingenix-realism-test --kind Model --owner <owner> --profile ca3_verified <mod
 
 The command (`stored_item.py`) takes the kind (`NetmorphOutput` or `Model`), owner and ID of a stored item, no paths. It only reads the storage: the
 report is made in a temporary folder and goes to stdout as a `.tar.gz` with `report.html`, `summary.txt`, `results.json` and `run.json` (what was
-tested, with which release and profile); the grids are left out. BrainGenix-Manager runs it over SSH. For a model whose metadata links to a stored
+tested, with which release and profile, and which recordings were used); the grids are left out. BrainGenix-Manager runs it over SSH. For a model whose metadata links to a stored
 Netmorph output, it takes the model volume from that output's region (`--region-from`); without one, the convex hull of the somata is used, as always.
 `--profiles` lists the profiles as JSON; a profile with a `_verified` copy is left out.
 
 ## Outputs (in `--out`)
 | file | content |
 |---|---|
-| `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Every part says what was measured and how to read it (texts in `rt/explain.py`). Tabs: checks vs literature (status, evidence, reference, tissue, comments); pathways (contacts per pathway, marked against the profile's expected ones, and connection probability against distance); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; pile-ups against an even spread; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
+| `report.html` | Self-contained page that opens from disk, with no server, no CDN and data embedded. Every part says what was measured and how to read it (texts in `rt/explain.py`). Tabs: checks vs literature (status, evidence, reference, tissue, comments); pathways (contacts per pathway, marked against the profile's expected ones, and connection probability against distance); 3D heat map (grid selector; log/linear scale; XY, XZ and YZ slices with sliders, starting at the region centre; region zoom; max projection; pile-ups against an even spread; rotatable 3D voxel view); radial profile (axon ball plot plus ball-index table); dynamics (recall, activity and scores from recorded spikes, when there are any); all metrics (n, mean, median, SD, min, p10, p90, max); model metadata and notes. Hash links `#tab=heat&model=1` open a given view. |
 | `results.json` | Every metric with all statistics, every literature comparison with its status, and the model metadata. |
 | `summary.txt` | Plain-text table of the literature comparisons. |
 | `grids/<model>/*.npy`, `grids.json` | Full-precision float32 grids (nx, ny, nz) with their origin, voxel size and units. There are length densities per kind × type, soma and synapse densities, and, for NES input, volume fractions. |
@@ -127,6 +128,34 @@ Definitions are in the docstring of `rt/extra.py`. In short:
 Adding a measure: also add its explanation to `rt/explain.py`; `tests/test_report.py` fails without one.
 
 Regions: Netmorph's `disc` and (since 2026-12-31) `hexagon` shapes are read. A hexagon's `radius` in the results is that of the disc with the same area; `corner_radius` is Netmorph's own. Before, a hexagon model got the outline of its somata as volume, so its `cells_per_volume` was too high. Other shapes still do.
+
+## Dynamic measures (added 2026-12-31, `rt/recordings.py` and `rt/dynamics.py`)
+What the cells do in a simulation, measured only when recorded spikes of the model are found; otherwise the report says "n/a: no spike data found" and
+everything else is as before. Report only: nothing has a target yet. The results are in the tab Dynamics, in `summary.txt`, and under `dynamics` in
+`results.json`.
+
+**Where the spikes come from.** `--recording FILE_OR_FOLDER` (repeat for several), or, for a model or Netmorph output in an NES storage, the recordings
+whose metadata links them to it. `--no-recordings` turns the search off. *The place in the storage is provisional:* NES has no stored kind for
+recordings yet, and it will be decided together with the data science stack. Until then the tester looks in
+`<base>/<owner>/Recordings/<id>/metadata.json` for the links NES gives everything a simulation makes: `loaded_from` (the model, with its checksum: a recording
+of an earlier version is left out), `simulation` or `netmorph_output`. Nothing writes there yet. `in_storage()` in `rt/recordings.py` is the only code that knows this.
+
+**Formats**, recognized by what is in the file, plain or compressed:
+
+| format | files | measured |
+|---|---|---|
+| recall | John's `raw_<net>_<training>_Gon.json` / `_Goff.json`, with the training file `raw_<net>_<training>.json` | recall, activity, background |
+| data-science | `<x>-spikes.csv`, `trial_map.json`, `network_config.json`, as in the data science stack; `trials.json` from `LIFtest.py` says which cells were cued | activity; recall and background with `trials.json` |
+| trials | `trials.json`, `spikes.json`, and `criteria.json` for the scores | activity, scores (`spike_analysis/fscore.py`) |
+| spike times | the reply of NES `GetSpikeTimes`, or `{"<cell id>": [ms, ...]}` | activity |
+
+A new format needs a reader in `rt/recordings.py` and nothing else. Cell ids are NES neuron IDs, which are the positions of the cells in the model; a
+recording with other cells than the model has is not measured, and the report says why. Membrane potentials are not used.
+
+**Measures.** Per kind of cue: members recalled, the core, latency and its spread, spikes per member and bursts, duration, late spikes, spurious cells,
+inhibition delay, and spikes per cue spike; per cell type: cells that fired and rate; and the background rate. Definitions are in the docstring of
+`rt/dynamics.py`, explanations in `rt/explain.py` (`DYNAMICS`; a test fails when a column has none). Spontaneous retrieval is defined in the working doc but
+not measured: it needs runs with background input. Without a model: `spike_analysis/measure_recording.py`.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:
@@ -187,4 +216,4 @@ What the demos show (CA3 profile; s66666 and s77777 give the same pattern; 10 pa
   - Grids are sized to all neurite, so wide arbors make large boxes. The default "region ±3R" view crops the display; the saved grids are full size.
   - Embedded grids are log-quantised to 8 bits (about 4% steps); the `.npy` files are exact.
   - Report size is about 5 MB per model at 20 µm voxels.
-- **Scope:** the app reads static structure only. It does not check activity, receptor kinetics, or anything about the NES simulation.
+- **Scope:** checks against the literature are about static structure only. Activity is measured when recorded spikes are found, but has no targets yet. Receptor kinetics are not checked, and the tester runs no simulation.
