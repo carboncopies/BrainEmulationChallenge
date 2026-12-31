@@ -8,7 +8,7 @@ Metrics (distributions are summarised like rt/stats.py: n, mean, median, sd, min
   conn_dist_ratio.<T>.to.<U>       median soma-soma distance of connected T->U pairs / median distance of all T->U pairs (single value).
                                    About 1: contacts do not depend on distance; well below 1: contacts only nearby (local or balled arbors).
                                    The full curve (connection probability per distance bin) is in tables.conn_vs_distance.
-  tip_path.<K>.<T>                 path length along the tree from the neurite's root node to each tip, um (Netmorph input only)
+  tip_path.<K>.<T>                 path length along the tree from the neurite's root node to each tip, um (Netmorph output, and NES models of version 1 grown by Netmorph)
   tortuosity.<K>.<T>               per tip: path length / straight-line distance from the soma (1 = straight; large = coiled)
   half_length_radius.<K>.<T>       per cell: distance from its own soma within which half of its K length lies, um (per-cell radial profile;
                                    small next to reach_max means the arbor is concentrated near its soma). Mean length per 25 um shell is in
@@ -87,7 +87,7 @@ def compute(m, G, expected_pathways=None, tmap=None, raw=None):
                                                 p=[float(x / y) if y else None for x, y in zip(nc, na)])
             if c.any(): res['conn_dist_ratio.%s.to.%s' % (t, u)] = single(float(np.median(d[c]) / np.median(d)), 'median distance connected / all pairs')
     tables['conn_vs_distance'] = cvd
-    # neurite tips: path length and tortuosity (Netmorph input)
+    # neurite tips: path length and tortuosity
     tp = getattr(m, 'tips', None)
     if tp is not None and len(tp['cell']):
         ok = tp['euclid'] > 1.0
@@ -97,7 +97,7 @@ def compute(m, G, expected_pathways=None, tmap=None, raw=None):
                 if not s.any(): continue
                 res['tip_path.%s.%s' % (KIND_NAMES[k], t)] = summ(tp['path'][s])
                 res['tortuosity.%s.%s' % (KIND_NAMES[k], t)] = summ(tp['path'][s & ok] / tp['euclid'][s & ok])
-    else: notes.append('tip path length and tortuosity need the neurite trees, which only Netmorph output carries')
+    else: notes.append('tip path length and tortuosity need the neurite trees: use Netmorph output, or an NES model file of version 1 whose neurons were grown by Netmorph')
     # per-cell radial profile around each cell's own soma
     L = m.seg_len(); mid = (m.p0 + m.p1) / 2; r = np.linalg.norm(mid - m.soma[m.seg_cell], axis=1); orad = {}
     for k in (AXON, DEND):

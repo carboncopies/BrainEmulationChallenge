@@ -3,7 +3,7 @@ Run: python3 -m unittest discover -s tests -v   (from the realism_tester folder)
 import os, sys, json, struct, tempfile, unittest, numpy as np
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE)
 from rt.model import Model, AXON, DEND, UNCL
-from rt import stats, grids, compare, io_netmorph, io_nes, report
+from rt import stats, grids, extra, compare, io_netmorph, io_nes, report
 
 # 3 cells on the x axis: cell 0 'exc' at (0,0,0), cell 1 'exc' at (100,0,0), cell 2 'inh' at (0,100,0)
 SOMA = [[0, 0, 0], [100, 0, 0], [0, 100, 0]]; TYPES = ['exc', 'exc', 'inh']
@@ -188,9 +188,10 @@ class TestAdapters(unittest.TestCase):
             self.assertEqual(json.dumps(rz, sort_keys=True, default=str), json.dumps(r, sort_keys=True, default=str)); os.remove(q)
         os.remove(p)
 
-def write_nes_labelled(path, version=1, cut=0, gaba=2.0):
+def write_nes_labelled(path, version=1, cut=0, gaba=2.0, parents_of=(0, 1, 2)):
     """synthetic LIFC model file as NES writes it from 2026-12-16 (Docs/SaveModel.md): each neurite segment once, in its cell's dendrite or
-    axon list; two regions (PN: cells 0, 1; IN: cell 2) with their circuits; version 1 adds Netmorph index, label, type and parents."""
+    axon list; two regions (PN: cells 0, 1; IN: cell 2) with their circuits; version 1 adds Netmorph index, label, type and parents
+    (of the cells in parents_of; -1 for the others, as NES writes for neurons Netmorph did not build)."""
     N = 3; sg = []; sph = []; cyl = []; box = []; comp = []; lists = []; parents = []; seg_comp = {}
     def add_geo(t, lst, rec): sg.append((t, 0, len(lst))); lst.append(rec); return len(sg) - 1
     for c in range(N):
@@ -199,7 +200,7 @@ def write_nes_labelled(path, version=1, cut=0, gaba=2.0):
             if cc != c: continue
             comp.append(add_geo(2, cyl, (0, len(sg), 2, [0, 0, 0], 1.0, p0, 1.0, p1, 0))); seg_comp[i] = len(comp) - 1
             prev = [j for j, s in enumerate(SEGS[:i]) if s[0] == c and s[1] == k and s[3] == p0]   # the segment it grows from
-            parents.append(seg_comp[prev[0]] if prev else soma); (a if k == AXON else d).append(len(comp) - 1)
+            parents.append(-1 if c not in parents_of else seg_comp[prev[0]] if prev else soma); (a if k == AXON else d).append(len(comp) - 1)
         lists.append(([soma], d, a))
     recs = []
     for (pre, post, sgn) in SYN:
@@ -247,11 +248,35 @@ class TestNesVersions(unittest.TestCase):
         pos = {c: i for i, c in enumerate(io_nes.np.concatenate([[seg_comp[j] for j, s in enumerate(SEGS) if s[0] == k and s[1] == kd] for k in range(3) for kd in (DEND, AXON)]))}
         want = [pos.get(parents[c], -1) for c in sorted(pos, key=pos.get)]
         self.assertEqual(list(m.seg_parent), want); self.assertEqual(int((m.seg_parent < 0).sum()), 6)   # one tree per kind per cell
+    def test_paths_from_stored_parents(self):
+        write_nes_labelled(self.p); m = io_nes.load(self.p); r, _ = stats.compute(m); x, _, notes = extra.compute(m, grids.build(m, voxel=10.0)[0])
+        # the same measures from the same cells as a Netmorph folder
+        d = tempfile.mkdtemp(); write_netmorph(d); n = io_netmorph.load(d); y, _, _ = extra.compute(n, grids.build(n, voxel=10.0)[0])
+        ks = [k for k in y if k.startswith(('tip_path.', 'tortuosity.'))]; self.assertEqual(len(ks), 8)
+        for k in ks:
+            for q in ('n', 'mean', 'min', 'max'): self.assertAlmostEqual(x[k][q], y[k][q], places=4, msg=k)
+        self.assertFalse([s for s in notes if 'neurite trees' in s]); self.assertIn('syn_path_from_soma.pyramidal.to.interneuron', r)
+        self.assertIn('unknown for 0 of %d contacts' % len(SYN), m.meta['syn_path_note'])
+    def test_contact_path_from_the_middle_of_the_synapse(self):
+        # cell 0: a dendrite of two segments along x (10 and 20 um), then a side branch; contacts are stored 1 um beside the dendrite
+        p0 = np.array([[5, 0, 0], [15, 0, 0], [15, 0, 0]], float); p1 = np.array([[15, 0, 0], [35, 0, 0], [15, 5, 0]], float); xyz = [[8, 0, 1], [20, 0, 1], [40, 0, 1], [15, 3, 1], [0, 0, 5]]
+        m = Model(['a'], [[0, 0, 0]], [5], [0] * 3, [DEND] * 3, p0, p1, None, [0] * 5, [0] * 5, xyz, [1] * 5)
+        io_nes._add_paths(m, np.array([1, 2, 2, 3, 0]), np.array([0]), np.array([1, 2, 3]), np.array([-1, 0, 1, 1]), 4)
+        np.testing.assert_allclose(m.syn_post_path, [3, 15, 30, 13, 0]); np.testing.assert_allclose(m.tips['path'], [30, 15]); np.testing.assert_allclose(m.tips['euclid'], [35, 250 ** 0.5])
+    def test_no_paths_without_stored_parents(self):
+        write_nes_labelled(self.p, parents_of=()); m = io_nes.load(self.p); r, _ = stats.compute(m)   # a hand-built model
+        self.assertFalse(hasattr(m, 'tips')); self.assertFalse([k for k in r if k.startswith('syn_path_from_soma')]); self.assertIn('not computed', m.meta['syn_path_note'])
+        _, _, notes = extra.compute(m, grids.build(m, voxel=10.0)[0]); self.assertTrue([s for s in notes if 'neurite trees' in s])
+        write_nes_labelled(self.p, parents_of=(0, 2)); m = io_nes.load(self.p)   # cell 1 added by hand: left out
+        self.assertEqual(set(m.tips['cell'].tolist()), {0, 2}); np.testing.assert_array_equal(np.isnan(m.syn_post_path), m.syn_post == 1)
+    def test_long_tree_and_loop(self):
+        n = 5000; np.testing.assert_allclose(io_nes.tree_paths(np.arange(n) - 1, np.arange(n) == 0, np.ones(n)), np.arange(n) + 1)
+        with self.assertRaises(ValueError): io_nes.tree_paths(np.array([1, 0]), np.array([False, False]), np.ones(2))
     def test_version0_same_model_regions_but_no_types(self):
         write_nes_labelled(self.p, version=0); m = io_nes.load(self.p)
         self.assertEqual(m.meta['file_version'], 0); self.assertEqual(m.meta['cell_regions'], ['PN', 'PN', 'IN'])
         self.assertEqual(m.cell_type, ['excitatory', 'excitatory', 'inhibitory']); self.assertEqual(m.meta['cell_labels'], ['PN-0', 'PN-1', 'IN-0'])
-        self.assertFalse(hasattr(m, 'seg_parent'))
+        self.assertFalse(hasattr(m, 'seg_parent')); self.assertFalse(hasattr(m, 'tips'))
     def test_inhibitory_conductance_is_positive(self):
         for gaba in (2.0, -2.0):   # as LIFC and SC files store it
             write_nes_labelled(self.p, gaba=gaba); m = io_nes.load(self.p)

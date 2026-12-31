@@ -14,6 +14,8 @@ Neuron record header: 9 x uint32 (FlatBufSize, NameSize, NameOffset, SomaN, Soma
 Version 1 files (NES from 2026-12-16) store, per neuron, the Netmorph label, the Netmorph neuron type and the region, the same columns as
 Netmorph's .neurons file. This adapter then uses the Netmorph label as cell label (so --cell-types <netmorph dir> works), the Netmorph type
 as cell type and the region name as cell region, as io_netmorph does. The NES neuron names (<region>-<k>) are in meta['nes_names'].
+They also store the parent of each segment, which gives the neurite trees: the path measures (syn_post_path, tips) are then computed with the
+same definitions as in io_netmorph. Neurons that Netmorph did not build have no stored parents, so their paths stay unknown.
 
 Files from NES before 2026-12-16 (version 0) have two known problems, handled here:
   * every neurite cylinder is stored twice: the 'dendrite' and the 'axon' compartment lists of a neuron have equal length and identical geometry,
@@ -163,6 +165,38 @@ def _trees(P0, P1):
             if a != b: parent[a] = b
     return np.array([find(i) for i in range(n)])
 
+def tree_paths(parent, known_root, length):
+    """Path length from the neurite's root node (where it leaves the soma) to the end point of each segment, um.
+    parent: index of the segment it grows from, -1 for the first segment of a tree; known_root: True for a first segment that is attached
+    to a soma. NaN for every segment of a tree whose first segment is not (parents not stored)."""
+    path = np.asarray(length, float).copy(); path[(parent < 0) & ~known_root] = np.nan
+    up = parent.copy()   # path covers the segments from this one up to, not including, 'up'; each round doubles the stretch covered
+    for _ in range(64):
+        m = up >= 0
+        if not m.any(): return path
+        path[m], up[m] = path[m] + path[up[m]], up[up[m]]
+    raise ValueError('NES model file: the stored parents of the neurite segments form a loop')
+
+def _add_paths(M, dst, soma_cid, seg_cid, parents, n_comp):
+    """syn_post_path and tips (as io_netmorph gives them) from the parent compartments stored in a version 1 file.
+    dst: postsynaptic compartment of each contact. The file keeps the middle of each synapse (halfway between axon and dendrite), Netmorph's
+    output the point on the dendrite: the nearest point of the postsynaptic segment to the middle gives that point back."""
+    pos_of = np.full(n_comp, -1, np.int64); pos_of[seg_cid] = np.arange(len(seg_cid))
+    is_soma = np.zeros(n_comp, bool); is_soma[soma_cid] = True
+    par = parents[seg_cid]; has = par >= 0; par0 = np.clip(par, 0, None)
+    M.seg_parent = np.where(has, pos_of[par0], -1)   # index into the segment arrays, -1 = soma (or not known)
+    L = M.seg_len(); path = tree_paths(M.seg_parent, has & is_soma[par0], L); known = np.isfinite(path)
+    n_unknown = int((~known).sum())
+    if not known.any():
+        M.meta['syn_path_note'] = 'path distances not computed: the file stores no parents for the neurite segments (neurons not built by Netmorph)'; return
+    s = pos_of[dst]; on = s >= 0; out = np.where(is_soma[dst], 0.0, np.nan); s = s[on]
+    a = M.p0[s]; v = M.p1[s] - a; t = ((M.syn_xyz[on] - a) * v).sum(1) / np.maximum(L[s] ** 2, 1e-12)
+    out[on] = path[s] - L[s] * (1 - np.clip(t, 0, 1)); M.syn_post_path = out
+    M.meta['syn_path_note'] = 'path distance from the neurite root node (soma stub not counted), from the segment parents stored in the NES model file; unknown for %d of %d contacts' % (int(np.isnan(out).sum()), len(out))
+    if n_unknown: M.meta['syn_path_note'] += '; %d of %d neurite segments have no stored tree and are left out' % (n_unknown, len(path))
+    tip = known.copy(); tip[M.seg_parent[M.seg_parent >= 0]] = False; c = M.seg_cell[tip]
+    M.tips = dict(cell=c, kind=M.seg_kind[tip], path=path[tip], euclid=np.linalg.norm(M.p1[tip] - M.soma[c], axis=1))
+
 def load(path, cell_types=None, one_axon_per_cell=True):
     fs = file_start(path); assert fs is not None, 'not an NES model file: %s' % path
     cls, h, o, ver = fs['cls'], fs['h'], fs['info_offset'] + 72, fs['version']
@@ -274,7 +308,5 @@ def load(path, cell_types=None, one_axon_per_cell=True):
                 axon_dendrite_labels='read from compartment lists' if mode == 'labelled' else 'inferred per neurite tree from synapse roles (file stores neurites twice without axon/dendrite labels)' + ('; synapse-free trees of a cell with a known axon set to dendrite (one axon per cell)' if one_axon_per_cell else ''))
     M = Model(types, soma, soma_r, seg_cell, seg_kind, P0, P1, R, pre, post, sxyz, sign, None, meta)
     M.syn_g = syn_g
-    if v1 is not None:   # parent of each neurite segment: index into the segment arrays, -1 = soma (or not a segment)
-        pos_of = np.full(h['Comp'], -1, np.int64); pos_of[seg_cid] = np.arange(len(seg_cid))
-        par = v1['parents'][seg_cid]; M.seg_parent = np.where(par >= 0, pos_of[np.clip(par, 0, None)], -1)
+    if v1 is not None: _add_paths(M, rec['Dst'][keep], np.concatenate([nr['soma'] for nr in nl]), seg_cid, v1['parents'], h['Comp'])
     return M

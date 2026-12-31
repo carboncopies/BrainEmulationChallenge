@@ -80,7 +80,7 @@ def run_one(path, fmt, name, prof, args, outdir):
     elif mt is not None: m.cell_type = list(mt); m.meta['cell_type_source'] = mwhy   # (added 2026-12-16) the experimenter's types stored with the data
     elif (args.types_from or prof.get('type_source')) == 'region':   # (added 2026-12-11) e.g. mushroom body: PN, KC, MBON, APL are region names
         cr = m.meta.get('cell_regions')
-        if cr and all(cr): m.cell_type = list(cr); m.meta['cell_type_source'] = 'region label of each cell in the Netmorph neuron file (%s)' % ('--types-from region' if args.types_from else 'profile type_source')
+        if cr and all(cr): m.cell_type = list(cr); m.meta['cell_type_source'] = 'region label of each cell in the input (%s)' % ('--types-from region' if args.types_from else 'profile type_source')
         else: print('warning: types from regions asked for, but the input has no region label per cell; types left as given', flush=True)
     raw = {}; metrics, info = stats.compute(m, args.volume_um3, raw=raw)
     G, gmeta, prof_r = GR.build(m, voxel=args.voxel)
