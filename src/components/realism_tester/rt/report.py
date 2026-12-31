@@ -99,6 +99,12 @@ function allm(){let h='<h2>All computed metrics</h2>'+exp(EX.tabs.all)+'<p class
  $('#t_all').innerHTML=h+'</table></div>'}
 // ---------- pathways
 const DBIN=50,FEW=10,pct=x=>x?(x<.001?'< 0.1':(100*x).toFixed(1))+'%':'0%';
+function delaysPart(L){let h='<h3>Onset delays</h3>'+exp(EX.tabs.delays);
+ if(!L.length)return h+'<p class="mut small">No onset delays in this input.</p>';
+ if(L.every(r=>r.distinct===1&&r.min===L[0].min))h+=`<p class="exp small"><b>Every synapse has the same delay, ${ms(L[0].min)} ms:</b> the delays of this model are not tied to its shape.</p>`;
+ const rs=L.some(r=>r.reasons);
+ return h+'<div class="tw"><table><tr><th>pathway</th><th>contacts</th><th>median (ms)</th><th>lowest – highest (ms)</th><th>values</th><th>median distance (µm)</th><th>follows distance</th>'+(rs?'<th>reason</th>':'')+'</tr>'+L.map(r=>`<tr><td>${esc(r.pre)} → ${esc(r.post)}</td><td class="n">${r.contacts}</td><td class="n">${ms(r.median)}</td><td class="n">${ms(r.min)} – ${ms(r.max)}</td><td class="small">${r.distinct===1?'one':r.values?r.values.map(v=>ms(v[0])+' ms: '+v[1]).join('<br>'):r.distinct}</td><td class="n" title="${esc(r.distance_kind)}">${r.distance_median_um==null?'–':fmt(r.distance_median_um)}</td><td class="small">${r.distinct===1?'no, all the same':r.corr==null?'–':'correlation '+r.corr.toFixed(2)+(r.speed_mps==null?'':', '+fmt(r.speed_mps)+' m/s')}</td>${rs?`<td class="small">${(r.reasons||[]).filter(e=>e.contacts).map(e=>ms(e.ms)+' ms: '+esc(e.reason)).join('<br>')}${r.no_reason?`${r.reasons.some(e=>e.contacts)?'<br>':''}<b class="flag">${r.no_reason} contacts without a reason</b>`:''}</td>`:''}</tr>`).join('')+'</table></div>'+`<p class="mut small">Distance: ${esc(L[0].distance_kind)}.</p>`}
+const ms=x=>+x.toFixed(4);
 function pathsTab(){const T=M.tables||{},P=T.pathways||[],D=T.conn_vs_distance||{},pp=DATA.profile.pathways||{},why=pp.reasons||{};
  let h='<h2>Pathways</h2>'+exp(EX.tabs.paths);const off=M.metrics['pathway.off_share'];
  h+='<h3>Contacts per pathway</h3>'+exp(EX.tabs.pathway_table);
@@ -106,6 +112,7 @@ function pathsTab(){const T=M.tables||{},P=T.pathways||[],D=T.conn_vs_distance||
  else h+='<p class="exp small">This profile has no list of expected pathways.</p>';
  h+='<div class="tw"><table><tr><th>pathway</th><th>contacts</th><th>share</th><th>connection probability</th><th>contacts per pair</th><th>expected</th><th>why expected</th></tr>'+P.map(r=>{const k=r.pre+'->'+r.post;
   return `<tr><td>${esc(r.pre)} → ${esc(r.post)}</td><td class="n">${r.contacts}</td><td class="n">${pct(r.share)}</td><td class="n">${fmt(r.conn_prob)}</td><td class="n">${r.syn_per_pair_median==null?'–':+r.syn_per_pair_median.toFixed(1)}</td><td>${r.expected==null?'–':r.expected?'yes':r.contacts?'<b class="flag">no</b>':'no'}</td><td class="small mut">${r.expected?esc(why[k]||''):''}</td></tr>`}).join('')+'</table></div>';
+ h+=delaysPart(T.delays||[]);
  const ks=P.filter(r=>r.contacts).map(r=>r.pre+'->'+r.post).filter(k=>D[k]);
  h+='<h3>Connection probability against distance</h3>'+exp(EX.tabs.distance);
  if(!ks.length)h+='<p class="mut small">No pairs to show.</p>';

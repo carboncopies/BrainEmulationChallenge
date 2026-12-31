@@ -52,3 +52,10 @@ Not found: interneuron total axon/dendrite length, any reach, mouse V1 spines pe
 - Several of the checks were done by sub-agents; I read their extracts (quotes, URLs, evidence levels) and cross-checked them against each other, but I did not re-open the papers myself. The strongest claims (Ecker table values, Guzman 0.92%, Tukker/Ascoli tables, Takacs mouse) rest on a text the agent reported reading locally.
 - Abstract-only entries confirm the headline number, not the per-condition detail.
 - Billeh 2020 was read only to about the first third of the preprint; Lin 2014's APL quote came via WebFetch only.
+
+## Onset delays and conduction velocities, CA3 (added 2026-12-31, by Claude for Randal)
+13 entries in `ca3_verified.json`. The onset delay in NES (conduction + synaptic delay) is compared with the latency from the presynaptic spike to the start of the response in paired recordings.
+- Read in the paper's text or tables: Guzman 2016 (2.3 ms), Sammons 2025 (all but one below 3 ms, longest 3.58), Szabo 2010 Table 1 (basket cell to pyramidal cell 1.5 ms), Ecker 2022 Table 3 (2.2 / 0.9 / 1.1 / 0.6 ms: MODEL PARAMETERS), Hu & Jonas 2014 (basket cell axons, dentate gyrus). Read in the abstract only: Soleng 2003. Second-hand: Le Duigou 2014 (0.2-0.4 m/s).
+- NOT found or not opened: a measured CA3 latency for pyramidal cell to interneuron and for interneuron to interneuron. Kohus 2016 has paired recordings for the interneuron pathways, but only the abstract could be opened. Miles 1990 and Meeks & Mennerick 2007: abstract only.
+- Temperature matters: Szabo at room temperature, Soleng at 22-25 C, Guzman at ~22 and ~34 C, Sammons at 32-34 C. Colder = later and slower. No correction was applied.
+- NES's present default for grown synapses, 100 um at 1 m/s, uses a velocity 2.5 to 6 times that of CA3 pyramidal axons in these sources; for basket cells 1 m/s is inside the range read.

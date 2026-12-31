@@ -17,7 +17,7 @@ Outputs in --out: report.html (self-contained), results.json, summary.txt, grids
 Reads model files and recordings only (read-only); no NES API, no simulation."""
 import argparse, json, os, sys, time, re, numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
-from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM, evenspread as ES, recordings as RC, dynamics as DY
+from rt import io_netmorph, io_nes, textio, extra as EX, stats, grids as GR, compare as CP, report as RP, step1 as S1, nes_metadata as NM, evenspread as ES, recordings as RC, dynamics as DY, delays as DL
 
 def resolve(spec, fmt):
     if textio.existing(spec): return os.path.abspath(textio.existing(spec))
@@ -108,6 +108,7 @@ def run_one(path, fmt, name, prof, args, outdir):
     X, tables, xnotes = EX.compute(m, G, (prof.get('pathways') or {}).get('expected'), tmap={t: prof['type_map'].get(t, t) for t in m.types}, raw=raw)
     metrics.update(X)
     E, enotes = ES.compute(m, metrics, voxel=args.voxel, draws=args.even_draws); metrics.update(E); xnotes = xnotes + enotes   # (added 2026-12-31)
+    DM, tables['delays'], dnotes = DL.compute(m, {t: prof['type_map'].get(t, t) for t in m.types}, prof.get('delays'), raw=raw); metrics.update(DM); xnotes = xnotes + dnotes   # (added 2026-12-31)
     pm, tmap = CP.rename_types(metrics, prof['type_map'], m.types)
     rows = CP.compare(pm, prof)
     s1 = None
@@ -144,6 +145,12 @@ def summary_text(models, prof):
             out += ['', 'pathways (contacts by presynaptic -> postsynaptic type; expected = listed in the profile)', '%-40s %9s %7s %9s %9s %s' % ('pathway', 'contacts', 'share', 'conn_prob', 'syn/pair', 'expected')]
             for r in pw:
                 out.append('%-40s %9d %7.3f %9.3f %9s %s' % ('%s -> %s' % (r['pre'], r['post']), r['contacts'], r['share'], r['conn_prob'], '-' if r['syn_per_pair_median'] is None else '%g' % r['syn_per_pair_median'], {True: 'yes', False: 'NO', None: '-'}[r['expected']]))
+        dl = (M.get('tables') or {}).get('delays') or []
+        if dl:
+            out += ['', 'onset delays, ms (speed = conduction velocity they imply; same = one value for all contacts)', '%-40s %9s %8s %8s %8s %9s %s' % ('pathway', 'contacts', 'median', 'min', 'max', 'distinct', 'speed m/s')]
+            for r in dl:
+                out.append('%-40s %9d %8.4g %8.4g %8.4g %9d %s%s' % ('%s -> %s' % (r['pre'], r['post']), r['contacts'], r['median'], r['min'], r['max'], r['distinct'], 'same' if r['distinct'] == 1 else '-' if r['speed_mps'] is None else '%.3g' % r['speed_mps'],
+                                                                     '' if not r['no_reason'] else '   NO REASON for %d contacts' % r['no_reason']))
         dy = M['dynamics']; out += ['', 'dynamic measures (report only, no targets): ' + dy['status']] + ['NOTE ' + n for n in dy['notes']]
         for r in dy['recordings']: out += DY.text(r)
     return '\n'.join(out) + '\n'
