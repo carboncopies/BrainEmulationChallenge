@@ -35,3 +35,36 @@ caused per cue spike for unrelated cues; background pyramidal rate outside the 5
 
 Not yet implemented from the definitions: spontaneous retrieval counts (needs runs with
 background input) and the side-by-side GABA-on/off comparison table (run both files and compare).
+
+## fscore.py (added 2026-12-15): generic functional scorer
+
+Moved here from the Atlas pilots (`atlas_pilots/c00_shared/fscore.py`), byte-identical: sha256 prefix `1bf7afe93f4b`, the version the c01, c03 and c04 preregistrations pin. Do not edit it in place. To extend it, write a module that imports it unchanged; the Atlas extensions (`fscore_curve.py`, `fscore_pop.py`, ...) already do that. `tests/test_fscore.py` checks the hash.
+
+It scores any circuit from three JSON files, so it needs no simulator state and knows nothing about the circuit:
+
+- `trials.json`: `{"trials": [{"id", "t_on_ms", "arm", "condition", "expected" (1 respond, 0 silent, null report only), "readout": [cell ids], "meta"}]}`. Record trial onsets here when the stimulus is applied.
+- `spikes.json`: `{"<cell id>": [t_ms, ...]}`, as NES `GetSpikeTimes` returns it, flattened, one file per simulation.
+- `criteria.json`: `{"window_ms": [lo, hi], "respond_min_spikes": k, "criteria": [{"id", "arm", "conditions", "stat", "min"/"max", "role": "gate"|"report"}]}`.
+
+A trial "responds" when its readout cells fire at least `respond_min_spikes` spikes in `[t_on + lo, t_on + hi)`. Per arm and condition it reports:
+- n, responses, rate with Wilson 95 % CI;
+- fraction correct with CI;
+- false positives and false negatives;
+- mean spike count and median first-spike latency.
+
+Criterion stats:
+
+| stat | passes when |
+|---|---|
+| `frac_correct` | each listed condition (`each: true`) or the pooled conditions ≥ `min` |
+| `rate_min` / `rate_max` | pooled response rate ≥ `min` / ≤ `max` |
+| `any_condition_below` | some condition has frac_correct < `max` (a falsifier that must fail somewhere) |
+| `rate_diff` | rate(`a`) − rate(`b`) ≥ `min` |
+| `count_ratio` | mean count(`a`) / mean count(`b`) ≥ `min` |
+
+    python3 fscore.py trials.json spikes.json criteria.json OUTDIR      # one simulation
+    python3 fscore.py pairs.json - criteria.json OUTDIR                 # several: pairs.json = [{"trials": path, "spikes": path}, ...]
+
+It writes `OUTDIR/score.json` (table, criteria with PASS/FAIL, every trial row, and the scorer's own sha256) and `OUTDIR/score.md`. The exit code is 0 even when a criterion fails: read the verdicts from the files.
+
+Not yet wired into `realism_tester.py --step1`. A step-1 entry could point to a criterion id and read its verdict from a `score.json`; that is a separate change, if wanted.

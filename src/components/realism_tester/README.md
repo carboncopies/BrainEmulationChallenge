@@ -69,7 +69,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--volume-um3 V` sets the model volume directly.
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v`; the tests run on a tiny synthetic model, and also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## On an NES server
 `server/InstallOnServer.sh` installs a release of the tester on the machine that holds the NES storage, with its own Python environment, and the
@@ -127,6 +127,11 @@ Definitions are in the docstring of `rt/extra.py`. In short:
 Adding a measure: also add its explanation to `rt/explain.py`; `tests/test_report.py` fails without one.
 
 Regions: Netmorph's `disc` and (since 2026-12-31) `hexagon` shapes are read. A hexagon's `radius` in the results is that of the disc with the same area; `corner_radius` is Netmorph's own. Before, a hexagon model got the outline of its somata as volume, so its `cells_per_volume` was too high. Other shapes still do.
+
+## Dynamic block (`spike_analysis/`)
+Report and scoring tools that work on spike data, not structure. See `spike_analysis/README.md`.
+- `engram_check.py` and `dyn_measures.py` (Dec 6): recall dynamics of the autoassociative example.
+- `fscore.py` (added 2026-12-15): the generic functional scorer from the Atlas pilots. It works from trials, spikes and criteria files and gives PASS/FAIL per criterion.
 
 ## Profiles: how to add one, and how to add literature numbers
 A profile is a JSON file in `profiles/`. Copy a stub (`v1.json`, `drosophila_mushroom_body.json`) and fill it in:
