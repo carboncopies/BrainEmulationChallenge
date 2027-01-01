@@ -13,9 +13,9 @@ Parser.add_argument("-Host", default="localhost", type=str)
 Parser.add_argument("-Port", default=8000, type=int)
 Parser.add_argument("-UseHTTPS", default=False, type=bool)
 Parser.add_argument("-modelname", default="mushroombody", type=str)
-Parser.add_argument("-NumPN", default=50, type=int, help="Number of PN cells (must match what was actually grown)")
-Parser.add_argument("-NumKC", default=2000, type=int, help="Number of KC cells (must match what was actually grown)")
-Parser.add_argument("-NumMBON", default=34, type=int, help="Number of MBON cells (must match what was actually grown)")
+Parser.add_argument("-NumPN", type=int, help="Expected number of PN cells, to check (optional)")
+Parser.add_argument("-NumKC", type=int, help="Expected number of KC cells, to check (optional)")
+Parser.add_argument("-NumMBON", type=int, help="Expected number of MBON cells, to check (optional)")
 vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
@@ -54,19 +54,14 @@ except Exception as e:
 
 numneurons = len(connections_dict["ConnectionGPeakSum"])
 print(" -- Total neurons in connectome: %d" % numneurons)
-expected_total = Args.NumPN + Args.NumKC + Args.NumMBON
-if numneurons != expected_total:
-    print(" -- WARNING: total neurons (%d) does not match NumPN+NumKC+NumMBON (%d)."
-          " The population index ranges below are likely WRONG -- check actual"
-          " population sizes (e.g. via Netmorph's .neurons output file) before"
-          " trusting these numbers." % (numneurons, expected_total))
 
-
-def get_population_indices(num_pn:int, num_kc:int, num_mbon:int)->dict:
-    pn_idx = list(range(0, num_pn))
-    kc_idx = list(range(num_pn, num_pn + num_kc))
-    mbon_idx = list(range(num_pn + num_kc, num_pn + num_kc + num_mbon))
-    return {'PN': pn_idx, 'KC': kc_idx, 'MBON': mbon_idx}
+# Which neurons are in which region, as reported by NES
+try:
+    populations = vbp.GetRegionNeurons(MySim, ['PN', 'KC', 'MBON'],
+        expected={'PN': Args.NumPN, 'KC': Args.NumKC, 'MBON': Args.NumMBON})
+except Exception as e:
+    print(" -- Finding the neurons of each region FAILED:", repr(e))
+    exit(1)
 
 
 def get_convergence_stats(connections_dict:dict, pre_idx:list, post_idx:list)->tuple:
@@ -98,8 +93,6 @@ def get_convergence_stats(connections_dict:dict, pre_idx:list, post_idx:list)->t
     return indegree, gpeaksummatrix
 
 
-populations = get_population_indices(Args.NumPN, Args.NumKC, Args.NumMBON)
-
 pn_to_kc_indegree, pn_kc_gpeaksum = get_convergence_stats(connections_dict, populations['PN'], populations['KC'])
 kc_to_mbon_indegree, kc_mbon_gpeaksum = get_convergence_stats(connections_dict, populations['KC'], populations['MBON'])
 
@@ -115,13 +108,13 @@ if len(pn_to_kc_values) > 0:
     for k, v in sorted(Counter(pn_to_kc_values).items()):
         print('  %3d PN inputs -> %4d KCs' % (k, v))
 else:
-    print('No KC neurons found -- check population index assumption / NumPN/NumKC/NumMBON args')
+    print('No KC neurons found')
 
 print("\n=== KC -> MBON convergence ===")
 if len(kc_to_mbon_values) > 0:
     print('mean=%.2f, min=%d, max=%d  (target: dense/near-complete)' % (
         float(np.mean(kc_to_mbon_values)), min(kc_to_mbon_values), max(kc_to_mbon_values)))
 else:
-    print('No MBON neurons found -- check population index assumption / NumPN/NumKC/NumMBON args')
+    print('No MBON neurons found')
 
 print("\n -- Done.")

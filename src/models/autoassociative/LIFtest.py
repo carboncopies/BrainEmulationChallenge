@@ -640,9 +640,9 @@ else:
             g_peak_AMPA = AMPAQuantityPerSynapse*g_rec_peak_AMPA
             g_peak_NMDA = NMDAQuantityPerSynapse*g_rec_peak_NMDA
             g_peak_GABA = GABAQuantityPerSynapse*g_rec_peak_GABA
-            onset_delay_AMPA = PyrInPyrOut_syndelay + (PyrInPyrOut_Hilloc_Distance_um*1e-6/propagation_velocity)
-            onset_delay_NMDA = PyrInPyrOut_syndelay + (PyrInPyrOut_Hilloc_Distance_um*1e-6/propagation_velocity)
-            onset_delay_GABA = IntInPyrOut_syndelay + (IntInPyrOut_Hilloc_Distance_um*1e-6/propagation_velocity)
+            onset_delay_AMPA = PyrInPyrOut_syndelay + (PyrInPyrOut_Hilloc_Distance_um*1e-3/propagation_velocity) # um/(m/s) = 1e-3 ms
+            onset_delay_NMDA = PyrInPyrOut_syndelay + (PyrInPyrOut_Hilloc_Distance_um*1e-3/propagation_velocity)
+            onset_delay_GABA = IntInPyrOut_syndelay + (IntInPyrOut_Hilloc_Distance_um*1e-3/propagation_velocity)
             for s in range(NUMPyrInPyrOut):
                 Synapses['PyrInPyrOut_AMPA'].append(
                     makePreSynReceptor(
