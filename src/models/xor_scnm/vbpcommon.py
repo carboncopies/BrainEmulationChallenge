@@ -126,7 +126,7 @@ def UpdateExpsDB(DBdata:dict)->bool:
 def ErrorToDB(DBdata:dict, errmsg:str):
     print(errmsg)
     if 'error' in DBdata['entry']['OUT']:
-        errmsg = DBdata['entry']['OUT']+'\n'+errmsg
+        errmsg = DBdata['entry']['OUT']['error']+'\n'+errmsg
     AddOutputToDB(DBdata, 'error', errmsg)
 
 def ErrorExit(DBdata:dict, errmsg:str):

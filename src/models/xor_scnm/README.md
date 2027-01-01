@@ -11,6 +11,40 @@
 3. Run `./xor_scnm_acquisition_direct.py` to run test activity on the model and
    acquire data from the virtual tissue.
 
+## Recordings
+
+These scripts run the XOR trials on the tuned model and store the recording (spikes,
+membrane potentials, trials, stimulation) in the shared NES storage:
+
+- `acquisition_template.py`: the ground truth. Copy it for your own experiments.
+- `sub1_acquisition.py`: a submission with changed dynamics (no after-hyperpolarization).
+- `sub2_acquisition.py`: a submission that lacks a neuron.
+
+Each prints the ID of its recording. `xor_scnm_acquisition_direct.py` also stores what it
+records. What the scripts have in common is in `xor_recording.py`.
+
+```
+./acquisition_template.py -Host pve.braingenix.org -batch my-test
+./sub1_acquisition.py -Host pve.braingenix.org -batch my-test
+./acquisition_template.py -Host pve.braingenix.org -batch my-test -stimulation noise
+./sub1_acquisition.py -Host pve.braingenix.org -batch my-test -stimulation noise
+```
+
+`-stimulation` is `regular` (in-domain), or `jitter`, `noise` or `novel` (out-of-domain). Jitter and
+noise are random. Ground truth and submission get the same draws as long as `-stim_seed` is the same.
+
+To get a recording back, on any computer:
+
+```python
+path = MyClient.Storage_FetchRecording(recording_id)
+spikes = pandas.read_hdf(path, "spikes_raw")   # the other tables: PythonClient BrainGenix/NES/Tools/Recording.py
+```
+
+To score a submission against the ground truth, use `analyse_recordings.py` in the
+[data-science](https://gitlab.braingenix.org/carboncopies/data-science) repository.
+
+Storing needs NES 1.14.0 and, for Python: `pip install h5py tables`.
+
 ## Using the virtual Python environment
 
 The BrainEmulationChallenge repository comes with `Tools/Setup.sh` and `Tools/Update.sh`
