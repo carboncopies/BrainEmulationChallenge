@@ -456,23 +456,25 @@ try:
 except:
     vbp.ErrorToDB(DBdata, 'NES error: Failed to receive connectome after tuning')
 
+# Input-Output identifiers. In the metadata of the model they are there for everyone who uses it.
+XORInOutIdentifiers = {
+    'InA': [int(n) for n in PyrInA],
+    'InB': [int(n) for n in PyrInB],
+    'Out': [int(n) for n in PyrOut],
+}
+
 # Save tuned model at the NES server
 tunedmodelname = Args.modelname+"-tuned"
 try:
-    MySim.ModelSave(tunedmodelname)
+    MySim.ModelSave(tunedmodelname, metadata={'io_neurons': XORInOutIdentifiers})
     vbp.AddOutputToDB(DBdata,'modelname', tunedmodelname)
     print("Saved modified model on server as: "+tunedmodelname)
 except:
     vbp.ErrorExit(DBdata, 'NES error: Model save failed')
 
-# Add Input-Ouput identifiers to results
-XORInOutIdentifiers = {
-    'InA': list(PyrInA),
-    'InB': list(PyrInB),
-    'Out': list(PyrOut),
-}
+# Add Input-Output identifiers to results
 vbp.AddOutputToDB(DBdata, 'IOIDs', XORInOutIdentifiers)
-print("Saved XOR I/O neuron identifiers in "+Args.ExpsDB)
+print("Saved XOR I/O neuron identifiers in the metadata of the model and in "+Args.ExpsDB)
 
 # Update experiments database file with results
 vbp.UpdateExpsDB(DBdata)

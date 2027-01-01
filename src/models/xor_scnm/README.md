@@ -6,7 +6,8 @@
 
 2. Run `./xor_scnm_groundtruth_connectome.py` to tune and prune the reservoir into
    a connectome that is able to support the spiking XOR I/O function. This is
-   saved on the server with the default model name `xor_scnm-tuned`.
+   saved on the server with the default model name `xor_scnm-tuned`. The IDs of the
+   input and output neurons are stored in the metadata of the model (`io_neurons`).
 
 3. Run `./xor_scnm_acquisition_direct.py` to run test activity on the model and
    acquire data from the virtual tissue.
@@ -24,11 +25,16 @@ Each prints the ID of its recording. `xor_scnm_acquisition_direct.py` also store
 records. What the scripts have in common is in `xor_recording.py`.
 
 ```
-./acquisition_template.py -Host pve.braingenix.org -batch my-test
-./sub1_acquisition.py -Host pve.braingenix.org -batch my-test
-./acquisition_template.py -Host pve.braingenix.org -batch my-test -stimulation noise
-./sub1_acquisition.py -Host pve.braingenix.org -batch my-test -stimulation noise
+M="-Host pve.braingenix.org -modelname rkoene-xor_scnm-tuned -batch my-test"
+./acquisition_template.py $M
+./sub1_acquisition.py $M
+./acquisition_template.py $M -stimulation noise
+./sub1_acquisition.py $M -stimulation noise
 ```
+
+`rkoene-xor_scnm-tuned` is the shared XOR model on that server. Without `-modelname` the scripts
+use your own `xor_scnm-tuned`. They read the input and output neurons from the metadata of the
+model. For older models that lack them there, the scripts look in your local `ExpsDB.json`.
 
 `-stimulation` is `regular` (in-domain), or `jitter`, `noise` or `novel` (out-of-domain). Jitter and
 noise are random. Ground truth and submission get the same draws as long as `-stim_seed` is the same.

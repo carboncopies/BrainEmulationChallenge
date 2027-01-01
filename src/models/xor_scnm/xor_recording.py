@@ -60,13 +60,6 @@ def Load(Args, scriptversion:str)->tuple:
     input and output neurons.'''
     DBdata = vbp.InitExpDB(Args.ExpsDB, 'acquisition', scriptversion, _initIN={'modelname': Args.modelname}, _initOUT={})
 
-    # Find I/O IDs corresponding with the modelname
-    DBconnectome = vbp.GetMostRecentDBEntryOUT(DBdata, 'connectome', False, Args.modelname, exit_on_error=True)
-    if 'IOIDs' not in DBconnectome:
-        vbp.ErrorExit(DBdata, 'Experiments database error: Missing IOIDs in most recent entry for modelname '+str(Args.modelname))
-    IOIDs = DBconnectome['IOIDs']
-    print('XOR input and output neurons: '+str(IOIDs))
-
     ClientCfg = NES.Client.Configuration()
     ClientCfg.Mode = NES.Client.Modes.Remote
     ClientCfg.Host = Args.Host
@@ -79,6 +72,7 @@ def Load(Args, scriptversion:str)->tuple:
             vbp.ErrorExit(DBdata, 'NES.Client error: not ready')
     except Exception as e:
         vbp.ErrorExit(DBdata, 'NES.Client error: '+str(e))
+    IOIDs = vbp.GetIONeurons(ClientInstance, DBdata, Args.modelname)
 
     SimulationCfg = NES.Simulation.Configuration()
     SimulationCfg.Name = "Netmorph-"+Args.modelname

@@ -107,14 +107,6 @@ DBdata = vbp.InitExpDB(
 ### Retrieve Model                            ###
 ### ========================================= ###
 
-# Find I/O IDs corresponding with the modelname
-DBconnectome = vbp.GetMostRecentDBEntryOUT(DBdata, 'connectome', False, Args.modelname, exit_on_error=True)
-if 'IOIDs' not in DBconnectome:
-    vbp.ErrorExit(DBdata, 'Experiments database error: Missing IOIDs in most recent entry for modelname '+str(Args.modelname))
-XORInOutIdentifiers = DBconnectome['IOIDs']
-print('Loaded XOR I/O neuron identifiers.')
-
-
 # Create Client Configuration For Local Simulation
 print(" -- Creating Client Configuration For Local Simulation")
 ClientCfg = NES.Client.Configuration()
@@ -133,6 +125,9 @@ try:
         vbp.ErrorExit(DBdata, 'NES.Client error: not ready')
 except Exception as e:
     vbp.ErrorExit(DBdata, 'NES.Client error: '+str(e))
+
+# The I/O neurons of the model
+XORInOutIdentifiers = vbp.GetIONeurons(ClientInstance, DBdata, Args.modelname)
 
 
 if not Args.simID:
