@@ -166,6 +166,7 @@ def RunAndStore(DBdata:dict, MySim, IOIDs:dict, Args, Spikes:list, Trials:list, 
         Metadata['batch'] = Args.batch
     if Changed:
         Metadata['network_state'] = {'changed': Changed}
+        Metadata.setdefault('description', 'Changed: ' + Changed)   # shown in the list of the BrainGenix-Manager
     try:
         RecordingID = MySim.SaveRecording(Neurons(IOIDs, len(Connectome['ConnectionTargets'])), Trials, Spikes, Metadata,
                                           Weights=[('start', 0.0, Connectome)])
