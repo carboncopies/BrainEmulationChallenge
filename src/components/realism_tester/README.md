@@ -70,7 +70,7 @@ python3 realism_tester.py --model <path-or-id> [--model ...] [--name LABEL ...] 
 - `--recording FILE_OR_FOLDER` (added 2026-12-31) gives spike data of the model for the dynamic measures; with one `--model`, repeat for several recordings. `--no-recordings` turns off the search for them in the NES storage. See "Dynamic measures".
 - `--step1 FILE` (2026-12-07) also evaluates each model against a versioned step-1 file such as `../randal_dec6/STEP1_ASSUMPTIONS_v2.json`; the targets are read from that file, never set by the tester. Writes `step1.txt` and a `step1` block in `results.json`. See `CHANGES_2026-12-07.md`.
 
-Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
+Requirements: Python 3 with numpy, plus scipy only for the convex-hull fallback and h5py only for recordings stored in NES. No pandas, no network. Tests: `python3 -m unittest discover -s tests -v` (CI runs `pytest tests`); most run on a tiny synthetic model, and they also round-trip a synthetic Netmorph folder (plain, then compressed) and a synthetic NES binary (plain, then compressed).
 
 ## On an NES server
 `server/InstallOnServer.sh` installs a release of the tester on the machine that holds the NES storage, with its own Python environment, and the
@@ -138,16 +138,17 @@ everything else is as before. Report only: nothing has a target yet. The results
 `results.json`.
 
 **Where the spikes come from.** `--recording FILE_OR_FOLDER` (repeat for several), or, for a model or Netmorph output in an NES storage, the recordings
-whose metadata links them to it. `--no-recordings` turns the search off. *The place in the storage is provisional:* NES has no stored kind for
-recordings yet, and it will be decided together with the data science stack. Until then the tester looks in
-`<base>/<owner>/Recordings/<id>/metadata.json` for the links NES gives everything a simulation makes: `loaded_from` (the model, with its checksum: a recording
-of an earlier version is left out), `simulation` or `netmorph_output`. Nothing writes there yet. `in_storage()` in `rt/recordings.py` is the only code that knows this.
+whose metadata links them to it. `--no-recordings` turns the search off. NES (from 1.14.0) keeps the recordings that scripts store with `SaveRecording` in
+`<base>/<owner>/Recordings/<id>/`. The tester looks in their `metadata.json` for the links NES gives everything a simulation makes: `loaded_from` (the model, with its checksum: a recording
+of an earlier version is left out), `simulation` or `netmorph_output`. A recording whose script changed the network (`network_state.changed`) is measured,
+with a note that says what was changed. `in_storage()` in `rt/recordings.py` is the only code that knows this.
 
 **Formats**, recognized by what is in the file, plain or compressed:
 
 | format | files | measured |
 |---|---|---|
 | recall | John's `raw_<net>_<training>_Gon.json` / `_Goff.json`, with the training file `raw_<net>_<training>.json` | recall, activity, background |
+| NES recording | `recording.h5`, as NES stores it (format version 1; PythonClient `BrainGenix/NES/Tools/Recording.py`). Needs `h5py` | activity; recall and background when it has trials of phase `retrieve` and the roles `principal` and `interneuron`, with the cues before, between and after the encoding trials apart |
 | data-science | `<x>-spikes.csv`, `trial_map.json`, `network_config.json`, as in the data science stack; `trials.json` from `LIFtest.py` says which cells were cued | activity; recall and background with `trials.json` |
 | trials | `trials.json`, `spikes.json`, and `criteria.json` for the scores | activity, scores (`spike_analysis/fscore.py`) |
 | spike times | the reply of NES `GetSpikeTimes`, or `{"<cell id>": [ms, ...]}` | activity |

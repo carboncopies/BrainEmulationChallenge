@@ -94,13 +94,18 @@ def measure(r, types=None):
         e = next(e for e in r.events if e['pattern'] == p)
         enc.append(dict(pattern=p, chosen=len(e['members']), encoded=None if e['encoded'] is None else len(e['encoded']),
                         recruited=None if e['encoded'] is None else len(e['encoded'] - e['members']), missing=None if e['encoded'] is None else len(e['members'] - e['encoded'])))
-    rank = lambda k: (str(k[0]), ORDER.index(k[1]) if k[1] in ORDER else -1, -len(groups[k][0]['cue']), k[1])
+    rank = lambda k: (str(k[0]), groups[k][0].get('stage', 0), ORDER.index(k[1]) if k[1] in ORDER else -1, -len(groups[k][0]['cue']), k[1])
     recall = [dict(pattern=k[0], cue=k[1], **_group(r, groups[k], nxt)) for k in sorted(groups, key=rank)]
     return dict(d, misfit=None, activity=_activity(r, types), recall=recall, encoding=enc, background=_background(r, nxt), score=_score(r))
 
 # ---------- text
 _f = lambda x, d=1: '-' if x is None else '%.*f' % (d, x)
 _pc = lambda x: '-' if x is None else '%.0f%%' % (100 * x)
+
+def _each(v, f):
+    """The value of every event, or their median and range when there are many."""
+    w = [x for x in v if x is not None]
+    return ', '.join(map(f, v)) if len(v) <= 12 or not w else 'median %s (%s to %s)' % (f(_med(w)), f(min(w)), f(max(w)))
 
 def text(d):
     """The measures of one recording as lines of text."""
@@ -112,9 +117,9 @@ def text(d):
         L.append('  memory%s: %d cells chosen' % ('' if e['pattern'] is None else ' %s' % e['pattern'], e['chosen']) + ('' if e['encoded'] is None else '; %d spiked in encoding (%d recruited, %d chosen cells silent)' % (e['encoded'], e['recruited'], e['missing'])))
     for g in d['recall']:
         L.append('  %s%s x%d: uncued members recalled %s; latency median %s ms, spread (SD) %s ms; spikes per firing member %s, burst %s; duration median %s ms (max %s); first interneuron spike after %s ms; '
-                 'late spikes %s; spurious cells %s' % ('' if g['pattern'] is None else 'memory %s, ' % g['pattern'], g['cue'], g['events'], ', '.join(_pc(x) for x in g['recall_fraction']), _f(g['latency_ms']), _f(g['latency_sd_ms']),
+                 'late spikes %s; spurious cells %s' % ('' if g['pattern'] is None else 'memory %s, ' % g['pattern'], g['cue'], g['events'], _each(g['recall_fraction'], _pc), _f(g['latency_ms']), _f(g['latency_sd_ms']),
                  _f(g['spikes_per_member']), _pc(g['burst_fraction']), _f(_med(g['duration_ms'])), _f(max(g['duration_ms'])), _f(g['inhibition_delay_ms']),
-                 '-' if None in g['late_spikes'] else sum(g['late_spikes']), sum(g['spurious'])) + ('; spikes per cue spike %s' % ', '.join('%.2f' % x for x in g['spikes_per_cue_spike']) if g['spikes_per_cue_spike'] else ''))
+                 '-' if None in g['late_spikes'] else sum(g['late_spikes']), sum(g['spurious'])) + ('; spikes per cue spike %s' % _each(g['spikes_per_cue_spike'], lambda x: '%.2f' % x) if g['spikes_per_cue_spike'] else ''))
         if g['members_tested']: L.append('      of %d members: core %d, sometimes %d, never %d' % (g['members_tested'], g['core'], g['sometimes'], g['never']))
     b = d['background']
     if b: L.append('  background: %d principal-cell spikes in %.1f s outside events = %s Hz per cell%s' % (b['spikes'], b['seconds'], _f(b['rate_hz'], 3), '; the run had no background input' if d['background_input'] is False else ''))

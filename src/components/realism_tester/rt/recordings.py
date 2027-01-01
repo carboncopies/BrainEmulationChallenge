@@ -2,6 +2,8 @@
 rt/dynamics.py measures from that form only, so a new file format needs a reader here and nothing else.
 
 Recognized by content, not by file name:
+  NES recording recording.h5, the file in which NES stores a recording (Simulation.SaveRecording; the tables are described in PythonClient,
+                BrainGenix/NES/Tools/Recording.py). It says which cells were cued in which trial, so recall is measured. Needs h5py.
   recall        a recall run of John's stdp_enc protocol (raw_<net>_<training>_Gon.json / _Goff.json: spikes, events with their cue, members, pyr, ints).
                 The training run it names in train_raw (spikes_per_cell) gives the encoded set, when that file is there too.
   data-science  <x>-spikes.csv (neuron_id,spike_time_ms) with trial_map.json and network_config.json, as the data science stack uses, and trials.json of
@@ -10,15 +12,16 @@ Recognized by content, not by file name:
   spike times   what NES GetSpikeTimes returns, as it is or as {cell id: [ms, ...]}: general activity only
 Any of them may be compressed (.zst, .gz). Membrane potentials are not read.
 
-Where NES storage keeps recordings is not decided yet (2026-12-31: a stored kind 'recording' is planned together with the data science stack). Until then
-in_storage() looks for <base>/<owner>/Recordings/<id>/metadata.json with the links NES gives every item made by a simulation. Only that function knows the layout."""
+NES (from 1.14.0) keeps recordings in <base>/<owner>/Recordings/<id>/, recording.h5 with metadata.json, which has the links NES gives every item made by a
+simulation. in_storage() looks there; only that function knows the layout."""
 import csv, glob, json, os
 from . import nes_metadata as NM, textio
 
 class Recording:
     """spikes      {cell id: sorted times in ms}; cell ids are NES neuron IDs, which are the positions of the cells in the model
     principal, inter   sets of cell ids, or None when the files don't say
-    events      [{t, kind, cue (set), members (set the event's memory was given), encoded (set that spiked in encoding, or None), pattern}], by time
+    events      [{t, kind, cue (set), members (set the event's memory was given), encoded (set that spiked in encoding, or None), pattern,
+                and where it matters stage: 0 before, 1 between, 2 after the encoding trials}], by time
     other_onsets   onsets of trials that are no recall events (training): their time is not background
     run_ms      length of the run or None; gaba, background_input   True / False / None (not known)"""
     def __init__(self, name, fmt, files, spikes, **kw):
@@ -52,11 +55,11 @@ def _load(path):
     with textio.open_text(path) as f: return json.load(f)
 
 def _files(path):
-    """JSON files and spike CSV files at path (a file, or a folder and up to 3 levels below it), one per logical file."""
+    """JSON files, spike CSV files and HDF5 files at path (a file, or a folder and up to 3 levels below it), one per logical file."""
     if os.path.isfile(path): return [path]
     out = []
     for depth in range(4):
-        for pat in ('*.json', '*spikes*.csv'): out += textio.find(os.path.join(glob.escape(path), *(['*'] * depth), pat))
+        for pat in ('*.json', '*spikes*.csv', '*.h5'): out += textio.find(os.path.join(glob.escape(path), *(['*'] * depth), pat))
     return [p for p in sorted(set(out)) if not textio.strip(p).endswith('metadata.json') and not os.path.islink(p)]
 
 def _stem(path): return os.path.splitext(os.path.basename(textio.strip(path)))[0]
@@ -102,18 +105,64 @@ def _data_science(path, spikes, near):
                             encoded=enc.get(t['pattern']), pattern=t['pattern'] if len(members) > 1 else None) for t in T if t['phase'] == 'retrieve'), key=lambda e: e['t'])
     return r
 
+STAGES = ('before encoding', 'between encoding trials', 'after encoding')
+
+def _nes_recording(path):
+    """A recording as NES stores it, or None when the HDF5 file is something else."""
+    import h5py
+    rows = lambda t: [{k: v.decode() if isinstance(v, bytes) else v for k, v in zip(t.dtype.names, r)} for r in t[()].tolist()]
+    with h5py.File(path, 'r') as f:
+        a = f['metadata'].attrs if 'metadata' in f else {}
+        if a.get('format') != 'braingenix_recording': return None
+        if int(a['format_version']) != 1: raise ValueError('recording format version %s is newer than this tester' % a['format_version'])
+        user = json.loads(a['user']); run_ms = float(a['t_total_ms']); cells, trials, stim = (rows(f[k]['table']) for k in ('network_config', 'trial_map', 'stimulation'))
+        t = f['spikes_raw']['table']; ids, times = t['neuron_id'].tolist(), t['spike_time_ms'].tolist()
+    spikes = {c['neuron_id']: [] for c in cells}
+    for c, x in zip(ids, times): spikes[c].append(x)
+    s = user.get('stimulation') or {}; item = os.path.basename(os.path.dirname(os.path.abspath(path))); short = item[:8] if _stem(path) == 'recording' else _stem(path)
+    r = Recording('%s, %s%s (%s)' % (user['example'], user['condition'], ', ' + str(s['name']) if s.get('name') else '', short), 'NES recording', [path], spikes, run_ms=run_ms)
+    net = user.get('network_state') or {}
+    if net.get('changed'): r.notes.append('The network was changed before this recording, so it is not quite the tested one: %s.' % net['changed'])
+    role = lambda x: {c['neuron_id'] for c in cells if c['role'] == x}
+    imposed = {}
+    for x in stim: imposed.setdefault(x['trial_id'], []).append((x['time_ms'], x['neuron_id']))
+    onset = lambda t: min((x[0] for x in imposed.get(t['trial_id'], [])), default=t['t_start'])
+    if role('principal'): r.principal, r.inter = role('principal'), role('interneuron')
+    cued = [t for t in trials if t['phase'] == 'retrieve']; r.other_onsets = [onset(t) for t in trials if t['phase'] != 'retrieve' and (t['phase'] == 'encode' or imposed.get(t['trial_id']))]
+    if not cued: return r
+    if r.principal is None: r.notes.append('The recording does not say which cells are principal cells, so recall is not measured.'); return r
+    members, enc, last, first = {}, {}, {}, {}
+    for p in {t['pattern'] for t in trials}:
+        es = [t for t in trials if t['pattern'] == p and t['phase'] == 'encode']
+        members[p] = {c['neuron_id'] for c in cells if c['pattern'] == p and p >= 0} & r.principal or {c for t in es for _, c in imposed.get(t['trial_id'], [])} & r.principal
+        if es:
+            first[p], last[p] = min(t['t_start'] for t in es), max(t['t_start'] for t in es)
+            enc[p] = {c for c in r.principal if any(t['t_start'] <= x < t['t_end'] for t in es for x in spikes[c])}
+    for t in cued:
+        p = t['pattern']; cue = {c for _, c in imposed.get(t['trial_id'], [])}; hit = cue & members[p]
+        kind = 'cue %d of %d' % (len(hit), len(members[p])) if hit else 'unrel' if cue else 'blank'
+        stage = None if p not in enc else 0 if t['t_start'] < first[p] else 1 if t['t_start'] < last[p] else 2
+        r.events.append(dict(t=onset(t), kind=kind if stage is None else '%s, %s' % (kind, STAGES[stage]), cue=cue, members=members[p], encoded=enc.get(p), pattern=p if len(members) > 1 else None, stage=stage or 0))
+    r.events.sort(key=lambda e: e['t'])
+    return r
+
 def _flat(d): return {k: (v.get('tSpike_ms', []) if isinstance(v, dict) else v) for k, v in d.items()}
 
 def read(path):
     """(recordings, notes) from a file or a folder. notes names files that look like spike data but can't be read."""
-    docs, csvs, notes, out = {}, [], [], []
+    docs, csvs, notes, out, stored = {}, [], [], [], []
     for p in _files(path):
         try:
+            if p.endswith('.h5'):
+                r = _nes_recording(p)
+                if r: stored.append(r)
+                continue
             if textio.strip(p).endswith('.csv'):
                 s = _read_csv(p)
                 if s is not None: csvs.append((p, s))
                 continue
             d = _load(p); k = kind_of(d)
+        except ImportError: notes.append('%s was not read: that needs the Python package h5py.' % p); continue
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as e: notes.append('%s could not be read: %s: %s' % (os.path.basename(p), type(e).__name__, e)); continue
         if k: docs.setdefault(k, []).append((p, d))
     folder = lambda p: os.path.dirname(os.path.abspath(p))
@@ -133,7 +182,7 @@ def read(path):
     for p, job in jobs:
         try: out.append(job())
         except (KeyError, TypeError, ValueError, AttributeError, IndexError) as e: notes.append('%s could not be read: %s: %s' % (os.path.basename(p), type(e).__name__, e))
-    return sorted(out, key=lambda r: r.name), notes
+    return sorted(out + stored, key=lambda r: r.name), notes
 
 # ---------- finding the recordings of a stored item
 def in_storage(path):

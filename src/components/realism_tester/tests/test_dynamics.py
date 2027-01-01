@@ -30,6 +30,53 @@ def liftest(cued=True):
     if cued: f['trials_DOT_json'] = dict(pattern_neurons=[[0, 1, 2, 3]], trials=T)
     return folder(**f)
 
+def nes_recording(folder, trials, stim, spikes, roles, pattern=None, **user):
+    """recording.h5 as NES stores it: the tables and columns the tester reads, in the layout pandas gives them (<name>/table)."""
+    import h5py, numpy as np
+    S = 'S16'; os.makedirs(folder, exist_ok=True); p = os.path.join(folder, 'recording.h5')
+    tables = dict(network_config=([('neuron_id', 'i8'), ('role', S), ('pattern', 'i8')], [(i, r, pattern[i] if pattern else -1) for i, r in enumerate(roles)]),
+                  trial_map=([('trial_id', 'i8'), ('phase', S), ('pattern', 'i8'), ('t_start', 'f8'), ('t_end', 'f8')], [(i,) + t for i, t in enumerate(trials)]),
+                  stimulation=([('time_ms', 'f8'), ('neuron_id', 'i8'), ('trial_id', 'i8')], stim), spikes_raw=([('neuron_id', 'i8'), ('spike_time_ms', 'f8')], spikes))
+    with h5py.File(p, 'w') as f:
+        for n, (t, rows) in tables.items(): f.create_group(n).create_dataset('table', data=np.array(rows, dtype=t))
+        f.create_group('metadata').attrs.update(dict(format='braingenix_recording', format_version=1, t_total_ms=max(t[3] for t in trials), user=json.dumps(dict(dict(example='auto', condition='in-domain'), **user))))
+    return p
+
+def cue_and_encode():
+    """Cues (cells 0 and 1 of the memory 0-3) before, between and after two encoding trials; cell 4 is another principal cell, 5 an interneuron."""
+    T = [(ph, 0, 100.0 * i, 100.0 * (i + 1)) for i, ph in enumerate(['retrieve', 'encode', 'retrieve', 'encode', 'retrieve'])]
+    stim = [(t[2] + 10, c, i) for i, t in enumerate(T) for c in ((0, 1) if t[0] == 'retrieve' else (0, 1, 2, 3))]
+    sp = [(c, t) for t, c, _ in stim] + [(2, 215.0), (2, 413.0), (3, 415.0), (5, 414.0)]
+    return dict(trials=T, stim=stim, spikes=sp, roles=['principal'] * 5 + ['interneuron'], pattern=[0, 0, 0, 0, -1, -1])
+
+try: import h5py; H5 = True
+except ImportError: H5 = False
+
+@unittest.skipUnless(H5, 'needs h5py')
+class TestNESRecording(unittest.TestCase):
+    def setUp(self): self.d = tempfile.mkdtemp()
+    def tearDown(self): shutil.rmtree(self.d)
+    def read(self, **kw): nes_recording(os.path.join(self.d, '0a1b2c3d-rest'), **kw); rs, n = RC.read(self.d); self.assertEqual(n, []); self.assertEqual(len(rs), 1); return rs[0]
+    def test_cues_before_between_and_after_encoding(self):
+        r = self.read(**cue_and_encode(), stimulation=dict(name='cue-and-encode')); self.assertEqual((r.name, r.format, r.run_ms, r.notes), ('auto, in-domain, cue-and-encode (0a1b2c3d)', 'NES recording', 500.0, []))
+        d = DY.measure(r, ['p'] * 5 + ['i']); self.assertEqual([(g['cue'], g['recall_fraction']) for g in d['recall']],
+            [('cue 2 of 4, before encoding', [0.0]), ('cue 2 of 4, between encoding trials', [0.5]), ('cue 2 of 4, after encoding', [1.0])])
+        self.assertEqual(d['encoding'], [dict(pattern=None, chosen=4, encoded=4, recruited=0, missing=0)]); g = d['recall'][2]
+        self.assertEqual((g['latency_ms'], g['inhibition_delay_ms'], g['spurious']), (4.0, 1.0, [0])); self.assertEqual(d['background']['spikes'], 0); self.assertTrue(DY.text(d))
+    def test_without_principal_cells_only_activity(self):
+        k = dict(trials=[('test', -1, 0.0, 100.0), ('test', -1, 100.0, 200.0)], stim=[(100.0, 0, 1)], spikes=[(0, 100.0), (1, 107.0)], roles=['input', 'output', 'extended_network'])
+        d = DY.measure(self.read(**k, network_state=dict(changed='isolated neurons: 9')), ['a', 'a', 'b']); self.assertEqual(d['recall'], []); self.assertIn('isolated neurons: 9', d['notes'][0])
+        self.assertEqual([(a['type'], a['cells'], a['fired'], a['rate_hz']) for a in d['activity']], [('a', 2, 2, 5.0), ('b', 1, 0, 0.0)])
+    def test_no_stimulation_at_all(self):
+        d = DY.measure(self.read(trials=[('rest', -1, 0.0, 100.0)], stim=[], spikes=[], roles=['principal', 'interneuron'], condition='at-rest')); self.assertEqual((d['recall'], [a['spikes'] for a in d['activity']]), ([], [0, 0]))
+    def test_other_newer_and_damaged_files(self):
+        with h5py.File(os.path.join(self.d, 'other.h5'), 'w') as f: f['x'] = 1
+        self.assertEqual(RC.read(self.d), ([], []))
+        p = nes_recording(os.path.join(self.d, 'n'), **cue_and_encode())
+        with h5py.File(p, 'a') as f: f['metadata'].attrs['format_version'] = 2
+        with open(os.path.join(self.d, 'bad.h5'), 'w') as f: f.write('x')
+        rs, n = RC.read(self.d); self.assertEqual(rs, []); self.assertEqual(len(n), 2); self.assertTrue(any('version 2 is newer' in x for x in n))
+
 class TestMeasures(unittest.TestCase):
     def test_recall(self):
         rs, notes = RC.read(folder(net_tr_Gon__raw_net_tr_Gon_DOT_json=recall_doc(), net_tr__raw_net_tr_DOT_json=TRAIN, net_tr_Gon__readback_DOT_json=dict(pairs=[])))
@@ -102,6 +149,11 @@ class TestStorage(unittest.TestCase):
         with open(os.path.join(r, 'criteria.json'), 'w') as g: json.dump(dict(window_ms=[0, 5], criteria=[dict(id='x', arm='a', stat='no such test')]), g)
         with open(os.path.join(r, 'trials.json'), 'w') as g: json.dump(dict(trials=[dict(id=0, t_on_ms=0, arm='a', condition='c', expected=1, readout=[0])]), g)
         f = self.run_item(); d = json.loads(f['results.json'])['models'][0]; self.assertIn('could not be measured', d['dynamics']['notes'][0]); self.assertTrue(d['comparisons'])   # the structure report is there all the same
+    @unittest.skipUnless(H5, 'needs h5py')
+    def test_a_recording_stored_in_nes(self):
+        TC.write_netmorph(self.out); r = self.item('bob', 'Recordings', 'r2', links=dict(netmorph_output='out-1'))
+        nes_recording(r, trials=[('test', -1, 0.0, 100.0)], stim=[], spikes=[(0, 5.0)], roles=['input', 'output'])
+        f = self.run_item(); d = json.loads(f['results.json'])['models'][0]['dynamics']; self.assertEqual((d['status'], d['recordings'][0]['format']), ('1 recording', 'NES recording')); self.assertIn(b'auto, in-domain', f['report.html'])
     def test_command_line(self):
         TC.write_netmorph(self.out); o = tempfile.mkdtemp(); rec = folder(s_DOT_json={'0': [1.0]}); base = ['--model', self.out, '--even-draws', '0', '--out', o]
         status = lambda *a: (RT.main(base + list(a)), json.load(open(os.path.join(o, 'results.json')))['models'][0]['dynamics']['status'])[1]
