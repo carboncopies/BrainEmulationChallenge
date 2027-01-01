@@ -89,7 +89,7 @@ class Netmorph_Syn:
         self.hilloc_distance = hilloc_distance # um
         self.velocity = velocity # m/s
         self.synaptic_delay = syn_delay # ms
-        self.onset_delay = self.synaptic_delay + ((self.hilloc_distance*1e-6)/self.velocity)
+        self.onset_delay = self.synaptic_delay + ((self.hilloc_distance*1e-3)/self.velocity) # um/(m/s) = 1e-3 ms
 
 
 def compute_normalization(tau_rise, tau_decay):

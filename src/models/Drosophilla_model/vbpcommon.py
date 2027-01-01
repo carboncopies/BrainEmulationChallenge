@@ -177,6 +177,29 @@ def GetMostRecentDBEntryOUT(DBdata:dict, key:str, modelfromIN:bool, modelname:st
     return DBentry['OUT']
 
 
+# ---- Regions of the neurons ----
+
+def GetRegionNeurons(MySim, regions:list, expected:dict=None)->dict:
+    '''
+    Return { region: [neuron IDs] } for the named regions, as NES reports them
+    for the grown or loaded model. Neuron IDs do not follow the order of
+    `regions=` in the Netmorph model file (NES lists the regions in reverse),
+    so never work out a region from a range of IDs.
+
+    Raises ValueError if the model does not have one of the regions. Prints a
+    warning where the number of neurons is not the one in `expected`.
+    '''
+    reported = MySim.GetAbstractConnectome(Sparse=True)['Regions']
+    missing = [ r for r in regions if len(reported.get(r, []))==0 ]
+    if missing:
+        raise ValueError('no neurons in region(s) %s, the model has: %s' % (
+            ', '.join(missing), ', '.join('%s (%d)' % (r, len(n)) for r, n in reported.items())))
+    for r in regions:
+        number = (expected or {}).get(r)
+        if number is not None and number != len(reported[r]):
+            print(' -- WARNING: region %s has %d neurons, expected %d' % (r, len(reported[r]), number))
+    return { r: list(reported[r]) for r in regions }
+
 # ---- BrainGenix login (see PythonClient Docs/LoggingIn.md) ----
 
 def AddLoginArgs(Parser):

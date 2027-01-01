@@ -241,23 +241,6 @@ except Exception as e:
     vbp.ErrorExit(DBdata, 'NES error: failed to receive model connectome: '+repr(e))
 
 
-def get_population_indices(connections_dict:dict, num_pn:int, num_kc:int, num_mbon:int)->dict:
-    '''
-    IMPORTANT ASSUMPTION: this assumes neuron indices in the connectome
-    are ordered the same way the regions were declared in the .clp file
-    (PN, then KC, then MBON) and that no other populations were added.
-    If you uncomment the APL/DAN extensions in the .clp file, or if the
-    server orders neurons differently, update these index ranges (or,
-    better, pull population membership from Netmorph's .neurons text
-    output -- see manual Ch. 11.2.2 -- instead of assuming contiguous
-    ranges).
-    '''
-    pn_idx = list(range(0, num_pn))
-    kc_idx = list(range(num_pn, num_pn + num_kc))
-    mbon_idx = list(range(num_pn + num_kc, num_pn + num_kc + num_mbon))
-    return {'PN': pn_idx, 'KC': kc_idx, 'MBON': mbon_idx}
-
-
 def get_convergence_stats(connections_dict:dict, pre_idx:list, post_idx:list)->tuple:
     '''
     For a given presynaptic population (pre_idx) and postsynaptic
@@ -295,7 +278,12 @@ def get_convergence_stats(connections_dict:dict, pre_idx:list, post_idx:list)->t
     return indegree, gpeaksummatrix
 
 
-populations = get_population_indices(connections_dict, Args.NumPN, Args.NumKC, Args.NumMBON)
+# Which neurons are in which region, as reported by NES
+try:
+    populations = vbp.GetRegionNeurons(MySim, ['PN', 'KC', 'MBON'],
+        expected={'PN': Args.NumPN, 'KC': Args.NumKC, 'MBON': Args.NumMBON})
+except Exception as e:
+    vbp.ErrorExit(DBdata, 'NES error: failed to find the neurons of each region: '+repr(e))
 
 pn_to_kc_indegree, pn_kc_gpeaksum = get_convergence_stats(connections_dict, populations['PN'], populations['KC'])
 kc_to_mbon_indegree, kc_mbon_gpeaksum = get_convergence_stats(connections_dict, populations['KC'], populations['MBON'])
@@ -310,13 +298,13 @@ if len(pn_to_kc_values) > 0:
     print('PN->KC in-degree: mean=%.2f, min=%d, max=%d (target ~7 for pattern separation)' % (
         float(np.mean(pn_to_kc_values)), min(pn_to_kc_values), max(pn_to_kc_values)))
 else:
-    print('PN->KC in-degree: no KC neurons found -- check population index assumption')
+    print('PN->KC in-degree: no KC neurons found')
 
 if len(kc_to_mbon_values) > 0:
     print('KC->MBON in-degree: mean=%.2f, min=%d, max=%d (target: dense/near-complete)' % (
         float(np.mean(kc_to_mbon_values)), min(kc_to_mbon_values), max(kc_to_mbon_values)))
 else:
-    print('KC->MBON in-degree: no MBON neurons found -- check population index assumption')
+    print('KC->MBON in-degree: no MBON neurons found')
 
 def usable_connections_method2(gpeaksummatrix:np.ndarray, PREPOSTGPEAKSUMTARGET:float)->int:
     '''
