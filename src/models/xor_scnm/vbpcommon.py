@@ -126,7 +126,7 @@ def UpdateExpsDB(DBdata:dict)->bool:
 def ErrorToDB(DBdata:dict, errmsg:str):
     print(errmsg)
     if 'error' in DBdata['entry']['OUT']:
-        errmsg = DBdata['entry']['OUT']+'\n'+errmsg
+        errmsg = DBdata['entry']['OUT']['error']+'\n'+errmsg
     AddOutputToDB(DBdata, 'error', errmsg)
 
 def ErrorExit(DBdata:dict, errmsg:str):
@@ -176,6 +176,32 @@ def GetMostRecentDBEntryOUT(DBdata:dict, key:str, modelfromIN:bool, modelname:st
         return ExitOrReturn(DBdata, exit_on_error, 'Experiments database error: Database format is corrupted: missing OUT')
     return DBentry['OUT']
 
+
+# ---- Input and output neurons of an XOR model ----
+
+IO_NEURONS = ('InA', 'InB', 'Out')
+
+def GetIONeurons(ClientInstance, DBdata:dict, modelname:str)->dict:
+    """Returns {'InA': [neuron IDs], 'InB': [...], 'Out': [...]} of a stored model. They are in
+    the model's metadata in NES (field io_neurons), where the connectome script puts them.
+    Of models saved before 2027-01-02 they may only be in the local experiments database."""
+    try:
+        Found = ClientInstance.Storage_GetMetadata('Model', modelname).get('user', {}).get('io_neurons')
+    except Exception as e:
+        ErrorExit(DBdata, 'NES error: no metadata of model %s: %s' % (modelname, e))
+    Source = 'the metadata of the model'
+    if Found is None:
+        Found = (GetMostRecentDBEntryOUT(DBdata, 'connectome', False, modelname, exit_on_error=False) or {}).get('IOIDs')
+        Source = DBdata['dbfile']
+        if Found is None:
+            ErrorExit(DBdata, 'The input and output neurons of model %s are not known: its metadata has no io_neurons, and %s has no '
+                      'entry for it. If you know them, its owner or an admin can add them with: '
+                      'MyClient.Storage_SetMetadata("Model", "%s", io_neurons={"InA": [...], "InB": [...], "Out": [...]})'
+                      % (modelname, DBdata['dbfile'], modelname))
+    if not isinstance(Found, dict) or not all(isinstance(Found.get(k), list) and Found[k] for k in IO_NEURONS):
+        ErrorExit(DBdata, 'The input and output neurons of model %s in %s are not as expected: %s' % (modelname, Source, Found))
+    print('XOR input and output neurons, from %s: %s' % (Source, Found))
+    return Found
 
 # ---- BrainGenix login (see PythonClient Docs/LoggingIn.md) ----
 

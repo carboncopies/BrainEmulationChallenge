@@ -6,10 +6,53 @@
 
 2. Run `./xor_scnm_groundtruth_connectome.py` to tune and prune the reservoir into
    a connectome that is able to support the spiking XOR I/O function. This is
-   saved on the server with the default model name `xor_scnm-tuned`.
+   saved on the server with the default model name `xor_scnm-tuned`. The IDs of the
+   input and output neurons are stored in the metadata of the model (`io_neurons`).
 
 3. Run `./xor_scnm_acquisition_direct.py` to run test activity on the model and
    acquire data from the virtual tissue.
+
+## Recordings
+
+These scripts run the XOR trials on the tuned model and store the recording (spikes,
+membrane potentials, trials, stimulation) in the shared NES storage:
+
+- `acquisition_template.py`: the ground truth. Copy it for your own experiments.
+- `sub1_acquisition.py`: a submission with changed dynamics (no after-hyperpolarization).
+- `sub2_acquisition.py`: a submission that lacks a neuron.
+- `test_submission_acquisition.py`: a submission with a change of known size, to test whether scores
+  fall as a submission differs more. `-weight_factor 0.9` weakens all connections, and `-rewire 4` moves
+  4 connections to other pairs of neurons.
+
+Each prints the ID of its recording. `xor_scnm_acquisition_direct.py` also stores what it
+records. What the scripts have in common is in `xor_recording.py`.
+
+```
+M="-Host pve.braingenix.org -modelname rkoene-xor_scnm-tuned -batch my-test"
+./acquisition_template.py $M
+./sub1_acquisition.py $M
+./acquisition_template.py $M -stimulation noise
+./sub1_acquisition.py $M -stimulation noise
+```
+
+`rkoene-xor_scnm-tuned` is the shared XOR model on that server. Without `-modelname` the scripts
+use your own `xor_scnm-tuned`. They read the input and output neurons from the metadata of the
+model. For older models that lack them there, the scripts look in your local `ExpsDB.json`.
+
+`-stimulation` is `regular` (in-domain), or `jitter`, `noise` or `novel` (out-of-domain). Jitter and
+noise are random. Ground truth and submission get the same draws as long as `-stim_seed` is the same.
+
+Collecting data ends here. Analysis is a separate step that starts from the IDs. To get a recording back, on any computer:
+
+```python
+path = MyClient.Storage_FetchRecording(recording_id)
+spikes = pandas.read_hdf(path, "spikes_raw")   # the other tables: PythonClient BrainGenix/NES/Tools/Recording.py
+```
+
+To score a submission against the ground truth, use `analyse_recordings.py` in the
+[data-science](https://gitlab.braingenix.org/carboncopies/data-science) repository.
+
+Storing needs NES 1.14.0 and the Python packages in `requirements.txt` (run `Tools/Update.sh`).
 
 ## Using the virtual Python environment
 

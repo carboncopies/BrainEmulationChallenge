@@ -6,9 +6,23 @@
 This script tests the LIFCNeuron NES class.
 The intention is to achieve the same functional response as in the
 components/IF_with_stdp.py script.
+
+With -Autoassociative it builds a small autoassociative network, saves it as a model,
+and records how the network learns its patterns:
+
+  cue, encode, cue, encode, cue, ...
+
+Each cue stimulates half of the neurons of a pattern. The first one comes before any
+encoding, so the recording shows recall before, during and after encoding. STDP is on
+during encoding (with -STDP) and off during the cues, so that testing the memory does not
+change it. The recording is stored in the shared NES storage, and its ID is printed.
+README.md describes how to get it back for analysis.
+
+  ./LIFtest.py -Autoassociative -STDP              build, save and record
+  ./LIFtest.py -Autoassociative -STDP -Reload      record the saved model again
 '''
 
-scriptversion='0.1.0'
+scriptversion='0.2.0'
 
 #import matplotlib.pyplot as plt
 import numpy as np
@@ -39,6 +53,10 @@ Parser.add_argument("-Autoassociative", action="store_true", help="Autoassociati
 Parser.add_argument("-Patterns", default=1, type=int, help="Number of patterns")
 Parser.add_argument("-Dt", default=1.0, type=float, help="Simulation step size in ms")
 Parser.add_argument("-T", type=float, help="Simulation time in ms")
+Parser.add_argument("-modelname", default="LIFtest", type=str, help="Name under which the model is saved and reloaded")
+Parser.add_argument("-Rounds", default=30, type=int, help="Autoassociative: number of encoding rounds, each followed by cues (-T overrides it). One pattern is recalled from about round 19")
+Parser.add_argument("-CueSTDP", action="store_true", help="Autoassociative: leave STDP on during the cues")
+Parser.add_argument("-Batch", default="", type=str, help="Autoassociative: name for recordings that belong together")
 vbp.AddLoginArgs(Parser)
 Args = Parser.parse_args()
 
@@ -54,13 +72,17 @@ DBdata = vbp.InitExpDB(
 
 ClientCfg, ClientInstance = vbp.ClientFromArgs(DBdata, Args)
 
-SimulationCfg, MySim = vbp.NewSimulation(DBdata, ClientInstance, 'LIFCtest', Seed=Args.Seed)
-print('Simulation created')
+def NewSim():
+    SimulationCfg, Sim = vbp.NewSimulation(DBdata, ClientInstance, 'LIFCtest', Seed=Args.Seed)
+    print('Simulation created')
 
-MySim.SetLIFCAbstractedFunctional(_AbstractedFunctional=True) # needs to be called before building LIFC receptors
-MySim.SetLIFCPreciseSpikeTimes(_UsePreciseSpikeTimes=(Args.Dt > 0.2))
-MySim.SetSTDP(_DoSTDP=Args.STDP)
-print('Options specified')
+    Sim.SetLIFCAbstractedFunctional(_AbstractedFunctional=True) # needs to be called before building LIFC receptors
+    Sim.SetLIFCPreciseSpikeTimes(_UsePreciseSpikeTimes=(Args.Dt > 0.2))
+    Sim.SetSTDP(_DoSTDP=Args.STDP)
+    print('Options specified')
+    return Sim
+
+MySim = NewSim()
 
 PyrIn = {}
 IntIn = {}
@@ -73,7 +95,7 @@ numinterneurons = 3
 
 if Args.Reload:
 
-    MySim.ModelLoad('LIFtest')
+    MySim.ModelLoad(Args.modelname)
     print('Reloaded LIFC Receptors')
 
     class NeuronStub:
@@ -542,8 +564,13 @@ else:
         print('Made synapse boxes and LIFC Receptors from principal neurons onto interneurons')
 
 
-        MySim.ModelSave('LIFtest')
+        MySim.ModelSave(Args.modelname)
         print('Model saved')
+
+        # Record from the saved model, so that the recording is linked to it.
+        MySim = NewSim()
+        MySim.ModelLoad(Args.modelname)
+        print('Saved model loaded')
 
     else:
 
@@ -676,16 +703,11 @@ else:
 
         print('Made LIFC Receptors')
 
-        MySim.ModelSave('LIFtest')
+        MySim.ModelSave(Args.modelname)
         print('Model saved')
 
 
 if Args.Autoassociative:
-
-    # Set stimulation times
-    T = 80000
-    if Args.T:
-        T = int(Args.T)
 
     STIMINTERVAL = 70.0
     REPEATSPERBATCH = 4
@@ -704,29 +726,35 @@ if Args.Autoassociative:
     print('Cue neurons:')
     print(cue_neurons)
 
-    training_stim = [ i*STIMINTERVAL for i in range(numpatterns*REPEATSPERBATCH) ]
+    # A batch presents every pattern REPEATSPERBATCH times, in turn
     batchduration = STIMINTERVAL*numpatterns*REPEATSPERBATCH
     batchinterval = batchduration + 100
-    repeatinterval = 2*batchinterval
-    repeats = int(T // repeatinterval)
+    rounds = Args.Rounds
+    if Args.T:
+        rounds = max(0, int((Args.T/batchinterval - 1) // 2))
+
+    # Set stimulation times
+    phases = ['retrieve'] + ['encode', 'retrieve']*rounds
+    T = batchinterval*len(phases)
+    stdp_in = { 'encode': Args.STDP, 'retrieve': Args.STDP and Args.CueSTDP }
 
     timeneuronpairs_list = []
-    for n in range(numneurons):
-        for r in range(repeats):
-            for s in range(len(training_stim)):
-                p = s % numpatterns
-                if n in pattern_neurons[p]:
-                    timeneuronpairs_list.append( (training_stim[s]+repeatinterval*r, n) )
-
-    for n in range(numneurons):
-        for r in range(repeats):
-            for s in range(len(training_stim)):
-                p = s % numpatterns
-                if n in cue_neurons[p]:
-                    timeneuronpairs_list.append( (training_stim[s]+repeatinterval*r+batchinterval, n)  )
+    trials = []
+    presented = {}
+    for b, phase in enumerate(phases):
+        for s in range(numpatterns*REPEATSPERBATCH):
+            p = s % numpatterns
+            t = b*batchinterval + s*STIMINTERVAL
+            for n in (pattern_neurons if phase=='encode' else cue_neurons)[p]:
+                timeneuronpairs_list.append( (t, n) )
+            case = ('train_P%d' if phase=='encode' else 'cue_P%d') % p
+            rep = presented.get(case, 0)
+            presented[case] = rep + 1
+            trials.append({ 't_start': t, 't_end': t+STIMINTERVAL, 'case': case, 'phase': phase,
+                            'pattern': p, 'rep': rep, 'stdp': stdp_in[phase] })
 
     MySim.SetSpecificAPTimes(timeneuronpairs_list)
-    print('Simulation stimulation specified')
+    print('Simulation stimulation specified: %d encoding rounds, %.0f ms' % (rounds, T))
 
 else:
 
@@ -765,7 +793,16 @@ if not vbp.PlotAndStoreConnections(connections_before_dict, 'output', 'before_co
 
 # Run simulation and record membrane potential
 MySim.RecordAll(-1)
-MySim.RunAndWait(Runtime_ms=T, Dt_ms=Args.Dt, timeout_s=100.0)
+if Args.Autoassociative:
+    # Run batch by batch, to switch STDP and to follow the weights
+    weights = [('start', 0.0, connections_before_dict)]
+    for b, phase in enumerate(phases):
+        MySim.SetSTDP(_DoSTDP=stdp_in[phase])
+        MySim.RunAndWait(Runtime_ms=batchinterval, Dt_ms=Args.Dt, timeout_s=100.0)
+        if stdp_in[phase]:
+            weights.append(('after %s %d' % (phase, (b+1)//2), (b+1)*batchinterval, MySim.GetConnectome()))
+else:
+    MySim.RunAndWait(Runtime_ms=T, Dt_ms=Args.Dt, timeout_s=100.0)
 print('Functional stimulation completed')
 
 recording_dict = MySim.GetRecording()
@@ -787,5 +824,24 @@ if not vbp.PlotAndStoreConnections(connections_after_dict, 'output', 'after', { 
     vbp.ErrorToDB(DBdata, 'File error: Failed to store plots of connectivity')
 if not vbp.PlotAndStoreConnections(connections_after_dict, 'output', 'after_conductance', { 'figsize': (6,6), 'linewidth': 0.5, 'figext': 'pdf', }, usematrix='conductance'):
     vbp.ErrorToDB(DBdata, 'File error: Failed to store plots of connectivity conductance')
+
+if Args.Autoassociative:
+    # Store the recording in the shared NES storage, for analysis
+    neurons = [{ 'neuron_id': n, 'label': 'Pyr_%d' % n, 'role': 'principal', 'pattern': n//8 } for n in range(numneurons)]
+    neurons += [{ 'neuron_id': numneurons+n, 'label': 'Int_%d' % n, 'role': 'interneuron' } for n in range(numinterneurons)]
+    metadata = {
+        'example': 'autoassociative',
+        'condition': 'in-domain',
+        'stimulation': {
+            'name': 'cue-and-encode',
+            'settings': { 'rounds': rounds, 'patterns': numpatterns, 'repeats_per_batch': REPEATSPERBATCH, 'interval_ms': STIMINTERVAL },
+            'seed': Args.Seed,
+        },
+        'network_state': { 'stdp': { k: bool(v) for k, v in stdp_in.items() } },
+    }
+    if Args.Batch:
+        metadata['batch'] = Args.Batch
+    recording_id = MySim.SaveRecording(neurons, trials, timeneuronpairs_list, metadata, weights)
+    print('Stored the recording: '+recording_id)
 
 print('Done')

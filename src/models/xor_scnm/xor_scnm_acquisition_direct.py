@@ -23,6 +23,7 @@ import os
 import sys
 
 import vbpcommon as vbp
+import xor_recording as xor
 #from BrainGenix.BG_API import BG_API_Setup
 #from NES_interfaces.KGTRecords import plot_recorded
 import BrainGenix.NES as NES
@@ -106,14 +107,6 @@ DBdata = vbp.InitExpDB(
 ### Retrieve Model                            ###
 ### ========================================= ###
 
-# Find I/O IDs corresponding with the modelname
-DBconnectome = vbp.GetMostRecentDBEntryOUT(DBdata, 'connectome', False, Args.modelname, exit_on_error=True)
-if 'IOIDs' not in DBconnectome:
-    vbp.ErrorExit(DBdata, 'Experiments database error: Missing IOIDs in most recent entry for modelname '+str(Args.modelname))
-XORInOutIdentifiers = DBconnectome['IOIDs']
-print('Loaded XOR I/O neuron identifiers.')
-
-
 # Create Client Configuration For Local Simulation
 print(" -- Creating Client Configuration For Local Simulation")
 ClientCfg = NES.Client.Configuration()
@@ -132,6 +125,9 @@ try:
         vbp.ErrorExit(DBdata, 'NES.Client error: not ready')
 except Exception as e:
     vbp.ErrorExit(DBdata, 'NES.Client error: '+str(e))
+
+# The I/O neurons of the model
+XORInOutIdentifiers = vbp.GetIONeurons(ClientInstance, DBdata, Args.modelname)
 
 
 if not Args.simID:
@@ -205,24 +201,13 @@ if not Args.simID:
     # combination of model neuronal activity and simulated
     # confounding factors.
 
+    # One trial of each XOR case, 100 ms apart. In the 0 0 case no input fires.
     t_soma_fire_ms = []
-    def SpikeInputNeuronsAt(InputID:str, t_ms:float):
-        for n in XORInOutIdentifiers[InputID]:
-            t_soma_fire_ms.append( (t_ms, n) )
-
-    t_test_ms = {
-        'XOR_10': 100.0,
-        'XOR_01': 200.0,
-        'XOR_11': 300.0,
-    }
-    # The 0 0 case is not explicitly tested.
-    # Add 1 0 XOR test case.
-    SpikeInputNeuronsAt('InA', t_test_ms['XOR_10'])
-    # Add 0 1 XOR test case.
-    SpikeInputNeuronsAt('InB', t_test_ms['XOR_01'])
-    # Add 1 1 XOR test case.
-    SpikeInputNeuronsAt('InA', t_test_ms['XOR_11'])
-    SpikeInputNeuronsAt('InB', t_test_ms['XOR_11'])
+    trials = []
+    for i, case in enumerate(['00', '10', '01', '11']):
+        spikes, trial = xor.Trial(XORInOutIdentifiers, case, i*100.0, 0)
+        t_soma_fire_ms += spikes
+        trials.append(trial)
     print('Directed somatic firing: '+str(t_soma_fire_ms))
 
     try:
@@ -370,6 +355,7 @@ if not Args.simID:
 
     try:
         MySim.RecordAll(_MaxRecordTime_ms=t_max_ms)
+        connectome = MySim.GetConnectome()
     except:
         vbp.ErrorToDB(DBdata, 'NES error: Failed to set RecordAll')
 
@@ -435,6 +421,17 @@ if not Args.simID:
             vbp.ErrorToDB(DBdata, 'File error: Failed to store plots of recorded activity')
     except:
         vbp.ErrorToDB(DBdata, 'NES error: Failed to retrieve recorded activity')
+
+    # Store it in the shared NES storage, for analysis (see "Recordings" in README.md)
+    try:
+        recording_id = MySim.SaveRecording(
+            xor.Neurons(XORInOutIdentifiers, len(connectome['ConnectionTargets'])), trials, t_soma_fire_ms,
+            {'example': 'xor', 'condition': 'in-domain', 'stimulation': {'name': 'xor-once', 'settings': {'trial_ms': 100.0}, 'seed': 0}},
+            Weights=[('start', 0.0, connectome)])
+        vbp.AddOutputToDB(DBdata, 'recording', recording_id)
+        print('Stored the recording: '+recording_id)
+    except Exception as e:
+        vbp.ErrorToDB(DBdata, 'NES error: '+str(e))
 
     # Collect activity-dendendent recordings
 
