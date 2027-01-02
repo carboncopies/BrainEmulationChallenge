@@ -20,6 +20,9 @@ membrane potentials, trials, stimulation) in the shared NES storage:
 - `acquisition_template.py`: the ground truth. Copy it for your own experiments.
 - `sub1_acquisition.py`: a submission with changed dynamics (no after-hyperpolarization).
 - `sub2_acquisition.py`: a submission that lacks a neuron.
+- `test_submission_acquisition.py`: a submission with a change of known size, to test whether scores
+  fall as a submission differs more. `-weight_factor 0.9` weakens all connections, and `-rewire 4` moves
+  4 connections to other pairs of neurons.
 
 Each prints the ID of its recording. `xor_scnm_acquisition_direct.py` also stores what it
 records. What the scripts have in common is in `xor_recording.py`.
@@ -39,7 +42,7 @@ model. For older models that lack them there, the scripts look in your local `Ex
 `-stimulation` is `regular` (in-domain), or `jitter`, `noise` or `novel` (out-of-domain). Jitter and
 noise are random. Ground truth and submission get the same draws as long as `-stim_seed` is the same.
 
-To get a recording back, on any computer:
+Collecting data ends here. Analysis is a separate step that starts from the IDs. To get a recording back, on any computer:
 
 ```python
 path = MyClient.Storage_FetchRecording(recording_id)
