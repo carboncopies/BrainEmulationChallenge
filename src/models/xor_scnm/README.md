@@ -52,7 +52,7 @@ spikes = pandas.read_hdf(path, "spikes_raw")   # the other tables: PythonClient 
 To score a submission against the ground truth, use `analyse_recordings.py` in the
 [data-science](https://gitlab.braingenix.org/carboncopies/data-science) repository.
 
-Storing needs NES 1.14.0 and, for Python: `pip install h5py tables`.
+Storing needs NES 1.14.0 and the Python packages in `requirements.txt` (run `Tools/Update.sh`).
 
 ## Using the virtual Python environment
 
